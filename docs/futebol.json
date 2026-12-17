@@ -1,8 +1,9 @@
 {
- "atualizado": "2026-12-17T20:32:01.152081-03:00",
+ "atualizado": "2026-12-17T20:47:01.679368-03:00",
  "jogos": [
   {
    "id": 1550241,
+   "liga": 135,
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2026-12-18T14:30:00-03:00",
@@ -24,6 +25,7 @@
   },
   {
    "id": 1575257,
+   "liga": 78,
    "competicao": "Bundesliga",
    "status": "agendado",
    "data": "2026-12-18T16:30:00-03:00",
@@ -45,6 +47,7 @@
   },
   {
    "id": 1550243,
+   "liga": 135,
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2026-12-18T16:45:00-03:00",
@@ -66,6 +69,7 @@
   },
   {
    "id": 1557519,
+   "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
    "data": "2026-12-19T09:30:00-03:00",
@@ -87,6 +91,7 @@
   },
   {
    "id": 1570501,
+   "liga": 140,
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2026-12-19T10:00:00-03:00",
@@ -108,6 +113,7 @@
   },
   {
    "id": 1550244,
+   "liga": 135,
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2026-12-19T11:00:00-03:00",
@@ -129,6 +135,7 @@
   },
   {
    "id": 1575265,
+   "liga": 78,
    "competicao": "Bundesliga",
    "status": "agendado",
    "data": "2026-12-19T11:30:00-03:00",
@@ -150,6 +157,7 @@
   },
   {
    "id": 1575259,
+   "liga": 78,
    "competicao": "Bundesliga",
    "status": "agendado",
    "data": "2026-12-19T11:30:00-03:00",
@@ -171,6 +179,7 @@
   },
   {
    "id": 1575261,
+   "liga": 78,
    "competicao": "Bundesliga",
    "status": "agendado",
    "data": "2026-12-19T11:30:00-03:00",
@@ -192,6 +201,7 @@
   },
   {
    "id": 1575264,
+   "liga": 78,
    "competicao": "Bundesliga",
    "status": "agendado",
    "data": "2026-12-19T11:30:00-03:00",
@@ -213,6 +223,7 @@
   },
   {
    "id": 1557518,
+   "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
    "data": "2026-12-19T12:00:00-03:00",
@@ -234,6 +245,7 @@
   },
   {
    "id": 1557524,
+   "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
    "data": "2026-12-19T12:00:00-03:00",
@@ -255,6 +267,7 @@
   },
   {
    "id": 1557522,
+   "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
    "data": "2026-12-19T12:00:00-03:00",
@@ -276,6 +289,7 @@
   },
   {
    "id": 1570502,
+   "liga": 140,
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2026-12-19T12:15:00-03:00",
@@ -297,6 +311,7 @@
   },
   {
    "id": 1550237,
+   "liga": 135,
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2026-12-19T14:00:00-03:00",
@@ -318,6 +333,7 @@
   },
   {
    "id": 1557523,
+   "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
    "data": "2026-12-19T14:30:00-03:00",
@@ -339,6 +355,7 @@
   },
   {
    "id": 1570499,
+   "liga": 140,
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2026-12-19T14:30:00-03:00",
@@ -360,6 +377,7 @@
   },
   {
    "id": 1575258,
+   "liga": 78,
    "competicao": "Bundesliga",
    "status": "agendado",
    "data": "2026-12-19T14:30:00-03:00",
@@ -381,6 +399,7 @@
   },
   {
    "id": 1550238,
+   "liga": 135,
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2026-12-19T16:45:00-03:00",
@@ -402,6 +421,7 @@
   },
   {
    "id": 1570495,
+   "liga": 140,
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2026-12-19T17:00:00-03:00",
@@ -423,6 +443,7 @@
   },
   {
    "id": 1550240,
+   "liga": 135,
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2026-12-20T08:30:00-03:00",
@@ -444,6 +465,7 @@
   },
   {
    "id": 1570500,
+   "liga": 140,
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2026-12-20T10:00:00-03:00",
@@ -465,6 +487,7 @@
   },
   {
    "id": 1557520,
+   "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
    "data": "2026-12-20T11:00:00-03:00",
@@ -486,6 +509,7 @@
   },
   {
    "id": 1557525,
+   "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
    "data": "2026-12-20T11:00:00-03:00",
@@ -507,6 +531,7 @@
   },
   {
    "id": 1557526,
+   "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
    "data": "2026-12-20T11:00:00-03:00",
@@ -528,6 +553,7 @@
   },
   {
    "id": 1550245,
+   "liga": 135,
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2026-12-20T11:00:00-03:00",
@@ -549,6 +575,7 @@
   },
   {
    "id": 1550246,
+   "liga": 135,
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2026-12-20T11:00:00-03:00",
@@ -570,6 +597,7 @@
   },
   {
    "id": 1575260,
+   "liga": 78,
    "competicao": "Bundesliga",
    "status": "agendado",
    "data": "2026-12-20T11:30:00-03:00",
@@ -591,6 +619,7 @@
   },
   {
    "id": 1570496,
+   "liga": 140,
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2026-12-20T12:15:00-03:00",
@@ -612,6 +641,7 @@
   },
   {
    "id": 1557517,
+   "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
    "data": "2026-12-20T13:30:00-03:00",
@@ -633,6 +663,7 @@
   },
   {
    "id": 1575262,
+   "liga": 78,
    "competicao": "Bundesliga",
    "status": "agendado",
    "data": "2026-12-20T13:30:00-03:00",
@@ -654,6 +685,7 @@
   },
   {
    "id": 1550242,
+   "liga": 135,
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2026-12-20T14:00:00-03:00",
@@ -675,6 +707,7 @@
   },
   {
    "id": 1570493,
+   "liga": 140,
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2026-12-20T14:30:00-03:00",
@@ -696,6 +729,7 @@
   },
   {
    "id": 1570498,
+   "liga": 140,
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2026-12-20T14:30:00-03:00",
@@ -717,6 +751,7 @@
   },
   {
    "id": 1575263,
+   "liga": 78,
    "competicao": "Bundesliga",
    "status": "agendado",
    "data": "2026-12-20T15:30:00-03:00",
@@ -738,6 +773,7 @@
   },
   {
    "id": 1550239,
+   "liga": 135,
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2026-12-20T16:45:00-03:00",
@@ -759,6 +795,7 @@
   },
   {
    "id": 1570497,
+   "liga": 140,
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2026-12-20T17:00:00-03:00",
@@ -780,6 +817,7 @@
   },
   {
    "id": 1557521,
+   "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
    "data": "2026-12-21T17:00:00-03:00",
@@ -801,6 +839,7 @@
   },
   {
    "id": 1570494,
+   "liga": 140,
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2026-12-21T17:00:00-03:00",
