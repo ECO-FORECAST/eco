@@ -1,0 +1,80 @@
+name: Eco Alerta Rio - previsão a cada 30 minutos
+
+# O código e o modelo ficam no repositório PRIVADO eco-motor. Este robô roda aqui (repositório público,
+# sem custo), busca o motor com a chave MOTOR_TOKEN, faz a previsão e publica aqui só o resultado.
+# Cada rodada fica acordada por quase 6 horas (previsões às :05 e :35); o agendamento de hora em hora
+# só garante que outra rodada já esteja na fila.
+
+on:
+  schedule:
+    - cron: "5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eco-alertario
+  cancel-in-progress: false
+
+jobs:
+  prever:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Buscar o motor (repositório privado)
+        uses: actions/checkout@v4
+        with:
+          repository: ECO-FORECAST/eco-motor
+          token: ${{ secrets.MOTOR_TOKEN }}
+          path: motor
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: motor/requirements.txt
+
+      - name: Instalar bibliotecas
+        run: pip install -q -r motor/requirements.txt
+
+      - name: Prever a cada 30 minutos (por quase 6 horas)
+        run: |
+          for d in . motor; do
+            git -C $d config user.name "eco-robo"
+            git -C $d config user.email "eco-robo@users.noreply.github.com"
+          done
+          salvar() {   # salvar <pasta> <mensagem> <arquivos...>
+            local d=$1 msg=$2; shift 2
+            git -C $d add "$@"
+            if ! git -C $d diff --cached --quiet; then
+              git -C $d commit -q -m "$msg"
+              for t in 1 2 3; do
+                git -C $d pull -q --rebase && git -C $d push -q && break
+                sleep 10
+              done
+            fi
+          }
+          inicio=$(date +%s)
+          while true; do
+            for d in . motor; do git -C $d pull -q --rebase || git -C $d rebase --abort || true; done
+            (cd motor && python prever_alertario.py) > /tmp/saida.log 2>&1 || echo "rodada com problema; tento de novo na próxima"
+            grep -v '^  ' /tmp/saida.log || true   # o diário, sem linhas de código
+            salvar motor "Eco Alerta Rio: $(date -u +%Y-%m-%dT%H:%MZ)" docs/ historico/
+            cp motor/docs/alertario.json docs/ 2>/dev/null || true
+            salvar . "Eco Alerta Rio: $(date -u +%Y-%m-%dT%H:%MZ)" docs/alertario.json
+            # próxima :05 ou :35
+            agora=$(date +%s)
+            min=$(date -u +%-M); seg=$(date -u +%-S)
+            if [ "$min" -lt 5 ]; then espera=$(( (5 - min) * 60 - seg ));
+            elif [ "$min" -lt 35 ]; then espera=$(( (35 - min) * 60 - seg ));
+            else espera=$(( (65 - min) * 60 - seg )); fi
+            if [ $(( agora + espera - inicio )) -gt 20400 ]; then
+              echo "Fim desta rodada; a próxima continua."
+              break
+            fi
+            echo "Próxima previsão em $espera segundos."
+            sleep "$espera"
+          done
