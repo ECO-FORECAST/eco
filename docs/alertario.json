@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-17T20:05:00",
+  "atualizado_local": "2026-12-17T20:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-17T20:00:00",
-  "janela": "20:00 às 23:00 de 17/12",
+  "leitura_local": "2026-12-17T20:30:00",
+  "janela": "20:30 às 23:30 de 17/12",
   "estacoes": [
    {
     "cod": 1,
@@ -14,14 +14,14 @@
     "lon": -43.23306,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 57.6
+    "chuva_24h_mm": 57.4
    },
    {
     "cod": 2,
     "nome": "Urca",
     "lat": -22.95583,
     "lon": -43.16667,
-    "prob_3h": 4,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 36.6
    },
@@ -32,7 +32,7 @@
     "lon": -43.245,
     "prob_3h": 6,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 82.0
+    "chuva_24h_mm": 81.8
    },
    {
     "cod": 4,
@@ -41,7 +41,7 @@
     "lon": -43.22167,
     "prob_3h": 6,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 33.0
+    "chuva_24h_mm": 32.8
    },
    {
     "cod": 5,
@@ -50,7 +50,7 @@
     "lon": -43.19639,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 34.8
+    "chuva_24h_mm": 34.6
    },
    {
     "cod": 6,
@@ -59,16 +59,16 @@
     "lon": -43.18944,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 50.0
+    "chuva_24h_mm": 49.8
    },
    {
     "cod": 7,
     "nome": "Grajaú",
     "lat": -22.92222,
     "lon": -43.2675,
-    "prob_3h": 6,
+    "prob_3h": 7,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 40.6
+    "chuva_24h_mm": 40.4
    },
    {
     "cod": 8,
@@ -86,7 +86,7 @@
     "lon": -43.27528,
     "prob_3h": 5,
     "chuva_1h_mm": 0.2,
-    "chuva_24h_mm": 23.6
+    "chuva_24h_mm": 23.4
    },
    {
     "cod": 10,
@@ -95,7 +95,7 @@
     "lon": -43.33889,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 33.0
+    "chuva_24h_mm": 32.8
    },
    {
     "cod": 11,
@@ -113,7 +113,7 @@
     "lon": -43.46583,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 59.2
+    "chuva_24h_mm": 58.8
    },
    {
     "cod": 13,
@@ -131,7 +131,7 @@
     "lon": -43.36472,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 60.2
+    "chuva_24h_mm": 60.0
    },
    {
     "cod": 15,
@@ -140,7 +140,7 @@
     "lon": -43.18786,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 21.2
+    "chuva_24h_mm": 21.0
    },
    {
     "cod": 16,
@@ -149,7 +149,7 @@
     "lon": -43.22389,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 70.4
+    "chuva_24h_mm": 70.2
    },
    {
     "cod": 17,
@@ -158,7 +158,7 @@
     "lon": -43.29965,
     "prob_3h": 6,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 49.4
+    "chuva_24h_mm": 49.2
    },
    {
     "cod": 18,
@@ -167,7 +167,7 @@
     "lon": -43.36278,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 47.4
+    "chuva_24h_mm": 47.0
    },
    {
     "cod": 19,
@@ -176,7 +176,7 @@
     "lon": -43.39155,
     "prob_3h": 6,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 62.0
+    "chuva_24h_mm": 61.6
    },
    {
     "cod": 20,
@@ -185,16 +185,16 @@
     "lon": -43.59472,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 28.8
+    "chuva_24h_mm": 28.6
    },
    {
     "cod": 21,
     "nome": "Grajaú/Jacarepaguá",
     "lat": -22.92556,
     "lon": -43.31583,
-    "prob_3h": 6,
+    "prob_3h": 8,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 69.8
+    "chuva_24h_mm": 69.6
    },
    {
     "cod": 22,
@@ -203,7 +203,7 @@
     "lon": -43.68444,
     "prob_3h": 6,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 40.8
+    "chuva_24h_mm": 40.2
    },
    {
     "cod": 23,
@@ -212,7 +212,7 @@
     "lon": -43.27806,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 44.2
+    "chuva_24h_mm": 44.0
    },
    {
     "cod": 24,
@@ -221,16 +221,16 @@
     "lon": -43.40333,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 20.4
+    "chuva_24h_mm": 20.2
    },
    {
     "cod": 25,
     "nome": "Grota Funda",
     "lat": -23.01444,
     "lon": -43.52139,
-    "prob_3h": 6,
+    "prob_3h": 7,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 39.6
+    "chuva_24h_mm": 39.2
    },
    {
     "cod": 26,
@@ -239,7 +239,7 @@
     "lon": -43.56194,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 58.8
+    "chuva_24h_mm": 58.4
    },
    {
     "cod": 27,
@@ -248,7 +248,7 @@
     "lon": -43.71167,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 16.0
+    "chuva_24h_mm": 15.8
    },
    {
     "cod": 28,
@@ -257,7 +257,7 @@
     "lon": -43.27833,
     "prob_3h": 10,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 70.8
+    "chuva_24h_mm": 70.6
    },
    {
     "cod": 29,
@@ -266,7 +266,7 @@
     "lon": -43.54111,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 33.0
+    "chuva_24h_mm": 32.8
    },
    {
     "cod": 30,
@@ -275,7 +275,7 @@
     "lon": -43.44056,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 42.4
+    "chuva_24h_mm": 42.0
    },
    {
     "cod": 31,
@@ -284,7 +284,7 @@
     "lon": -43.1875,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 36.2
+    "chuva_24h_mm": 36.0
    },
    {
     "cod": 32,
@@ -293,7 +293,7 @@
     "lon": -43.22167,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 18.0
+    "chuva_24h_mm": 17.8
    },
    {
     "cod": 33,
@@ -302,7 +302,7 @@
     "lon": -43.24333,
     "prob_3h": 6,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 36.2
+    "chuva_24h_mm": 36.0
    }
   ],
   "placar": {
