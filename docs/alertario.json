@@ -1,82 +1,82 @@
 {
  "status": {
-  "atualizado_local": "2026-12-17T10:35:00",
+  "atualizado_local": "2026-12-17T11:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-17T10:30:00",
-  "janela": "10:30 às 13:30 de 17/12",
+  "leitura_local": "2026-12-17T11:00:00",
+  "janela": "11:00 às 14:00 de 17/12",
   "estacoes": [
    {
     "cod": 1,
     "nome": "Vidigal",
     "lat": -22.9925,
     "lon": -43.23306,
-    "prob_3h": 94,
-    "chuva_1h_mm": 8.4,
-    "chuva_24h_mm": 64.2
+    "prob_3h": 90,
+    "chuva_1h_mm": 5.2,
+    "chuva_24h_mm": 66.6
    },
    {
     "cod": 2,
     "nome": "Urca",
     "lat": -22.95583,
     "lon": -43.16667,
-    "prob_3h": 94,
-    "chuva_1h_mm": 3.0,
-    "chuva_24h_mm": 52.2
+    "prob_3h": 90,
+    "chuva_1h_mm": 5.2,
+    "chuva_24h_mm": 56.6
    },
    {
     "cod": 3,
     "nome": "Rocinha",
     "lat": -22.98583,
     "lon": -43.245,
-    "prob_3h": 94,
-    "chuva_1h_mm": 9.6,
-    "chuva_24h_mm": 87.4
+    "prob_3h": 91,
+    "chuva_1h_mm": 7.6,
+    "chuva_24h_mm": 91.2
    },
    {
     "cod": 4,
     "nome": "Tijuca",
     "lat": -22.93194,
     "lon": -43.22167,
-    "prob_3h": 94,
-    "chuva_1h_mm": 3.0,
-    "chuva_24h_mm": 45.0
+    "prob_3h": null,
+    "chuva_1h_mm": null,
+    "chuva_24h_mm": 48.2
    },
    {
     "cod": 5,
     "nome": "Santa Teresa",
     "lat": -22.93167,
     "lon": -43.19639,
-    "prob_3h": 94,
-    "chuva_1h_mm": 2.8,
-    "chuva_24h_mm": 52.6
+    "prob_3h": 90,
+    "chuva_1h_mm": 3.0,
+    "chuva_24h_mm": 55.2
    },
    {
     "cod": 6,
     "nome": "Copacabana",
     "lat": -22.98639,
     "lon": -43.18944,
-    "prob_3h": 94,
-    "chuva_1h_mm": 5.0,
-    "chuva_24h_mm": 57.0
+    "prob_3h": 87,
+    "chuva_1h_mm": 4.4,
+    "chuva_24h_mm": 59.8
    },
    {
     "cod": 7,
     "nome": "Grajaú",
     "lat": -22.92222,
     "lon": -43.2675,
-    "prob_3h": 90,
-    "chuva_1h_mm": 2.4,
-    "chuva_24h_mm": 61.2
+    "prob_3h": 77,
+    "chuva_1h_mm": 1.6,
+    "chuva_24h_mm": 62.6
    },
    {
     "cod": 8,
     "nome": "Ilha do Governador",
     "lat": -22.81806,
     "lon": -43.21028,
-    "prob_3h": 87,
-    "chuva_1h_mm": 1.0,
+    "prob_3h": 48,
+    "chuva_1h_mm": 0.2,
     "chuva_24h_mm": 38.6
    },
    {
@@ -84,25 +84,25 @@
     "nome": "Penha",
     "lat": -22.84444,
     "lon": -43.27528,
-    "prob_3h": 90,
-    "chuva_1h_mm": 1.6,
-    "chuva_24h_mm": 37.4
+    "prob_3h": 77,
+    "chuva_1h_mm": 1.8,
+    "chuva_24h_mm": 38.4
    },
    {
     "cod": 10,
     "nome": "Madureira",
     "lat": -22.87333,
     "lon": -43.33889,
-    "prob_3h": 87,
-    "chuva_1h_mm": 1.2,
-    "chuva_24h_mm": 43.4
+    "prob_3h": 77,
+    "chuva_1h_mm": 2.2,
+    "chuva_24h_mm": 44.4
    },
    {
     "cod": 11,
     "nome": "Irajá",
     "lat": -22.82694,
     "lon": -43.33694,
-    "prob_3h": 72,
+    "prob_3h": 41,
     "chuva_1h_mm": 0.2,
     "chuva_24h_mm": 30.2
    },
@@ -111,35 +111,35 @@
     "nome": "Bangu",
     "lat": -22.88028,
     "lon": -43.46583,
-    "prob_3h": 91,
-    "chuva_1h_mm": 4.0,
-    "chuva_24h_mm": 71.0
+    "prob_3h": 69,
+    "chuva_1h_mm": 0.8,
+    "chuva_24h_mm": 71.2
    },
    {
     "cod": 13,
     "nome": "Piedade",
     "lat": -22.89182,
     "lon": -43.31005,
-    "prob_3h": 77,
-    "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 48.0
+    "prob_3h": 67,
+    "chuva_1h_mm": 1.0,
+    "chuva_24h_mm": 49.0
    },
    {
     "cod": 14,
     "nome": "Jacarepaguá/Tanque",
     "lat": -22.9125,
     "lon": -43.36472,
-    "prob_3h": 90,
-    "chuva_1h_mm": 2.0,
-    "chuva_24h_mm": 70.4
+    "prob_3h": 84,
+    "chuva_1h_mm": 2.2,
+    "chuva_24h_mm": 71.4
    },
    {
     "cod": 15,
     "nome": "Saúde",
     "lat": -22.89606,
     "lon": -43.18786,
-    "prob_3h": 77,
-    "chuva_1h_mm": 0.2,
+    "prob_3h": 41,
+    "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 56.2
    },
    {
@@ -147,44 +147,44 @@
     "nome": "Jardim Botânico",
     "lat": -22.97278,
     "lon": -43.22389,
-    "prob_3h": 94,
-    "chuva_1h_mm": 8.0,
-    "chuva_24h_mm": 80.2
+    "prob_3h": 91,
+    "chuva_1h_mm": 5.6,
+    "chuva_24h_mm": 84.2
    },
    {
     "cod": 17,
     "nome": "Barra/Barrinha",
     "lat": -23.00849,
     "lon": -43.29965,
-    "prob_3h": 94,
-    "chuva_1h_mm": 7.4,
-    "chuva_24h_mm": 58.0
+    "prob_3h": 90,
+    "chuva_1h_mm": 4.6,
+    "chuva_24h_mm": 58.8
    },
    {
     "cod": 18,
     "nome": "Cidade de Deus",
     "lat": -22.94556,
     "lon": -43.36278,
-    "prob_3h": 90,
-    "chuva_1h_mm": 1.8,
-    "chuva_24h_mm": 58.2
+    "prob_3h": 70,
+    "chuva_1h_mm": 1.4,
+    "chuva_24h_mm": 58.8
    },
    {
     "cod": 19,
     "nome": "Barra/Riocentro",
     "lat": -22.97721,
     "lon": -43.39155,
-    "prob_3h": 92,
-    "chuva_1h_mm": 3.8,
-    "chuva_24h_mm": 74.4
+    "prob_3h": 84,
+    "chuva_1h_mm": 2.2,
+    "chuva_24h_mm": 75.0
    },
    {
     "cod": 20,
     "nome": "Guaratiba",
     "lat": -23.05028,
     "lon": -43.59472,
-    "prob_3h": 87,
-    "chuva_1h_mm": 2.0,
+    "prob_3h": 49,
+    "chuva_1h_mm": 0.4,
     "chuva_24h_mm": 36.6
    },
    {
@@ -192,52 +192,52 @@
     "nome": "Grajaú/Jacarepaguá",
     "lat": -22.92556,
     "lon": -43.31583,
-    "prob_3h": 94,
-    "chuva_1h_mm": 4.6,
-    "chuva_24h_mm": 72.8
+    "prob_3h": 87,
+    "chuva_1h_mm": 1.8,
+    "chuva_24h_mm": 74.4
    },
    {
     "cod": 22,
     "nome": "Santa Cruz",
     "lat": -22.90944,
     "lon": -43.68444,
-    "prob_3h": 91,
-    "chuva_1h_mm": 3.0,
-    "chuva_24h_mm": 45.6
+    "prob_3h": 70,
+    "chuva_1h_mm": 1.4,
+    "chuva_24h_mm": 45.8
    },
    {
     "cod": 23,
     "nome": "Grande Méier",
     "lat": -22.89056,
     "lon": -43.27806,
-    "prob_3h": 92,
-    "chuva_1h_mm": 3.8,
-    "chuva_24h_mm": 53.0
+    "prob_3h": 84,
+    "chuva_1h_mm": 5.4,
+    "chuva_24h_mm": 55.6
    },
    {
     "cod": 24,
     "nome": "Anchieta",
     "lat": -22.82694,
     "lon": -43.40333,
-    "prob_3h": 87,
-    "chuva_1h_mm": 1.2,
-    "chuva_24h_mm": 29.8
+    "prob_3h": 70,
+    "chuva_1h_mm": 1.6,
+    "chuva_24h_mm": 30.2
    },
    {
     "cod": 25,
     "nome": "Grota Funda",
     "lat": -23.01444,
     "lon": -43.52139,
-    "prob_3h": 92,
-    "chuva_1h_mm": 3.2,
-    "chuva_24h_mm": 39.8
+    "prob_3h": 84,
+    "chuva_1h_mm": 1.4,
+    "chuva_24h_mm": 40.0
    },
    {
     "cod": 26,
     "nome": "Campo Grande",
     "lat": -22.90361,
     "lon": -43.56194,
-    "prob_3h": 77,
+    "prob_3h": 41,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 70.4
    },
@@ -246,8 +246,8 @@
     "nome": "Sepetiba",
     "lat": -22.96889,
     "lon": -43.71167,
-    "prob_3h": 84,
-    "chuva_1h_mm": 0.8,
+    "prob_3h": 48,
+    "chuva_1h_mm": 0.4,
     "chuva_24h_mm": 16.0
    },
    {
@@ -255,17 +255,17 @@
     "nome": "Alto da Boa Vista",
     "lat": -22.96583,
     "lon": -43.27833,
-    "prob_3h": 94,
-    "chuva_1h_mm": 6.8,
-    "chuva_24h_mm": 77.6
+    "prob_3h": 92,
+    "chuva_1h_mm": 5.2,
+    "chuva_24h_mm": 80.4
    },
    {
     "cod": 29,
     "nome": "Av. Brasil/Mendanha",
     "lat": -22.85694,
     "lon": -43.54111,
-    "prob_3h": 80,
-    "chuva_1h_mm": 0.2,
+    "prob_3h": 48,
+    "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 39.6
    },
    {
@@ -273,45 +273,45 @@
     "nome": "Recreio",
     "lat": -23.01,
     "lon": -43.44056,
-    "prob_3h": 92,
-    "chuva_1h_mm": 5.2,
-    "chuva_24h_mm": 48.4
+    "prob_3h": 90,
+    "chuva_1h_mm": 5.0,
+    "chuva_24h_mm": 49.0
    },
    {
     "cod": 31,
     "nome": "Laranjeiras",
     "lat": -22.94056,
     "lon": -43.1875,
-    "prob_3h": 94,
-    "chuva_1h_mm": 3.0,
-    "chuva_24h_mm": 51.0
+    "prob_3h": 90,
+    "chuva_1h_mm": 4.0,
+    "chuva_24h_mm": 54.6
    },
    {
     "cod": 32,
     "nome": "São Cristóvão",
     "lat": -22.89667,
     "lon": -43.22167,
-    "prob_3h": 80,
+    "prob_3h": 48,
     "chuva_1h_mm": 0.2,
-    "chuva_24h_mm": 45.8
+    "chuva_24h_mm": 46.0
    },
    {
     "cod": 33,
     "nome": "Tijuca/Muda",
     "lat": -22.93278,
     "lon": -43.24333,
-    "prob_3h": 91,
-    "chuva_1h_mm": 2.0,
-    "chuva_24h_mm": 52.4
+    "prob_3h": 87,
+    "chuva_1h_mm": 2.4,
+    "chuva_24h_mm": 54.4
    }
   ],
   "placar": {
-   "n": 1385,
+   "n": 1419,
    "dias": 5,
    "desde": "13/12/2026",
-   "chuva_pct": 34.9,
-   "ganho_pct": 80.8,
-   "acerto_pct": 92.9
+   "chuva_pct": 36.4,
+   "ganho_pct": 80.4,
+   "acerto_pct": 92.5
   }
  }
 }
