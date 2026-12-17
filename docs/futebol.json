@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-16T00:02:01.015956-03:00",
+ "atualizado": "2026-12-17T06:57:52.202689-03:00",
  "jogos": [
   {
    "id": 1550241,
@@ -16,9 +16,9 @@
     "escudo": "https://media.api-sports.io/football/teams/487.png"
    },
    "prob": [
-    0.2163,
-    0.2643,
-    0.5194
+    0.2837,
+    0.2733,
+    0.443
    ],
    "escalacao_confirmada": false
   },
@@ -37,9 +37,9 @@
     "escudo": "https://media.api-sports.io/football/teams/162.png"
    },
    "prob": [
-    0.7911,
-    0.1551,
-    0.0538
+    0.84,
+    0.125,
+    0.0349
    ],
    "escalacao_confirmada": false
   },
@@ -58,9 +58,9 @@
     "escudo": "https://media.api-sports.io/football/teams/505.png"
    },
    "prob": [
-    0.1039,
-    0.2217,
-    0.6745
+    0.0681,
+    0.197,
+    0.7349
    ],
    "escalacao_confirmada": false
   },
@@ -69,7 +69,7 @@
    "competicao": "Premier League",
    "status": "agendado",
    "data": "2026-12-19T09:30:00-03:00",
-   "estadio": "Brentford Community Stadium",
+   "estadio": "Gtech Community Stadium",
    "mandante": {
     "nome": "Brentford",
     "escudo": "https://media.api-sports.io/football/teams/55.png"
@@ -79,9 +79,9 @@
     "escudo": "https://media.api-sports.io/football/teams/34.png"
    },
    "prob": [
-    0.5514,
-    0.2593,
-    0.1893
+    0.5183,
+    0.271,
+    0.2107
    ],
    "escalacao_confirmada": false
   },
@@ -90,7 +90,7 @@
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2026-12-19T10:00:00-03:00",
-   "estadio": null,
+   "estadio": "Estadio Ramón Sánchez-Pizjuán",
    "mandante": {
     "nome": "Sevilla",
     "escudo": "https://media.api-sports.io/football/teams/536.png"
@@ -100,9 +100,9 @@
     "escudo": "https://media.api-sports.io/football/teams/4665.png"
    },
    "prob": [
-    0.4591,
-    0.2707,
-    0.2702
+    0.5243,
+    0.2563,
+    0.2194
    ],
    "escalacao_confirmada": false
   },
@@ -111,7 +111,7 @@
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2026-12-19T11:00:00-03:00",
-   "estadio": null,
+   "estadio": "Mapei Stadium – Città del Tricolore",
    "mandante": {
     "nome": "Sassuolo",
     "escudo": "https://media.api-sports.io/football/teams/488.png"
@@ -121,9 +121,9 @@
     "escudo": "https://media.api-sports.io/football/teams/523.png"
    },
    "prob": [
-    0.4298,
-    0.279,
-    0.2912
+    0.5094,
+    0.2627,
+    0.228
    ],
    "escalacao_confirmada": false
   },
@@ -132,7 +132,7 @@
    "competicao": "Bundesliga",
    "status": "agendado",
    "data": "2026-12-19T11:30:00-03:00",
-   "estadio": "Mewa Arena",
+   "estadio": "MEWA Arena",
    "mandante": {
     "nome": "FSV Mainz 05",
     "escudo": "https://media.api-sports.io/football/teams/164.png"
@@ -142,9 +142,9 @@
     "escudo": "https://media.api-sports.io/football/teams/192.png"
    },
    "prob": [
-    0.4218,
-    0.2658,
-    0.3124
+    0.3891,
+    0.2722,
+    0.3387
    ],
    "escalacao_confirmada": false
   },
@@ -163,9 +163,9 @@
     "escudo": "https://media.api-sports.io/football/teams/169.png"
    },
    "prob": [
-    0.6729,
-    0.2172,
-    0.1099
+    0.716,
+    0.1967,
+    0.0873
    ],
    "escalacao_confirmada": false
   },
@@ -184,9 +184,9 @@
     "escudo": "https://media.api-sports.io/football/teams/185.png"
    },
    "prob": [
-    0.4709,
-    0.2679,
-    0.2612
+    0.4729,
+    0.2691,
+    0.258
    ],
    "escalacao_confirmada": false
   },
@@ -195,7 +195,7 @@
    "competicao": "Bundesliga",
    "status": "agendado",
    "data": "2026-12-19T11:30:00-03:00",
-   "estadio": "Waldstadion Kaiserlinde",
+   "estadio": "Ursapharm-Arena an der Kaiserlinde",
    "mandante": {
     "nome": "SV Elversberg",
     "escudo": "https://media.api-sports.io/football/teams/1660.png"
@@ -205,9 +205,9 @@
     "escudo": "https://media.api-sports.io/football/teams/175.png"
    },
    "prob": [
-    0.5335,
-    0.2613,
-    0.2052
+    0.535,
+    0.2621,
+    0.2029
    ],
    "escalacao_confirmada": false
   },
@@ -226,9 +226,9 @@
     "escudo": "https://media.api-sports.io/football/teams/1346.png"
    },
    "prob": [
-    0.6762,
-    0.215,
-    0.1088
+    0.7077,
+    0.2004,
+    0.0919
    ],
    "escalacao_confirmada": false
   },
@@ -247,9 +247,9 @@
     "escudo": "https://media.api-sports.io/football/teams/64.png"
    },
    "prob": [
-    0.583,
-    0.237,
-    0.18
+    0.6638,
+    0.2079,
+    0.1282
    ],
    "escalacao_confirmada": false
   },
@@ -268,9 +268,9 @@
     "escudo": "https://media.api-sports.io/football/teams/36.png"
    },
    "prob": [
-    0.5252,
-    0.2628,
-    0.2119
+    0.517,
+    0.2666,
+    0.2164
    ],
    "escalacao_confirmada": false
   },
@@ -289,9 +289,9 @@
     "escudo": "https://media.api-sports.io/football/teams/540.png"
    },
    "prob": [
-    0.4194,
-    0.2676,
-    0.313
+    0.424,
+    0.2681,
+    0.3079
    ],
    "escalacao_confirmada": false
   },
@@ -300,7 +300,7 @@
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2026-12-19T14:00:00-03:00",
-   "estadio": null,
+   "estadio": "San Siro/Giuseppe Meazza",
    "mandante": {
     "nome": "AC Milan",
     "escudo": "https://media.api-sports.io/football/teams/489.png"
@@ -310,9 +310,9 @@
     "escudo": "https://media.api-sports.io/football/teams/895.png"
    },
    "prob": [
-    0.4659,
-    0.2788,
-    0.2552
+    0.455,
+    0.2828,
+    0.2622
    ],
    "escalacao_confirmada": false
   },
@@ -331,9 +331,9 @@
     "escudo": "https://media.api-sports.io/football/teams/47.png"
    },
    "prob": [
-    0.6229,
-    0.2323,
-    0.1449
+    0.5979,
+    0.2431,
+    0.159
    ],
    "escalacao_confirmada": false
   },
@@ -352,9 +352,9 @@
     "escudo": "https://media.api-sports.io/football/teams/533.png"
    },
    "prob": [
-    0.2509,
-    0.2727,
-    0.4764
+    0.2325,
+    0.2728,
+    0.4947
    ],
    "escalacao_confirmada": false
   },
@@ -363,7 +363,7 @@
    "competicao": "Bundesliga",
    "status": "agendado",
    "data": "2026-12-19T14:30:00-03:00",
-   "estadio": "Red Bull Arena",
+   "estadio": "Leipzig Red Bull Arena",
    "mandante": {
     "nome": "RB Leipzig",
     "escudo": "https://media.api-sports.io/football/teams/173.png"
@@ -373,9 +373,9 @@
     "escudo": "https://media.api-sports.io/football/teams/165.png"
    },
    "prob": [
-    0.2898,
-    0.2849,
-    0.4253
+    0.4335,
+    0.2744,
+    0.2921
    ],
    "escalacao_confirmada": false
   },
@@ -394,9 +394,9 @@
     "escudo": "https://media.api-sports.io/football/teams/496.png"
    },
    "prob": [
-    0.5931,
-    0.2484,
-    0.1585
+    0.5447,
+    0.2669,
+    0.1884
    ],
    "escalacao_confirmada": false
   },
@@ -405,7 +405,7 @@
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2026-12-19T17:00:00-03:00",
-   "estadio": "Camp Nou",
+   "estadio": "Spotify Camp Nou",
    "mandante": {
     "nome": "Barcelona",
     "escudo": "https://media.api-sports.io/football/teams/529.png"
@@ -415,9 +415,9 @@
     "escudo": "https://media.api-sports.io/football/teams/548.png"
    },
    "prob": [
-    0.8357,
-    0.13,
-    0.0343
+    0.8786,
+    0.1005,
+    0.0209
    ],
    "escalacao_confirmada": false
   },
@@ -436,9 +436,9 @@
     "escudo": "https://media.api-sports.io/football/teams/500.png"
    },
    "prob": [
-    0.3049,
-    0.2825,
-    0.4125
+    0.4382,
+    0.2715,
+    0.2903
    ],
    "escalacao_confirmada": false
   },
@@ -457,9 +457,9 @@
     "escudo": "https://media.api-sports.io/football/teams/535.png"
    },
    "prob": [
-    0.6485,
-    0.2294,
-    0.1221
+    0.6953,
+    0.2084,
+    0.0964
    ],
    "escalacao_confirmada": false
   },
@@ -478,9 +478,9 @@
     "escudo": "https://media.api-sports.io/football/teams/57.png"
    },
    "prob": [
-    0.7957,
-    0.1561,
-    0.0481
+    0.8123,
+    0.146,
+    0.0417
    ],
    "escalacao_confirmada": false
   },
@@ -499,9 +499,9 @@
     "escudo": "https://media.api-sports.io/football/teams/45.png"
    },
    "prob": [
-    0.4422,
-    0.276,
-    0.2817
+    0.4849,
+    0.2684,
+    0.2467
    ],
    "escalacao_confirmada": false
   },
@@ -520,9 +520,9 @@
     "escudo": "https://media.api-sports.io/football/teams/52.png"
    },
    "prob": [
-    0.4635,
-    0.2694,
-    0.2671
+    0.4528,
+    0.2734,
+    0.2738
    ],
    "escalacao_confirmada": false
   },
@@ -541,9 +541,9 @@
     "escudo": "https://media.api-sports.io/football/teams/490.png"
    },
    "prob": [
-    0.4752,
-    0.2712,
-    0.2535
+    0.4915,
+    0.2688,
+    0.2396
    ],
    "escalacao_confirmada": false
   },
@@ -562,9 +562,9 @@
     "escudo": "https://media.api-sports.io/football/teams/1579.png"
    },
    "prob": [
-    0.5035,
-    0.275,
-    0.2216
+    0.5251,
+    0.2698,
+    0.2051
    ],
    "escalacao_confirmada": false
   },
@@ -583,9 +583,9 @@
     "escudo": "https://media.api-sports.io/football/teams/172.png"
    },
    "prob": [
-    0.495,
-    0.2707,
-    0.2342
+    0.4826,
+    0.2754,
+    0.242
    ],
    "escalacao_confirmada": false
   },
@@ -604,9 +604,9 @@
     "escudo": "https://media.api-sports.io/football/teams/530.png"
    },
    "prob": [
-    0.2456,
-    0.2779,
-    0.4764
+    0.2467,
+    0.2801,
+    0.4732
    ],
    "escalacao_confirmada": false
   },
@@ -625,9 +625,9 @@
     "escudo": "https://media.api-sports.io/football/teams/33.png"
    },
    "prob": [
-    0.72,
-    0.188,
-    0.092
+    0.6892,
+    0.2035,
+    0.1073
    ],
    "escalacao_confirmada": false
   },
@@ -646,9 +646,9 @@
     "escudo": "https://media.api-sports.io/football/teams/167.png"
    },
    "prob": [
-    0.2664,
-    0.2751,
-    0.4585
+    0.175,
+    0.2622,
+    0.5629
    ],
    "escalacao_confirmada": false
   },
@@ -667,9 +667,9 @@
     "escudo": "https://media.api-sports.io/football/teams/494.png"
    },
    "prob": [
-    0.5183,
-    0.2634,
-    0.2183
+    0.5231,
+    0.2635,
+    0.2135
    ],
    "escalacao_confirmada": false
   },
@@ -688,9 +688,9 @@
     "escudo": "https://media.api-sports.io/football/teams/797.png"
    },
    "prob": [
-    0.4789,
-    0.2625,
-    0.2586
+    0.5524,
+    0.2448,
+    0.2028
    ],
    "escalacao_confirmada": false
   },
@@ -709,9 +709,9 @@
     "escudo": "https://media.api-sports.io/football/teams/539.png"
    },
    "prob": [
-    0.377,
-    0.2755,
-    0.3475
+    0.3508,
+    0.2798,
+    0.3695
    ],
    "escalacao_confirmada": false
   },
@@ -730,9 +730,9 @@
     "escudo": "https://media.api-sports.io/football/teams/163.png"
    },
    "prob": [
-    0.4614,
-    0.2789,
-    0.2597
+    0.4234,
+    0.2883,
+    0.2884
    ],
    "escalacao_confirmada": false
   },
@@ -751,9 +751,9 @@
     "escudo": "https://media.api-sports.io/football/teams/492.png"
    },
    "prob": [
-    0.4008,
-    0.2775,
-    0.3217
+    0.3562,
+    0.2844,
+    0.3594
    ],
    "escalacao_confirmada": false
   },
@@ -772,9 +772,9 @@
     "escudo": "https://media.api-sports.io/football/teams/541.png"
    },
    "prob": [
-    0.0756,
-    0.1838,
-    0.7407
+    0.0631,
+    0.1773,
+    0.7595
    ],
    "escalacao_confirmada": false
   },
@@ -793,9 +793,9 @@
     "escudo": "https://media.api-sports.io/football/teams/66.png"
    },
    "prob": [
-    0.3747,
-    0.2855,
-    0.3398
+    0.4132,
+    0.282,
+    0.3048
    ],
    "escalacao_confirmada": false
   },
@@ -814,141 +814,22 @@
     "escudo": "https://media.api-sports.io/football/teams/543.png"
    },
    "prob": [
-    0.3271,
-    0.2856,
-    0.3873
+    0.5012,
+    0.2588,
+    0.2401
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1550227,
-   "competicao": "Italiano",
-   "status": "encerrado",
-   "data": "2026-12-14T14:30:00-03:00",
-   "estadio": "New Balance Arena",
-   "mandante": {
-    "nome": "Atalanta",
-    "escudo": "https://media.api-sports.io/football/teams/499.png"
-   },
-   "visitante": {
-    "nome": "Genoa",
-    "escudo": "https://media.api-sports.io/football/teams/495.png"
-   },
-   "prob": [
-    0.5923,
-    0.2426,
-    0.1651
-   ],
-   "escalacao_confirmada": false,
-   "placar": [
-    3,
-    0
-   ],
-   "prob_pre": [
-    0.5923,
-    0.2426,
-    0.1651
-   ]
-  },
-  {
-   "id": 1550231,
-   "competicao": "Italiano",
-   "status": "encerrado",
-   "data": "2026-12-14T16:45:00-03:00",
-   "estadio": "Allianz Stadium",
-   "mandante": {
-    "nome": "Juventus",
-    "escudo": "https://media.api-sports.io/football/teams/496.png"
-   },
-   "visitante": {
-    "nome": "Monza",
-    "escudo": "https://media.api-sports.io/football/teams/1579.png"
-   },
-   "prob": [
-    0.697,
-    0.2007,
-    0.1023
-   ],
-   "escalacao_confirmada": false,
-   "placar": [
-    1,
-    2
-   ],
-   "prob_pre": [
-    0.697,
-    0.2007,
-    0.1023
-   ]
-  },
-  {
-   "id": 1557512,
-   "competicao": "Premier League",
-   "status": "encerrado",
-   "data": "2026-12-14T17:00:00-03:00",
-   "estadio": "MKM Stadium",
-   "mandante": {
-    "nome": "Hull City",
-    "escudo": "https://media.api-sports.io/football/teams/64.png"
-   },
-   "visitante": {
-    "nome": "Tottenham",
-    "escudo": "https://media.api-sports.io/football/teams/47.png"
-   },
-   "prob": [
-    0.4628,
-    0.2707,
-    0.2665
-   ],
-   "escalacao_confirmada": false,
-   "placar": [
-    2,
-    0
-   ],
-   "prob_pre": [
-    0.4628,
-    0.2707,
-    0.2665
-   ]
-  },
-  {
-   "id": 1570487,
-   "competicao": "La Liga",
-   "status": "encerrado",
-   "data": "2026-12-14T17:00:00-03:00",
-   "estadio": "RCDE Stadium",
-   "mandante": {
-    "nome": "Espanyol",
-    "escudo": "https://media.api-sports.io/football/teams/540.png"
-   },
-   "visitante": {
-    "nome": "Celta Vigo",
-    "escudo": "https://media.api-sports.io/football/teams/538.png"
-   },
-   "prob": [
-    0.5351,
-    0.2741,
-    0.1908
-   ],
-   "escalacao_confirmada": false,
-   "placar": [
-    1,
-    1
-   ],
-   "prob_pre": [
-    0.5351,
-    0.2741,
-    0.1908
-   ]
   }
  ],
  "placar_eco": null,
  "modelo": {
-  "versao": "2.0",
+  "versao": "3.0",
   "teste": {
-   "acerto_prejogo": 0.515,
-   "acerto_prejogo_brasileirao": 0.512,
-   "acerto_prejogo_europa": 0.516,
-   "acerto_intervalo": 0.616
+   "acerto_prejogo": 0.521,
+   "acerto_prejogo_brasileirao": 0.517,
+   "acerto_prejogo_europa": 0.523,
+   "acerto_intervalo": 0.621,
+   "rps_prejogo": 0.202
   }
  }
 }
