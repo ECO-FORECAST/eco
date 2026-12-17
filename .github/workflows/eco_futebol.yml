@@ -42,6 +42,8 @@ jobs:
       - name: Prever a cada 15 minutos (por quase 6 horas)
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          SUPABASE_URL: https://ukkbripnrgsdegnxxqwa.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
         run: |
           for d in . motor; do
             git -C $d config user.name "eco-robo"
