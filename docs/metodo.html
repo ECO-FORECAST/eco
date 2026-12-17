@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eco · Como medimos</title>
+<meta name="eco-titulo" content="met.titulo">
+<meta name="description" data-i18n="met.descricao" content="Como o Eco testa as próprias previsões: método, resultados por liga, calibração, limitações e histórico de versões.">
+<link rel="stylesheet" href="estilo.css">
+<script src="i18n.js"></script>
+<style>
+  html[lang="en"] [data-lang="pt"], html:not([lang="en"]) [data-lang="en"] { display:none !important; }
+  .principios { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin:6px 0 4px; }
+  .principios div { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px; box-shadow:var(--shadow); }
+  .principios b { display:block; margin-bottom:4px; }
+  .principios span { color:var(--muted); font-size:.9rem; }
+  .tab { width:100%; border-collapse:collapse; font-size:.86rem; font-variant-numeric:tabular-nums; }
+  .tab th { text-align:right; color:var(--muted); font-weight:600; font-size:.75rem; padding:4px 6px 6px; line-height:1.2; vertical-align:bottom; }
+  .tab td { text-align:right; padding:7px 6px; border-top:1px solid var(--line); }
+  .tab th:first-child, .tab td:first-child { text-align:left; }
+  .tab tr.total td { font-weight:700; }
+  .tab tr.ref td { color:var(--muted); }
+  .rolagem { overflow-x:auto; }
+  @media (max-width: 560px) { .tab th:nth-child(6), .tab td:nth-child(6) { display:none; } .tab { font-size:.8rem; } .tab th, .tab td { padding-left:4px; padding-right:4px; } }
+  .grafico { width:100%; max-width:460px; height:auto; display:block; margin:6px auto 0; }
+  .minutos { display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; align-items:end; height:150px; margin-top:8px; }
+  .minutos div { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; font-size:.78rem; }
+  .minutos i { display:block; width:100%; max-width:46px; background:var(--brand); border-radius:6px 6px 0 0; }
+  .minutos b { font-variant-numeric:tabular-nums; margin-bottom:4px; }
+  .minutos small { color:var(--muted); margin-top:4px; }
+  .cartao ul.versoes { list-style:none; padding:0; margin:0; }
+  .versoes li { padding:10px 0; border-top:1px solid var(--line); font-size:.92rem; }
+  .versoes li:first-child { border-top:0; }
+  .versoes time { display:block; color:var(--muted); font-size:.8rem; font-weight:600; }
+  .correcao { border-left:3px solid var(--sun); padding-left:10px; }
+  .cartao p:first-child { margin-top:0; } .cartao p:last-child { margin-bottom:0; }
+  .cartao ul { margin:6px 0 0; padding-left:20px; } .cartao li { margin:4px 0; }
+</style>
+</head>
+<body>
+<header class="topo-site"><div class="dentro">
+  <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca">Inteligência para um mundo incerto</small></span></a>
+  <nav class="abas" aria-label="Seções"><a href="index.html" data-i18n="aba.chuva">Chuva</a><a href="futebol.html" data-i18n="aba.futebol">Futebol</a></nav>
+</div></header>
+<main class="pagina">
+
+  <section class="abertura">
+    <p class="sobretitulo"><span data-lang="pt">Como medimos</span><span data-lang="en">How we measure</span></p>
+    <h1 data-lang="pt">Uma previsão só vale se puder ser conferida.</h1>
+    <h1 data-lang="en">A forecast is only worth something if it can be checked.</h1>
+    <p class="sub" data-lang="pt">Aqui está como o Eco testa os próprios números, o que ele acerta, o que ainda não faz bem e tudo o que mudou de uma versão para outra. Inclusive quando nós erramos.</p>
+    <p class="sub" data-lang="en">This is how Eco tests its own numbers, what it gets right, what it still doesn't do well, and everything that changed from one version to the next. Including when we got something wrong.</p>
+  </section>
+
+  <h2><span data-lang="pt">Quatro regras</span><span data-lang="en">Four rules</span></h2>
+  <div class="principios">
+    <div data-lang="pt"><b>1. Lacrar antes</b><span>No futebol, a previsão é lacrada 24 horas, 60 minutos e 15 minutos antes do apito, com hora e versão do modelo, e não muda mais. O placar oficial confere a de 60 minutos, contra o resultado dos 90 minutos.</span></div>
+    <div data-lang="pt"><b>2. Conferir depois</b><span>O resultado real é comparado com o que o Eco disse. Nada é apagado nem reescrito.</span></div>
+    <div data-lang="pt"><b>3. Testar no que ele não viu</b><span>Os números de acerto vêm de temporadas que o modelo não usou para aprender.</span></div>
+    <div data-lang="pt"><b>4. Só muda se ganhar</b><span>Uma melhoria só entra no ar se vencer a versão atual nesse teste. Ideia que não ganha fica de fora.</span></div>
+    <div data-lang="en"><b>1. Seal it first</b><span>In football, the forecast is sealed 24 hours, 60 minutes and 15 minutes before kick-off, with time and model version, and never changes. The official scoreboard checks the 60-minute one against the 90-minute result.</span></div>
+    <div data-lang="en"><b>2. Check it after</b><span>The real outcome is compared with what Eco said. Nothing is deleted or rewritten.</span></div>
+    <div data-lang="en"><b>3. Test on unseen data</b><span>Accuracy figures come from seasons the model did not use to learn.</span></div>
+    <div data-lang="en"><b>4. Change only if it wins</b><span>An improvement goes live only if it beats the current version on that test. Ideas that don't win stay out.</span></div>
+  </div>
+
+  <h2><span data-lang="pt">Futebol: o teste</span><span data-lang="en">Football: the test</span></h2>
+  <p class="nota" data-lang="pt">O modelo aprendeu com os jogos até 2024 e foi testado em 2.515 jogos da temporada 2025/26 (no Brasileirão, 2025 e 2026). "Erro" é o RPS, a medida usada por quem leva previsão de futebol a sério: quanto menor, melhor. Ele pune quem dá muita certeza e erra.</p>
+  <p class="nota" data-lang="en">The model learned from matches up to 2024 and was tested on 2,515 matches from the 2025/26 season (2025 and 2026 for the Brasileirão). "Error" is the RPS, the standard measure for football forecasts: lower is better. It punishes being confident and wrong.</p>
+  <div class="cartao rolagem">
+    <table class="tab" id="ligas"></table>
+  </div>
+  <p class="nota" data-lang="pt">* Para comparar: no Brasileirão 2025–2026, as cotações médias das casas de apostas acertaram 53,0% com erro 0,1960. O Eco ainda está um pouco atrás delas. É a próxima meta.</p>
+  <p class="nota" data-lang="en">* For comparison: over the 2025–2026 Brasileirão, average bookmaker odds called 53.0% with an error of 0.1960. Eco is still slightly behind them. That is the next target.</p>
+
+  <h2><span data-lang="pt">As chances batem com a realidade?</span><span data-lang="en">Do the chances match reality?</span></h2>
+  <p class="nota" data-lang="pt">Acertar o favorito não basta. Quando o Eco diz 30%, aquilo deveria acontecer umas 30 vezes em cada 100. Cada ponto abaixo junta as chances parecidas que o Eco deu no teste e mostra quantas vezes aquilo aconteceu de fato. Quanto mais perto da linha, mais honestas as chances.</p>
+  <p class="nota" data-lang="en">Picking the favourite is not enough. When Eco says 30%, that should happen about 30 times in 100. Each dot groups similar chances Eco gave in the test and shows how often the outcome actually happened. The closer to the line, the more honest the chances.</p>
+  <div class="cartao">
+    <svg class="grafico" id="calib" viewBox="0 0 320 300" role="img"></svg>
+  </div>
+
+  <h2><span data-lang="pt">Quando o Eco está confiante</span><span data-lang="en">When Eco is confident</span></h2>
+  <p class="nota" data-lang="pt">No mesmo teste, separamos os jogos pela chance que o Eco deu ao favorito. Quanto mais confiante, mais ele acerta, e o acerto fica perto da chance dada. O acerto geral continua sendo 52%: estes números valem só para a parte dos jogos indicada.</p>
+  <p class="nota" data-lang="en">In the same test, we split matches by the chance Eco gave the favourite. The more confident it is, the more often it is right, and the hit rate stays close to the chance given. The overall figure is still 52%: these numbers apply only to the share of matches shown.</p>
+  <div class="cartao rolagem"><table class="tab" id="confianca"></table></div>
+
+  <h2><span data-lang="pt">Durante o jogo</span><span data-lang="en">During the match</span></h2>
+  <p class="nota" data-lang="pt">Acerto do resultado final conforme o minuto em que a previsão foi feita, no mesmo teste. O Eco recalcula com o placar, o tempo que falta e as expulsões.</p>
+  <p class="nota" data-lang="en">How often the final result was called, by the minute the forecast was made, in the same test. Eco recalculates using the score, time remaining and red cards.</p>
+  <div class="cartao"><div class="minutos" id="minutos"></div></div>
+
+  <h2><span data-lang="pt">Chuva no Rio</span><span data-lang="en">Rain in Rio</span></h2>
+  <div class="cartao">
+    <p data-lang="pt">O Eco lê a chuva dos 33 pluviômetros do Alerta Rio a cada 30 minutos e calcula a chance de chover em cada ponto nas 3 horas seguintes. Aprendeu com 14 anos de registros e foi testado em 2022–2024, anos que não usou para aprender: errou cerca de 42% menos que a média histórica de cada bairro.</p>
+    <p data-lang="pt">O placar ao vivo da chuva começou em dezembro de 2026. Para ser justo, o modelo não muda até completar 30 dias de previsões conferidas, em 12 de janeiro de 2027. Só então publicamos o resultado.</p>
+    <p data-lang="en">Eco reads Alerta Rio's 33 rain gauges every 30 minutes and estimates the chance of rain at each point over the next 3 hours. It learned from 14 years of records and was tested on 2022–2024, years it did not use to learn: about 42% less error than each neighbourhood's historical average.</p>
+    <p data-lang="en">The live rain scoreboard started in December 2026. To keep it fair, the model will not change until it has 30 days of checked forecasts, on 12 January 2027. Only then do we publish the result.</p>
+  </div>
+
+  <h2><span data-lang="pt">O que o Eco ainda não faz bem</span><span data-lang="en">What Eco doesn't do well yet</span></h2>
+  <div class="cartao">
+    <ul data-lang="pt">
+      <li>Antes do apito, fica um pouco atrás das casas de apostas no Brasileirão (52% contra 53%), e os nossos testes indicam que essa distância vem de informação que dados públicos não têm, não de conta. Nosso foco é a previsão ao vivo, a transparência e áreas que as casas não cobrem.</li>
+      <li>O teste de 2025/26 também foi usado para escolher alguns ajustes do modelo, então os 52,1% podem estar um pouco otimistas. A medida que vale de verdade é o placar ao vivo, com previsões lacradas.</li>
+      <li>Jogos de mata-mata (Copa do Brasil, Champions) usam o mesmo modelo dos campeonatos de pontos corridos, sem tratamento próprio para prorrogação e pênaltis.</li>
+      <li>A força dos jogadores vem das notas de cada partida. Reforços com poucos jogos ainda podem ficar com notas exageradas, para cima ou para baixo.</li>
+      <li>Na chuva, só o Rio de Janeiro, e apenas onde há pluviômetro por perto. Em temporal, siga sempre a Defesa Civil.</li>
+    </ul>
+    <ul data-lang="en">
+      <li>Before kick-off it is slightly behind bookmakers in the Brasileirão (52% vs 53%), and our tests suggest the gap comes from information public data doesn't have, not from the maths. Our focus is live forecasting, transparency and areas bookmakers don't cover.</li>
+      <li>The 2025/26 test was also used to choose some model settings, so the 52.1% may be slightly optimistic. The figure that really counts is the live scoreboard, with sealed forecasts.</li>
+      <li>Knockout matches (Copa do Brasil, Champions League) use the same model as league matches, with no special handling of extra time and penalties.</li>
+      <li>Player strength comes from per-match ratings. New signings with few matches can still carry ratings that are too high or too low.</li>
+      <li>Rain covers Rio de Janeiro only, and only near a rain gauge. In a storm, always follow the Civil Defence.</li>
+    </ul>
+  </div>
+
+  <h2><span data-lang="pt">O que testamos e não entrou</span><span data-lang="en">What we tested that didn't make it</span></h2>
+  <p class="nota" data-lang="pt">Toda ideia passa pelo mesmo teste: aprende até 2023, é escolhida em 2024 e confirmada em 2025/26. Publicamos também o que não funcionou.</p>
+  <p class="nota" data-lang="en">Every idea goes through the same test: it learns up to 2023, is chosen on 2024 and confirmed on 2025/26. We also publish what didn't work.</p>
+  <div class="cartao">
+    <ul data-lang="pt">
+      <li><b>Eco 4.0 experimental (17 dez 2026):</b> xG separado em ataque e defesa, descanso e calendário, mando de campo por liga, ajuste para jogos equilibrados, modelo de placar (Dixon–Coles) e modelos de árvores. Nenhum melhorou o Eco 3.0 de forma clara. O 3.0 continua.</li>
+      <li><b>Lista de lesionados e suspensos antes da escalação:</b> não melhorou a previsão. O que ajuda de verdade é a escalação confirmada, que sai perto do jogo: por isso a previsão de 15 minutos antes tende a ser a mais precisa.</li>
+      <li><b>Misturar o Eco com as cotações das casas de apostas (só para medir):</b> no Brasileirão, antes do jogo, as casas sozinhas acertam mais (53% contra 52%) e misturar não as melhora. Elas têm informação que dados públicos não têm. O Eco não usa cotações nas suas previsões.</li>
+    </ul>
+    <ul data-lang="en">
+      <li><b>Eco 4.0 experimental (17 Dec 2026):</b> xG split into attack and defence, rest and fixture congestion, home advantage by league, an adjustment for evenly matched games, a scoreline model (Dixon–Coles) and tree models. None clearly improved on Eco 3.0. Version 3.0 stays.</li>
+      <li><b>Injury and suspension lists before line-ups:</b> did not improve the forecast. What really helps is the confirmed line-up, released close to kick-off: that is why the 15-minute forecast tends to be the most accurate.</li>
+      <li><b>Blending Eco with bookmaker odds (measurement only):</b> in the Brasileirão, before kick-off, bookmakers alone are more accurate (53% vs 52%) and blending does not improve them. They have information public data doesn't. Eco does not use odds in its forecasts.</li>
+    </ul>
+  </div>
+
+  <h2><span data-lang="pt">Histórico de versões</span><span data-lang="en">Version history</span></h2>
+  <div class="cartao">
+    <ul class="versoes" data-lang="pt">
+      <li><time>17 dez 2026 · Lacre da previsão</time>A previsão de antes do jogo passou a ser lacrada em horários fixos (24 h, 60 min e 15 min antes do apito). Antes, ela era atualizada até o sistema marcar o início do jogo, o que abria o risco de uma previsão "de antes" ser regravada com o jogo já começado se esse aviso atrasasse. Também passamos a conferir copas pelo placar dos 90 minutos, sem prorrogação e pênaltis. Sugestão de uma revisão técnica externa.</li>
+      <li><time>16 dez 2026 · Futebol v3.0</time>Entram os gols esperados (xG): a qualidade das chances que cada time cria e cede. No teste: acerto de 51,5% para 52,1% e erro de 0,2039 para 0,2020, melhor em 5 das 6 ligas. Testada e recusada: diminuir o peso das notas de jogadores com poucos jogos (não melhorou o teste).</li>
+      <li class="correcao"><time>15 dez 2026 · Correção</time>O site dizia "53% de acerto antes do apito, no nível das casas de apostas". Esse número era de uma versão anterior do modelo. A versão no ar acertava 51,2% no Brasileirão. Corrigimos o texto assim que percebemos.</li>
+      <li><time>15 dez 2026 · Futebol v2.0</time>Entram as 5 grandes ligas da Europa e a Champions League, e a força de cada jogador. Tabela "Quem vai ser campeão?" para seis ligas.</li>
+      <li><time>dez 2026 · Chuva v1</time>Previsão de chuva para 3 horas com os 33 pluviômetros do Alerta Rio, a cada 30 minutos. Congelada até 12 jan 2027 por causa do placar de 30 dias.</li>
+    </ul>
+    <ul class="versoes" data-lang="en">
+      <li><time>17 Dec 2026 · Sealed forecasts</time>Pre-match forecasts are now sealed at fixed times (24 h, 60 min and 15 min before kick-off). Before, they were updated until the system marked the match as started, which left a risk of a "pre-match" forecast being rewritten after kick-off if that signal was late. Cup matches are now checked on the 90-minute score, without extra time and penalties. Suggested by an external technical review.</li>
+      <li><time>16 Dec 2026 · Football v3.0</time>Expected goals (xG) added: the quality of the chances each team creates and concedes. In the test: accuracy from 51.5% to 52.1% and error from 0.2039 to 0.2020, better in 5 of 6 leagues. Tested and rejected: down-weighting ratings of players with few matches (no gain in the test).</li>
+      <li class="correcao"><time>15 Dec 2026 · Correction</time>The site said "53% called before kick-off, on par with bookmakers". That figure came from an earlier model version. The live version called 51.2% in the Brasileirão. We fixed the text as soon as we noticed.</li>
+      <li><time>15 Dec 2026 · Football v2.0</time>Europe's big five leagues and the Champions League added, plus individual player strength. "Who will win the league?" for six leagues.</li>
+      <li><time>Dec 2026 · Rain v1</time>3-hour rain forecast from Alerta Rio's 33 gauges, every 30 minutes. Frozen until 12 Jan 2027 for the 30-day scoreboard.</li>
+    </ul>
+  </div>
+
+  <p class="nota"><a href="futebol.html#resultados"><span data-lang="pt">Ver o placar ao vivo do futebol →</span><span data-lang="en">See the live football scoreboard →</span></a></p>
+</main>
+<footer class="rodape"><div class="dentro"><div class="colunas">
+  <div>
+    <p class="assinatura" data-i18n="assinatura">Eco · Inteligência para um mundo incerto</p>
+  </div>
+</div></div></footer>
+<script>
+(function () {
+  const en = ECO.en, t = ECO.t;
+  const pc = (v) => (v * 100).toLocaleString(ECO.loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+  const nr = (v) => v.toLocaleString(ECO.loc, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+  // teste do modelo v3.0 (temporada 2025/26, jogos que o modelo não viu)
+  const LIGAS = [['Brasileirão', 760, .517, .2015, .2081, .2204], ['Premier League', 380, .511, .2079, .2110, .2274],
+    ['La Liga', 380, .521, .1992, .2032, .2245], ['Serie A', 380, .524, .2034, .2040, .2350],
+    ['Bundesliga', 308, .555, .1933, .1938, .2310], ['Ligue 1', 307, .508, .2060, .2061, .2282]];
+  const tab = document.getElementById('ligas');
+  const cab = [t('Liga', 'League'), t('Jogos', 'Matches'), t('Acerto do Eco', 'Eco accuracy'), t('Erro do Eco', 'Eco error'),
+    t('Erro só com Elo', 'Error, Elo only'), t('Erro da média histórica', 'Error, historical average')];
+  tab.innerHTML = '<tr>' + cab.map((c) => `<th>${c}</th>`).join('') + '</tr>' +
+    LIGAS.map((l) => `<tr><td>${l[0]}</td><td>${l[1].toLocaleString(ECO.loc)}</td><td>${pc(l[2])}</td><td>${nr(l[3])}</td><td>${nr(l[4])}</td><td>${nr(l[5])}</td></tr>`).join('') +
+    `<tr class="total"><td>${t('Todas', 'All')}</td><td>${(2515).toLocaleString(ECO.loc)}</td><td>${pc(.521)}</td><td>${nr(.2020)}</td><td>${nr(.2052)}</td><td>—</td></tr>` +
+    `<tr class="ref"><td>${t('Casas de apostas*', 'Bookmakers*')}</td><td>760</td><td>${pc(.530)}</td><td>${nr(.1960)}</td><td></td><td></td></tr>`;
+
+  // calibração: [chance média dada, frequência real, quantas chances]
+  const CAL = [[.066, .103, 292], [.157, .162, 954], [.26, .258, 3195], [.349, .356, 1008], [.446, .456, 789], [.544, .513, 636], [.645, .631, 407], [.745, .75, 192], [.836, .833, 66]];
+  const s = document.getElementById('calib'), NS = 'http://www.w3.org/2000/svg';
+  s.setAttribute('aria-label', t('Gráfico de calibração: as chances dadas pelo Eco ficam perto do que aconteceu de verdade', 'Calibration chart: the chances Eco gave sit close to what actually happened'));
+  const X0 = 46, Y0 = 250, W = 254, H = 230, px = (v) => X0 + v * W, py = (v) => Y0 - v * H;
+  const add = (tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; s.append(e); return e; };
+  for (let v = 0; v <= 1.001; v += .2) {
+    add('line', { x1: px(0), x2: px(1), y1: py(v), y2: py(v), stroke: 'var(--line)' });
+    add('text', { x: X0 - 6, y: py(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--muted)' }, Math.round(v * 100) + '%');
+    add('text', { x: px(v), y: Y0 + 16, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--muted)' }, Math.round(v * 100) + '%');
+  }
+  add('line', { x1: px(0), y1: py(0), x2: px(1), y2: py(1), stroke: 'var(--muted)', 'stroke-dasharray': '4 4' });
+  add('text', { x: px(.5), y: Y0 + 34, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--ink)' }, t('Chance dada pelo Eco', 'Chance given by Eco'));
+  add('text', { x: 12, y: py(.5), 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--ink)', transform: `rotate(-90 12 ${py(.5)})` }, t('Aconteceu de verdade', 'Actually happened'));
+  add('polyline', { points: CAL.map((c) => `${px(c[0])},${py(c[1])}`).join(' '), fill: 'none', stroke: 'var(--brand)', 'stroke-width': 2 });
+  CAL.forEach((c) => {
+    const ponto = add('circle', { cx: px(c[0]), cy: py(c[1]), r: 3 + Math.sqrt(c[2]) / 9, fill: 'var(--brand)', 'fill-opacity': .85 });
+    const tt = document.createElementNS(NS, 'title');
+    tt.textContent = t(`Eco disse ${pc(c[0])} · aconteceu ${pc(c[1])} · ${c[2]} chances`, `Eco said ${pc(c[0])} · happened ${pc(c[1])} · ${c[2]} chances`);
+    ponto.append(tt);
+  });
+
+  // acerto por faixa de confiança (teste 2025/26)
+  const CONF = [[.45, 1659, .66, .573], [.50, 1307, .52, .601], [.55, 931, .37, .641], [.60, 671, .27, .686], [.65, 428, .17, .729], [.70, 264, .10, .769]];
+  document.getElementById('confianca').innerHTML = '<tr>' + [t('Chance do favorito', 'Favourite\'s chance'), t('Jogos', 'Matches'), t('Parte dos jogos', 'Share of matches'), t('Acerto', 'Accuracy')].map((c) => `<th>${c}</th>`).join('') + '</tr>' +
+    `<tr class="ref"><td>${t('Todos os jogos', 'All matches')}</td><td>${(2515).toLocaleString(ECO.loc)}</td><td>100%</td><td>${pc(.521)}</td></tr>` +
+    CONF.map(([c, n, f, a]) => `<tr><td>${t(`${Math.round(c * 100)}% ou mais`, `${Math.round(c * 100)}% or more`)}</td><td>${n.toLocaleString(ECO.loc)}</td><td>${Math.round(f * 100)}%</td><td>${pc(a)}</td></tr>`).join('');
+
+  // acerto por minuto
+  const MIN = [[0, .518], [15, .547], [30, .574], [45, .621], [60, .670], [75, .766]];
+  document.getElementById('minutos').innerHTML = MIN.map(([m, a]) =>
+    `<div><b>${Math.round(a * 100)}%</b><i style="height:${Math.round(a * 120)}px"></i><small>${m === 0 ? t('antes', 'kick-off') : m + "'"}</small></div>`).join('');
+})();
+</script>
+</body>
+</html>

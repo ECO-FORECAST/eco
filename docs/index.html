@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eco · Vai chover no Rio?</title>
+<meta name="eco-titulo" content="chuva.titulo">
+<meta name="description" data-i18n="chuva.descricao" content="Eco: vai chover no seu bairro do Rio nas próximas 3 horas? Previsão atualizada a cada 30 minutos.">
+<link rel="stylesheet" href="estilo.css">
+<script src="i18n.js"></script>
+<style>
+  .busca { margin: 0 0 12px; }
+  .busca label { display:block; font-size:.85rem; font-weight:600; margin-bottom:6px; }
+  .busca input { width:100%; font:inherit; font-size:1.05rem; padding:13px 14px; border-radius:12px; border:1px solid var(--line-strong);
+                 background:var(--surface); color:var(--ink); box-shadow:var(--shadow); }
+  .busca input:focus { outline:2px solid var(--brand); outline-offset:1px; }
+  .resposta { border-radius:var(--radius); padding:22px 20px; background:var(--sun-soft); border:1px solid var(--line); }
+  .resposta.chuva { background:var(--rain-soft); }
+  .resposta .onde { margin:0; color:var(--muted); font-size:.9rem; }
+  .resposta h1 { font-size:clamp(1.55rem, 5vw, 2.1rem); line-height:1.15; letter-spacing:-.02em; margin:6px 0 12px; }
+  .resposta .dados { display:flex; flex-wrap:wrap; gap:6px 22px; margin:0; }
+  .resposta .dados b { font-variant-numeric:tabular-nums; }
+  .lista { display:grid; gap:6px; }
+  .item { display:grid; grid-template-columns:1fr auto; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--line);
+          border-radius:12px; padding:11px 14px; cursor:pointer; text-align:left; font:inherit; color:inherit; width:100%; }
+  .item:hover { border-color:var(--line-strong); }
+  .item .det { display:block; font-size:.8rem; color:var(--muted); }
+  .item .pct { font-variant-numeric:tabular-nums; font-weight:700; white-space:nowrap; }
+  .item .pct.alta { color:var(--rain); }
+  .mais { margin-top:8px; font:inherit; font-size:.9rem; font-weight:600; color:var(--brand); background:none; border:0; padding:4px 0; cursor:pointer; }
+  #mapa { width:100%; height:auto; display:block; }
+  .legenda { display:flex; gap:12px; flex-wrap:wrap; font-size:.8rem; color:var(--muted); margin-top:8px; }
+  .legenda i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; vertical-align:-1px; }
+</style>
+</head>
+<body>
+<header class="topo-site"><div class="dentro">
+  <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca">Inteligência para um mundo incerto</small></span></a>
+  <nav class="abas" aria-label="Seções"><a class="ativo" href="index.html" data-i18n="aba.chuva">Chuva</a><a href="futebol.html" data-i18n="aba.futebol">Futebol</a></nav>
+</div></header>
+<main class="pagina">
+  <section class="abertura">
+    <p class="sobretitulo" data-i18n="chuva.sobre">Chuva · Rio de Janeiro</p>
+    <h1 data-i18n="chuva.h1">Vai chover no seu bairro nas próximas 3 horas?</h1>
+    <p class="sub" data-i18n="chuva.sub">Previsão estatística feita a cada 30 minutos com os 33 pluviômetros do Alerta Rio e 14 anos de histórico.</p>
+    <div class="numeros-chave">
+      <div><b>33</b><span data-i18n="chuva.k1">pluviômetros da cidade, lidos a cada 30 minutos</span></div>
+      <div><b data-i18n="chuva.k2b">14 anos</b><span data-i18n="chuva.k2">de chuva medida para aprender</span></div>
+      <div><b data-i18n="chuva.k3b">42% melhor</b><span data-i18n="chuva.k3">que a média histórica, em teste com 2022–2024</span></div>
+    </div>
+  </section>
+
+  <div class="busca">
+    <label for="bairro" data-i18n="chuva.bairro">Seu bairro</label>
+    <input id="bairro" list="bairros" data-i18n-ph="chuva.bairro.ph" placeholder="Digite seu bairro, ex.: Tijuca" autocomplete="off">
+    <datalist id="bairros"></datalist>
+  </div>
+
+  <section class="resposta" id="resposta" aria-live="polite">
+    <p class="onde" id="onde" data-i18n="carregando">carregando…</p>
+    <h1 id="frase">…</h1>
+    <p class="dados" id="dados"></p>
+  </section>
+  <div id="avisos"></div>
+
+  <h2 data-i18n="chuva.outros">Outros bairros</h2>
+  <p class="nota" data-i18n="chuva.outros.nota">Chance de chover nas próximas 3 horas. Toque num bairro para ver a previsão dele.</p>
+  <div class="lista" id="lista"></div>
+  <button class="mais" id="mais" type="button">Ver todos os bairros</button>
+
+  <h2 data-i18n="chuva.mapa">No mapa</h2>
+  <div class="cartao">
+    <svg id="mapa" viewBox="0 0 600 300" role="img" data-i18n-aria="chuva.mapa.aria" aria-label="Mapa do Rio com a chance de chuva em cada ponto"></svg>
+    <div class="legenda"><span><i style="background:#c9d6d1"></i><span data-i18n="chuva.leg1">até 10%</span></span><span><i style="background:#8fc3d6"></i><span data-i18n="chuva.leg2">10 a 30%</span></span>
+      <span><i style="background:#3f97b8"></i><span data-i18n="chuva.leg3">30 a 60%</span></span><span><i style="background:#1f5f87"></i><span data-i18n="chuva.leg4">acima de 60%</span></span></div>
+  </div>
+
+  <h2 data-i18n="placar.titulo">Placar do Eco</h2>
+  <p class="nota" data-i18n="chuva.placar.nota">Cada previsão é conferida 3 horas depois com a chuva que caiu de verdade.</p>
+  <div class="cartao" id="placar"><p data-i18n="carregando">carregando…</p></div>
+
+</main>
+<footer class="rodape"><div class="dentro"><div class="colunas">
+  <div>
+    <h3 data-i18n="como.titulo">Como funciona</h3>
+    <p data-i18n="chuva.como">O Eco olha a chuva medida pelos 33 pluviômetros do Alerta Rio a cada 30 minutos e compara com 14 anos de histórico. Testado em 2022–2024, anos que ele não tinha visto, errou cerca de 42% menos que a média histórica de cada bairro. É uma chance, não uma certeza: em caso de temporal, siga sempre a Defesa Civil.</p>
+    <p data-i18n="chuva.fontes">Dados: <a href="https://www.sistema-alerta-rio.com.br/">Sistema Alerta Rio</a> (Prefeitura do Rio) · temperatura: <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
+    <p id="atualizado"></p>
+    <p><a href="metodo.html" data-i18n="link.metodo">Como medimos →</a></p>
+  </div>
+  <div>
+    <h3 data-i18n="breve.titulo">Em breve no Eco</h3>
+    <div class="breve"><span data-i18n="breve.1">Economia</span><span data-i18n="breve.2">Ações</span><span data-i18n="breve.3">Política</span><span data-i18n="breve.4">Eleições</span><span data-i18n="breve.5">Conflitos</span></div>
+    <p class="assinatura" data-i18n="assinatura">Eco · Inteligência para um mundo incerto</p>
+  </div>
+</div></div></footer>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const t = ECO.t;
+  const num = (v) => ECO.dec(v, 1);
+  const pct = (p) => p == null ? t('sem leitura', 'no reading') : p < 1 ? t('menos de 1%', 'under 1%') : p > 99 ? t('mais de 99%', 'over 99%') : p + '%';
+  const cor = (p) => p == null ? '#9aa5a1' : p < 10 ? '#c9d6d1' : p < 30 ? '#8fc3d6' : p < 60 ? '#3f97b8' : '#1f5f87';
+  const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const lembrar = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const NS = 'http://www.w3.org/2000/svg';
+  let EST = [], ATE = '', velho = false, todos = false;
+
+  function veredito(e) {
+    if (e.chuva_1h_mm > 0) return { t: t('Está chovendo agora. Leve guarda-chuva.', "It's raining now. Take an umbrella."), chuva: true };
+    const p = e.prob_3h;
+    if (p == null) return { t: t('Sem leitura deste ponto agora.', 'No reading from this gauge right now.'), chuva: false };
+    if (p < 10) return { t: t('Pode sair sem guarda-chuva.', 'No umbrella needed.'), chuva: false };
+    if (p < 30) return { t: t('Pouco provável que chova. Se for ficar muito tempo fora, leve guarda-chuva.', "Rain is unlikely. If you'll be out for long, take an umbrella."), chuva: false };
+    if (p < 55) return { t: t('Pode chover. Melhor levar guarda-chuva.', 'It might rain. Better take an umbrella.'), chuva: true };
+    if (p < 75) return { t: t('Deve chover. Leve guarda-chuva.', 'Rain is likely. Take an umbrella.'), chuva: true };
+    return { t: t('Vai chover, quase certo. Leve guarda-chuva.', 'Rain is almost certain. Take an umbrella.'), chuva: true };
+  }
+
+  function temperatura(e) {
+    const u = `https://api.open-meteo.com/v1/forecast?latitude=${e.lat}&longitude=${e.lon}&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min&timezone=America%2FSao_Paulo&forecast_days=1`;
+    fetch(u).then((r) => r.json()).then((d) => {
+      if (!d.current || EST.length === 0 || $('bairro').dataset.cod !== String(e.cod)) return;
+      const t = Math.round(d.current.temperature_2m);
+      const mx = d.daily ? Math.round(d.daily.temperature_2m_max[0]) : null, mn = d.daily ? Math.round(d.daily.temperature_2m_min[0]) : null;
+      const s = el('span'); s.append(ECO.t('Agora: ', 'Now: '), el('b', null, t + '°C'), mx != null ? ECO.t(` (hoje de ${mn}° a ${mx}°)`, ` (today ${mn}° to ${mx}°)`) : '');
+      $('dados').append(s);
+    }).catch(() => {});
+  }
+
+  function mostrar(e, escolhido) {
+    $('bairro').dataset.cod = e ? e.cod : '';
+    const box = $('resposta');
+    if (!e) return;
+    const v = veredito(e);
+    box.classList.toggle('chuva', v.chuva);
+    $('onde').textContent = escolhido ? t(`${e.nome}, até as ${ATE}`, `${e.nome}, until ${ATE} (Rio time)`)
+      : t(`Rio de Janeiro, até as ${ATE} · onde a chance é maior: ${e.nome}`, `Rio de Janeiro, until ${ATE} (Rio time) · highest chance: ${e.nome}`);
+    $('frase').textContent = velho ? t('Previsão desatualizada.', 'Forecast out of date.') : v.t;
+    const d = $('dados'); d.replaceChildren();
+    const s1 = el('span'); s1.append(t('Chance de chuva: ', 'Chance of rain: '), el('b', null, pct(e.prob_3h)));
+    d.append(s1);
+    if (e.chuva_1h_mm > 0) { const s2 = el('span'); s2.append(t('Última hora: ', 'Last hour: '), el('b', null, num(e.chuva_1h_mm) + ' mm')); d.append(s2); }
+    temperatura(e);
+  }
+
+  function escolher(nome) {
+    const alvo = (nome || '').trim().toLowerCase();
+    const e = EST.find((x) => x.nome.toLowerCase() === alvo) || (alvo.length >= 3 && EST.find((x) => x.nome.toLowerCase().includes(alvo)));
+    if (e) { guardar('eco_bairro', e.nome); $('bairro').value = e.nome; mostrar(e, true); return true; }
+    return false;
+  }
+
+  function cidade() {
+    const v = EST.filter((e) => e.prob_3h != null);
+    const top = [...v].sort((a, b) => (b.chuva_1h_mm > 0) - (a.chuva_1h_mm > 0) || b.prob_3h - a.prob_3h)[0];
+    mostrar(top, false);
+  }
+
+  function lista() {
+    const g = $('lista'); g.replaceChildren();
+    const ord = [...EST].sort((a, b) => (b.prob_3h ?? -1) - (a.prob_3h ?? -1));
+    (todos ? ord : ord.slice(0, 6)).forEach((e) => {
+      const b = el('button', 'item'); b.type = 'button';
+      const n = el('span'); n.append(e.nome);
+      n.append(el('span', 'det', e.chuva_1h_mm > 0 ? t(`chovendo: ${num(e.chuva_1h_mm)} mm na última hora`, `raining: ${num(e.chuva_1h_mm)} mm in the last hour`) : veredito(e).t.split('.')[0]));
+      b.append(n, el('span', 'pct' + ((e.prob_3h ?? 0) >= 30 ? ' alta' : ''), pct(e.prob_3h)));
+      b.onclick = () => { escolher(e.nome); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      g.append(b);
+    });
+    $('mais').textContent = todos ? t('Mostrar menos', 'Show fewer') : t(`Ver todos os ${EST.length} bairros`, `See all ${EST.length} neighbourhoods`);
+  }
+
+  function mapa() {
+    const svg = $('mapa'); svg.replaceChildren();
+    const lon0 = -43.75, lon1 = -43.13, lat0 = -23.08, lat1 = -22.79, W = 600, H = 300, m = 16;
+    const x = (lo) => m + (lo - lon0) / (lon1 - lon0) * (W - 2 * m);
+    const y = (la) => m + (lat1 - la) / (lat1 - lat0) * (H - 2 * m);
+    EST.forEach((e) => {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', x(e.lon)); c.setAttribute('cy', y(e.lat)); c.setAttribute('r', 9);
+      c.setAttribute('fill', cor(e.prob_3h)); c.setAttribute('stroke', 'white'); c.setAttribute('stroke-width', 1.5);
+      c.style.cursor = 'pointer'; c.addEventListener('click', () => { escolher(e.nome); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      const t = document.createElementNS(NS, 'title'); t.textContent = `${e.nome}: ${pct(e.prob_3h)}`;
+      c.append(t); svg.append(c);
+    });
+  }
+
+  function placar(p) {
+    const box = $('placar'); box.replaceChildren();
+    if (!p || !p.n || p.dias < 30) {
+      box.append(el('p', null, t(`O placar aparece depois de 30 dias de previsões conferidas, para não confundir sorte com acerto. Dias conferidos até agora: ${p ? p.dias || 0 : 0} de 30.`,
+        `The scoreboard appears after 30 days of checked forecasts, so luck isn't mistaken for skill. Days checked so far: ${p ? p.dias || 0 : 0} of 30.`)));
+      return;
+    }
+    box.append(el('p', null, t(`Desde ${p.desde}: ${p.n.toLocaleString('pt-BR')} previsões conferidas. O Eco acertou o "chove ou não chove" em ${num(p.acerto_pct)}% das vezes e errou ${num(p.ganho_pct)}% menos que a média histórica.`,
+        `Since ${p.desde}: ${p.n.toLocaleString('en-GB')} forecasts checked. Eco got "rain or no rain" right ${num(p.acerto_pct)}% of the time, with ${num(p.ganho_pct)}% less error than the historical average.`)));
+  }
+
+    // 'Ver todos' começa com o texto do idioma certo
+  $('mais').textContent = t('Ver todos os bairros', 'See all neighbourhoods');
+  $('mais').onclick = () => { todos = !todos; lista(); };
+  $('bairro').addEventListener('change', (ev) => { if (!escolher(ev.target.value) && !ev.target.value) { guardar('eco_bairro', ''); cidade(); } });
+  $('bairro').addEventListener('input', (ev) => { if (EST.some((x) => x.nome === ev.target.value)) escolher(ev.target.value); });
+
+  fetch('alertario.json', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+    const s = d.status || {}, p = d.previsao;
+    const av = $('avisos'); av.replaceChildren();
+    if (!p) { $('onde').textContent = t('Ainda sem previsão.', 'No forecast yet.'); $('frase').textContent = t('Volte em alguns minutos.', 'Check back in a few minutes.'); return; }
+    EST = p.estacoes;
+    ATE = (p.janela.match(/às (\d{2}:\d{2})/) || [])[1] || '';
+    const dl = $('bairros'); EST.map((e) => e.nome).sort((a, b) => a.localeCompare(b, 'pt-BR')).forEach((n) => { const o = el('option'); o.value = n; dl.append(o); });
+    const idadeMin = (Date.now() - new Date(p.leitura_local + '-03:00').getTime()) / 60000;
+    if (idadeMin > 75) {
+      velho = true;
+      av.append(el('p', 'aviso erro', t(`O Eco não conseguiu ler o Alerta Rio desde as ${p.leitura_local.slice(11, 16)}. As chances abaixo são antigas e já não valem para agora.`,
+        `Eco hasn't been able to read Alerta Rio since ${p.leitura_local.slice(11, 16)} (Rio time). The chances below are old and no longer apply.`)));
+      ['resposta', 'lista', 'mapa'].forEach((id) => $(id).classList.add('apagado'));
+    } else if (s.erro) {
+      av.append(el('p', 'aviso', t('A última atualização falhou; mostrando a previsão anterior, que ainda vale.', 'The last update failed; showing the previous forecast, which is still valid.')));
+    }
+    if (!escolher(lembrar('eco_bairro'))) cidade();
+    lista(); mapa(); placar(p.placar);
+    $('atualizado').textContent = t('Leitura do Alerta Rio: ' + p.leitura_local.replace('T', ' às ').slice(0, 19) + '.',
+      'Alerta Rio reading: ' + p.leitura_local.replace('T', ' at ').slice(0, 19) + ' (Rio time).');
+  }).catch(() => { $('onde').textContent = t('Não foi possível carregar a previsão.', "Couldn't load the forecast."); $('frase').textContent = t('Tente de novo em instantes.', 'Please try again shortly.'); });
+})();
+</script>
+</body>
+</html>

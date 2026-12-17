@@ -1,0 +1,120 @@
+/* Eco - idioma do site (português / inglês).
+   Ordem de escolha: ?lang= no endereço > escolha guardada no aparelho > idioma do navegador (pt* = português, resto = inglês).
+   O texto fixo das páginas fica em português no HTML; quem lê em inglês recebe a troca pelos textos abaixo (data-i18n). */
+(function () {
+  const ler = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const gravar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const daUrl = new URLSearchParams(location.search).get('lang');
+  let lang = daUrl === 'pt' || daUrl === 'en' ? daUrl : null;
+  if (lang) gravar('eco_lang', lang);
+  else {
+    const guardado = ler('eco_lang');
+    lang = guardado === 'pt' || guardado === 'en' ? guardado
+      : /^pt/i.test((navigator.languages && navigator.languages[0]) || navigator.language || 'pt') ? 'pt' : 'en';
+  }
+  const en = lang === 'en';
+  const raiz = document.documentElement;
+  raiz.lang = en ? 'en' : 'pt-BR';
+  if (en) {
+    raiz.classList.add('traduzindo');   // esconde a página só até trocar os textos (evita piscar em português)
+    setTimeout(() => raiz.classList.remove('traduzindo'), 1500);
+  }
+
+  const EN = {
+    // comum
+    'marca': 'Intelligence for an Uncertain World',
+    'aba.chuva': 'Rain', 'aba.futebol': 'Football',
+    'breve.titulo': 'Coming soon to Eco',
+    'breve.1': 'Economy', 'breve.2': 'Stocks', 'breve.3': 'Politics', 'breve.4': 'Elections', 'breve.5': 'Conflicts',
+    'assinatura': 'Eco · Intelligence for an Uncertain World',
+    'como.titulo': 'How it works',
+    'placar.titulo': "Eco's scoreboard",
+    'carregando': 'loading…',
+
+    'link.metodo': 'How we measure →',
+    'btn.metodo': 'How we measure our accuracy',
+    'met.titulo': 'Eco · How we measure',
+    'met.descricao': 'How Eco tests its own forecasts: method, results by league, calibration, limitations and version history.',
+
+    // chuva
+    'chuva.titulo': 'Eco · Will it rain in Rio?',
+    'chuva.descricao': 'Eco: will it rain in your Rio de Janeiro neighbourhood in the next 3 hours? Forecast updated every 30 minutes.',
+    'chuva.sobre': 'Rain · Rio de Janeiro',
+    'chuva.h1': 'Will it rain in your neighbourhood in the next 3 hours?',
+    'chuva.sub': "A statistical forecast made every 30 minutes from Alerta Rio's 33 rain gauges and 14 years of records.",
+    'chuva.k1': 'rain gauges across the city, read every 30 minutes',
+    'chuva.k2b': '14 years', 'chuva.k2': 'of measured rain to learn from',
+    'chuva.k3b': '42% better', 'chuva.k3': 'than the historical average, tested on 2022–2024',
+    'chuva.bairro': 'Your neighbourhood',
+    'chuva.bairro.ph': 'Type your neighbourhood, e.g. Tijuca',
+    'chuva.outros': 'Other neighbourhoods',
+    'chuva.outros.nota': 'Chance of rain in the next 3 hours. Tap a neighbourhood to see its forecast.',
+    'chuva.mapa': 'On the map',
+    'chuva.mapa.aria': 'Map of Rio with the chance of rain at each point',
+    'chuva.leg1': 'up to 10%', 'chuva.leg2': '10 to 30%', 'chuva.leg3': '30 to 60%', 'chuva.leg4': 'over 60%',
+    'chuva.placar.nota': 'Every forecast is checked 3 hours later against the rain that actually fell.',
+    'chuva.como': "Eco reads the rain measured by Alerta Rio's 33 gauges every 30 minutes and compares it with 14 years of history. Tested on 2022–2024, years it had never seen, it made about 42% less error than each neighbourhood's historical average. It is a chance, not a certainty: in a storm, always follow the Civil Defence.",
+    'chuva.fontes': 'Data: <a href="https://www.sistema-alerta-rio.com.br/">Sistema Alerta Rio</a> (Rio City Hall) · temperature: <a href="https://open-meteo.com/">Open-Meteo</a>.',
+
+    // futebol
+    'fut.titulo': 'Eco · Football',
+    'fut.descricao': 'Eco Football: the chance of a win, draw or loss in every match, before and during the game, with a public scoreboard of hits and misses.',
+    'fut.sobre': 'Football · Brazil and Europe',
+    'fut.h1': 'The chance of every result, before and during the match.',
+    'fut.sub': 'Probabilities from a statistical model, updated every 15 minutes while matches are on. Eco is not a bookmaker and does not encourage betting.',
+    'fut.k1': 'of results called before kick-off, on seasons the model had never seen (Brazil and Europe, 2025–2026)',
+    'fut.k2': 'called at half-time, in the same test',
+    'fut.k3': "competitions: Brazil's league, cup and state championships, Europe's big five leagues and the Champions League",
+    'fut.filtros': 'Filter by competition',
+    'fut.visoes': 'What to see', 'fut.v.jogos': 'Matches', 'fut.v.resultados': 'Results', 'fut.v.campeoes': 'Title race',
+    'fut.placar.nota': 'Every forecast is sealed 60 minutes before kick-off and never changes. Here it is checked against the 90-minute result, hit or miss.',
+    'fut.vivo': 'Live', 'fut.prox': 'Upcoming', 'fut.fim': 'Finished',
+    'fut.campeao': 'Who will win the league?',
+    'fut.campeao.nota': 'Eco plays out the rest of each league 10,000 times and counts how often each team wins the title, qualifies for a continental cup or goes down. Tap a team to see its chance of finishing in each position.',
+    'fut.como': 'Eco rates every team from more than 14,000 matches in Brazil and Europe and looks at who actually takes the field (line-ups and absences) and the quality of the chances each team creates and concedes (expected goals, xG). During the match it recalculates with the score, the minute and red cards. Tested on seasons it had never seen (2025–2026), it called the most likely result in 52% of matches before kick-off and 62% at half-time. In the Brasileirão it was 52%, while average bookmaker odds called 53% over the same seasons. Every forecast is logged before the match and checked on Eco\'s scoreboard.',
+  };
+
+  function aplicar() {
+    if (en) {
+      document.querySelectorAll('[data-i18n]').forEach((e) => { const v = EN[e.dataset.i18n]; if (v != null) e.innerHTML = v; });
+      document.querySelectorAll('[data-i18n-ph]').forEach((e) => { const v = EN[e.dataset.i18nPh]; if (v != null) e.placeholder = v; });
+      document.querySelectorAll('[data-i18n-aria]').forEach((e) => { const v = EN[e.dataset.i18nAria]; if (v != null) e.setAttribute('aria-label', v); });
+      const t = document.querySelector('meta[name="eco-titulo"]');
+      if (t && EN[t.content]) document.title = EN[t.content];
+      const d = document.querySelector('meta[name="description"]');
+      if (d && d.dataset.i18n && EN[d.dataset.i18n]) d.content = EN[d.dataset.i18n];
+    }
+    // botão PT | EN no topo
+    const topo = document.querySelector('.topo-site .dentro');
+    if (topo && !topo.querySelector('.idioma')) {
+      const box = document.createElement('div'); box.className = 'idioma'; box.setAttribute('role', 'group');
+      box.setAttribute('aria-label', en ? 'Language' : 'Idioma');
+      [['pt', 'PT', 'Português'], ['en', 'EN', 'English']].forEach(([cod, rot, nome]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = rot; b.title = nome; b.lang = cod;
+        if (cod === lang) { b.className = 'ativo'; b.setAttribute('aria-pressed', 'true'); } else b.setAttribute('aria-pressed', 'false');
+        b.onclick = () => {
+          if (cod === lang) return;
+          gravar('eco_lang', cod);
+          const u = new URL(location.href); u.searchParams.set('lang', cod); location.replace(u.toString());
+        };
+        box.append(b);
+      });
+      const direita = document.createElement('div'); direita.className = 'direita';
+      const abas = topo.querySelector('.abas');
+      if (abas) { abas.replaceWith(direita); direita.append(abas, box); } else topo.append(box);
+      // os links Chuva/Futebol levam o idioma junto
+      topo.querySelectorAll('a[href$=".html"]').forEach((a) => { const u = new URL(a.href); u.searchParams.set('lang', lang); a.href = u.toString(); });
+    }
+    raiz.classList.remove('traduzindo');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aplicar); else aplicar();
+
+  const ORD_EN = (n) => { const r = n % 100; return n + (r >= 11 && r <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); };
+  window.ECO = {
+    lang, en,
+    t: (pt, ing) => (en ? ing : pt),
+    loc: en ? 'en-GB' : 'pt-BR',
+    ord: (n) => (en ? ORD_EN(n) : n + 'º'),
+    dec: (v, casas) => (v == null ? '—' : Number(v).toLocaleString(en ? 'en-GB' : 'pt-BR', { maximumFractionDigits: casas ?? 1 })),
+  };
+})();

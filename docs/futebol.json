@@ -1,0 +1,954 @@
+{
+ "atualizado": "2026-12-16T00:02:01.015956-03:00",
+ "jogos": [
+  {
+   "id": 1550241,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2026-12-18T14:30:00-03:00",
+   "estadio": "PSC Arena",
+   "mandante": {
+    "nome": "Frosinone",
+    "escudo": "https://media.api-sports.io/football/teams/512.png"
+   },
+   "visitante": {
+    "nome": "Lazio",
+    "escudo": "https://media.api-sports.io/football/teams/487.png"
+   },
+   "prob": [
+    0.2163,
+    0.2643,
+    0.5194
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1575257,
+   "competicao": "Bundesliga",
+   "status": "agendado",
+   "data": "2026-12-18T16:30:00-03:00",
+   "estadio": "Allianz Arena",
+   "mandante": {
+    "nome": "Bayern München",
+    "escudo": "https://media.api-sports.io/football/teams/157.png"
+   },
+   "visitante": {
+    "nome": "Werder Bremen",
+    "escudo": "https://media.api-sports.io/football/teams/162.png"
+   },
+   "prob": [
+    0.7911,
+    0.1551,
+    0.0538
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550243,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2026-12-18T16:45:00-03:00",
+   "estadio": "Stadio Via del Mare",
+   "mandante": {
+    "nome": "Lecce",
+    "escudo": "https://media.api-sports.io/football/teams/867.png"
+   },
+   "visitante": {
+    "nome": "Inter",
+    "escudo": "https://media.api-sports.io/football/teams/505.png"
+   },
+   "prob": [
+    0.1039,
+    0.2217,
+    0.6745
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557519,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-19T09:30:00-03:00",
+   "estadio": "Brentford Community Stadium",
+   "mandante": {
+    "nome": "Brentford",
+    "escudo": "https://media.api-sports.io/football/teams/55.png"
+   },
+   "visitante": {
+    "nome": "Newcastle",
+    "escudo": "https://media.api-sports.io/football/teams/34.png"
+   },
+   "prob": [
+    0.5514,
+    0.2593,
+    0.1893
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1570501,
+   "competicao": "La Liga",
+   "status": "agendado",
+   "data": "2026-12-19T10:00:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Sevilla",
+    "escudo": "https://media.api-sports.io/football/teams/536.png"
+   },
+   "visitante": {
+    "nome": "Racing Santander",
+    "escudo": "https://media.api-sports.io/football/teams/4665.png"
+   },
+   "prob": [
+    0.4591,
+    0.2707,
+    0.2702
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550244,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2026-12-19T11:00:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Sassuolo",
+    "escudo": "https://media.api-sports.io/football/teams/488.png"
+   },
+   "visitante": {
+    "nome": "Parma",
+    "escudo": "https://media.api-sports.io/football/teams/523.png"
+   },
+   "prob": [
+    0.4298,
+    0.279,
+    0.2912
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1575265,
+   "competicao": "Bundesliga",
+   "status": "agendado",
+   "data": "2026-12-19T11:30:00-03:00",
+   "estadio": "Mewa Arena",
+   "mandante": {
+    "nome": "FSV Mainz 05",
+    "escudo": "https://media.api-sports.io/football/teams/164.png"
+   },
+   "visitante": {
+    "nome": "1. FC Köln",
+    "escudo": "https://media.api-sports.io/football/teams/192.png"
+   },
+   "prob": [
+    0.4218,
+    0.2658,
+    0.3124
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1575259,
+   "competicao": "Bundesliga",
+   "status": "agendado",
+   "data": "2026-12-19T11:30:00-03:00",
+   "estadio": "BayArena",
+   "mandante": {
+    "nome": "Bayer Leverkusen",
+    "escudo": "https://media.api-sports.io/football/teams/168.png"
+   },
+   "visitante": {
+    "nome": "Eintracht Frankfurt",
+    "escudo": "https://media.api-sports.io/football/teams/169.png"
+   },
+   "prob": [
+    0.6729,
+    0.2172,
+    0.1099
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1575261,
+   "competicao": "Bundesliga",
+   "status": "agendado",
+   "data": "2026-12-19T11:30:00-03:00",
+   "estadio": "WWK Arena",
+   "mandante": {
+    "nome": "FC Augsburg",
+    "escudo": "https://media.api-sports.io/football/teams/170.png"
+   },
+   "visitante": {
+    "nome": "SC Paderborn 07",
+    "escudo": "https://media.api-sports.io/football/teams/185.png"
+   },
+   "prob": [
+    0.4709,
+    0.2679,
+    0.2612
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1575264,
+   "competicao": "Bundesliga",
+   "status": "agendado",
+   "data": "2026-12-19T11:30:00-03:00",
+   "estadio": "Waldstadion Kaiserlinde",
+   "mandante": {
+    "nome": "SV Elversberg",
+    "escudo": "https://media.api-sports.io/football/teams/1660.png"
+   },
+   "visitante": {
+    "nome": "Hamburger SV",
+    "escudo": "https://media.api-sports.io/football/teams/175.png"
+   },
+   "prob": [
+    0.5335,
+    0.2613,
+    0.2052
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557518,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-19T12:00:00-03:00",
+   "estadio": "Vitality Stadium",
+   "mandante": {
+    "nome": "Bournemouth",
+    "escudo": "https://media.api-sports.io/football/teams/35.png"
+   },
+   "visitante": {
+    "nome": "Coventry",
+    "escudo": "https://media.api-sports.io/football/teams/1346.png"
+   },
+   "prob": [
+    0.6762,
+    0.215,
+    0.1088
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557524,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-19T12:00:00-03:00",
+   "estadio": "Etihad Stadium",
+   "mandante": {
+    "nome": "Manchester City",
+    "escudo": "https://media.api-sports.io/football/teams/50.png"
+   },
+   "visitante": {
+    "nome": "Hull City",
+    "escudo": "https://media.api-sports.io/football/teams/64.png"
+   },
+   "prob": [
+    0.583,
+    0.237,
+    0.18
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557522,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-19T12:00:00-03:00",
+   "estadio": "Elland Road",
+   "mandante": {
+    "nome": "Leeds",
+    "escudo": "https://media.api-sports.io/football/teams/63.png"
+   },
+   "visitante": {
+    "nome": "Fulham",
+    "escudo": "https://media.api-sports.io/football/teams/36.png"
+   },
+   "prob": [
+    0.5252,
+    0.2628,
+    0.2119
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1570502,
+   "competicao": "La Liga",
+   "status": "agendado",
+   "data": "2026-12-19T12:15:00-03:00",
+   "estadio": "Estadio de Mestalla",
+   "mandante": {
+    "nome": "Valencia",
+    "escudo": "https://media.api-sports.io/football/teams/532.png"
+   },
+   "visitante": {
+    "nome": "Espanyol",
+    "escudo": "https://media.api-sports.io/football/teams/540.png"
+   },
+   "prob": [
+    0.4194,
+    0.2676,
+    0.313
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550237,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2026-12-19T14:00:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "AC Milan",
+    "escudo": "https://media.api-sports.io/football/teams/489.png"
+   },
+   "visitante": {
+    "nome": "Como",
+    "escudo": "https://media.api-sports.io/football/teams/895.png"
+   },
+   "prob": [
+    0.4659,
+    0.2788,
+    0.2552
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557523,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-19T14:30:00-03:00",
+   "estadio": "Anfield",
+   "mandante": {
+    "nome": "Liverpool",
+    "escudo": "https://media.api-sports.io/football/teams/40.png"
+   },
+   "visitante": {
+    "nome": "Tottenham",
+    "escudo": "https://media.api-sports.io/football/teams/47.png"
+   },
+   "prob": [
+    0.6229,
+    0.2323,
+    0.1449
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1570499,
+   "competicao": "La Liga",
+   "status": "agendado",
+   "data": "2026-12-19T14:30:00-03:00",
+   "estadio": "Estadio El Sadar",
+   "mandante": {
+    "nome": "Osasuna",
+    "escudo": "https://media.api-sports.io/football/teams/727.png"
+   },
+   "visitante": {
+    "nome": "Villarreal",
+    "escudo": "https://media.api-sports.io/football/teams/533.png"
+   },
+   "prob": [
+    0.2509,
+    0.2727,
+    0.4764
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1575258,
+   "competicao": "Bundesliga",
+   "status": "agendado",
+   "data": "2026-12-19T14:30:00-03:00",
+   "estadio": "Red Bull Arena",
+   "mandante": {
+    "nome": "RB Leipzig",
+    "escudo": "https://media.api-sports.io/football/teams/173.png"
+   },
+   "visitante": {
+    "nome": "Borussia Dortmund",
+    "escudo": "https://media.api-sports.io/football/teams/165.png"
+   },
+   "prob": [
+    0.2898,
+    0.2849,
+    0.4253
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550238,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2026-12-19T16:45:00-03:00",
+   "estadio": "Stadio Olimpico",
+   "mandante": {
+    "nome": "AS Roma",
+    "escudo": "https://media.api-sports.io/football/teams/497.png"
+   },
+   "visitante": {
+    "nome": "Juventus",
+    "escudo": "https://media.api-sports.io/football/teams/496.png"
+   },
+   "prob": [
+    0.5931,
+    0.2484,
+    0.1585
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1570495,
+   "competicao": "La Liga",
+   "status": "agendado",
+   "data": "2026-12-19T17:00:00-03:00",
+   "estadio": "Camp Nou",
+   "mandante": {
+    "nome": "Barcelona",
+    "escudo": "https://media.api-sports.io/football/teams/529.png"
+   },
+   "visitante": {
+    "nome": "Real Sociedad",
+    "escudo": "https://media.api-sports.io/football/teams/548.png"
+   },
+   "prob": [
+    0.8357,
+    0.13,
+    0.0343
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550240,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2026-12-20T08:30:00-03:00",
+   "estadio": "Stadio Artemio Franchi",
+   "mandante": {
+    "nome": "Fiorentina",
+    "escudo": "https://media.api-sports.io/football/teams/502.png"
+   },
+   "visitante": {
+    "nome": "Bologna",
+    "escudo": "https://media.api-sports.io/football/teams/500.png"
+   },
+   "prob": [
+    0.3049,
+    0.2825,
+    0.4125
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1570500,
+   "competicao": "La Liga",
+   "status": "agendado",
+   "data": "2026-12-20T10:00:00-03:00",
+   "estadio": "Campo de Futbol de Vallecas",
+   "mandante": {
+    "nome": "Rayo Vallecano",
+    "escudo": "https://media.api-sports.io/football/teams/728.png"
+   },
+   "visitante": {
+    "nome": "Malaga",
+    "escudo": "https://media.api-sports.io/football/teams/535.png"
+   },
+   "prob": [
+    0.6485,
+    0.2294,
+    0.1221
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557520,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-20T11:00:00-03:00",
+   "estadio": "Amex Stadium",
+   "mandante": {
+    "nome": "Brighton",
+    "escudo": "https://media.api-sports.io/football/teams/51.png"
+   },
+   "visitante": {
+    "nome": "Ipswich",
+    "escudo": "https://media.api-sports.io/football/teams/57.png"
+   },
+   "prob": [
+    0.7957,
+    0.1561,
+    0.0481
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557525,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-20T11:00:00-03:00",
+   "estadio": "City Ground",
+   "mandante": {
+    "nome": "Nottingham Forest",
+    "escudo": "https://media.api-sports.io/football/teams/65.png"
+   },
+   "visitante": {
+    "nome": "Everton",
+    "escudo": "https://media.api-sports.io/football/teams/45.png"
+   },
+   "prob": [
+    0.4422,
+    0.276,
+    0.2817
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557526,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-20T11:00:00-03:00",
+   "estadio": "Stadium of Light",
+   "mandante": {
+    "nome": "Sunderland",
+    "escudo": "https://media.api-sports.io/football/teams/746.png"
+   },
+   "visitante": {
+    "nome": "Crystal Palace",
+    "escudo": "https://media.api-sports.io/football/teams/52.png"
+   },
+   "prob": [
+    0.4635,
+    0.2694,
+    0.2671
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550245,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2026-12-20T11:00:00-03:00",
+   "estadio": "Stadio Olimpico di Torino",
+   "mandante": {
+    "nome": "Torino",
+    "escudo": "https://media.api-sports.io/football/teams/503.png"
+   },
+   "visitante": {
+    "nome": "Cagliari",
+    "escudo": "https://media.api-sports.io/football/teams/490.png"
+   },
+   "prob": [
+    0.4752,
+    0.2712,
+    0.2535
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550246,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2026-12-20T11:00:00-03:00",
+   "estadio": "Stadio Pierluigi Penzo",
+   "mandante": {
+    "nome": "Venezia",
+    "escudo": "https://media.api-sports.io/football/teams/517.png"
+   },
+   "visitante": {
+    "nome": "Monza",
+    "escudo": "https://media.api-sports.io/football/teams/1579.png"
+   },
+   "prob": [
+    0.5035,
+    0.275,
+    0.2216
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1575260,
+   "competicao": "Bundesliga",
+   "status": "agendado",
+   "data": "2026-12-20T11:30:00-03:00",
+   "estadio": "Europa-Park Stadion",
+   "mandante": {
+    "nome": "SC Freiburg",
+    "escudo": "https://media.api-sports.io/football/teams/160.png"
+   },
+   "visitante": {
+    "nome": "VfB Stuttgart",
+    "escudo": "https://media.api-sports.io/football/teams/172.png"
+   },
+   "prob": [
+    0.495,
+    0.2707,
+    0.2342
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1570496,
+   "competicao": "La Liga",
+   "status": "agendado",
+   "data": "2026-12-20T12:15:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Celta Vigo",
+    "escudo": "https://media.api-sports.io/football/teams/538.png"
+   },
+   "visitante": {
+    "nome": "Atletico Madrid",
+    "escudo": "https://media.api-sports.io/football/teams/530.png"
+   },
+   "prob": [
+    0.2456,
+    0.2779,
+    0.4764
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557517,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-20T13:30:00-03:00",
+   "estadio": "Emirates Stadium",
+   "mandante": {
+    "nome": "Arsenal",
+    "escudo": "https://media.api-sports.io/football/teams/42.png"
+   },
+   "visitante": {
+    "nome": "Manchester United",
+    "escudo": "https://media.api-sports.io/football/teams/33.png"
+   },
+   "prob": [
+    0.72,
+    0.188,
+    0.092
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1575262,
+   "competicao": "Bundesliga",
+   "status": "agendado",
+   "data": "2026-12-20T13:30:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Union Berlin",
+    "escudo": "https://media.api-sports.io/football/teams/182.png"
+   },
+   "visitante": {
+    "nome": "1899 Hoffenheim",
+    "escudo": "https://media.api-sports.io/football/teams/167.png"
+   },
+   "prob": [
+    0.2664,
+    0.2751,
+    0.4585
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550242,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2026-12-20T14:00:00-03:00",
+   "estadio": "Stadio Luigi Ferraris",
+   "mandante": {
+    "nome": "Genoa",
+    "escudo": "https://media.api-sports.io/football/teams/495.png"
+   },
+   "visitante": {
+    "nome": "Udinese",
+    "escudo": "https://media.api-sports.io/football/teams/494.png"
+   },
+   "prob": [
+    0.5183,
+    0.2634,
+    0.2183
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1570493,
+   "competicao": "La Liga",
+   "status": "agendado",
+   "data": "2026-12-20T14:30:00-03:00",
+   "estadio": "Estadio Mendizorrotza",
+   "mandante": {
+    "nome": "Alaves",
+    "escudo": "https://media.api-sports.io/football/teams/542.png"
+   },
+   "visitante": {
+    "nome": "Elche",
+    "escudo": "https://media.api-sports.io/football/teams/797.png"
+   },
+   "prob": [
+    0.4789,
+    0.2625,
+    0.2586
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1570498,
+   "competicao": "La Liga",
+   "status": "agendado",
+   "data": "2026-12-20T14:30:00-03:00",
+   "estadio": "Coliseum",
+   "mandante": {
+    "nome": "Getafe",
+    "escudo": "https://media.api-sports.io/football/teams/546.png"
+   },
+   "visitante": {
+    "nome": "Levante",
+    "escudo": "https://media.api-sports.io/football/teams/539.png"
+   },
+   "prob": [
+    0.377,
+    0.2755,
+    0.3475
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1575263,
+   "competicao": "Bundesliga",
+   "status": "agendado",
+   "data": "2026-12-20T15:30:00-03:00",
+   "estadio": "Veltins Arena",
+   "mandante": {
+    "nome": "FC Schalke 04",
+    "escudo": "https://media.api-sports.io/football/teams/174.png"
+   },
+   "visitante": {
+    "nome": "Borussia Mönchengladbach",
+    "escudo": "https://media.api-sports.io/football/teams/163.png"
+   },
+   "prob": [
+    0.4614,
+    0.2789,
+    0.2597
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550239,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2026-12-20T16:45:00-03:00",
+   "estadio": "New Balance Arena",
+   "mandante": {
+    "nome": "Atalanta",
+    "escudo": "https://media.api-sports.io/football/teams/499.png"
+   },
+   "visitante": {
+    "nome": "Napoli",
+    "escudo": "https://media.api-sports.io/football/teams/492.png"
+   },
+   "prob": [
+    0.4008,
+    0.2775,
+    0.3217
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1570497,
+   "competicao": "La Liga",
+   "status": "agendado",
+   "data": "2026-12-20T17:00:00-03:00",
+   "estadio": "Estadio Municipal de Riazor",
+   "mandante": {
+    "nome": "Deportivo La Coruna",
+    "escudo": "https://media.api-sports.io/football/teams/544.png"
+   },
+   "visitante": {
+    "nome": "Real Madrid",
+    "escudo": "https://media.api-sports.io/football/teams/541.png"
+   },
+   "prob": [
+    0.0756,
+    0.1838,
+    0.7407
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557521,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-21T17:00:00-03:00",
+   "estadio": "Stamford Bridge",
+   "mandante": {
+    "nome": "Chelsea",
+    "escudo": "https://media.api-sports.io/football/teams/49.png"
+   },
+   "visitante": {
+    "nome": "Aston Villa",
+    "escudo": "https://media.api-sports.io/football/teams/66.png"
+   },
+   "prob": [
+    0.3747,
+    0.2855,
+    0.3398
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1570494,
+   "competicao": "La Liga",
+   "status": "agendado",
+   "data": "2026-12-21T17:00:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Athletic Club",
+    "escudo": "https://media.api-sports.io/football/teams/531.png"
+   },
+   "visitante": {
+    "nome": "Real Betis",
+    "escudo": "https://media.api-sports.io/football/teams/543.png"
+   },
+   "prob": [
+    0.3271,
+    0.2856,
+    0.3873
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550227,
+   "competicao": "Italiano",
+   "status": "encerrado",
+   "data": "2026-12-14T14:30:00-03:00",
+   "estadio": "New Balance Arena",
+   "mandante": {
+    "nome": "Atalanta",
+    "escudo": "https://media.api-sports.io/football/teams/499.png"
+   },
+   "visitante": {
+    "nome": "Genoa",
+    "escudo": "https://media.api-sports.io/football/teams/495.png"
+   },
+   "prob": [
+    0.5923,
+    0.2426,
+    0.1651
+   ],
+   "escalacao_confirmada": false,
+   "placar": [
+    3,
+    0
+   ],
+   "prob_pre": [
+    0.5923,
+    0.2426,
+    0.1651
+   ]
+  },
+  {
+   "id": 1550231,
+   "competicao": "Italiano",
+   "status": "encerrado",
+   "data": "2026-12-14T16:45:00-03:00",
+   "estadio": "Allianz Stadium",
+   "mandante": {
+    "nome": "Juventus",
+    "escudo": "https://media.api-sports.io/football/teams/496.png"
+   },
+   "visitante": {
+    "nome": "Monza",
+    "escudo": "https://media.api-sports.io/football/teams/1579.png"
+   },
+   "prob": [
+    0.697,
+    0.2007,
+    0.1023
+   ],
+   "escalacao_confirmada": false,
+   "placar": [
+    1,
+    2
+   ],
+   "prob_pre": [
+    0.697,
+    0.2007,
+    0.1023
+   ]
+  },
+  {
+   "id": 1557512,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-14T17:00:00-03:00",
+   "estadio": "MKM Stadium",
+   "mandante": {
+    "nome": "Hull City",
+    "escudo": "https://media.api-sports.io/football/teams/64.png"
+   },
+   "visitante": {
+    "nome": "Tottenham",
+    "escudo": "https://media.api-sports.io/football/teams/47.png"
+   },
+   "prob": [
+    0.4628,
+    0.2707,
+    0.2665
+   ],
+   "escalacao_confirmada": false,
+   "placar": [
+    2,
+    0
+   ],
+   "prob_pre": [
+    0.4628,
+    0.2707,
+    0.2665
+   ]
+  },
+  {
+   "id": 1570487,
+   "competicao": "La Liga",
+   "status": "encerrado",
+   "data": "2026-12-14T17:00:00-03:00",
+   "estadio": "RCDE Stadium",
+   "mandante": {
+    "nome": "Espanyol",
+    "escudo": "https://media.api-sports.io/football/teams/540.png"
+   },
+   "visitante": {
+    "nome": "Celta Vigo",
+    "escudo": "https://media.api-sports.io/football/teams/538.png"
+   },
+   "prob": [
+    0.5351,
+    0.2741,
+    0.1908
+   ],
+   "escalacao_confirmada": false,
+   "placar": [
+    1,
+    1
+   ],
+   "prob_pre": [
+    0.5351,
+    0.2741,
+    0.1908
+   ]
+  }
+ ],
+ "placar_eco": null,
+ "modelo": {
+  "versao": "2.0",
+  "teste": {
+   "acerto_prejogo": 0.515,
+   "acerto_prejogo_brasileirao": 0.512,
+   "acerto_prejogo_europa": 0.516,
+   "acerto_intervalo": 0.616
+  }
+ }
+}

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eco · Futebol</title>
+<meta name="eco-titulo" content="fut.titulo">
+<meta name="description" data-i18n="fut.descricao" content="Eco Futebol: chance de vitória, empate e derrota em cada jogo, antes e durante a partida, com placar público de acertos.">
+<link rel="stylesheet" href="estilo.css">
+<script src="i18n.js"></script>
+<style>
+  .ponto { width:9px; height:9px; border-radius:50%; background:var(--live); display:inline-block; animation:pisca 1.6s infinite; }
+  @keyframes pisca { 50% { opacity:.25; } }
+  @media (prefers-reduced-motion: reduce) { .ponto { animation:none; } }
+  .jogo { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:10px; }
+  .jogo.aovivo { border-color:var(--live); }
+  .topo { display:flex; justify-content:space-between; gap:10px; font-size:.82rem; color:var(--muted); margin-bottom:8px; }
+  .topo > span:first-child { white-space:nowrap; }
+  .topo { flex-wrap:wrap; row-gap:2px; }
+  .topo > span:last-child { text-align:right; margin-left:auto; }
+  .selo { font-weight:600; color:var(--live); }
+  .confianca { display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.02em; color:var(--brand);
+               background:color-mix(in srgb, var(--brand) 12%, transparent); border-radius:999px; padding:2px 9px; margin-left:6px; }
+  .faixas { width:100%; border-collapse:collapse; font-size:.86rem; margin-top:8px; font-variant-numeric:tabular-nums; }
+  .faixas th { text-align:right; color:var(--muted); font-weight:600; font-size:.75rem; padding:4px 6px; }
+  .faixas td { text-align:right; padding:6px; border-top:1px solid var(--line); }
+  .faixas th:first-child, .faixas td:first-child { text-align:left; }
+  .selo.intervalo { background:var(--live-soft); color:var(--live); border-radius:6px; padding:1px 8px; }
+  .times { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; }
+  .time { display:flex; align-items:center; gap:8px; min-width:0; }
+  .time.fora { flex-direction:row-reverse; text-align:right; }
+  .time span { font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .escudo { width:30px; height:30px; flex:0 0 30px; border-radius:50%; object-fit:contain; background:var(--bg);
+            display:grid; place-items:center; font-size:.7rem; font-weight:700; color:var(--muted); }
+  .placar { font:700 1.4rem/1 Georgia,serif; font-variant-numeric:tabular-nums; min-width:62px; text-align:center; }
+  .placar.vazio { font:400 .85rem system-ui,sans-serif; color:var(--muted); }
+  .barra { display:flex; height:10px; border-radius:6px; overflow:hidden; margin:12px 0 6px; background:var(--line); }
+  .barra i { display:block; height:100%; }
+  .numeros { display:grid; grid-template-columns:1fr 1fr 1fr; font-size:.85rem; }
+  .numeros div:nth-child(2) { text-align:center; }
+  .numeros div:nth-child(3) { text-align:right; }
+  .numeros b { font-size:1.05rem; font-variant-numeric:tabular-nums; }
+  .numeros small { display:block; color:var(--muted); }
+  .mudou { margin:10px 0 0; font-size:.88rem; border-top:1px dashed var(--line); padding-top:8px; }
+  .mudou .seta { color:var(--muted); }
+  .retrato { margin:8px 0 0; background:var(--live-soft); border-radius:8px; padding:8px 10px; font-size:.86rem; }
+  .resultado { margin:8px 0 0; font-size:.86rem; color:var(--muted); }
+  .resultado b { color:var(--ink); }
+  .tabela { width:100%; border-collapse:collapse; font-size:.82rem; table-layout:auto; }
+  .tabela th { text-align:right; font-weight:600; color:var(--muted); font-size:.75rem; padding:4px 4px 6px; line-height:1.2; vertical-align:bottom; }
+  .tabela th.col-chance { max-width:92px; white-space:normal; }
+  .tabela th:nth-child(-n+2), .tabela td:nth-child(-n+2) { text-align:left; }
+  .tabela td { text-align:right; padding:6px 4px; border-top:1px solid var(--line); font-variant-numeric:tabular-nums; }
+  .tabela td.nome { display:flex; align-items:center; gap:6px; max-width:150px; }
+  @media (max-width: 560px) {
+    .tabela { font-size:.76rem; }
+    .tabela td.nome { max-width:96px; }
+    .tabela td.nome .escudo { display:none; }
+    .tabela th { font-size:.66rem; }
+    .tabela th.col-chance { max-width:58px; font-size:.62rem; }
+    .tabela td.nome { max-width:84px; }
+  }
+  .tabela tr.detalhe td p { white-space:normal; }
+  @media (max-width: 375px) { .tabela { font-size:.72rem; } .tabela th.col-chance { max-width:52px; } .tabela td.nome { max-width:62px; } .tabela th, .tabela td { padding-left:2px; padding-right:2px; } }
+  .tabela td.nome span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tabela td.pos { color:var(--muted); width:1.6em; text-align:left; padding-right:0; }
+  .tabela th, .tabela td { padding-left:3px; padding-right:3px; }
+  .tabela td.nome .escudo { width:20px; height:20px; flex:0 0 20px; font-size:.55rem; }
+  .tabela td.forte { font-weight:700; color:var(--home); }
+  .tabela td.perigo { color:#b42318; font-weight:600; }
+  .jogo { box-shadow:var(--shadow); border-radius:var(--radius); padding:16px; }
+  .placar { font:800 1.5rem/1 Inter,system-ui,sans-serif; letter-spacing:-.02em; }
+  .tabela td.perigo { color:var(--danger); }
+  .tabela td.forte { color:var(--brand); }
+  .filtros { display:flex; gap:6px; overflow-x:auto; padding:2px 0 8px; margin:18px 0 0; scrollbar-width:none; }
+  .filtros::-webkit-scrollbar { display:none; }
+  .filtros[hidden], .visao[hidden] { display:none; }
+  .filtros button { flex:0 0 auto; font:inherit; font-size:.85rem; font-weight:600; color:var(--muted); background:var(--surface);
+                    border:1px solid var(--line); border-radius:999px; padding:6px 13px; cursor:pointer; }
+  .filtros button.ativo { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .tabela tr.linha { cursor:pointer; }
+  .tabela tr.linha:hover td { background:var(--bg); }
+  .tabela tr.detalhe td { background:var(--bg); padding:10px 8px 12px; text-align:left; }
+  .dist { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:2px; align-items:end; height:64px; margin:8px 0 2px; }
+  .dist div { background:var(--brand); border-radius:2px 2px 0 0; min-height:1px; opacity:.85; }
+  .dist-rot { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:2px; font-size:.62rem; color:var(--muted); text-align:center; }
+  .detalhe p { margin:0; font-size:.82rem; }
+  .visoes { display:grid; grid-template-columns:repeat(3, 1fr); background:var(--surface); border:1px solid var(--line); border-radius:12px;
+            padding:4px; gap:4px; margin:20px 0 0; box-shadow:var(--shadow); position:sticky; top:58px; z-index:5; }
+  .visoes button { font:inherit; font-size:.92rem; font-weight:600; color:var(--muted); background:none; border:0; border-radius:9px;
+                   padding:9px 6px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px; }
+  .visoes button.ativo { background:var(--brand); color:#fff; }
+  .visoes button.ativo .ponto { background:#fff; }
+  .visao > h2:first-child, .visao > section:first-child h2 { margin-top:22px; }
+</style>
+</head>
+<body>
+<header class="topo-site"><div class="dentro">
+  <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca">Inteligência para um mundo incerto</small></span></a>
+  <nav class="abas" aria-label="Seções"><a href="index.html" data-i18n="aba.chuva">Chuva</a><a class="ativo" href="futebol.html" data-i18n="aba.futebol">Futebol</a></nav>
+</div></header>
+<main class="pagina">
+  <section class="abertura">
+    <p class="sobretitulo" data-i18n="fut.sobre">Futebol · Brasil e Europa</p>
+    <h1 data-i18n="fut.h1">A chance de cada resultado, antes e durante o jogo.</h1>
+    <p class="sub" data-i18n="fut.sub">Probabilidades calculadas por um modelo estatístico e atualizadas a cada 15 minutos durante as partidas. O Eco não é casa de apostas e não incentiva apostar.</p>
+    <a class="botao-metodo" href="metodo.html"><span data-i18n="btn.metodo">Como medimos nossos acertos</span> <span aria-hidden="true">→</span></a>
+    <div class="numeros-chave">
+      <div><b>52%</b><span data-i18n="fut.k1">de acerto antes do apito, em temporadas que o modelo não tinha visto (Brasil e Europa, 2025–2026)</span></div>
+      <div><b>62%</b><span data-i18n="fut.k2">de acerto no intervalo, no mesmo teste</span></div>
+      <div><b>18</b><span data-i18n="fut.k3">competições: Brasileirão, Copa do Brasil, estaduais, as 5 grandes ligas da Europa e a Champions</span></div>
+    </div>
+  </section>
+  <nav class="visoes" id="visoes" role="tablist" data-i18n-aria="fut.visoes" aria-label="O que ver">
+    <button type="button" role="tab" data-v="jogos"><span class="ponto" id="ponto-vivo" hidden></span><span data-i18n="fut.v.jogos">Jogos</span></button>
+    <button type="button" role="tab" data-v="resultados"><span data-i18n="fut.v.resultados">Resultados</span></button>
+    <button type="button" role="tab" data-v="campeoes"><span data-i18n="fut.v.campeoes">Campeões</span></button>
+  </nav>
+  <div class="filtros" id="filtros" role="tablist" data-i18n-aria="fut.filtros" aria-label="Filtrar por competição"></div>
+  <div id="aviso"></div>
+
+  <div class="visao" data-visao="jogos">
+    <section id="sec-vivo" hidden>
+      <h2><span class="ponto"></span> <span data-i18n="fut.vivo">Ao vivo</span></h2>
+      <div id="vivo"></div>
+    </section>
+    <section id="sec-prox" hidden>
+      <h2 data-i18n="fut.prox">Próximos jogos</h2>
+      <div id="prox"></div>
+    </section>
+  </div>
+
+  <div class="visao" data-visao="resultados" hidden>
+    <h2 data-i18n="placar.titulo">Placar do Eco</h2>
+    <p class="nota" data-i18n="fut.placar.nota">Cada previsão é lacrada 60 minutos antes do apito e não muda mais. Aqui ela é conferida com o resultado dos 90 minutos, acerto ou erro.</p>
+    <div class="cartao" id="placar"><p class="vazio-msg" data-i18n="carregando">carregando…</p></div>
+    <section id="sec-fim">
+      <h2 data-i18n="fut.fim">Encerrados</h2>
+      <div id="fim"></div>
+    </section>
+  </div>
+
+  <div class="visao" data-visao="campeoes" hidden>
+    <h2 data-i18n="fut.campeao">Quem vai ser campeão?</h2>
+    <p class="nota" data-i18n="fut.campeao.nota">O Eco simula o resto de cada campeonato 10 mil vezes e conta em quantas cada time foi campeão, foi a uma copa continental ou caiu. Toque num time para ver a chance de terminar em cada posição.</p>
+    <div class="cartao" id="campeao"><p class="vazio-msg" data-i18n="carregando">carregando…</p></div>
+  </div>
+
+</main>
+<footer class="rodape"><div class="dentro"><div class="colunas">
+  <div>
+    <h3 data-i18n="como.titulo">Como funciona</h3>
+    <p data-i18n="fut.como">O Eco mede a força de cada time em mais de 14 mil jogos no Brasil e na Europa e olha quem entra em campo (escalação e desfalques) e a qualidade das chances que cada time cria e cede (gols esperados, o xG). Durante o jogo, recalcula com o placar, o minuto e as expulsões. Testado em temporadas que ele não tinha visto (2025–2026), acertou o resultado mais provável em 52% dos jogos antes do apito e em 62% no intervalo. No Brasileirão foram 52%, enquanto as cotações médias das casas de apostas acertaram 53% nos mesmos campeonatos. Cada previsão fica registrada antes do jogo e é conferida no Placar do Eco.</p>
+    <p id="atualizado"></p>
+    <p><a href="metodo.html" data-i18n="link.metodo">Como medimos →</a></p>
+  </div>
+  <div>
+    <h3 data-i18n="breve.titulo">Em breve no Eco</h3>
+    <div class="breve"><span data-i18n="breve.1">Economia</span><span data-i18n="breve.2">Ações</span><span data-i18n="breve.3">Política</span><span data-i18n="breve.4">Eleições</span><span data-i18n="breve.5">Conflitos</span></div>
+    <p class="assinatura" data-i18n="assinatura">Eco · Inteligência para um mundo incerto</p>
+  </div>
+</div></div></footer>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const t = ECO.t;
+  const pct = (p) => p < 0.01 ? t('menos de 1%', 'under 1%') : Math.round(p * 100) + '%';
+  // horário no fuso de quem está lendo (no Brasil, o de Brasília; em Londres, o de Londres)
+  const hora = (iso) => new Date(iso).toLocaleString(ECO.loc, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  // nomes das competições em inglês (o resto já é nome próprio)
+  const NOME_EN = { 'Italiano': 'Serie A', 'Brasil': 'Brazil', 'Europa': 'Europe', 'Todos': 'All' };
+  const nomeComp = (c) => ECO.en ? (NOME_EN[c] || c) : c;
+
+  function escudo(t) {
+    if (t.escudo) {
+      const i = el('img', 'escudo'); i.src = t.escudo; i.alt = ''; i.loading = 'lazy';
+      i.onerror = () => i.replaceWith(el('div', 'escudo', t.nome.slice(0, 3).toUpperCase()));
+      return i;
+    }
+    return el('div', 'escudo', t.nome.slice(0, 3).toUpperCase());
+  }
+
+  function cartaoJogo(j) {
+    const c = el('article', 'jogo' + (j.status === 'ao_vivo' || j.status === 'intervalo' ? ' aovivo' : ''));
+    const topo = el('div', 'topo');
+    if (j.status === 'ao_vivo') topo.append(el('span', 'selo', `${j.minuto}' · ${t('ao vivo', 'live')}`));
+    else if (j.status === 'intervalo') topo.append(el('span', 'selo intervalo', t('Intervalo', 'Half-time')));
+    else if (j.status === 'encerrado') topo.append(el('span', null, t('Encerrado', 'Full-time')));
+    else if (j.status === 'adiado') topo.append(el('span', null, t('Adiado', 'Postponed')));
+    else topo.append(el('span', null, hora(j.data) + (j.escalacao_confirmada ? t(' · escalações confirmadas', ' · line-ups confirmed') : '')));
+    topo.append(el('span', null, [nomeComp(j.competicao), j.estadio].filter(Boolean).join(' · ')));
+    c.append(topo);
+    // selo de confiança alta: favorito com 60% ou mais antes do jogo (no teste, acertou 69% desses jogos)
+    const base = (j.status === 'encerrado' || j.status === 'ao_vivo' || j.status === 'intervalo') && j.prob_pre ? j.prob_pre : (j.status === 'agendado' ? j.prob : null);
+    if (base && Math.max(...base) >= 0.6) {
+      const s = el('span', 'confianca', t('Confiança alta', 'High confidence'));
+      s.title = t('O Eco dá 60% ou mais ao favorito. No teste com 2.515 jogos, acertou 69% desses jogos.',
+                  'Eco gives the favourite 60% or more. In the 2,515-match test it called 69% of these matches.');
+      topo.firstChild.append(s);
+    }
+
+    const ts = el('div', 'times');
+    const tm = el('div', 'time'); tm.append(escudo(j.mandante), el('span', null, j.mandante.nome));
+    const tv = el('div', 'time fora'); tv.append(escudo(j.visitante), el('span', null, j.visitante.nome));
+    const pl = j.placar ? el('div', 'placar', `${j.placar[0]} – ${j.placar[1]}`) : el('div', 'placar vazio', 'x');
+    ts.append(tm, pl, tv);
+    c.append(ts);
+
+    const p = j.status === 'encerrado' && j.prob_pre ? j.prob_pre : j.prob;
+    if (j.status === 'encerrado' && j.prob_pre) c.append(el('p', 'resultado', t('Previsão de antes do jogo:', 'Pre-match forecast:')));
+    const barra = el('div', 'barra');
+    [[p[0], 'var(--home)'], [p[1], 'var(--draw)'], [p[2], 'var(--away)']].forEach(([v, cor]) => {
+      const i = el('i'); i.style.width = (v * 100) + '%'; i.style.background = cor; barra.append(i);
+    });
+    barra.setAttribute('role', 'img');
+    barra.setAttribute('aria-label', `${j.mandante.nome} ${pct(p[0])}, ${t('empate', 'draw')} ${pct(p[1])}, ${j.visitante.nome} ${pct(p[2])}`);
+    c.append(barra);
+    const nums = el('div', 'numeros');
+    [[p[0], j.mandante.nome], [p[1], t('Empate', 'Draw')], [p[2], j.visitante.nome]].forEach(([v, rot]) => {
+      const d = el('div'); d.append(el('b', null, pct(v)), el('small', null, rot)); nums.append(d);
+    });
+    c.append(nums);
+
+    if ((j.status === 'ao_vivo' || j.status === 'intervalo') && j.prob_pre) {
+      const lado = p[0] >= p[2] ? 0 : 2;
+      const nome = lado === 0 ? j.mandante.nome : j.visitante.nome;
+      const m = el('p', 'mudou');
+      m.append(t(`Chance de vitória do ${nome}: antes do jogo ${pct(j.prob_pre[lado])} `, `${nome} win chance: before kick-off ${pct(j.prob_pre[lado])} `),
+               el('span', 'seta', '→'), t(` agora ${pct(p[lado])}.`, ` now ${pct(p[lado])}.`));
+      const mot = ECO.en ? j.motivo_en : j.motivo;
+      if (mot) m.append(' ' + mot);
+      c.append(m);
+    }
+    const ret = ECO.en ? j.retrato_en : j.retrato;
+    if (j.status === 'intervalo' && ret) c.append(el('p', 'retrato', t('Retrato do 1º tempo: ', 'First half in brief: ') + ret));
+    if (j.status === 'encerrado' && j.prob_pre) {
+      const r = j.placar[0] > j.placar[1] ? 0 : j.placar[0] === j.placar[1] ? 1 : 2;
+      const fav = j.prob_pre.indexOf(Math.max(...j.prob_pre));
+      const txt = ECO.en ? [j.mandante.nome + ' win', 'a draw', j.visitante.nome + ' win'] : ['vitória do ' + j.mandante.nome, 'empate', 'vitória do ' + j.visitante.nome];
+      const e = el('p', 'resultado');
+      e.append(t('Antes do jogo o Eco deu ', 'Before kick-off Eco gave '), el('b', null, pct(j.prob_pre[r])), t(` para o que aconteceu (${txt[r]}). `, ` to what happened (${txt[r]}). `),
+               fav === r ? t('Era o resultado mais provável.', 'It was the most likely result.') : t('Não era o mais provável.', "It wasn't the most likely result."));
+      c.append(e);
+    }
+    return c;
+  }
+
+  function placar(pe) {
+    const box = $('placar'); box.replaceChildren();
+    if (!pe || !pe.jogos) { box.append(el('p', 'vazio-msg', t('O placar começa com a 1ª rodada. Cada previsão fica registrada antes do apito e é conferida com o resultado.',
+      'The scoreboard starts with the first matches. Every forecast is logged before kick-off and checked against the result.'))); faixas(box, null); return; }
+    box.append(el('p', null, t(`${pe.jogos} jogos conferidos. O Eco acertou o resultado mais provável em ${Math.round(pe.acerto * 100)}% das vezes.`,
+      `${pe.jogos.toLocaleString('en-GB')} matches checked. Eco called the most likely result ${Math.round(pe.acerto * 100)}% of the time.`)));
+    if (pe.acerto_casas != null) box.append(el('p', 'vazio-msg', t(`Para comparar, as cotações médias das casas de apostas acertaram ${Math.round(pe.acerto_casas * 100)}% nos mesmos jogos.`,
+      `For comparison, average bookmaker odds called ${Math.round(pe.acerto_casas * 100)}% of the same matches.`)));
+    faixas(box, pe.faixas);
+  }
+
+  // acerto por faixa de confiança: ao vivo (placar) ao lado do teste com 2.515 jogos
+  const TESTE_FAIXAS = { alta: [.267, .686], media: [.393, .497], baixa: [.34, .421] };
+  function faixas(box, vivo) {
+    const tab = el('table', 'faixas'), cab = el('tr');
+    [t('Confiança do Eco', 'Eco confidence'), t('No teste', 'In the test'), t('No placar', 'On the scoreboard')].forEach((h) => cab.append(el('th', null, h)));
+    tab.append(cab);
+    [['alta', t('Alta (favorito com 60% ou mais)', 'High (favourite at 60%+)')], ['media', t('Média (45% a 60%)', 'Medium (45% to 60%)')],
+     ['baixa', t('Baixa (menos de 45%)', 'Low (under 45%)')]].forEach(([k, rot]) => {
+      const tr = el('tr'); const [parte, ac] = TESTE_FAIXAS[k]; const v = vivo && vivo[k];
+      tr.append(el('td', null, rot), el('td', null, t(`${Math.round(ac * 100)}% em ${Math.round(parte * 100)}% dos jogos`, `${Math.round(ac * 100)}% in ${Math.round(parte * 100)}% of matches`)),
+                el('td', null, v ? t(`${Math.round(v.acerto * 100)}% (${v.jogos} jogos)`, `${Math.round(v.acerto * 100)}% (${v.jogos} matches)`) : '—'));
+      tab.append(tr);
+    });
+    box.append(el('p', 'vazio-msg', t('Quando o Eco está confiante, ele acerta mais. O teste usou 2.515 jogos da temporada 2025/26; o placar mostra os jogos lacrados desde o lançamento.',
+      'When Eco is confident, it is right more often. The test used 2,515 matches from the 2025/26 season; the scoreboard shows sealed matches since launch.')), tab);
+  }
+
+  const BRASIL = ['Brasileirão', 'Copa do Brasil', 'Paulista', 'Carioca', 'Mineiro', 'Gaúcho', 'Paranaense', 'Catarinense', 'Baiano', 'Pernambucano', 'Cearense', 'Goiano'];
+  const EUROPA = ['Premier League', 'La Liga', 'Italiano', 'Bundesliga', 'Ligue 1', 'Champions League'];
+  const ORDEM = ['Brasileirão', 'Copa do Brasil', 'Premier League', 'La Liga', 'Italiano', 'Bundesliga', 'Ligue 1', 'Champions League'];
+  let TODOS = [];
+  let filtro = (() => { try { return localStorage.getItem('eco_filtro') || 'Todos'; } catch (e) { return 'Todos'; } })();
+  const passa = (j) => filtro === 'Todos' || (filtro === 'Brasil' && BRASIL.includes(j.competicao)) ||
+    (filtro === 'Europa' && EUROPA.includes(j.competicao)) || j.competicao === filtro;
+
+  function montarFiltros() {
+    const box = $('filtros'); box.replaceChildren();
+    const presentes = [...new Set(TODOS.map((j) => j.competicao).filter(Boolean))];
+    presentes.sort((a, b) => (ORDEM.indexOf(a) + 1 || 99) - (ORDEM.indexOf(b) + 1 || 99) || a.localeCompare(b, ECO.loc));
+    const opcoes = ['Todos'];
+    if (presentes.some((c) => BRASIL.includes(c))) opcoes.push('Brasil');
+    if (presentes.some((c) => EUROPA.includes(c))) opcoes.push('Europa');
+    opcoes.push(...presentes);
+    if (!opcoes.includes(filtro)) filtro = 'Todos';
+    if (opcoes.length <= 2) return;
+    opcoes.forEach((o) => {
+      const b = el('button', o === filtro ? 'ativo' : null, nomeComp(o)); b.type = 'button'; b.setAttribute('role', 'tab');
+      b.onclick = () => { filtro = o; try { localStorage.setItem('eco_filtro', o); } catch (e) {} montarFiltros(); desenhar();
+        if (CAMP && NOME_PARA_ID[o] && CAMP.ligas && CAMP.ligas[NOME_PARA_ID[o]]) { ligaCamp = NOME_PARA_ID[o]; campeao(CAMP); } };
+      box.append(b);
+    });
+  }
+
+  function desenhar() {
+    ['vivo', 'prox', 'fim'].forEach((g) => $(g).replaceChildren());
+    $('sec-vivo').hidden = true; $('sec-prox').hidden = true;
+    const grupos = { vivo: [], prox: [], fim: [] };
+    TODOS.filter(passa).forEach((j) => {
+      const g = j.status === 'ao_vivo' || j.status === 'intervalo' ? 'vivo' : j.status === 'encerrado' ? 'fim' : 'prox';
+      grupos[g].push(j);
+    });
+    grupos.fim.sort((a, b) => new Date(b.data) - new Date(a.data));   // resultado mais recente primeiro
+    for (const [g, lista] of Object.entries(grupos)) {
+      if (g !== 'fim' && lista.length) $('sec-' + g).hidden = false;
+      lista.forEach((j) => $(g).append(cartaoJogo(j)));
+    }
+    const qual = filtro === 'Todos' ? '' : nomeComp(filtro);
+    if (!grupos.vivo.length && !grupos.prox.length) {
+      $('sec-prox').hidden = false;
+      $('prox').append(el('p', 'vazio-msg', qual ? t(`Nenhum jogo de ${qual} nos próximos dias.`, `No ${qual} matches in the next few days.`)
+        : t('Nenhum jogo nos próximos dias.', 'No matches in the next few days.')));
+    }
+    if (!grupos.fim.length) {
+      $('fim').append(el('p', 'vazio-msg', qual ? t(`Nenhum jogo de ${qual} terminou nos últimos dias.`, `No ${qual} matches finished in the last few days.`)
+        : t('Nenhum jogo terminou nos últimos dias.', 'No matches finished in the last few days.')));
+    }
+    // bolinha vermelha na aba Jogos quando tem jogo rolando (em qualquer competição)
+    $('ponto-vivo').hidden = !TODOS.some((j) => j.status === 'ao_vivo' || j.status === 'intervalo');
+  }
+
+  // abas: Jogos | Resultados | Campeões (fica no endereço: futebol.html#resultados)
+  const VISOES = ['jogos', 'resultados', 'campeoes'];
+  function mostrarVisao(v, rolar) {
+    if (!VISOES.includes(v)) v = 'jogos';
+    document.querySelectorAll('#visoes button').forEach((b) => {
+      const ativo = b.dataset.v === v; b.classList.toggle('ativo', ativo); b.setAttribute('aria-selected', ativo);
+    });
+    document.querySelectorAll('.visao').forEach((d) => { d.hidden = d.dataset.visao !== v; });
+    $('filtros').hidden = v === 'campeoes';
+    if (rolar) {
+      const topo = $('visoes').getBoundingClientRect().top + window.scrollY - 66;
+      if (window.scrollY > topo) window.scrollTo({ top: topo });
+    }
+  }
+  document.querySelectorAll('#visoes button').forEach((b) => {
+    b.onclick = () => { history.replaceState(null, '', '#' + b.dataset.v); mostrarVisao(b.dataset.v, true); };
+  });
+  window.addEventListener('hashchange', () => mostrarVisao(location.hash.slice(1)));
+  mostrarVisao(location.hash.slice(1));
+
+  let CAMP = null;
+  let ligaCamp = null;
+  const ORDEM_CAMP = ['71', '39', '140', '135', '78', '61'];
+  const NOME_PARA_ID = { 'Brasileirão': '71', 'Premier League': '39', 'La Liga': '140', 'Italiano': '135', 'Bundesliga': '78', 'Ligue 1': '61' };
+
+  // nomes das colunas e explicação de cada liga, por extenso (PT e EN)
+  const BR_LIGA = (id) => id === '71';
+  function rotulos(id) {
+    const br = BR_LIGA(id);
+    return ECO.en
+      ? { campeao: 'Wins the title', continental: br ? 'Libertadores' : 'Champions League', secundaria: br ? 'Sudamericana' : 'Europa League', rebaixamento: 'Rele\u00adgated' }
+      : { campeao: 'Campeão', continental: br ? 'Vai à Libertadores' : 'Vai à Champions', secundaria: br ? 'Vai à Sul-Americana' : 'Vai à Liga Europa', rebaixamento: 'Rebai\u00adxado' };
+  }
+  const NOTAS = {
+    pt: {
+      '71': 'Cada número é a chance do time, contada em 10 mil simulações do resto do campeonato. Vai à Libertadores = terminar entre os 6 primeiros. Vai à Sul-Americana = terminar do 7º ao 12º. Rebaixado = terminar entre os 4 últimos. As vagas finais dependem também das copas.',
+      uefa4: 'Cada número é a chance do time, contada em 10 mil simulações do resto do campeonato. Vai à Champions = terminar entre os 4 primeiros. Vai à Liga Europa = terminar em 5º ou 6º. Rebaixado = terminar entre os 3 últimos. Vagas extras podem vir das copas e do ranking da UEFA.',
+      '78': 'Cada número é a chance do time, contada em 10 mil simulações do resto do campeonato. Vai à Champions = terminar entre os 4 primeiros. Vai à Liga Europa = terminar em 5º ou 6º. Rebaixado = terminar entre os 2 últimos (o 16º ainda disputa uma repescagem).',
+      '61': 'Cada número é a chance do time, contada em 10 mil simulações do resto do campeonato. Vai à Champions = terminar entre os 3 primeiros. Vai à Liga Europa = terminar em 4º ou 5º. Rebaixado = terminar entre os 2 últimos (o 16º ainda disputa uma repescagem).',
+    },
+    en: {
+      '71': "Each number is the team's chance, counted over 10,000 simulations of the rest of the season. Libertadores = finishing in the top 6. Sudamericana = finishing 7th to 12th. Relegated = finishing in the bottom 4. Final places also depend on the cups.",
+      uefa4: "Each number is the team's chance, counted over 10,000 simulations of the rest of the season. Champions League = finishing in the top 4. Europa League = finishing 5th or 6th. Relegated = finishing in the bottom 3. Extra places can also come from the cups and UEFA rankings.",
+      '78': "Each number is the team's chance, counted over 10,000 simulations of the rest of the season. Champions League = finishing in the top 4. Europa League = finishing 5th or 6th. Relegated = finishing in the bottom 2 (16th goes into a relegation play-off).",
+      '61': "Each number is the team's chance, counted over 10,000 simulations of the rest of the season. Champions League = finishing in the top 3. Europa League = finishing 4th or 5th. Relegated = finishing in the bottom 2 (16th goes into a relegation play-off).",
+    },
+  };
+  const notaLiga = (id) => { const n = NOTAS[ECO.lang] || NOTAS.pt; return n[id] || (['39', '140', '135'].includes(id) ? n.uefa4 : null); };
+
+  function campeao(d) {
+    const box = $('campeao'); box.replaceChildren();
+    if (d && !d.ligas && d.times) d = { ligas: { '71': d } };   // formato antigo
+    CAMP = d;
+    const ligas = d && d.ligas ? ORDEM_CAMP.filter((k) => d.ligas[k]) : [];
+    const prontas = ligas.filter((k) => d.ligas[k].status === 'ok');
+    if (!prontas.length) {
+      box.append(el('p', 'vazio-msg', t('Aguardando as tabelas das ligas. Assim que saírem, a simulação aparece aqui sozinha e se atualiza a cada rodada.',
+        'Waiting for the league tables. As soon as they are in, the simulation appears here and updates after every round.')));
+      return;
+    }
+    if (!ligaCamp || !d.ligas[ligaCamp]) ligaCamp = NOME_PARA_ID[filtro] && d.ligas[NOME_PARA_ID[filtro]] ? NOME_PARA_ID[filtro] : prontas[0];
+    const chips = el('div', 'filtros');
+    ligas.forEach((k) => {
+      const b = el('button', k === ligaCamp ? 'ativo' : null, nomeComp(d.ligas[k].liga)); b.type = 'button';
+      b.onclick = () => { ligaCamp = k; campeao(CAMP); };
+      chips.append(b);
+    });
+    box.append(chips);
+    const L = d.ligas[ligaCamp];
+    if (L.status !== 'ok') {
+      box.append(el('p', 'vazio-msg', t(`Aguardando a lista de times de ${L.liga} ${L.temporada}. Assim que ela sair, a simulação aparece aqui.`,
+        `Waiting for the ${nomeComp(L.liga)} ${L.temporada} team list. The simulation will appear here as soon as it is out.`)));
+      return;
+    }
+    const total = L.jogos_disputados + L.jogos_restantes;
+    const sub = L.jogos_disputados ? t(`Depois de ${L.jogos_disputados} de ${total} jogos.`, `After ${L.jogos_disputados} of ${total} matches.`) :
+      (L.tabela_oficial ? t('Antes da 1ª rodada, com a tabela oficial.', 'Before the first round, using the official fixture list.')
+        : t('Antes da 1ª rodada. Enquanto a tabela oficial não sai, o Eco usa turno e returno completos.', 'Before the first round. Until the official fixtures are out, Eco plays everyone home and away.'));
+    const temp = String(L.temporada).length === 4 && L.liga !== 'Brasileirão' ? `${L.temporada}/${String(L.temporada + 1).slice(2)}` : L.temporada;
+    box.append(el('p', 'vazio-msg', `${nomeComp(L.liga)} ${temp}. ${sub}`));
+    const ROT = rotulos(ligaCamp);
+    const cols = (L.colunas || [['campeao'], ['continental'], ['secundaria'], ['rebaixamento']])
+      .map(([k, r]) => [k, ROT[k] || ROT[{ libertadores: 'continental', sulamericana: 'secundaria' }[k]] || r]);
+    const tab = el('table', 'tabela');
+    const cab = el('tr');
+    ['#', t('Time', 'Team'), 'Pts'].forEach((h) => cab.append(el('th', null, h)));
+    cols.forEach((c) => cab.append(el('th', 'col-chance', c[1])));
+    tab.append(cab);
+    const fmt = (p) => p < 0.005 ? '<1%' : p > 0.995 ? '>99%' : Math.round(p * 100) + '%';
+    L.times.forEach((x, i) => {
+      const tr = el('tr', 'linha');
+      tr.title = t('Toque para ver a chance de cada posição', 'Tap to see the chance of each position');
+      tr.append(el('td', 'pos', String(i + 1)));
+      const n = el('td', 'nome'); n.append(escudo(x), el('span', null, x.nome));
+      tr.append(n, el('td', null, String(x.pontos ?? 0)));
+      cols.forEach(([k]) => {
+        const v = x[k] ?? 0;
+        const cls = k === 'campeao' && v >= 0.1 ? 'forte' : k === 'rebaixamento' && v >= 0.3 ? 'perigo' : null;
+        tr.append(el('td', cls, fmt(v)));
+      });
+      tab.append(tr);
+      tr.onclick = () => {
+        const prox = tr.nextSibling;
+        if (prox && prox.classList && prox.classList.contains('detalhe')) { prox.remove(); return; }
+        const d2 = el('tr', 'detalhe'); const td = el('td'); td.colSpan = 3 + cols.length;
+        const fx = x.pontos_faixa ? t(` (provavelmente entre ${x.pontos_faixa[0]} e ${x.pontos_faixa[1]})`, ` (most likely between ${x.pontos_faixa[0]} and ${x.pontos_faixa[1]})`) : '';
+        const pp = x.pos_provavel ? ECO.ord(x.pos_provavel) : '—';
+        td.append(el('p', null, t(`${x.nome}: termina com ${ECO.dec(x.pontos_medios)} pontos em média${fx}. Posição mais provável: ${pp}.`,
+          `${x.nome}: finishes on ${ECO.dec(x.pontos_medios)} points on average${fx}. Most likely position: ${pp}.`)));
+        if (x.posicoes) {
+          const g = el('div', 'dist'), r = el('div', 'dist-rot');
+          const mx = Math.max(...x.posicoes);
+          x.posicoes.forEach((p, k) => {
+            const b = el('div'); b.style.height = (mx ? Math.max(1, 100 * p / mx) : 0) + '%';
+            b.title = `${ECO.ord(k + 1)}: ${fmt(p)}`; g.append(b); r.append(el('span', null, String(k + 1)));
+          });
+          td.append(el('p', 'vazio-msg', t('Chance de terminar em cada posição:', 'Chance of finishing in each position:')), g, r);
+          const top = x.posicoes.map((p, k) => [p, k + 1]).filter(([p]) => p >= 0.05).sort((a, b) => b[0] - a[0]).slice(0, 4);
+          td.append(el('p', 'vazio-msg', top.map(([p, k]) => `${ECO.ord(k)}: ${fmt(p)}`).join(' · ')));
+        }
+        d2.append(td); tr.after(d2);
+      };
+    });
+    const rolagem = el('div'); rolagem.style.overflowX = 'auto'; rolagem.append(tab);
+    box.append(rolagem);
+    const nota = notaLiga(ligaCamp) || L.nota;
+    if (nota) box.append(el('p', 'vazio-msg', nota));
+  }
+  fetch('campeao.json', { cache: 'no-store' }).then((r) => r.json()).then(campeao).catch(() => campeao(null));
+
+  fetch('futebol.json', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+    if (d.exemplo) $('aviso').append(el('p', 'exemplo', t('Prévia com dados de exemplo: os números ainda não são previsões reais.', 'Preview with sample data: these numbers are not real forecasts yet.')));
+    TODOS = d.jogos || [];
+    montarFiltros();
+    desenhar();
+    placar(d.placar_eco);
+    if (d.atualizado) $('atualizado').textContent = t('Atualizado em ', 'Updated ') + hora(d.atualizado) + '.';
+  }).catch(() => { $('aviso').append(el('p', 'exemplo', t('Não foi possível carregar os jogos agora.', "Couldn't load the matches right now."))); });
+})();
+</script>
+</body>
+</html>
