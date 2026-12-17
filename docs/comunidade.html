@@ -252,7 +252,7 @@
 
   async function mostrarFeed() {
     const feed = $('feed'); feed.replaceChildren(el('p', { class: 'mudo' }, '…'));
-    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis(apelido)').order('criado', { ascending: false }).limit(200);
+    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido)').order('criado', { ascending: false }).limit(200);
     if (error) { feed.replaceChildren(el('p', { class: 'erro-msg' }, erroAmigavel(error))); return; }
     const visiveis = (data || []).filter((p) => !bloqueados.has(p.usuario));
     const filhos = new Map();
