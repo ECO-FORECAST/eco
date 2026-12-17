@@ -50,7 +50,7 @@
 <main class="pagina"><div class="dentro pilha" style="max-width:760px">
   <section>
     <h1 id="titulo" style="margin-bottom:4px">Comunidade Eco</h1>
-    <p class="mudo" id="sub">Dê a sua chance para cada resultado. Ela fica lacrada no apito. Depois do jogo, veja quem acertou mais: você, o Eco ou os outros.</p>
+    <p class="mudo" id="sub">Vote em cada jogo duas vezes: antes do apito e ao vivo. O resultado da comunidade só aparece quando a votação fecha. Depois do jogo, veja quem acertou mais: você, o Eco ou os outros.</p>
   </section>
 
   <!-- entrar -->
@@ -74,7 +74,7 @@
   <div id="area" hidden>
     <div class="linha entre"><span class="mudo"><span id="t-ola">Olá,</span> <b id="meu-apelido"></b></span><button class="lnk" id="bt-sair">Sair</button></div>
     <div class="com-abas" role="tablist">
-      <button data-aba="jogos" class="ativo" id="ab-jogos">Próximos jogos</button>
+      <button data-aba="jogos" class="ativo" id="ab-jogos">Jogos</button>
       <button data-aba="meus" id="ab-meus">Meus resultados</button>
       <button data-aba="conversa" id="ab-conversa">Conversa</button>
       <button data-aba="placar" id="ab-placar">Placar</button>
@@ -126,11 +126,11 @@
   // textos fixos em inglês
   if (ECO.en) {
     const tx = { 'aba-com': 'Community', titulo: 'Eco Community',
-      sub: 'Give your chance for each result. It is sealed at kick-off. After the match, see who did best: you, Eco or everyone else.',
+      sub: 'Vote on each match twice: before kick-off and live. The community result only appears when voting closes. After the match, see who did best: you, Eco or everyone else.',
       't-entrar': 'Sign in', 't-entrar-exp': 'Type your email. We send you a link; click it to sign in. No password.',
       'bt-email': 'Send link', 't-termos': 'By signing in you agree to treat the community with respect. Eco is not betting: no money is involved.',
       't-apelido': 'Choose your nickname', 't-apelido-exp': 'This is the name others will see. 3 to 24 characters: letters, digits, dot and underscore.',
-      'bt-apelido': 'Save', 't-ola': 'Hi,', 'bt-sair': 'Sign out', 'ab-jogos': 'Upcoming matches', 'ab-meus': 'My results',
+      'bt-apelido': 'Save', 't-ola': 'Hi,', 'bt-sair': 'Sign out', 'ab-jogos': 'Matches', 'ab-meus': 'My results',
       'ab-conversa': 'Talk', 'ab-placar': 'Leaderboard', 't-so-sigo': 'Only people I follow', 'bt-post': 'Post' };
     for (const [k, v] of Object.entries(tx)) if ($(k)) $(k).textContent = v;
     document.title = 'Eco · Community';
@@ -167,28 +167,50 @@
     ({ jogos: mostrarJogos, meus: mostrarMeus, conversa: mostrarFeed, placar: mostrarPlacar })[b.dataset.aba]();
   });
 
-  // ---------- próximos jogos ----------
+  // ---------- próximos jogos: duas rodadas por jogo ----------
+  // Antes do jogo: vota até 15 min antes do apito; aí fecha e o resultado da comunidade aparece.
+  // Ao vivo: abre no apito, fecha aos 85 minutos; aí o resultado aparece. Quem manda no relógio é o banco.
+  const MIN = 60000;
+  const minutoEst = (j) => {
+    if (j.status === 'intervalo') return 45;
+    if (j.status === 'ao_vivo') return (j.minuto || 0) + Math.floor((Date.now() - new Date(j.atualizado)) / MIN);
+    return Math.floor((Date.now() - new Date(j.inicio)) / MIN);
+  };
+  const fase = (j) => {
+    const ini = new Date(j.inicio).getTime(), agora = Date.now();
+    if (agora < ini - 15 * MIN) return 'pre_aberta';
+    if (agora < ini) return 'pre_fechada';
+    if (agora < ini + 120 * MIN && minutoEst(j) < 85) return 'aovivo_aberta';
+    return 'aovivo_fechada';
+  };
+  const barra = (rot, p) => el('div', { class: 'mudo', style: 'margin-top:4px' }, el('b', {}, rot + ': '), p.map(pct).join(' / '));
+
   async function mostrarJogos() {
     const caixa = $('p-jogos'); caixa.replaceChildren(el('p', { class: 'mudo' }, '…'));
-    const agora = new Date().toISOString();
-    const [{ data: jogos, error }, { data: meus }] = await Promise.all([
-      sb.from('eventos').select('id,competicao,mandante,visitante,inicio').eq('status', 'agendado').gt('inicio', agora).order('inicio').limit(40),
-      sb.from('palpites').select('evento,p_casa,p_empate,p_fora,versoes').eq('usuario', eu.id),
-    ]);
+    const desde = new Date(Date.now() - 3 * 3600 * 1000).toISOString(), ate = new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString();
+    const { data: jogos, error } = await sb.from('eventos').select('id,competicao,mandante,visitante,inicio,status,minuto,atualizado,placar,eco_p,eco_p15')
+      .in('status', ['agendado', 'ao_vivo', 'intervalo']).gt('inicio', desde).lt('inicio', ate).order('inicio').limit(60);
     if (error) { caixa.replaceChildren(el('p', { class: 'erro-msg' }, erroAmigavel(error))); return; }
-    const mapa = new Map((meus || []).map((p) => [p.evento, p]));
-    caixa.replaceChildren(el('p', { class: 'mudo' }, T(
-      'Distribua 100 pontos entre os três resultados: quanto mais certeza, mais pontos. Você pode mudar até o apito; depois, fica lacrado. A previsão do Eco aparece depois do apito, para você não se guiar por ela.',
-      'Split 100 points across the three results: the surer you are, the more points. You can change it until kick-off; then it is sealed. Eco’s forecast is shown after kick-off, so it does not steer you.')));
-    if (!jogos || !jogos.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('Nenhum jogo aberto agora. Os próximos aparecem aqui assim que entram na agenda.', 'No open matches right now. New ones appear here as soon as they are scheduled.'))); return; }
-    for (const j of jogos) caixa.append(cartaoJogo(j, mapa.get(j.id)));
+    const ids = (jogos || []).map((j) => j.id);
+    const [{ data: meus }, { data: resumo }] = ids.length ? await Promise.all([
+      sb.from('palpites').select('evento,rodada,p_casa,p_empate,p_fora,minuto').eq('usuario', eu.id).in('evento', ids),
+      sb.from('comunidade_resumo').select('*').in('evento', ids)]) : [{ data: [] }, { data: [] }];
+    const chave = (e, r) => e + '|' + r;
+    const mapa = new Map((meus || []).map((p) => [chave(p.evento, p.rodada), p]));
+    const com = new Map((resumo || []).map((r) => [chave(r.evento, r.rodada), r]));
+    caixa.replaceChildren(el('div', { class: 'cartao mudo' },
+      el('b', {}, T('Como funciona. ', 'How it works. ')),
+      T('Cada jogo tem duas rodadas. Antes do jogo: distribua 100 pontos entre os três resultados até 15 minutos antes do apito; nessa hora a votação fecha e o resultado da comunidade aparece. Ao vivo: a votação reabre no apito e fecha aos 85 minutos, quando o resultado aparece. Enquanto a rodada está aberta, ninguém vê o voto dos outros.',
+        'Each match has two rounds. Pre-match: split 100 points across the three results until 15 minutes before kick-off; then voting closes and the community result is shown. Live: voting reopens at kick-off and closes at 85 minutes, when the result is shown. While a round is open, nobody sees other people’s votes.')));
+    if (!jogos || !jogos.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('Nenhum jogo nos próximos dias. Os próximos aparecem aqui assim que entram na agenda.', 'No matches in the coming days. New ones appear here as soon as they are scheduled.'))); return; }
+    for (const j of jogos) caixa.append(cartaoJogo(j, fase(j), (r) => mapa.get(chave(j.id, r)), (r) => com.get(chave(j.id, r))));
   }
 
-  function cartaoJogo(j, meu) {
+  function formVoto(j, rodada, meu) {
     const ins = ['p_casa', 'p_empate', 'p_fora'].map((k) => el('input', { type: 'number', min: '0', max: '100', step: '1', inputmode: 'numeric', value: meu ? meu[k] : '' }));
     const rot = [j.mandante, T('Empate', 'Draw'), j.visitante];
     const soma = el('span', { class: 'soma' }), msg = el('span', {});
-    const bt = el('button', { class: 'b' }, meu ? T('Atualizar', 'Update') : T('Lacrar palpite', 'Submit'));
+    const bt = el('button', { class: 'b' }, meu ? T('Atualizar voto', 'Update vote') : T('Votar', 'Vote'));
     const conferir = () => {
       const v = ins.map((i) => Number(i.value || 0)); const s = v.reduce((a, b) => a + b, 0);
       soma.textContent = T('Soma: ', 'Total: ') + s + ' / 100'; soma.classList.toggle('erro', s !== 100);
@@ -197,45 +219,89 @@
     ins.forEach((i) => i.addEventListener('input', conferir)); conferir();
     bt.onclick = async () => {
       const [a, b, c] = conferir(); bt.disabled = true;
-      const { error } = await sb.from('palpites').upsert({ usuario: eu.id, evento: j.id, p_casa: a, p_empate: b, p_fora: c }, { onConflict: 'usuario,evento' });
+      const { error } = await sb.from('palpites').upsert({ usuario: eu.id, evento: j.id, rodada, p_casa: a, p_empate: b, p_fora: c }, { onConflict: 'usuario,evento,rodada' });
       msg.className = error ? 'erro-msg' : 'ok';
-      msg.textContent = error ? erroAmigavel(error) : T('Guardado. Fica lacrado no apito.', 'Saved. It will be sealed at kick-off.');
-      bt.textContent = T('Atualizar', 'Update'); conferir();
+      msg.textContent = error ? erroAmigavel(error) : (rodada === 'pre'
+        ? T('Voto guardado. Você pode mudar até 15 minutos antes do apito.', 'Vote saved. You can change it until 15 minutes before kick-off.')
+        : T('Voto ao vivo guardado. Vale o último, comparado com o Eco no mesmo minuto.', 'Live vote saved. Your last vote counts, compared with Eco at the same minute.'));
+      bt.textContent = T('Atualizar voto', 'Update vote'); conferir();
     };
-    return el('div', { class: 'cartao' },
-      el('div', { class: 'linha entre' }, el('b', {}, j.mandante + ' × ' + j.visitante), el('span', { class: 'mudo' }, (j.competicao ? j.competicao + ' · ' : '') + quando(j.inicio))),
-      el('div', { class: 'tres' }, ...ins.map((i, n) => el('label', {}, rot[n], i))),
-      el('div', { class: 'linha entre' }, soma, bt), msg);
+    return el('div', {}, el('div', { class: 'tres' }, ...ins.map((i, n) => el('label', {}, rot[n], i))), el('div', { class: 'linha entre' }, soma, bt), msg);
+  }
+
+  function cartaoJogo(j, f, meuDe, comDe) {
+    const ao = f.startsWith('aovivo');
+    const situacao = ao ? (j.status === 'intervalo' ? T('Intervalo', 'Half-time') : (j.placar ? j.placar.replace('-', ' × ') + ' · ' : '') + T('ao vivo', 'live') + (j.minuto ? ' · ' + j.minuto + '’' : ''))
+      : (j.competicao ? j.competicao + ' · ' : '') + quando(j.inicio);
+    const card = el('div', { class: 'cartao' },
+      el('div', { class: 'linha entre' }, el('b', {}, j.mandante + ' × ' + j.visitante), el('span', { class: ao ? 'selo' : 'mudo' }, situacao)));
+    const mostraRodada = (r, titulo) => {
+      const meu = meuDe(r), c = comDe(r);
+      const bloco = el('div', { style: 'margin-top:10px' }, el('b', {}, titulo));
+      if (c) bloco.append(barra(T(`Comunidade (${c.pessoas} ${c.pessoas === 1 ? 'pessoa' : 'pessoas'})`, `Community (${c.pessoas})`), [c.casa / 100, c.empate / 100, c.fora / 100]));
+      else bloco.append(el('div', { class: 'mudo', style: 'margin-top:4px' }, T('Ninguém votou nesta rodada.', 'Nobody voted in this round.')));
+      if (r === 'pre' && (j.eco_p15 || j.eco_p)) bloco.append(barra('Eco', (j.eco_p15 || j.eco_p).map(Number)));
+      if (meu) bloco.append(barra(T('Você', 'You'), [meu.p_casa / 100, meu.p_empate / 100, meu.p_fora / 100]));
+      return bloco;
+    };
+    if (f === 'pre_aberta') {
+      card.append(el('p', { class: 'mudo', style: 'margin:8px 0 0' }, T('Rodada antes do jogo: aberta até ', 'Pre-match round: open until ') + new Date(new Date(j.inicio).getTime() - 15 * MIN).toLocaleTimeString(ECO.loc, { hour: '2-digit', minute: '2-digit' })));
+      card.append(formVoto(j, 'pre', meuDe('pre')));
+    } else {
+      card.append(mostraRodada('pre', T('Antes do jogo (fechada)', 'Pre-match (closed)')));
+      if (f === 'pre_fechada') card.append(el('p', { class: 'mudo', style: 'margin:10px 0 0' }, T('A rodada ao vivo abre no apito.', 'The live round opens at kick-off.')));
+      if (f === 'aovivo_aberta') {
+        card.append(el('p', { style: 'margin:12px 0 0' }, el('b', {}, T('Rodada ao vivo: aberta até os 85 minutos', 'Live round: open until minute 85'))));
+        card.append(formVoto(j, 'aovivo', meuDe('aovivo')));
+      }
+      if (f === 'aovivo_fechada') card.append(mostraRodada('aovivo', T('Ao vivo (fechada aos 85’)', 'Live (closed at 85’)')));
+    }
+    return card;
   }
 
   // ---------- meus resultados ----------
   async function mostrarMeus() {
     const caixa = $('p-meus'); caixa.replaceChildren(el('p', { class: 'mudo' }, '…'));
-    const { data, error } = await sb.from('palpites').select('p_casa,p_empate,p_fora,eventos(mandante,visitante,inicio,status,resultado,placar,eco_p)').eq('usuario', eu.id).order('criado', { ascending: false }).limit(100);
+    const { data, error } = await sb.from('palpites').select('evento,rodada,minuto,atualizado,p_casa,p_empate,p_fora,eventos(mandante,visitante,inicio,status,resultado,placar,eco_p,eco_p15)').eq('usuario', eu.id).order('criado', { ascending: false }).limit(200);
     if (error) { caixa.replaceChildren(el('p', { class: 'erro-msg' }, erroAmigavel(error))); return; }
-    const fechados = (data || []).filter((p) => p.eventos && new Date(p.eventos.inicio) <= new Date());
+    const fechados = (data || []).filter((p) => p.eventos && p.eventos.resultado != null);
     caixa.replaceChildren();
-    if (!fechados.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('Seus palpites aparecem aqui depois que os jogos começam.', 'Your forecasts show up here once the matches start.'))); return; }
-    const brier = (p, r) => p.reduce((s, v, i) => s + (v - (i === r ? 1 : 0)) ** 2, 0);
-    let tu = 0, te = 0, n = 0;
+    if (!fechados.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('Seus votos aparecem aqui quando os jogos terminam.', 'Your votes show up here once the matches end.'))); return; }
+    const vivos = [...new Set(fechados.filter((p) => p.rodada === 'aovivo').map((p) => p.evento))];
+    const fotos = new Map();
+    if (vivos.length) {
+      const { data: fs } = await sb.from('eco_aovivo').select('evento,momento,p').in('evento', vivos);
+      for (const f of fs || []) { if (!fotos.has(f.evento)) fotos.set(f.evento, []); fotos.get(f.evento).push(f); }
+    }
+    const ecoDe = (p) => {
+      if (p.rodada === 'pre') return p.eventos.eco_p15 || p.eventos.eco_p;
+      const fs = fotos.get(p.evento) || []; if (!fs.length) return null;
+      const t = new Date(p.atualizado).getTime();
+      return fs.reduce((a, b) => Math.abs(new Date(b.momento) - t) < Math.abs(new Date(a.momento) - t) ? b : a).p;
+    };
+    const brier = (p, r) => p.reduce((s, v, i) => s + (Number(v) - (i === r ? 1 : 0)) ** 2, 0);
+    const soma = { pre: [0, 0, 0], aovivo: [0, 0, 0] };
     const lista = el('div', { class: 'pilha' });
     for (const p of fechados) {
-      const e = p.eventos, meu = [p.p_casa / 100, p.p_empate / 100, p.p_fora / 100];
-      const rotRes = e.resultado == null ? T('em andamento', 'in progress') : [e.mandante, T('empate', 'draw'), e.visitante][e.resultado];
+      const e = p.eventos, meu = [p.p_casa / 100, p.p_empate / 100, p.p_fora / 100], eco = ecoDe(p);
+      const rotRes = [e.mandante, T('empate', 'draw'), e.visitante][e.resultado];
       let linhaComp = null;
-      if (e.resultado != null && e.eco_p) {
-        const bu = brier(meu, e.resultado), be = brier(e.eco_p.map(Number), e.resultado); tu += bu; te += be; n++;
+      if (eco) {
+        const bu = brier(meu, e.resultado), be = brier(eco, e.resultado), s = soma[p.rodada]; s[0] += bu; s[1] += be; s[2]++;
         linhaComp = el('p', { class: bu < be ? 'ok' : 'mudo', style: 'margin:6px 0 0' },
-          bu < be ? T('Você foi melhor que o Eco neste jogo.', 'You beat Eco on this match.') : bu > be ? T('O Eco foi melhor neste jogo.', 'Eco did better on this match.') : T('Empate com o Eco.', 'Level with Eco.'));
+          bu < be ? T('Você foi melhor que o Eco.', 'You beat Eco.') : bu > be ? T('O Eco foi melhor.', 'Eco did better.') : T('Empate com o Eco.', 'Level with Eco.'));
       }
+      const rodadaTxt = p.rodada === 'pre' ? T('Antes do jogo', 'Pre-match') : T('Ao vivo', 'Live') + (p.minuto != null ? ' · ' + p.minuto + '’' : '');
       lista.append(el('div', { class: 'cartao' },
-        el('div', { class: 'linha entre' }, el('b', {}, e.mandante + (e.placar ? ' ' + e.placar.replace('-', ' × ') + ' ' : ' × ') + e.visitante), el('span', { class: 'mudo' }, quando(e.inicio))),
-        el('p', { class: 'mudo', style: 'margin:6px 0 0' }, T('Você: ', 'You: ') + meu.map(pct).join(' / ') + (e.eco_p ? T('   ·   Eco: ', '   ·   Eco: ') + e.eco_p.map(pct).join(' / ') : '') + T('   ·   Resultado: ', '   ·   Result: ') + rotRes),
+        el('div', { class: 'linha entre' }, el('b', {}, e.mandante + (e.placar ? ' ' + e.placar.replace('-', ' × ') + ' ' : ' × ') + e.visitante), el('span', { class: 'selo' }, rodadaTxt)),
+        el('p', { class: 'mudo', style: 'margin:6px 0 0' }, T('Você: ', 'You: ') + meu.map(pct).join(' / ') + (eco ? '   ·   Eco: ' + eco.map(pct).join(' / ') : '') + T('   ·   Resultado: ', '   ·   Result: ') + rotRes),
         linhaComp));
     }
-    if (n) caixa.append(el('div', { class: 'cartao' },
-      el('b', {}, T(`Em ${n} jogos encerrados: `, `Over ${n} finished matches: `)),
-      T(`seu erro médio é ${ECO.dec(tu / n, 3)}; o do Eco, ${ECO.dec(te / n, 3)}. Quanto menor, melhor.`, `your average error is ${ECO.dec(tu / n, 3)}; Eco’s is ${ECO.dec(te / n, 3)}. Lower is better.`)));
+    for (const [r, nome] of [['pre', T('antes do jogo', 'pre-match')], ['aovivo', T('ao vivo', 'live')]]) {
+      const [tu, te, n] = soma[r]; if (!n) continue;
+      caixa.append(el('div', { class: 'cartao' }, el('b', {}, T(`Rodadas ${nome} (${n}): `, `${nome[0].toUpperCase() + nome.slice(1)} rounds (${n}): `)),
+        T(`seu erro médio é ${ECO.dec(tu / n, 3)}; o do Eco, ${ECO.dec(te / n, 3)}. Quanto menor, melhor.`, `your average error is ${ECO.dec(tu / n, 3)}; Eco’s is ${ECO.dec(te / n, 3)}. Lower is better.`)));
+    }
     caixa.append(lista);
   }
 
@@ -311,19 +377,23 @@
   // ---------- placar ----------
   async function mostrarPlacar() {
     const caixa = $('p-placar'); caixa.replaceChildren(el('p', { class: 'mudo' }, '…'));
-    const { data, error } = await sb.from('placar_usuarios').select('usuario,apelido,jogos,brier,brier_eco,acerto').order('brier').limit(100);
+    const { data, error } = await sb.from('placar_usuarios').select('usuario,apelido,rodada,jogos,brier,brier_eco,acerto').order('brier').limit(400);
     if (error) { caixa.replaceChildren(el('p', { class: 'erro-msg' }, erroAmigavel(error))); return; }
     caixa.replaceChildren(el('p', { class: 'mudo' }, T(
-      'Ordenado pelo erro médio (Brier): quanto menor, melhor. Ele premia quem dá a chance certa, não só quem acerta o favorito. A coluna “Eco” mostra o erro do Eco nos mesmos jogos de cada pessoa.',
-      'Sorted by average error (Brier): lower is better. It rewards giving the right chance, not just picking the favourite. The “Eco” column shows Eco’s error on the same matches each person played.')));
-    if (!data || !data.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('O placar começa assim que os primeiros jogos com palpites terminarem.', 'The leaderboard starts once the first matches with forecasts finish.'))); return; }
-    const corpo = el('tbody', {});
-    data.forEach((r, i) => corpo.append(el('tr', { class: r.usuario === eu.id ? 'eu' : '' },
-      el('td', {}, ECO.ord(i + 1)), el('td', {}, r.apelido), el('td', { class: 'n' }, String(r.jogos)),
-      el('td', { class: 'n' }, ECO.dec(r.brier, 3)), el('td', { class: 'n' }, ECO.dec(r.brier_eco, 3)), el('td', { class: 'n' }, pct(r.acerto)))));
-    caixa.append(el('div', { class: 'cartao', style: 'overflow-x:auto' }, el('table', { class: 'tabela' },
-      el('thead', {}, el('tr', {}, el('th', {}, '#'), el('th', {}, T('Pessoa', 'Person')), el('th', { class: 'n' }, T('Jogos', 'Matches')),
-        el('th', { class: 'n' }, T('Erro', 'Error')), el('th', { class: 'n' }, 'Eco'), el('th', { class: 'n' }, T('Acerto', 'Hit rate')))), corpo)));
+      'Ordenado pelo erro médio (Brier): quanto menor, melhor. Ele premia quem dá a chance certa, não só quem acerta o favorito. A coluna “Eco” mostra o erro do Eco nos mesmos jogos de cada pessoa: antes do jogo, a previsão lacrada 15 minutos antes do apito; ao vivo, a previsão do mesmo momento do voto.',
+      'Sorted by average error (Brier): lower is better. It rewards giving the right chance, not just picking the favourite. The “Eco” column shows Eco’s error on the same matches: pre-match, the forecast sealed 15 minutes before kick-off; live, the forecast from the moment of the vote.')));
+    for (const [r, titulo] of [['pre', T('Antes do jogo', 'Pre-match')], ['aovivo', T('Ao vivo', 'Live')]]) {
+      const linhas = (data || []).filter((x) => x.rodada === r);
+      caixa.append(el('h3', { style: 'margin:14px 0 6px' }, titulo));
+      if (!linhas.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('O placar começa quando os primeiros jogos com votos terminarem.', 'The leaderboard starts once the first matches with votes finish.'))); continue; }
+      const corpo = el('tbody', {});
+      linhas.forEach((x, i) => corpo.append(el('tr', { class: x.usuario === eu.id ? 'eu' : '' },
+        el('td', {}, ECO.ord(i + 1)), el('td', {}, x.apelido), el('td', { class: 'n' }, String(x.jogos)),
+        el('td', { class: 'n' }, ECO.dec(x.brier, 3)), el('td', { class: 'n' }, ECO.dec(x.brier_eco, 3)), el('td', { class: 'n' }, pct(x.acerto)))));
+      caixa.append(el('div', { class: 'cartao', style: 'overflow-x:auto' }, el('table', { class: 'tabela' },
+        el('thead', {}, el('tr', {}, el('th', {}, '#'), el('th', {}, T('Pessoa', 'Person')), el('th', { class: 'n' }, T('Jogos', 'Matches')),
+          el('th', { class: 'n' }, T('Erro', 'Error')), el('th', { class: 'n' }, 'Eco'), el('th', { class: 'n' }, T('Acerto', 'Hit rate')))), corpo)));
+    }
   }
 
   // ---------- início ----------
@@ -342,6 +412,11 @@
     bloqueados = new Set((bl || []).map((x) => x.bloqueado)); sigo = new Set((sg || []).map((x) => x.segue));
     mostrarJogos();
   }
+  // a aba Jogos se atualiza sozinha a cada minuto (as rodadas abrem e fecham com o relógio), sem atrapalhar quem está digitando
+  setInterval(() => {
+    const a = document.activeElement;
+    if (eu && !$('p-jogos').hidden && !$('area').hidden && !(a && a.tagName === 'INPUT' && $('p-jogos').contains(a))) mostrarJogos();
+  }, 60000);
   sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT') iniciar(); });
   iniciar();
 })();
