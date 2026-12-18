@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-18T15:32:00.705708-03:00",
+ "atualizado": "2026-12-18T15:47:01.159370-03:00",
  "jogos": [
   {
    "id": 1550241,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-18T17:30:00+00:00",
    "estadio": "PSC Arena",
    "mandante": {
@@ -17,25 +17,23 @@
     "escudo": "https://media.api-sports.io/football/teams/487.png"
    },
    "prob": [
-    0.0167,
-    0.089,
-    0.8943
+    0.0001,
+    0.0029,
+    0.997
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 57,
    "placar": [
     0,
-    2
+    4
    ],
    "prob_pre": [
     0.2876,
     0.2735,
     0.4389
    ],
-   "motivo": "Subiu porque o Lazio marcou aos 44'.",
-   "motivo_en": "Up after Lazio scored (44').",
-   "retrato": "0 a 2, nenhuma expulsão. Com 45 minutos pela frente, o Lazio chega ao 2º tempo com vantagem.",
-   "retrato_en": "0–2, no red cards. With 45 minutes to play, Lazio go into the second half ahead."
+   "motivo": "Subiu porque o Lazio marcou aos 55'.",
+   "motivo_en": "Up after Lazio scored (55')."
   },
   {
    "id": 1575257,
