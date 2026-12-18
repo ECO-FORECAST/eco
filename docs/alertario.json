@@ -1,18 +1,18 @@
 {
  "status": {
-  "atualizado_local": "2026-12-18T12:05:00",
+  "atualizado_local": "2026-12-18T12:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-18T12:00:00",
-  "janela": "12:00 às 15:00 de 18/12",
+  "leitura_local": "2026-12-18T12:30:00",
+  "janela": "12:30 às 15:30 de 18/12",
   "estacoes": [
    {
     "cod": 1,
     "nome": "Vidigal",
     "lat": -22.9925,
     "lon": -43.23306,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 2.0
    },
@@ -21,9 +21,9 @@
     "nome": "Urca",
     "lat": -22.95583,
     "lon": -43.16667,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 3.2
+    "chuva_24h_mm": 3.0
    },
    {
     "cod": 3,
@@ -41,7 +41,7 @@
     "lon": -43.22167,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": null
+    "chuva_24h_mm": 4.2
    },
    {
     "cod": 5,
@@ -57,7 +57,7 @@
     "nome": "Copacabana",
     "lat": -22.98639,
     "lon": -43.18944,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 3.0
    },
@@ -75,16 +75,16 @@
     "nome": "Ilha do Governador",
     "lat": -22.81806,
     "lon": -43.21028,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 3.6
+    "chuva_24h_mm": 3.4
    },
    {
     "cod": 9,
     "nome": "Penha",
     "lat": -22.84444,
     "lon": -43.27528,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 3.8
    },
@@ -93,7 +93,7 @@
     "nome": "Madureira",
     "lat": -22.87333,
     "lon": -43.33889,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 3.6
    },
@@ -120,7 +120,7 @@
     "nome": "Piedade",
     "lat": -22.89182,
     "lon": -43.31005,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 2.8
    },
@@ -129,16 +129,16 @@
     "nome": "Jacarepaguá/Tanque",
     "lat": -22.9125,
     "lon": -43.36472,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 4.6
+    "chuva_24h_mm": 4.4
    },
    {
     "cod": 15,
     "nome": "Saúde",
     "lat": -22.89606,
     "lon": -43.18786,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 3.4
    },
@@ -147,7 +147,7 @@
     "nome": "Jardim Botânico",
     "lat": -22.97278,
     "lon": -43.22389,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 2.8
    },
@@ -156,16 +156,16 @@
     "nome": "Barra/Barrinha",
     "lat": -23.00849,
     "lon": -43.29965,
-    "prob_3h": 2,
-    "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 3.4
+    "prob_3h": null,
+    "chuva_1h_mm": null,
+    "chuva_24h_mm": 3.2
    },
    {
     "cod": 18,
     "nome": "Cidade de Deus",
     "lat": -22.94556,
     "lon": -43.36278,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 3.2
    },
@@ -183,7 +183,7 @@
     "nome": "Guaratiba",
     "lat": -23.05028,
     "lon": -43.59472,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 2.8
    },
@@ -255,9 +255,9 @@
     "nome": "Alto da Boa Vista",
     "lat": -22.96583,
     "lon": -43.27833,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 5.6
+    "chuva_24h_mm": 5.4
    },
    {
     "cod": 29,
@@ -282,18 +282,18 @@
     "nome": "Laranjeiras",
     "lat": -22.94056,
     "lon": -43.1875,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 3.8
+    "chuva_24h_mm": 3.6
    },
    {
     "cod": 32,
     "nome": "São Cristóvão",
     "lat": -22.89667,
     "lon": -43.22167,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 2.0
+    "chuva_24h_mm": 1.8
    },
    {
     "cod": 33,
@@ -306,12 +306,12 @@
    }
   ],
   "placar": {
-   "n": 2566,
+   "n": 2599,
    "dias": 6,
    "desde": "13/12/2026",
-   "chuva_pct": 24.3,
+   "chuva_pct": 24.0,
    "ganho_pct": 78.2,
-   "acerto_pct": 94.4
+   "acerto_pct": 94.5
   }
  }
 }
