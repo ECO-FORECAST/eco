@@ -4,8 +4,8 @@
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-17T23:30:00",
-  "janela": "23:30 às 02:30 de 17/12",
+  "leitura_local": "2026-12-17T23:35:00",
+  "janela": "23:35 às 02:35 de 17/12",
   "estacoes": [
    {
     "cod": 1,
@@ -86,7 +86,7 @@
     "lon": -43.27528,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 22.4
+    "chuva_24h_mm": 22.2
    },
    {
     "cod": 10,
@@ -95,7 +95,7 @@
     "lon": -43.33889,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 31.2
+    "chuva_24h_mm": 31.0
    },
    {
     "cod": 11,
@@ -104,7 +104,7 @@
     "lon": -43.33694,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 13.6
+    "chuva_24h_mm": 13.4
    },
    {
     "cod": 12,
@@ -140,7 +140,7 @@
     "lon": -43.18786,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 20.4
+    "chuva_24h_mm": 20.2
    },
    {
     "cod": 16,
@@ -158,7 +158,7 @@
     "lon": -43.29965,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 48.0
+    "chuva_24h_mm": 47.8
    },
    {
     "cod": 18,
@@ -167,7 +167,7 @@
     "lon": -43.36278,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 45.6
+    "chuva_24h_mm": 45.4
    },
    {
     "cod": 19,
