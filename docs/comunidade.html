@@ -38,6 +38,11 @@
   .tabela td.n, .tabela th.n { text-align:right; font-variant-numeric:tabular-nums; }
   .eu { background:var(--brand-soft); }
   .selo { display:inline-block; font-size:.75rem; border-radius:999px; padding:2px 8px; background:var(--brand-soft); color:var(--brand); }
+  .escolhas { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:10px 0 8px; }
+  .escolhas button { border:1.5px solid var(--line-strong); background:var(--surface); color:var(--ink); border-radius:12px; padding:12px 6px; font:inherit; font-weight:600; cursor:pointer; line-height:1.2; }
+  .escolhas button:hover { border-color:var(--brand); }
+  .escolhas button.sel { background:var(--brand); border-color:var(--brand); color:#fff; }
+  .escolhas button:disabled { cursor:default; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -200,33 +205,33 @@
     const com = new Map((resumo || []).map((r) => [chave(r.evento, r.rodada), r]));
     caixa.replaceChildren(el('div', { class: 'cartao mudo' },
       el('b', {}, T('Como funciona. ', 'How it works. ')),
-      T('Cada jogo tem duas rodadas. Antes do jogo: distribua 100 pontos entre os três resultados até 15 minutos antes do apito; nessa hora a votação fecha e o resultado da comunidade aparece. Ao vivo: a votação reabre no apito e fecha aos 85 minutos, quando o resultado aparece. Enquanto a rodada está aberta, ninguém vê o voto dos outros.',
-        'Each match has two rounds. Pre-match: split 100 points across the three results until 15 minutes before kick-off; then voting closes and the community result is shown. Live: voting reopens at kick-off and closes at 85 minutes, when the result is shown. While a round is open, nobody sees other people’s votes.')));
+      T('Cada jogo tem duas rodadas. Antes do jogo: escolha quem vence, ou empate, até 15 minutos antes do apito; nessa hora a votação fecha e o resultado da comunidade aparece. Ao vivo: a votação reabre no apito e fecha aos 85 minutos, quando o resultado aparece. Enquanto a rodada está aberta, ninguém vê o voto dos outros.',
+        'Each match has two rounds. Pre-match: pick the winner, or a draw, until 15 minutes before kick-off; then voting closes and the community result is shown. Live: voting reopens at kick-off and closes at 85 minutes, when the result is shown. While a round is open, nobody sees other people’s votes.')));
     if (!jogos || !jogos.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('Nenhum jogo nos próximos dias. Os próximos aparecem aqui assim que entram na agenda.', 'No matches in the coming days. New ones appear here as soon as they are scheduled.'))); return; }
     for (const j of jogos) caixa.append(cartaoJogo(j, fase(j), (r) => mapa.get(chave(j.id, r)), (r) => com.get(chave(j.id, r))));
   }
 
+  const escolhaDe = (v) => v ? [v.p_casa, v.p_empate, v.p_fora].indexOf(Math.max(v.p_casa, v.p_empate, v.p_fora)) : null;
+  const nomes = (j) => [j.mandante, T('Empate', 'Draw'), j.visitante];
+
   function formVoto(j, rodada, meu) {
-    const ins = ['p_casa', 'p_empate', 'p_fora'].map((k) => el('input', { type: 'number', min: '0', max: '100', step: '1', inputmode: 'numeric', value: meu ? meu[k] : '' }));
-    const rot = [j.mandante, T('Empate', 'Draw'), j.visitante];
-    const soma = el('span', { class: 'soma' }), msg = el('span', {});
-    const bt = el('button', { class: 'b' }, meu ? T('Atualizar voto', 'Update vote') : T('Votar', 'Vote'));
-    const conferir = () => {
-      const v = ins.map((i) => Number(i.value || 0)); const s = v.reduce((a, b) => a + b, 0);
-      soma.textContent = T('Soma: ', 'Total: ') + s + ' / 100'; soma.classList.toggle('erro', s !== 100);
-      bt.disabled = s !== 100 || v.some((x) => x < 0 || x > 100 || !Number.isInteger(x)); return v;
-    };
-    ins.forEach((i) => i.addEventListener('input', conferir)); conferir();
+    let escolha = escolhaDe(meu);
+    const msg = el('span', {});
+    const bt = el('button', { class: 'b' }, meu ? T('Mudar voto', 'Change vote') : T('Votar', 'Vote'));
+    const botoes = nomes(j).map((nome, n) => el('button', { type: 'button', onclick: () => { escolha = n; marcar(); } }, nome));
+    const marcar = () => { botoes.forEach((b, n) => b.classList.toggle('sel', n === escolha)); bt.disabled = escolha == null; };
+    marcar();
     bt.onclick = async () => {
-      const [a, b, c] = conferir(); bt.disabled = true;
-      const { error } = await sb.from('palpites').upsert({ usuario: eu.id, evento: j.id, rodada, p_casa: a, p_empate: b, p_fora: c }, { onConflict: 'usuario,evento,rodada' });
+      bt.disabled = true;
+      const v = [0, 0, 0]; v[escolha] = 100;
+      const { error } = await sb.from('palpites').upsert({ usuario: eu.id, evento: j.id, rodada, p_casa: v[0], p_empate: v[1], p_fora: v[2] }, { onConflict: 'usuario,evento,rodada' });
       msg.className = error ? 'erro-msg' : 'ok';
       msg.textContent = error ? erroAmigavel(error) : (rodada === 'pre'
-        ? T('Voto guardado. Você pode mudar até 15 minutos antes do apito.', 'Vote saved. You can change it until 15 minutes before kick-off.')
-        : T('Voto ao vivo guardado. Vale o último, comparado com o Eco no mesmo minuto.', 'Live vote saved. Your last vote counts, compared with Eco at the same minute.'));
-      bt.textContent = T('Atualizar voto', 'Update vote'); conferir();
+        ? T('Voto guardado: ', 'Vote saved: ') + nomes(j)[escolha] + T('. Você pode mudar até 15 minutos antes do apito.', '. You can change it until 15 minutes before kick-off.')
+        : T('Voto ao vivo guardado: ', 'Live vote saved: ') + nomes(j)[escolha] + T('. Vale o último voto.', '. Your last vote counts.'));
+      bt.textContent = T('Mudar voto', 'Change vote'); marcar();
     };
-    return el('div', {}, el('div', { class: 'tres' }, ...ins.map((i, n) => el('label', {}, rot[n], i))), el('div', { class: 'linha entre' }, soma, bt), msg);
+    return el('div', {}, el('div', { class: 'escolhas' }, ...botoes), el('div', { class: 'linha entre' }, msg, bt));
   }
 
   function cartaoJogo(j, f, meuDe, comDe) {
@@ -238,10 +243,11 @@
     const mostraRodada = (r, titulo) => {
       const meu = meuDe(r), c = comDe(r);
       const bloco = el('div', { style: 'margin-top:10px' }, el('b', {}, titulo));
-      if (c) bloco.append(barra(T(`Comunidade (${c.pessoas} ${c.pessoas === 1 ? 'pessoa' : 'pessoas'})`, `Community (${c.pessoas})`), [c.casa / 100, c.empate / 100, c.fora / 100]));
+      const nm = nomes(j), comNomes = (p) => nm.map((n, i) => n + ' ' + pct(p[i])).join('  ·  ');
+      if (c) bloco.append(el('div', { class: 'mudo', style: 'margin-top:4px' }, el('b', {}, T(`Comunidade (${c.pessoas} ${c.pessoas === 1 ? 'pessoa' : 'pessoas'}): `, `Community (${c.pessoas}): `)), comNomes([c.casa / 100, c.empate / 100, c.fora / 100])));
       else bloco.append(el('div', { class: 'mudo', style: 'margin-top:4px' }, T('Ninguém votou nesta rodada.', 'Nobody voted in this round.')));
-      if (r === 'pre' && (j.eco_p15 || j.eco_p)) bloco.append(barra('Eco', (j.eco_p15 || j.eco_p).map(Number)));
-      if (meu) bloco.append(barra(T('Você', 'You'), [meu.p_casa / 100, meu.p_empate / 100, meu.p_fora / 100]));
+      if (r === 'pre' && (j.eco_p15 || j.eco_p)) bloco.append(el('div', { class: 'mudo', style: 'margin-top:4px' }, el('b', {}, 'Eco: '), comNomes((j.eco_p15 || j.eco_p).map(Number))));
+      if (meu) bloco.append(el('div', { class: 'mudo', style: 'margin-top:4px' }, el('b', {}, T('Seu voto: ', 'Your vote: ')), nm[escolhaDe(meu)]));
       return bloco;
     };
     if (f === 'pre_aberta') {
@@ -279,28 +285,24 @@
       const t = new Date(p.atualizado).getTime();
       return fs.reduce((a, b) => Math.abs(new Date(b.momento) - t) < Math.abs(new Date(a.momento) - t) ? b : a).p;
     };
-    const brier = (p, r) => p.reduce((s, v, i) => s + (Number(v) - (i === r ? 1 : 0)) ** 2, 0);
-    const soma = { pre: [0, 0, 0], aovivo: [0, 0, 0] };
+    const favorito = (p) => { const v = p.map(Number); return v.indexOf(Math.max(...v)); };
+    const soma = { pre: [0, 0, 0], aovivo: [0, 0, 0] };   // [meus acertos, acertos do Eco, jogos]
     const lista = el('div', { class: 'pilha' });
     for (const p of fechados) {
-      const e = p.eventos, meu = [p.p_casa / 100, p.p_empate / 100, p.p_fora / 100], eco = ecoDe(p);
-      const rotRes = [e.mandante, T('empate', 'draw'), e.visitante][e.resultado];
-      let linhaComp = null;
-      if (eco) {
-        const bu = brier(meu, e.resultado), be = brier(eco, e.resultado), s = soma[p.rodada]; s[0] += bu; s[1] += be; s[2]++;
-        linhaComp = el('p', { class: bu < be ? 'ok' : 'mudo', style: 'margin:6px 0 0' },
-          bu < be ? T('Você foi melhor que o Eco.', 'You beat Eco.') : bu > be ? T('O Eco foi melhor.', 'Eco did better.') : T('Empate com o Eco.', 'Level with Eco.'));
-      }
+      const e = p.eventos, nm = [e.mandante, T('Empate', 'Draw'), e.visitante], eco = ecoDe(p);
+      const meu = escolhaDe(p), acertei = meu === e.resultado;
+      const ecoFav = eco ? favorito(eco) : null, s = soma[p.rodada];
+      s[0] += acertei ? 1 : 0; s[2]++; if (eco) s[1] += ecoFav === e.resultado ? 1 : 0;
       const rodadaTxt = p.rodada === 'pre' ? T('Antes do jogo', 'Pre-match') : T('Ao vivo', 'Live') + (p.minuto != null ? ' · ' + p.minuto + '’' : '');
       lista.append(el('div', { class: 'cartao' },
         el('div', { class: 'linha entre' }, el('b', {}, e.mandante + (e.placar ? ' ' + e.placar.replace('-', ' × ') + ' ' : ' × ') + e.visitante), el('span', { class: 'selo' }, rodadaTxt)),
-        el('p', { class: 'mudo', style: 'margin:6px 0 0' }, T('Você: ', 'You: ') + meu.map(pct).join(' / ') + (eco ? '   ·   Eco: ' + eco.map(pct).join(' / ') : '') + T('   ·   Resultado: ', '   ·   Result: ') + rotRes),
-        linhaComp));
+        el('p', { class: 'mudo', style: 'margin:6px 0 0' }, T('Seu voto: ', 'Your vote: ') + nm[meu] + (eco ? T('   ·   Favorito do Eco: ', '   ·   Eco’s pick: ') + nm[ecoFav] + ' (' + pct(eco[ecoFav]) + ')' : '')),
+        el('p', { class: acertei ? 'ok' : 'mudo', style: 'margin:6px 0 0' }, acertei ? T('Você acertou!', 'You got it right!') : T('Não foi desta vez.', 'Not this time.'))));
     }
-    for (const [r, nome] of [['pre', T('antes do jogo', 'pre-match')], ['aovivo', T('ao vivo', 'live')]]) {
-      const [tu, te, n] = soma[r]; if (!n) continue;
-      caixa.append(el('div', { class: 'cartao' }, el('b', {}, T(`Rodadas ${nome} (${n}): `, `${nome[0].toUpperCase() + nome.slice(1)} rounds (${n}): `)),
-        T(`seu erro médio é ${ECO.dec(tu / n, 3)}; o do Eco, ${ECO.dec(te / n, 3)}. Quanto menor, melhor.`, `your average error is ${ECO.dec(tu / n, 3)}; Eco’s is ${ECO.dec(te / n, 3)}. Lower is better.`)));
+    for (const [r, nome] of [['pre', T('Antes do jogo', 'Pre-match')], ['aovivo', T('Ao vivo', 'Live')]]) {
+      const [eu_, eco_, n] = soma[r]; if (!n) continue;
+      caixa.append(el('div', { class: 'cartao' }, el('b', {}, nome + ': '),
+        T(`você acertou ${eu_} de ${n} (${pct(eu_ / n)}). O Eco acertou ${eco_} de ${n} (${pct(eco_ / n)}).`, `you got ${eu_} of ${n} right (${pct(eu_ / n)}). Eco got ${eco_} of ${n} (${pct(eco_ / n)}).`)));
     }
     caixa.append(lista);
   }
@@ -377,22 +379,22 @@
   // ---------- placar ----------
   async function mostrarPlacar() {
     const caixa = $('p-placar'); caixa.replaceChildren(el('p', { class: 'mudo' }, '…'));
-    const { data, error } = await sb.from('placar_usuarios').select('usuario,apelido,rodada,jogos,brier,brier_eco,acerto').order('brier').limit(400);
+    const { data, error } = await sb.from('placar_usuarios').select('usuario,apelido,rodada,jogos,acertos,acerto,acerto_eco').order('acerto', { ascending: false }).order('jogos', { ascending: false }).limit(400);
     if (error) { caixa.replaceChildren(el('p', { class: 'erro-msg' }, erroAmigavel(error))); return; }
     caixa.replaceChildren(el('p', { class: 'mudo' }, T(
-      'Ordenado pelo erro médio (Brier): quanto menor, melhor. Ele premia quem dá a chance certa, não só quem acerta o favorito. A coluna “Eco” mostra o erro do Eco nos mesmos jogos de cada pessoa: antes do jogo, a previsão lacrada 15 minutos antes do apito; ao vivo, a previsão do mesmo momento do voto.',
-      'Sorted by average error (Brier): lower is better. It rewards giving the right chance, not just picking the favourite. The “Eco” column shows Eco’s error on the same matches: pre-match, the forecast sealed 15 minutes before kick-off; live, the forecast from the moment of the vote.')));
+      'Quem mais acerta fica em cima. A coluna “Eco” mostra quanto o favorito do Eco acertou nos mesmos jogos de cada pessoa: antes do jogo, a previsão lacrada 15 minutos antes do apito; ao vivo, a previsão do mesmo momento do voto.',
+      'Most correct picks on top. The “Eco” column shows how often Eco’s favourite was right in the same matches: pre-match, the forecast sealed 15 minutes before kick-off; live, the forecast from the moment of the vote.')));
     for (const [r, titulo] of [['pre', T('Antes do jogo', 'Pre-match')], ['aovivo', T('Ao vivo', 'Live')]]) {
       const linhas = (data || []).filter((x) => x.rodada === r);
       caixa.append(el('h3', { style: 'margin:14px 0 6px' }, titulo));
       if (!linhas.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('O placar começa quando os primeiros jogos com votos terminarem.', 'The leaderboard starts once the first matches with votes finish.'))); continue; }
       const corpo = el('tbody', {});
       linhas.forEach((x, i) => corpo.append(el('tr', { class: x.usuario === eu.id ? 'eu' : '' },
-        el('td', {}, ECO.ord(i + 1)), el('td', {}, x.apelido), el('td', { class: 'n' }, String(x.jogos)),
-        el('td', { class: 'n' }, ECO.dec(x.brier, 3)), el('td', { class: 'n' }, ECO.dec(x.brier_eco, 3)), el('td', { class: 'n' }, pct(x.acerto)))));
+        el('td', {}, ECO.ord(i + 1)), el('td', {}, x.apelido), el('td', { class: 'n' }, `${x.acertos}/${x.jogos}`),
+        el('td', { class: 'n' }, pct(x.acerto)), el('td', { class: 'n' }, pct(x.acerto_eco)))));
       caixa.append(el('div', { class: 'cartao', style: 'overflow-x:auto' }, el('table', { class: 'tabela' },
-        el('thead', {}, el('tr', {}, el('th', {}, '#'), el('th', {}, T('Pessoa', 'Person')), el('th', { class: 'n' }, T('Jogos', 'Matches')),
-          el('th', { class: 'n' }, T('Erro', 'Error')), el('th', { class: 'n' }, 'Eco'), el('th', { class: 'n' }, T('Acerto', 'Hit rate')))), corpo)));
+        el('thead', {}, el('tr', {}, el('th', {}, '#'), el('th', {}, T('Pessoa', 'Person')), el('th', { class: 'n' }, T('Acertos', 'Correct')),
+          el('th', { class: 'n' }, '%'), el('th', { class: 'n' }, 'Eco'))), corpo)));
     }
   }
 
