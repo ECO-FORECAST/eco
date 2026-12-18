@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-18T16:47:01.211307-03:00",
+ "atualizado": "2026-12-18T17:02:01.257292-03:00",
  "jogos": [
   {
    "id": 1575257,
@@ -17,12 +17,12 @@
     "escudo": "https://media.api-sports.io/football/teams/162.png"
    },
    "prob": [
-    0.92,
-    0.0655,
-    0.0145
+    0.9127,
+    0.0738,
+    0.0135
    ],
    "escalacao_confirmada": true,
-   "minuto": 16,
+   "minuto": 31,
    "placar": [
     1,
     0
@@ -39,7 +39,7 @@
    "id": 1550243,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-18T19:45:00+00:00",
    "estadio": "Stadio Via del Mare",
    "mandante": {
@@ -51,11 +51,23 @@
     "escudo": "https://media.api-sports.io/football/teams/505.png"
    },
    "prob": [
+    0.0197,
+    0.0993,
+    0.881
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 15,
+   "placar": [
+    0,
+    1
+   ],
+   "prob_pre": [
     0.0712,
     0.2003,
     0.7285
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557519,
