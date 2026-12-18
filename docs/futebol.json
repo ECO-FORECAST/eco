@@ -1,40 +1,6 @@
 {
- "atualizado": "2026-12-18T18:32:01.539036-03:00",
+ "atualizado": "2026-12-18T18:47:01.110539-03:00",
  "jogos": [
-  {
-   "id": 1550243,
-   "liga": 135,
-   "competicao": "Italiano",
-   "status": "ao_vivo",
-   "data": "2026-12-18T19:45:00+00:00",
-   "estadio": "Stadio Via del Mare",
-   "mandante": {
-    "nome": "Lecce",
-    "escudo": "https://media.api-sports.io/football/teams/867.png"
-   },
-   "visitante": {
-    "nome": "Inter",
-    "escudo": "https://media.api-sports.io/football/teams/505.png"
-   },
-   "prob": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 87,
-   "placar": [
-    1,
-    5
-   ],
-   "prob_pre": [
-    0.0712,
-    0.2003,
-    0.7285
-   ],
-   "motivo": "Subiu porque o Inter marcou aos 83'.",
-   "motivo_en": "Up after Inter scored (83')."
-  },
   {
    "id": 1557519,
    "liga": 39,
@@ -892,17 +858,50 @@
    ],
    "lacrada": true,
    "resultado": 0
+  },
+  {
+   "id": 1550243,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "encerrado",
+   "data": "2026-12-18T19:45:00+00:00",
+   "estadio": "Stadio Via del Mare",
+   "mandante": {
+    "nome": "Lecce",
+    "escudo": "https://media.api-sports.io/football/teams/867.png"
+   },
+   "visitante": {
+    "nome": "Inter",
+    "escudo": "https://media.api-sports.io/football/teams/505.png"
+   },
+   "prob": [
+    0.0712,
+    0.2003,
+    0.7285
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    1,
+    5
+   ],
+   "prob_pre": [
+    0.0681,
+    0.197,
+    0.7349
+   ],
+   "lacrada": true,
+   "resultado": 2
   }
  ],
  "placar_eco": {
-  "jogos": 2,
+  "jogos": 3,
   "acerto": 1.0,
-  "rps": 0.1044,
+  "rps": 0.0821,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
    "alta": {
-    "jogos": 1,
+    "jogos": 2,
     "acerto": 1.0
    },
    "baixa": {
@@ -911,7 +910,7 @@
    }
   },
   "t15": {
-   "jogos": 2,
+   "jogos": 3,
    "acerto": 1.0
   }
  },
