@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-18T15:02:01.291361-03:00",
+ "atualizado": "2026-12-18T15:17:01.496450-03:00",
  "jogos": [
   {
    "id": 1550241,
@@ -17,45 +17,23 @@
     "escudo": "https://media.api-sports.io/football/teams/487.png"
    },
    "prob": [
-    0.0998,
-    0.2293,
-    0.6708
+    0.0167,
+    0.089,
+    0.8943
    ],
    "escalacao_confirmada": true,
-   "minuto": 30,
+   "minuto": 45,
    "placar": [
     0,
-    1
+    2
    ],
    "prob_pre": [
     0.2876,
     0.2735,
     0.4389
    ],
-   "motivo": "Subiu porque o Lazio marcou aos 29'.",
-   "motivo_en": "Up after Lazio scored (29')."
-  },
-  {
-   "id": 1575257,
-   "liga": 78,
-   "competicao": "Bundesliga",
-   "status": "agendado",
-   "data": "2026-12-18T16:30:00-03:00",
-   "estadio": "Allianz Arena",
-   "mandante": {
-    "nome": "Bayern München",
-    "escudo": "https://media.api-sports.io/football/teams/157.png"
-   },
-   "visitante": {
-    "nome": "Werder Bremen",
-    "escudo": "https://media.api-sports.io/football/teams/162.png"
-   },
-   "prob": [
-    0.84,
-    0.125,
-    0.0349
-   ],
-   "escalacao_confirmada": false
+   "motivo": "Subiu porque o Lazio marcou aos 44'.",
+   "motivo_en": "Up after Lazio scored (44')."
   },
   {
    "id": 1550243,
@@ -76,6 +54,28 @@
     0.0681,
     0.197,
     0.7349
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1575257,
+   "liga": 78,
+   "competicao": "Bundesliga",
+   "status": "agendado",
+   "data": "2026-12-18T19:30:00+00:00",
+   "estadio": "Allianz Arena",
+   "mandante": {
+    "nome": "Bayern München",
+    "escudo": "https://media.api-sports.io/football/teams/157.png"
+   },
+   "visitante": {
+    "nome": "Werder Bremen",
+    "escudo": "https://media.api-sports.io/football/teams/162.png"
+   },
+   "prob": [
+    0.84,
+    0.125,
+    0.0349
    ],
    "escalacao_confirmada": false
   },
