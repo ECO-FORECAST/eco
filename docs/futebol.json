@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-18T19:17:01.012628-03:00",
+ "atualizado": "2026-12-18T19:32:01.090746-03:00",
  "jogos": [
   {
    "id": 1557519,
@@ -798,7 +798,7 @@
    "liga": 135,
    "competicao": "Italiano",
    "status": "encerrado",
-   "data": "2026-12-18T17:30:00+00:00",
+   "data": "2026-12-18T14:30:00-03:00",
    "estadio": "PSC Arena",
    "mandante": {
     "nome": "Frosinone",
@@ -831,7 +831,7 @@
    "liga": 78,
    "competicao": "Bundesliga",
    "status": "encerrado",
-   "data": "2026-12-18T19:30:00+00:00",
+   "data": "2026-12-18T16:30:00-03:00",
    "estadio": "Allianz Arena",
    "mandante": {
     "nome": "Bayern München",
@@ -864,7 +864,7 @@
    "liga": 135,
    "competicao": "Italiano",
    "status": "encerrado",
-   "data": "2026-12-18T19:45:00+00:00",
+   "data": "2026-12-18T16:45:00-03:00",
    "estadio": "Stadio Via del Mare",
    "mandante": {
     "nome": "Lecce",
