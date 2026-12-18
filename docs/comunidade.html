@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eco · Comunidade</title>
-<meta name="description" content="Faça suas previsões, lacradas antes do apito, e compare com o Eco e com outras pessoas.">
+<meta name="description" content="Comunidade Eco: a rede social global de inteligência preditiva. Vote nos jogos, veja o resultado da comunidade e compare com o Eco.">
 <link rel="stylesheet" href="estilo.css">
 <script src="i18n.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -54,7 +54,8 @@
 
 <main class="pagina"><div class="dentro pilha" style="max-width:760px">
   <section>
-    <h1 id="titulo" style="margin-bottom:4px">Comunidade Eco</h1>
+    <h1 id="titulo" style="margin-bottom:2px">Comunidade Eco</h1>
+    <p id="lema" style="margin:0 0 8px;color:var(--brand);font-weight:700">A rede social global de inteligência preditiva</p>
     <p class="mudo" id="sub">Vote em cada jogo duas vezes: antes do apito e ao vivo. O resultado da comunidade só aparece quando a votação fecha. Depois do jogo, veja quem acertou mais: você, o Eco ou os outros.</p>
   </section>
 
@@ -130,7 +131,7 @@
 
   // textos fixos em inglês
   if (ECO.en) {
-    const tx = { 'aba-com': 'Community', titulo: 'Eco Community',
+    const tx = { 'aba-com': 'Community', titulo: 'Eco Community', lema: 'The global social network for predictive intelligence',
       sub: 'Vote on each match twice: before kick-off and live. The community result only appears when voting closes. After the match, see who did best: you, Eco or everyone else.',
       't-entrar': 'Sign in', 't-entrar-exp': 'Type your email. We send you a link; click it to sign in. No password.',
       'bt-email': 'Send link', 't-termos': 'By signing in you agree to treat the community with respect. Eco is not betting: no money is involved.',
@@ -205,8 +206,8 @@
     const com = new Map((resumo || []).map((r) => [chave(r.evento, r.rodada), r]));
     caixa.replaceChildren(el('div', { class: 'cartao mudo' },
       el('b', {}, T('Como funciona. ', 'How it works. ')),
-      T('Cada jogo tem duas rodadas. Antes do jogo: escolha quem vence, ou empate, até 15 minutos antes do apito; nessa hora a votação fecha e o resultado da comunidade aparece. Ao vivo: a votação reabre no apito e fecha aos 85 minutos, quando o resultado aparece. Enquanto a rodada está aberta, ninguém vê o voto dos outros.',
-        'Each match has two rounds. Pre-match: pick the winner, or a draw, until 15 minutes before kick-off; then voting closes and the community result is shown. Live: voting reopens at kick-off and closes at 85 minutes, when the result is shown. While a round is open, nobody sees other people’s votes.')));
+      T('Cada jogo tem duas rodadas. Antes do jogo: escolha quem vence, ou empate, até 15 minutos antes do apito (cada pessoa vota uma vez, sem mudar depois); nessa hora a votação fecha e o resultado da comunidade aparece. Ao vivo: a votação reabre no apito e fecha aos 85 minutos, quando o resultado aparece. Enquanto a rodada está aberta, ninguém vê o voto dos outros.',
+        'Each match has two rounds. Pre-match: pick the winner, or a draw, until 15 minutes before kick-off (one vote per person, no changes); then voting closes and the community result is shown. Live: voting reopens at kick-off and closes at 85 minutes, when the result is shown. While a round is open, nobody sees other people’s votes.')));
     if (!jogos || !jogos.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('Nenhum jogo nos próximos dias. Os próximos aparecem aqui assim que entram na agenda.', 'No matches in the coming days. New ones appear here as soon as they are scheduled.'))); return; }
     for (const j of jogos) caixa.append(cartaoJogo(j, fase(j), (r) => mapa.get(chave(j.id, r)), (r) => com.get(chave(j.id, r))));
   }
@@ -214,22 +215,31 @@
   const escolhaDe = (v) => v ? [v.p_casa, v.p_empate, v.p_fora].indexOf(Math.max(v.p_casa, v.p_empate, v.p_fora)) : null;
   const nomes = (j) => [j.mandante, T('Empate', 'Draw'), j.visitante];
 
-  function formVoto(j, rodada, meu) {
+  function formVoto(j, rodada, meu) {   // votou, acabou: o voto não muda depois de dado
     let escolha = escolhaDe(meu);
+    const nm = nomes(j);
+    const botoes = nm.map((nome, n) => el('button', { type: 'button', onclick: () => { escolha = n; marcar(); } }, nome));
     const msg = el('span', {});
-    const bt = el('button', { class: 'b' }, meu ? T('Mudar voto', 'Change vote') : T('Votar', 'Vote'));
-    const botoes = nomes(j).map((nome, n) => el('button', { type: 'button', onclick: () => { escolha = n; marcar(); } }, nome));
+    const bt = el('button', { class: 'b' }, T('Votar', 'Vote'));
+    const travar = () => { botoes.forEach((b) => (b.disabled = true)); bt.hidden = true; };
     const marcar = () => { botoes.forEach((b, n) => b.classList.toggle('sel', n === escolha)); bt.disabled = escolha == null; };
     marcar();
+    if (meu) { travar(); msg.className = 'ok'; msg.textContent = T('Seu voto: ', 'Your vote: ') + nm[escolha] + T(' (registrado)', ' (recorded)'); }
     bt.onclick = async () => {
+      if (!confirm(T(`Confirmar voto em ${nm[escolha]}? Depois de votar não dá para mudar.`, `Confirm your vote for ${nm[escolha]}? You can’t change it afterwards.`))) return;
       bt.disabled = true;
       const v = [0, 0, 0]; v[escolha] = 100;
-      const { error } = await sb.from('palpites').upsert({ usuario: eu.id, evento: j.id, rodada, p_casa: v[0], p_empate: v[1], p_fora: v[2] }, { onConflict: 'usuario,evento,rodada' });
-      msg.className = error ? 'erro-msg' : 'ok';
-      msg.textContent = error ? erroAmigavel(error) : (rodada === 'pre'
-        ? T('Voto guardado: ', 'Vote saved: ') + nomes(j)[escolha] + T('. Você pode mudar até 15 minutos antes do apito.', '. You can change it until 15 minutes before kick-off.')
-        : T('Voto ao vivo guardado: ', 'Live vote saved: ') + nomes(j)[escolha] + T('. Vale o último voto.', '. Your last vote counts.'));
-      bt.textContent = T('Mudar voto', 'Change vote'); marcar();
+      const { error } = await sb.from('palpites').insert({ usuario: eu.id, evento: j.id, rodada, p_casa: v[0], p_empate: v[1], p_fora: v[2] });
+      if (error) {
+        const dup = /duplicate|permission denied/i.test(error.message || '');
+        msg.className = 'erro-msg'; msg.textContent = dup ? T('Você já votou nesta rodada.', 'You already voted in this round.') : erroAmigavel(error);
+        if (dup) travar(); else bt.disabled = false;
+        return;
+      }
+      travar(); msg.className = 'ok';
+      msg.textContent = T('Voto registrado: ', 'Vote recorded: ') + nm[escolha] + (rodada === 'pre'
+        ? T('. O resultado da comunidade aparece 15 minutos antes do apito.', '. The community result appears 15 minutes before kick-off.')
+        : T('. O resultado aparece aos 85 minutos.', '. The result appears at minute 85.'));
     };
     return el('div', {}, el('div', { class: 'escolhas' }, ...botoes), el('div', { class: 'linha entre' }, msg, bt));
   }
