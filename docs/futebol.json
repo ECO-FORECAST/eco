@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-18T00:47:01.386461-03:00",
+ "atualizado": "2026-12-18T01:02:01.537436-03:00",
  "jogos": [
   {
    "id": 1550241,
@@ -469,7 +469,7 @@
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2026-12-20T10:00:00-03:00",
-   "estadio": "Campo de Futbol de Vallecas",
+   "estadio": "Estadio de Vallecas",
    "mandante": {
     "nome": "Rayo Vallecano",
     "escudo": "https://media.api-sports.io/football/teams/728.png"
@@ -491,7 +491,7 @@
    "competicao": "Premier League",
    "status": "agendado",
    "data": "2026-12-20T11:00:00-03:00",
-   "estadio": "Amex Stadium",
+   "estadio": "American Express Stadium",
    "mandante": {
     "nome": "Brighton",
     "escudo": "https://media.api-sports.io/football/teams/51.png"
@@ -557,7 +557,7 @@
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2026-12-20T11:00:00-03:00",
-   "estadio": "Stadio Olimpico di Torino",
+   "estadio": "Stadio Olimpico Grande Torino",
    "mandante": {
     "nome": "Torino",
     "escudo": "https://media.api-sports.io/football/teams/503.png"
@@ -579,7 +579,7 @@
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2026-12-20T11:00:00-03:00",
-   "estadio": "Stadio Pierluigi Penzo",
+   "estadio": "Stadio Pier Luigi Penzo",
    "mandante": {
     "nome": "Venezia",
     "escudo": "https://media.api-sports.io/football/teams/517.png"
@@ -601,7 +601,7 @@
    "competicao": "Bundesliga",
    "status": "agendado",
    "data": "2026-12-20T11:30:00-03:00",
-   "estadio": "Europa-Park Stadion",
+   "estadio": "Europa-Park-Stadion",
    "mandante": {
     "nome": "SC Freiburg",
     "escudo": "https://media.api-sports.io/football/teams/160.png"
@@ -623,7 +623,7 @@
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2026-12-20T12:15:00-03:00",
-   "estadio": null,
+   "estadio": "Municipal de Balaídos",
    "mandante": {
     "nome": "Celta Vigo",
     "escudo": "https://media.api-sports.io/football/teams/538.png"
@@ -667,7 +667,7 @@
    "competicao": "Bundesliga",
    "status": "agendado",
    "data": "2026-12-20T13:30:00-03:00",
-   "estadio": null,
+   "estadio": "An der Alten Försterei",
    "mandante": {
     "nome": "Union Berlin",
     "escudo": "https://media.api-sports.io/football/teams/182.png"
@@ -689,7 +689,7 @@
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2026-12-20T14:00:00-03:00",
-   "estadio": "Stadio Luigi Ferraris",
+   "estadio": "Luigi Ferraris",
    "mandante": {
     "nome": "Genoa",
     "escudo": "https://media.api-sports.io/football/teams/495.png"
@@ -711,7 +711,7 @@
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2026-12-20T14:30:00-03:00",
-   "estadio": "Estadio Mendizorrotza",
+   "estadio": "Estadio de Mendizorroza",
    "mandante": {
     "nome": "Alaves",
     "escudo": "https://media.api-sports.io/football/teams/542.png"
@@ -733,7 +733,7 @@
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2026-12-20T14:30:00-03:00",
-   "estadio": "Coliseum",
+   "estadio": "Coliseum Alfonso Pérez",
    "mandante": {
     "nome": "Getafe",
     "escudo": "https://media.api-sports.io/football/teams/546.png"
@@ -755,7 +755,7 @@
    "competicao": "Bundesliga",
    "status": "agendado",
    "data": "2026-12-20T15:30:00-03:00",
-   "estadio": "Veltins Arena",
+   "estadio": "VELTINS-Arena",
    "mandante": {
     "nome": "FC Schalke 04",
     "escudo": "https://media.api-sports.io/football/teams/174.png"
@@ -799,7 +799,7 @@
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2026-12-20T17:00:00-03:00",
-   "estadio": "Estadio Municipal de Riazor",
+   "estadio": "Estadio de Riazor",
    "mandante": {
     "nome": "Deportivo La Coruna",
     "escudo": "https://media.api-sports.io/football/teams/544.png"
