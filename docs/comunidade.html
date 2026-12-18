@@ -401,9 +401,22 @@
     const { data: { session } } = await sb.auth.getSession();
     $('carregando').hidden = true;
     eu = session && session.user;
-    $('caixa-entrar').hidden = !!eu; $('caixa-apelido').hidden = true; $('area').hidden = true;
+    $('caixa-apelido').hidden = true; $('area').hidden = true;
+    if (eu) {   // confere com o servidor se a sessão ainda vale; se não valer, pede para entrar de novo
+      const { data: u, error: eU } = await sb.auth.getUser();
+      if (eU || !u || !u.user) { try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {} eu = null;
+        $('msg-entrar').textContent = T('Sua sessão expirou. Digite seu e-mail para entrar de novo.', 'Your session expired. Enter your email to sign in again.'); }
+      else eu = u.user;
+    }
+    $('caixa-entrar').hidden = !!eu;
     if (!eu) return;
-    const { data: perfil } = await sb.from('perfis').select('apelido').eq('id', eu.id).maybeSingle();
+    const { data: perfil, error: eP } = await sb.from('perfis').select('apelido').eq('id', eu.id).maybeSingle();
+    if (eP) {   // falha de conexão: avisa e oferece tentar de novo, em vez de pedir o apelido
+      $('carregando').hidden = false;
+      $('carregando').replaceChildren(T('Não foi possível falar com o servidor agora. ', 'Could not reach the server right now. '),
+        el('button', { class: 'b2', onclick: () => { $('carregando').textContent = '…'; iniciar(); } }, T('Tentar de novo', 'Try again')));
+      return;
+    }
     if (!perfil) { $('caixa-apelido').hidden = false; return; }
     meuPerfil = perfil; $('meu-apelido').textContent = perfil.apelido; $('area').hidden = false;
     const [{ data: bl }, { data: sg }] = await Promise.all([
