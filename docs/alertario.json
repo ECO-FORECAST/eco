@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-18T17:35:00",
+  "atualizado_local": "2026-12-18T18:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-18T17:30:00",
-  "janela": "17:30 às 20:30 de 18/12",
+  "leitura_local": "2026-12-18T18:00:00",
+  "janela": "18:00 às 21:00 de 18/12",
   "estacoes": [
    {
     "cod": 1,
@@ -41,16 +41,16 @@
     "lon": -43.22167,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": null
+    "chuva_24h_mm": 0.2
    },
    {
     "cod": 5,
     "nome": "Santa Teresa",
     "lat": -22.93167,
     "lon": -43.19639,
-    "prob_3h": 4,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.4
+    "chuva_24h_mm": 0.2
    },
    {
     "cod": 6,
@@ -59,7 +59,7 @@
     "lon": -43.18944,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.2
+    "chuva_24h_mm": 0.0
    },
    {
     "cod": 7,
@@ -68,25 +68,25 @@
     "lon": -43.2675,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.2
+    "chuva_24h_mm": 0.0
    },
    {
     "cod": 8,
     "nome": "Ilha do Governador",
     "lat": -22.81806,
     "lon": -43.21028,
-    "prob_3h": 4,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.4
+    "chuva_24h_mm": 0.0
    },
    {
     "cod": 9,
     "nome": "Penha",
     "lat": -22.84444,
     "lon": -43.27528,
-    "prob_3h": 4,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.4
+    "chuva_24h_mm": 0.2
    },
    {
     "cod": 10,
@@ -104,7 +104,7 @@
     "lon": -43.33694,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.2
+    "chuva_24h_mm": 0.0
    },
    {
     "cod": 12,
@@ -122,7 +122,7 @@
     "lon": -43.31005,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.2
+    "chuva_24h_mm": 0.0
    },
    {
     "cod": 14,
@@ -131,7 +131,7 @@
     "lon": -43.36472,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.2
+    "chuva_24h_mm": 0.0
    },
    {
     "cod": 15,
@@ -140,7 +140,7 @@
     "lon": -43.18786,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.4
+    "chuva_24h_mm": 0.2
    },
    {
     "cod": 16,
@@ -158,7 +158,7 @@
     "lon": -43.29965,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.4
+    "chuva_24h_mm": 0.2
    },
    {
     "cod": 18,
@@ -203,7 +203,7 @@
     "lon": -43.68444,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.4
+    "chuva_24h_mm": 0.2
    },
    {
     "cod": 23,
@@ -221,14 +221,14 @@
     "lon": -43.40333,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.2
+    "chuva_24h_mm": 0.0
    },
    {
     "cod": 25,
     "nome": "Grota Funda",
     "lat": -23.01444,
     "lon": -43.52139,
-    "prob_3h": 4,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.2
    },
@@ -257,7 +257,7 @@
     "lon": -43.27833,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.4
+    "chuva_24h_mm": 0.2
    },
    {
     "cod": 29,
@@ -284,7 +284,7 @@
     "lon": -43.1875,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.4
+    "chuva_24h_mm": 0.2
    },
    {
     "cod": 32,
@@ -306,10 +306,10 @@
    }
   ],
   "placar": {
-   "n": 2960,
+   "n": 2993,
    "dias": 6,
    "desde": "13/12/2026",
-   "chuva_pct": 21.0,
+   "chuva_pct": 20.8,
    "ganho_pct": 78.2,
    "acerto_pct": 95.2
   }
