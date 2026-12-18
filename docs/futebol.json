@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-18T16:32:00.909623-03:00",
+ "atualizado": "2026-12-18T16:47:01.211307-03:00",
  "jogos": [
   {
    "id": 1575257,
@@ -17,14 +17,14 @@
     "escudo": "https://media.api-sports.io/football/teams/162.png"
    },
    "prob": [
-    0.7759,
-    0.1579,
-    0.0662
+    0.92,
+    0.0655,
+    0.0145
    ],
    "escalacao_confirmada": true,
-   "minuto": 1,
+   "minuto": 16,
    "placar": [
-    0,
+    1,
     0
    ],
    "prob_pre": [
@@ -32,8 +32,8 @@
     0.1441,
     0.0443
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu porque o Bayern München marcou aos 13'.",
+   "motivo_en": "Up after Bayern München scored (13')."
   },
   {
    "id": 1550243,
