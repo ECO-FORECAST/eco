@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-18T17:32:01.242358-03:00",
+ "atualizado": "2026-12-18T17:47:01.579340-03:00",
  "jogos": [
   {
    "id": 1575257,
    "liga": 78,
    "competicao": "Bundesliga",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-18T19:30:00+00:00",
    "estadio": "Allianz Arena",
    "mandante": {
@@ -17,12 +17,12 @@
     "escudo": "https://media.api-sports.io/football/teams/162.png"
    },
    "prob": [
-    0.9083,
-    0.08,
-    0.0117
+    0.9084,
+    0.0821,
+    0.0095
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 57,
    "placar": [
     1,
     0
@@ -33,15 +33,13 @@
     0.0443
    ],
    "motivo": "Subiu porque o tempo passa e o Bayern München segue na frente.",
-   "motivo_en": "Up: time is passing and Bayern München are still ahead.",
-   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Bayern München chega ao 2º tempo com vantagem.",
-   "retrato_en": "1–0, no red cards. With 45 minutes to play, Bayern München go into the second half ahead."
+   "motivo_en": "Up: time is passing and Bayern München are still ahead."
   },
   {
    "id": 1550243,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-18T19:45:00+00:00",
    "estadio": "Stadio Via del Mare",
    "mandante": {
@@ -69,7 +67,9 @@
     0.7285
    ],
    "motivo": "Subiu porque o Inter marcou aos 43'.",
-   "motivo_en": "Up after Inter scored (43')."
+   "motivo_en": "Up after Inter scored (43').",
+   "retrato": "0 a 3, nenhuma expulsão. Com 45 minutos pela frente, o Inter chega ao 2º tempo com vantagem.",
+   "retrato_en": "0–3, no red cards. With 45 minutes to play, Inter go into the second half ahead."
   },
   {
    "id": 1557519,
