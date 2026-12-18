@@ -1,6 +1,40 @@
 {
- "atualizado": "2026-12-18T14:32:01.058346-03:00",
+ "atualizado": "2026-12-18T14:47:01.089927-03:00",
  "jogos": [
+  {
+   "id": 1550241,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "ao_vivo",
+   "data": "2026-12-18T17:30:00+00:00",
+   "estadio": "PSC Arena",
+   "mandante": {
+    "nome": "Frosinone",
+    "escudo": "https://media.api-sports.io/football/teams/512.png"
+   },
+   "visitante": {
+    "nome": "Lazio",
+    "escudo": "https://media.api-sports.io/football/teams/487.png"
+   },
+   "prob": [
+    0.3015,
+    0.3009,
+    0.3976
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 15,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
+    0.2876,
+    0.2735,
+    0.4389
+   ],
+   "motivo": "",
+   "motivo_en": ""
+  },
   {
    "id": 1575257,
    "liga": 78,
@@ -44,28 +78,6 @@
     0.7349
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1550241,
-   "liga": 135,
-   "competicao": "Italiano",
-   "status": "agendado",
-   "data": "2026-12-18T17:30:00+00:00",
-   "estadio": "PSC Arena",
-   "mandante": {
-    "nome": "Frosinone",
-    "escudo": "https://media.api-sports.io/football/teams/512.png"
-   },
-   "visitante": {
-    "nome": "Lazio",
-    "escudo": "https://media.api-sports.io/football/teams/487.png"
-   },
-   "prob": [
-    0.2876,
-    0.2735,
-    0.4389
-   ],
-   "escalacao_confirmada": true
   },
   {
    "id": 1557519,
