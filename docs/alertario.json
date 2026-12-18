@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-18T13:05:00",
+  "atualizado_local": "2026-12-18T13:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-18T13:00:00",
-  "janela": "13:00 às 16:00 de 18/12",
+  "leitura_local": "2026-12-18T13:30:00",
+  "janela": "13:30 às 16:30 de 18/12",
   "estacoes": [
    {
     "cod": 1,
@@ -14,7 +14,7 @@
     "lon": -43.23306,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 1.8
+    "chuva_24h_mm": 1.6
    },
    {
     "cod": 2,
@@ -23,7 +23,7 @@
     "lon": -43.16667,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 2.8
+    "chuva_24h_mm": 2.4
    },
    {
     "cod": 3,
@@ -32,7 +32,7 @@
     "lon": -43.245,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 3.6
+    "chuva_24h_mm": 3.0
    },
    {
     "cod": 4,
@@ -41,7 +41,7 @@
     "lon": -43.22167,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 4.2
+    "chuva_24h_mm": null
    },
    {
     "cod": 5,
@@ -50,7 +50,7 @@
     "lon": -43.19639,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 5.0
+    "chuva_24h_mm": 4.8
    },
    {
     "cod": 6,
@@ -59,7 +59,7 @@
     "lon": -43.18944,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 2.8
+    "chuva_24h_mm": 2.4
    },
    {
     "cod": 7,
@@ -149,7 +149,7 @@
     "lon": -43.22389,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 2.8
+    "chuva_24h_mm": 2.6
    },
    {
     "cod": 17,
@@ -158,7 +158,7 @@
     "lon": -43.29965,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 3.2
+    "chuva_24h_mm": 3.0
    },
    {
     "cod": 18,
@@ -257,7 +257,7 @@
     "lon": -43.27833,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 4.2
+    "chuva_24h_mm": 4.0
    },
    {
     "cod": 29,
@@ -284,7 +284,7 @@
     "lon": -43.1875,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 3.4
+    "chuva_24h_mm": 3.2
    },
    {
     "cod": 32,
@@ -306,12 +306,12 @@
    }
   ],
   "placar": {
-   "n": 2632,
+   "n": 2698,
    "dias": 6,
    "desde": "13/12/2026",
-   "chuva_pct": 23.7,
+   "chuva_pct": 23.1,
    "ganho_pct": 78.2,
-   "acerto_pct": 94.6
+   "acerto_pct": 94.7
   }
  }
 }
