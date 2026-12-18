@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-18T17:17:01.344163-03:00",
+ "atualizado": "2026-12-18T17:32:01.242358-03:00",
  "jogos": [
   {
    "id": 1575257,
    "liga": 78,
    "competicao": "Bundesliga",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-18T19:30:00+00:00",
    "estadio": "Allianz Arena",
    "mandante": {
@@ -33,7 +33,9 @@
     0.0443
    ],
    "motivo": "Subiu porque o tempo passa e o Bayern München segue na frente.",
-   "motivo_en": "Up: time is passing and Bayern München are still ahead."
+   "motivo_en": "Up: time is passing and Bayern München are still ahead.",
+   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Bayern München chega ao 2º tempo com vantagem.",
+   "retrato_en": "1–0, no red cards. With 45 minutes to play, Bayern München go into the second half ahead."
   },
   {
    "id": 1550243,
@@ -51,23 +53,23 @@
     "escudo": "https://media.api-sports.io/football/teams/505.png"
    },
    "prob": [
-    0.002,
-    0.0234,
-    0.9746
+    0.0001,
+    0.0027,
+    0.9972
    ],
    "escalacao_confirmada": true,
-   "minuto": 30,
+   "minuto": 45,
    "placar": [
     0,
-    2
+    3
    ],
    "prob_pre": [
     0.0712,
     0.2003,
     0.7285
    ],
-   "motivo": "Subiu porque o Inter marcou aos 17'.",
-   "motivo_en": "Up after Inter scored (17')."
+   "motivo": "Subiu porque o Inter marcou aos 43'.",
+   "motivo_en": "Up after Inter scored (43')."
   },
   {
    "id": 1557519,
