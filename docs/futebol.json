@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-18T15:47:01.159370-03:00",
+ "atualizado": "2026-12-18T16:02:01.691981-03:00",
  "jogos": [
   {
    "id": 1550241,
@@ -17,23 +17,23 @@
     "escudo": "https://media.api-sports.io/football/teams/487.png"
    },
    "prob": [
-    0.0001,
-    0.0029,
-    0.997
+    0.0,
+    0.0,
+    1.0
    ],
    "escalacao_confirmada": true,
-   "minuto": 57,
+   "minuto": 72,
    "placar": [
     0,
-    4
+    6
    ],
    "prob_pre": [
     0.2876,
     0.2735,
     0.4389
    ],
-   "motivo": "Subiu porque o Lazio marcou aos 55'.",
-   "motivo_en": "Up after Lazio scored (55')."
+   "motivo": "Subiu porque o Lazio marcou aos 64'.",
+   "motivo_en": "Up after Lazio scored (64')."
   },
   {
    "id": 1575257,
