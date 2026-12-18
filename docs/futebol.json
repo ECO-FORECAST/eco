@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-18T15:17:01.496450-03:00",
+ "atualizado": "2026-12-18T15:32:00.705708-03:00",
  "jogos": [
   {
    "id": 1550241,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-18T17:30:00+00:00",
    "estadio": "PSC Arena",
    "mandante": {
@@ -33,29 +33,9 @@
     0.4389
    ],
    "motivo": "Subiu porque o Lazio marcou aos 44'.",
-   "motivo_en": "Up after Lazio scored (44')."
-  },
-  {
-   "id": 1550243,
-   "liga": 135,
-   "competicao": "Italiano",
-   "status": "agendado",
-   "data": "2026-12-18T16:45:00-03:00",
-   "estadio": "Stadio Via del Mare",
-   "mandante": {
-    "nome": "Lecce",
-    "escudo": "https://media.api-sports.io/football/teams/867.png"
-   },
-   "visitante": {
-    "nome": "Inter",
-    "escudo": "https://media.api-sports.io/football/teams/505.png"
-   },
-   "prob": [
-    0.0681,
-    0.197,
-    0.7349
-   ],
-   "escalacao_confirmada": false
+   "motivo_en": "Up after Lazio scored (44').",
+   "retrato": "0 a 2, nenhuma expulsão. Com 45 minutos pela frente, o Lazio chega ao 2º tempo com vantagem.",
+   "retrato_en": "0–2, no red cards. With 45 minutes to play, Lazio go into the second half ahead."
   },
   {
    "id": 1575257,
@@ -76,6 +56,28 @@
     0.84,
     0.125,
     0.0349
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550243,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2026-12-18T19:45:00+00:00",
+   "estadio": "Stadio Via del Mare",
+   "mandante": {
+    "nome": "Lecce",
+    "escudo": "https://media.api-sports.io/football/teams/867.png"
+   },
+   "visitante": {
+    "nome": "Inter",
+    "escudo": "https://media.api-sports.io/football/teams/505.png"
+   },
+   "prob": [
+    0.0681,
+    0.197,
+    0.7349
    ],
    "escalacao_confirmada": false
   },
