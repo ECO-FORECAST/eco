@@ -73,7 +73,7 @@
       <div class="linha"><button class="b" id="bt-email">Receber link</button></div>
     </div>
     <span id="msg-entrar" class="mudo"></span>
-    <p class="mudo" id="t-termos" style="font-size:.8rem;margin:0">Ao entrar você concorda em usar a comunidade com respeito. O Eco não é aposta: não há dinheiro envolvido.</p>
+    <p class="mudo" id="t-termos" style="font-size:.8rem;margin:0">Comunidade exclusiva para maiores de 18 anos. Ao continuar, você concorda com os <a href="termos.html">Termos de Uso</a> e a <a href="privacidade.html">Política de Privacidade</a>. O Eco não é aposta: não há dinheiro envolvido.</p>
   </section>
 
   <!-- apelido -->
@@ -81,6 +81,8 @@
     <h2 style="margin:0" id="t-apelido">Escolha seu apelido</h2>
     <p class="mudo" id="t-apelido-exp">É o nome que os outros vão ver. De 3 a 24 caracteres: letras, números, ponto e sublinhado.</p>
     <input type="text" id="apelido" maxlength="24" autocomplete="nickname">
+    <label class="mudo" style="display:flex;gap:8px;align-items:flex-start;font-size:.9rem"><input type="checkbox" id="aceite" style="margin-top:3px">
+      <span id="t-aceite">Tenho 18 anos ou mais e li e aceito os <a href="termos.html" target="_blank">Termos de Uso</a> e a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</span></label>
     <div class="linha"><button class="b" id="bt-apelido">Salvar</button><span id="msg-apelido" class="erro-msg"></span></div>
   </section>
 
@@ -110,6 +112,7 @@
 
 <footer class="rodape"><div class="dentro"><div class="colunas"><div>
   <p class="assinatura" data-i18n="assinatura">Eco · Inteligência para um mundo incerto</p>
+  <p><a href="termos.html">Termos de Uso</a> · <a href="privacidade.html">Política de Privacidade</a></p>
 </div></div></div></footer>
 
 <script>
@@ -117,6 +120,7 @@
   const SUPABASE_URL = 'https://ukkbripnrgsdegnxxqwa.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_x2Olc-rTdo1sA0lOJw1pGw_kTI1FvVU';   // chave pública: feita para ficar no site
   const T = (pt, en) => ECO.t(pt, en);
+  const VERSAO_TERMOS = '1.0';   // versão dos Termos e da Política em vigor
   const $ = (id) => document.getElementById(id);
   const el = (tag, attrs, ...filhos) => {
     const e = document.createElement(tag);
@@ -147,6 +151,8 @@
       'bt-apelido': 'Save', 't-ola': 'Hi,', 'bt-sair': 'Sign out', 'ab-jogos': 'Matches', 'ab-meus': 'My results',
       'ab-conversa': 'Talk', 'ab-placar': 'Leaderboard', 't-so-sigo': 'Only people I follow', 'bt-post': 'Post' };
     for (const [k, v] of Object.entries(tx)) if ($(k)) $(k).textContent = v;
+    $('t-termos').innerHTML = 'Community for adults 18+ only. By continuing you agree to the <a href="termos.html">Terms of Use</a> and the <a href="privacidade.html">Privacy Policy</a> (Portuguese for now). Eco is not betting: no money is involved.';
+    $('t-aceite').innerHTML = 'I am 18 or older and I have read and accept the <a href="termos.html" target="_blank">Terms of Use</a> and the <a href="privacidade.html" target="_blank">Privacy Policy</a>.';
     document.title = 'Eco · Community';
   }
   $('novo-post').placeholder = T('O que você acha dos jogos de hoje?', 'What do you think about today’s matches?');
@@ -175,7 +181,8 @@
 
   $('bt-apelido').onclick = async () => {
     const ap = $('apelido').value.trim();
-    const { error } = await sb.from('perfis').insert({ id: eu.id, apelido: ap });
+    if (!$('aceite').checked) { $('msg-apelido').textContent = T('Para continuar, confirme que tem 18 anos ou mais e aceita os Termos e a Política.', 'To continue, confirm you are 18 or older and accept the Terms and the Policy.'); return; }
+    const { error } = await sb.from('perfis').insert({ id: eu.id, apelido: ap, maior_18: true, aceite_versao: VERSAO_TERMOS });
     if (error) { $('msg-apelido').textContent = erroAmigavel(error); return; }
     iniciar();
   };
