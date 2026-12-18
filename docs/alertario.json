@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-18T16:35:00",
+  "atualizado_local": "2026-12-18T17:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-18T16:30:00",
-  "janela": "16:30 às 19:30 de 18/12",
+  "leitura_local": "2026-12-18T17:00:00",
+  "janela": "17:00 às 20:00 de 18/12",
   "estacoes": [
    {
     "cod": 1,
@@ -23,7 +23,7 @@
     "lon": -43.16667,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.2
+    "chuva_24h_mm": 0.0
    },
    {
     "cod": 3,
@@ -32,7 +32,7 @@
     "lon": -43.245,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.6
+    "chuva_24h_mm": 0.4
    },
    {
     "cod": 4,
@@ -41,7 +41,7 @@
     "lon": -43.22167,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.4
+    "chuva_24h_mm": null
    },
    {
     "cod": 5,
@@ -50,7 +50,7 @@
     "lon": -43.19639,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.6
+    "chuva_24h_mm": 0.4
    },
    {
     "cod": 6,
@@ -68,7 +68,7 @@
     "lon": -43.2675,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.4
+    "chuva_24h_mm": 0.2
    },
    {
     "cod": 8,
@@ -86,7 +86,7 @@
     "lon": -43.27528,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.8
+    "chuva_24h_mm": 0.6
    },
    {
     "cod": 10,
@@ -95,7 +95,7 @@
     "lon": -43.33889,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.4
+    "chuva_24h_mm": 0.2
    },
    {
     "cod": 11,
@@ -104,7 +104,7 @@
     "lon": -43.33694,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.6
+    "chuva_24h_mm": 0.4
    },
    {
     "cod": 12,
@@ -113,7 +113,7 @@
     "lon": -43.46583,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.6
+    "chuva_24h_mm": 0.2
    },
    {
     "cod": 13,
@@ -122,7 +122,7 @@
     "lon": -43.31005,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.4
+    "chuva_24h_mm": 0.2
    },
    {
     "cod": 14,
@@ -131,7 +131,7 @@
     "lon": -43.36472,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.6
+    "chuva_24h_mm": 0.4
    },
    {
     "cod": 15,
@@ -140,7 +140,7 @@
     "lon": -43.18786,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.6
+    "chuva_24h_mm": 0.4
    },
    {
     "cod": 16,
@@ -174,9 +174,9 @@
     "nome": "Barra/Riocentro",
     "lat": -22.97721,
     "lon": -43.39155,
-    "prob_3h": 4,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.8
+    "chuva_24h_mm": 0.6
    },
    {
     "cod": 20,
@@ -185,7 +185,7 @@
     "lon": -43.59472,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.4
+    "chuva_24h_mm": 0.2
    },
    {
     "cod": 21,
@@ -194,7 +194,7 @@
     "lon": -43.31583,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 16.6
+    "chuva_24h_mm": 16.4
    },
    {
     "cod": 22,
@@ -203,7 +203,7 @@
     "lon": -43.68444,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 1.4
+    "chuva_24h_mm": 1.0
    },
    {
     "cod": 23,
@@ -221,7 +221,7 @@
     "lon": -43.40333,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.6
+    "chuva_24h_mm": 0.2
    },
    {
     "cod": 25,
@@ -230,7 +230,7 @@
     "lon": -43.52139,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.8
+    "chuva_24h_mm": 0.2
    },
    {
     "cod": 26,
@@ -239,7 +239,7 @@
     "lon": -43.56194,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 1.0
+    "chuva_24h_mm": 0.2
    },
    {
     "cod": 27,
@@ -257,7 +257,7 @@
     "lon": -43.27833,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.8
+    "chuva_24h_mm": 0.6
    },
    {
     "cod": 29,
@@ -266,16 +266,16 @@
     "lon": -43.54111,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.8
+    "chuva_24h_mm": 0.2
    },
    {
     "cod": 30,
     "nome": "Recreio",
     "lat": -23.01,
     "lon": -43.44056,
-    "prob_3h": 4,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.4
+    "chuva_24h_mm": 0.0
    },
    {
     "cod": 31,
@@ -284,7 +284,7 @@
     "lon": -43.1875,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.6
+    "chuva_24h_mm": 0.4
    },
    {
     "cod": 32,
@@ -293,7 +293,7 @@
     "lon": -43.22167,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.4
+    "chuva_24h_mm": 0.2
    },
    {
     "cod": 33,
@@ -306,10 +306,10 @@
    }
   ],
   "placar": {
-   "n": 2895,
+   "n": 2928,
    "dias": 6,
    "desde": "13/12/2026",
-   "chuva_pct": 21.5,
+   "chuva_pct": 21.3,
    "ganho_pct": 78.2,
    "acerto_pct": 95.1
   }
