@@ -39,7 +39,7 @@
   .nums { display:grid; grid-template-columns:repeat(3, 1fr); font-size:.78rem; color:var(--muted); margin-top:6px; }
   .nums b { color:var(--ink); font-size:.95rem; } .nums div:nth-child(2) { text-align:center; } .nums div:nth-child(3) { text-align:right; }
   .areas { display:grid; gap:10px; }
-  @media (min-width:760px) { .areas { grid-template-columns:repeat(3, 1fr); } }
+  @media (min-width:760px) { .areas { grid-template-columns:repeat(2, 1fr); } }
   .area { display:block; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px; color:inherit; text-decoration:none; box-shadow:var(--shadow); }
   .area:hover { border-color:var(--brand); }
   .area .ic { font-size:1.6rem; }
@@ -88,6 +88,12 @@
       <p data-i18n="ini.chu.p">Vai chover no seu bairro nas próximas 3 horas? Atualizado a cada 30 minutos com os 33 pluviômetros da cidade.</p>
       <span class="num">42% <small data-i18n="ini.chu.n">melhor que a média histórica, em teste com 2022–2024</small></span>
     </a>
+    <a class="area" href="perguntas.html?tema=mercado">
+      <div class="ic" aria-hidden="true">📈</div>
+      <h3 data-i18n="ini.mer.t">Mercado</h3>
+      <p data-i18n="ini.mer.p">Onde o Bitcoin e o dólar vão estar no fim do mês? A chance de cada faixa, conferida pela fonte oficial.</p>
+      <span class="num" data-i18n="ini.mer.n">Novo <small>Bitcoin e dólar (PTAX)</small></span>
+    </a>
     <a class="area" href="comunidade.html">
       <div class="ic" aria-hidden="true">👥</div>
       <h3 data-i18n="ini.com.t">Comunidade</h3>
@@ -95,7 +101,7 @@
       <span class="num" data-i18n="ini.com.n">Você × Eco <small>quem acerta mais?</small></span>
     </a>
   </div>
-  <p class="em-breve" data-i18n="ini.breve">Em breve: economia (inflação, juros) e outros temas, sempre com placar público.</p>
+  <p class="em-breve"><a href="perguntas.html" data-i18n="ini.todas">Ver todas as perguntas do Eco →</a> <span data-i18n="ini.breve">Em breve: economia (inflação, juros) e outros temas, sempre com placar público.</span></p>
 
   <div class="confianca">
     <b data-i18n="ini.conf.t">Por que confiar no Eco?</b>

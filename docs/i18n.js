@@ -33,6 +33,8 @@
     'ini.chu.n': 'better than the historical average, tested on 2022–2024',
     'ini.com.t': 'Community', 'ini.com.p': 'Vote before kick-off and live, comment on matches, follow the best forecasters and build your own track record.',
     'ini.com.n': 'You × Eco <small>who gets it right more?</small>',
+    'ini.mer.t': 'Markets', 'ini.mer.p': 'Where will Bitcoin and the dollar be at the end of the month? The odds of each range, settled by the official source.',
+    'ini.mer.n': 'New <small>Bitcoin and the dollar (PTAX)</small>', 'ini.todas': 'See all Eco questions →',
     'ini.breve': 'Coming soon: economics (inflation, interest rates) and more topics, always with a public scoreboard.',
     'ini.conf.t': 'Why trust Eco?', 'ini.conf.p': 'Every forecast is logged before the event and never changes afterwards. Hits and misses are shown on the scoreboard. Eco is not a bookmaker and does not encourage betting.', 'aba.futebol': 'Football', 'aba.comunidade': 'Community',
     'com.faixa.t': 'Eco Community', 'com.faixa.s': 'the global social network for predictive intelligence', 'com.faixa.cta': 'Vote on matches and compare with Eco →',
