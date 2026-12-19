@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-19T09:17:01.088199-03:00",
+ "atualizado": "2026-12-19T09:32:00.915042-03:00",
  "jogos": [
   {
    "id": 1557519,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-19T12:30:00+00:00",
    "estadio": "Gtech Community Stadium",
    "mandante": {
@@ -17,11 +17,23 @@
     "escudo": "https://media.api-sports.io/football/teams/34.png"
    },
    "prob": [
+    0.4945,
+    0.2657,
+    0.2398
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.4994,
     0.2768,
     0.2238
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1570501,
@@ -790,6 +802,28 @@
     0.5012,
     0.2588,
     0.2401
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557527,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-26T09:30:00-03:00",
+   "estadio": "Villa Park",
+   "mandante": {
+    "nome": "Aston Villa",
+    "escudo": "https://media.api-sports.io/football/teams/66.png"
+   },
+   "visitante": {
+    "nome": "Leeds",
+    "escudo": "https://media.api-sports.io/football/teams/63.png"
+   },
+   "prob": [
+    0.4343,
+    0.2722,
+    0.2935
    ],
    "escalacao_confirmada": false
   },
