@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-19T09:35:00",
+  "atualizado_local": "2026-12-19T10:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-19T09:30:00",
-  "janela": "09:30 às 12:30 de 19/12",
+  "leitura_local": "2026-12-19T10:00:00",
+  "janela": "10:00 às 13:00 de 19/12",
   "estacoes": [
    {
     "cod": 1,
@@ -21,7 +21,7 @@
     "nome": "Urca",
     "lat": -22.95583,
     "lon": -43.16667,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -30,7 +30,7 @@
     "nome": "Rocinha",
     "lat": -22.98583,
     "lon": -43.245,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -39,7 +39,7 @@
     "nome": "Tijuca",
     "lat": -22.93194,
     "lon": -43.22167,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -75,7 +75,7 @@
     "nome": "Ilha do Governador",
     "lat": -22.81806,
     "lon": -43.21028,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -93,7 +93,7 @@
     "nome": "Madureira",
     "lat": -22.87333,
     "lon": -43.33889,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -102,7 +102,7 @@
     "nome": "Irajá",
     "lat": -22.82694,
     "lon": -43.33694,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -111,7 +111,7 @@
     "nome": "Bangu",
     "lat": -22.88028,
     "lon": -43.46583,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 1.8
    },
@@ -120,7 +120,7 @@
     "nome": "Piedade",
     "lat": -22.89182,
     "lon": -43.31005,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -138,7 +138,7 @@
     "nome": "Saúde",
     "lat": -22.89606,
     "lon": -43.18786,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -156,7 +156,7 @@
     "nome": "Barra/Barrinha",
     "lat": -23.00849,
     "lon": -43.29965,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -174,7 +174,7 @@
     "nome": "Barra/Riocentro",
     "lat": -22.97721,
     "lon": -43.39155,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.4
    },
@@ -201,7 +201,7 @@
     "nome": "Santa Cruz",
     "lat": -22.90944,
     "lon": -43.68444,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -228,7 +228,7 @@
     "nome": "Grota Funda",
     "lat": -23.01444,
     "lon": -43.52139,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -282,7 +282,7 @@
     "nome": "Laranjeiras",
     "lat": -22.94056,
     "lon": -43.1875,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -300,16 +300,16 @@
     "nome": "Tijuca/Muda",
     "lat": -22.93278,
     "lon": -43.24333,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    }
   ],
   "placar": {
-   "n": 4113,
+   "n": 4146,
    "dias": 7,
    "desde": "13/12/2026",
-   "chuva_pct": 15.8,
+   "chuva_pct": 15.6,
    "ganho_pct": 74.7,
    "acerto_pct": 95.9
   }
