@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-19T10:32:01.527959-03:00",
+ "atualizado": "2026-12-19T10:47:01.736457-03:00",
  "jogos": [
   {
    "id": 1557519,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-19T12:30:00+00:00",
    "estadio": "Gtech Community Stadium",
    "mandante": {
@@ -17,25 +17,23 @@
     "escudo": "escudos/34.png"
    },
    "prob": [
-    0.2934,
-    0.3548,
-    0.3517
+    0.0178,
+    0.0969,
+    0.8853
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 57,
    "placar": [
     1,
-    1
+    3
    ],
    "prob_pre": [
     0.4994,
     0.2768,
     0.2238
    ],
-   "motivo": "Subiu com o gol de Newcastle aos 34'.",
-   "motivo_en": "Up after Newcastle scored (34').",
-   "retrato": "1 a 1, 1 expulsão. Com 45 minutos pela frente, o empate ganhou força.",
-   "retrato_en": "1–1, 1 red card. With 45 minutes to play, the draw has gained ground."
+   "motivo": "Subiu com o gol de Newcastle aos 51'.",
+   "motivo_en": "Up after Newcastle scored (51')."
   },
   {
    "id": 1570501,
@@ -53,14 +51,14 @@
     "escudo": "escudos/4665.png"
    },
    "prob": [
-    0.7381,
-    0.185,
-    0.0769
+    0.9218,
+    0.0641,
+    0.0141
    ],
    "escalacao_confirmada": true,
-   "minuto": 30,
+   "minuto": 45,
    "placar": [
-    1,
+    2,
     0
    ],
    "prob_pre": [
@@ -68,8 +66,8 @@
     0.2579,
     0.2217
    ],
-   "motivo": "Subiu com o gol de Sevilla aos 14'.",
-   "motivo_en": "Up after Sevilla scored (14')."
+   "motivo": "Subiu com o gol de Sevilla aos 34'.",
+   "motivo_en": "Up after Sevilla scored (34')."
   },
   {
    "id": 1550244,
@@ -87,11 +85,11 @@
     "escudo": "escudos/523.png"
    },
    "prob": [
-    0.5094,
-    0.2627,
-    0.228
+    0.4852,
+    0.2689,
+    0.2459
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1575265,
@@ -186,7 +184,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-19T12:00:00-03:00",
+   "data": "2026-12-19T15:00:00+00:00",
    "estadio": "Vitality Stadium",
    "mandante": {
     "nome": "Bournemouth",
@@ -208,7 +206,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-19T12:00:00-03:00",
+   "data": "2026-12-19T15:00:00+00:00",
    "estadio": "Etihad Stadium",
    "mandante": {
     "nome": "Manchester City",
@@ -230,7 +228,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-19T12:00:00-03:00",
+   "data": "2026-12-19T15:00:00+00:00",
    "estadio": "Elland Road",
    "mandante": {
     "nome": "Leeds",
