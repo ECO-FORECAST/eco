@@ -112,7 +112,7 @@
     <section id="p-meus" class="pilha" hidden></section>
     <section id="p-conversa" class="pilha" hidden>
       <div class="cartao pilha">
-        <textarea id="novo-post" maxlength="1000"></textarea>
+        <textarea id="novo-post" maxlength="500"></textarea>
         <div class="linha entre"><label class="mudo"><input type="checkbox" id="so-sigo"> <span id="t-so-sigo">Só quem eu sigo</span></label><button class="b" id="bt-post">Publicar</button></div>
         <span id="msg-post" class="erro-msg"></span>
       </div>
@@ -368,6 +368,8 @@
       }
       if (f === 'aovivo_fechada') card.append(mostraRodada('aovivo', T('Ao vivo (fechada aos 85’)', 'Live (closed at 85’)')));
     }
+    card.append(el('p', { style: 'margin:12px 0 0' }, el('a', { href: 'jogo.html?id=' + j.id + (ECO.en ? '&lang=en' : '') },
+      ao ? T('Acompanhar ao vivo: lances e comentários →', 'Follow live: match events and comments →') : T('Página do jogo e comentários →', 'Match page and comments →'))));
     return card;
   }
 
@@ -426,7 +428,7 @@
 
   async function mostrarFeed() {
     const feed = $('feed'); feed.replaceChildren(el('p', { class: 'mudo' }, '…'));
-    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido)').order('criado', { ascending: false }).limit(200);
+    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido)').is('evento', null).order('criado', { ascending: false }).limit(200);   // comentários de jogo ficam na página do jogo
     if (error) { feed.replaceChildren(el('p', { class: 'erro-msg' }, erroAmigavel(error))); return; }
     const visiveis = (data || []).filter((p) => !bloqueados.has(p.usuario));
     const filhos = new Map();
@@ -438,7 +440,7 @@
     for (const p of raiz.slice(0, 50)) {
       const resp = (filhos.get(p.id) || []).sort((a, b) => a.criado.localeCompare(b.criado));
       const caixaResp = el('div', { class: 'respostas pilha' }, ...resp.map((r) => blocoPost(r, false)));
-      const area = el('textarea', { maxlength: '1000', placeholder: T('Responder…', 'Reply…'), style: 'min-height:44px' });
+      const area = el('textarea', { maxlength: '200', placeholder: T('Responder…', 'Reply…'), style: 'min-height:44px' });
       const m = el('span', { class: 'erro-msg' });
       const formResp = el('div', { class: 'pilha', hidden: '' }, area, el('div', { class: 'linha' }, el('button', { class: 'b2', onclick: async () => {
         const texto = area.value.trim(); if (!texto) return;

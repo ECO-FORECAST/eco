@@ -15,6 +15,8 @@
   @media (prefers-reduced-motion: reduce) { .ponto { animation:none; } }
   .jogo { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:10px; }
   .jogo.aovivo { border-color:var(--live); }
+  .ir-jogo { display:inline-block; margin-top:10px; font-size:.88rem; font-weight:600; color:var(--brand); text-decoration:none; }
+  .ir-jogo:hover { text-decoration:underline; }
   .topo { display:flex; justify-content:space-between; gap:10px; font-size:.82rem; color:var(--muted); margin-bottom:8px; }
   .topo > span:first-child { white-space:nowrap; }
   .topo { flex-wrap:wrap; row-gap:2px; }
@@ -244,6 +246,12 @@
       e.append(t('Antes do jogo o Eco deu ', 'Before kick-off Eco gave '), el('b', null, pct(j.prob_pre[r])), t(` para o que aconteceu (${txt[r]}). `, ` to what happened (${txt[r]}). `),
                fav === r ? t('Era o resultado mais provável.', 'It was the most likely result.') : t('Não era o mais provável.', "It wasn't the most likely result."));
       c.append(e);
+    }
+    if (j.status !== 'adiado') {   // página do jogo: lances, chance ao vivo, votação e comentários da comunidade
+      const vivo = j.status === 'ao_vivo' || j.status === 'intervalo';
+      const a = el('a', 'ir-jogo', vivo ? t('Lances, votação e comentários ao vivo →', 'Live events, vote and comments →') : t('Votação e comentários →', 'Vote and comments →'));
+      a.href = 'jogo.html?id=' + j.id + (ECO.en ? '&lang=en' : '');
+      c.append(a);
     }
     return c;
   }
