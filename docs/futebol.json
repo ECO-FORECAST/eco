@@ -1,12 +1,12 @@
 {
- "atualizado": "2026-12-19T08:02:01.604214-03:00",
+ "atualizado": "2026-12-19T08:17:01.640234-03:00",
  "jogos": [
   {
    "id": 1557519,
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-19T09:30:00-03:00",
+   "data": "2026-12-19T12:30:00+00:00",
    "estadio": "Gtech Community Stadium",
    "mandante": {
     "nome": "Brentford",
