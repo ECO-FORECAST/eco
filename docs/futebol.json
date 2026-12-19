@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-19T12:02:01.494090-03:00",
+ "atualizado": "2026-12-19T12:17:01.450356-03:00",
  "jogos": [
   {
    "id": 1550244,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-19T14:00:00+00:00",
    "estadio": "Mapei Stadium – Città del Tricolore",
    "mandante": {
@@ -17,12 +17,12 @@
     "escudo": "escudos/523.png"
    },
    "prob": [
-    0.1419,
-    0.2938,
-    0.5643
+    0.0964,
+    0.2892,
+    0.6144
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 59,
    "placar": [
     0,
     1
@@ -33,9 +33,7 @@
     0.2459
    ],
    "motivo": "Subiu com o gol de Parma aos 40'.",
-   "motivo_en": "Up after Parma scored (40').",
-   "retrato": "0 a 1, nenhuma expulsão. Com 45 minutos pela frente, o Parma chega ao 2º tempo com vantagem.",
-   "retrato_en": "0–1, no red cards. With 45 minutes to play, Parma go into the second half ahead."
+   "motivo_en": "Up after Parma scored (40')."
   },
   {
    "id": 1575265,
@@ -53,12 +51,12 @@
     "escudo": "escudos/192.png"
    },
    "prob": [
-    0.6757,
-    0.2169,
-    0.1073
+    0.6898,
+    0.2223,
+    0.0879
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     2,
     1
@@ -68,8 +66,8 @@
     0.2649,
     0.3001
    ],
-   "motivo": "Subiu com o gol de 1. FC Köln aos 21'.",
-   "motivo_en": "Up after 1. FC Köln scored (21')."
+   "motivo": "Subiu porque o tempo passa e o FSV Mainz 05 segue na frente.",
+   "motivo_en": "Up: time is passing and FSV Mainz 05 are still ahead."
   },
   {
    "id": 1575259,
@@ -87,12 +85,12 @@
     "escudo": "escudos/169.png"
    },
    "prob": [
-    0.8539,
-    0.1167,
-    0.0295
+    0.8533,
+    0.1217,
+    0.025
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     1,
     0
@@ -121,12 +119,12 @@
     "escudo": "escudos/185.png"
    },
    "prob": [
-    0.2106,
-    0.2926,
-    0.4968
+    0.1657,
+    0.303,
+    0.5313
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     0,
     1
@@ -136,8 +134,8 @@
     0.2531,
     0.2177
    ],
-   "motivo": "Subiu com o gol de SC Paderborn 07 aos 20'.",
-   "motivo_en": "Up after SC Paderborn 07 scored (20')."
+   "motivo": "Subiu porque o tempo passa e o SC Paderborn 07 segue na frente.",
+   "motivo_en": "Up: time is passing and SC Paderborn 07 are still ahead."
   },
   {
    "id": 1575264,
@@ -155,12 +153,12 @@
     "escudo": "escudos/175.png"
    },
    "prob": [
-    0.4974,
-    0.3148,
-    0.1877
+    0.451,
+    0.3669,
+    0.1821
    ],
    "escalacao_confirmada": true,
-   "minuto": 31,
+   "minuto": 45,
    "placar": [
     0,
     0
@@ -170,8 +168,8 @@
     0.2432,
     0.1677
    ],
-   "motivo": "Caiu com o gol de SV Elversberg aos 22'.",
-   "motivo_en": "Down after SV Elversberg scored (22')."
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1557518,
@@ -189,12 +187,12 @@
     "escudo": "escudos/1346.png"
    },
    "prob": [
-    0.6891,
-    0.1999,
-    0.111
+    0.6471,
+    0.237,
+    0.1159
    ],
    "escalacao_confirmada": true,
-   "minuto": 2,
+   "minuto": 17,
    "placar": [
     0,
     0
@@ -203,6 +201,40 @@
     0.7202,
     0.1936,
     0.0862
+   ],
+   "motivo": "",
+   "motivo_en": ""
+  },
+  {
+   "id": 1557524,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "ao_vivo",
+   "data": "2026-12-19T15:00:00+00:00",
+   "estadio": "Etihad Stadium",
+   "mandante": {
+    "nome": "Manchester City",
+    "escudo": "escudos/50.png"
+   },
+   "visitante": {
+    "nome": "Hull City",
+    "escudo": "escudos/64.png"
+   },
+   "prob": [
+    0.6152,
+    0.2382,
+    0.1466
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 15,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
+    0.6811,
+    0.2,
+    0.1189
    ],
    "motivo": "",
    "motivo_en": ""
@@ -223,12 +255,12 @@
     "escudo": "escudos/36.png"
    },
    "prob": [
-    0.4998,
-    0.2614,
-    0.2387
+    0.47,
+    0.2952,
+    0.2348
    ],
    "escalacao_confirmada": true,
-   "minuto": 2,
+   "minuto": 17,
    "placar": [
     0,
     0
@@ -240,28 +272,6 @@
    ],
    "motivo": "",
    "motivo_en": ""
-  },
-  {
-   "id": 1557524,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "agendado",
-   "data": "2026-12-19T15:00:00+00:00",
-   "estadio": "Etihad Stadium",
-   "mandante": {
-    "nome": "Manchester City",
-    "escudo": "escudos/50.png"
-   },
-   "visitante": {
-    "nome": "Hull City",
-    "escudo": "escudos/64.png"
-   },
-   "prob": [
-    0.6811,
-    0.2,
-    0.1189
-   ],
-   "escalacao_confirmada": true
   },
   {
    "id": 1570502,
