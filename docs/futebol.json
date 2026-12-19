@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T18:02:00.972977-03:00",
+ "atualizado": "2026-12-19T18:17:01.028716-03:00",
  "jogos": [
   {
    "id": 1550238,
@@ -17,12 +17,12 @@
     "escudo": "escudos/496.png"
    },
    "prob": [
-    0.0283,
-    0.1315,
-    0.8402
+    0.0096,
+    0.0814,
+    0.909
    ],
    "escalacao_confirmada": true,
-   "minuto": 57,
+   "minuto": 72,
    "placar": [
     0,
     2
@@ -32,14 +32,14 @@
     0.2657,
     0.1863
    ],
-   "motivo": "Subiu com o gol de Juventus aos 42'.",
-   "motivo_en": "Up after Juventus scored (42')."
+   "motivo": "Subiu porque o tempo passa e o Juventus segue na frente.",
+   "motivo_en": "Up: time is passing and Juventus are still ahead."
   },
   {
    "id": 1570495,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-19T20:00:00+00:00",
    "estadio": "Spotify Camp Nou",
    "mandante": {
@@ -51,12 +51,12 @@
     "escudo": "escudos/548.png"
    },
    "prob": [
-    0.9811,
-    0.0169,
-    0.002
+    0.982,
+    0.0162,
+    0.0017
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 50,
    "placar": [
     2,
     0
@@ -67,9 +67,7 @@
     0.0201
    ],
    "motivo": "Subiu com a expulsão de um jogador de Barcelona aos 38'.",
-   "motivo_en": "Up after Barcelona had a player sent off (38').",
-   "retrato": "2 a 0, 1 expulsão. Com 45 minutos pela frente, o Barcelona chega ao 2º tempo com vantagem.",
-   "retrato_en": "2–0, 1 red card. With 45 minutes to play, Barcelona go into the second half ahead."
+   "motivo_en": "Up after Barcelona had a player sent off (38')."
   },
   {
    "id": 1550240,
