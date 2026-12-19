@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T09:47:01.256296-03:00",
+ "atualizado": "2026-12-19T10:02:01.501647-03:00",
  "jogos": [
   {
    "id": 1557519,
@@ -10,19 +10,19 @@
    "estadio": "Gtech Community Stadium",
    "mandante": {
     "nome": "Brentford",
-    "escudo": "https://media.api-sports.io/football/teams/55.png"
+    "escudo": "escudos/55.png"
    },
    "visitante": {
     "nome": "Newcastle",
-    "escudo": "https://media.api-sports.io/football/teams/34.png"
+    "escudo": "escudos/34.png"
    },
    "prob": [
-    0.7376,
-    0.1788,
-    0.0836
+    0.5688,
+    0.2529,
+    0.1783
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     1,
     0
@@ -32,8 +32,8 @@
     0.2768,
     0.2238
    ],
-   "motivo": "Subiu com o gol de Brentford aos 4'.",
-   "motivo_en": "Up after Brentford scored (4')."
+   "motivo": "Subiu com a expulsão de um jogador de Brentford aos 31'.",
+   "motivo_en": "Up after Brentford had a player sent off (31')."
   },
   {
    "id": 1570501,
@@ -44,11 +44,11 @@
    "estadio": "Estadio Ramón Sánchez-Pizjuán",
    "mandante": {
     "nome": "Sevilla",
-    "escudo": "https://media.api-sports.io/football/teams/536.png"
+    "escudo": "escudos/536.png"
    },
    "visitante": {
     "nome": "Racing Santander",
-    "escudo": "https://media.api-sports.io/football/teams/4665.png"
+    "escudo": "escudos/4665.png"
    },
    "prob": [
     0.5204,
@@ -66,11 +66,11 @@
    "estadio": "Mapei Stadium – Città del Tricolore",
    "mandante": {
     "nome": "Sassuolo",
-    "escudo": "https://media.api-sports.io/football/teams/488.png"
+    "escudo": "escudos/488.png"
    },
    "visitante": {
     "nome": "Parma",
-    "escudo": "https://media.api-sports.io/football/teams/523.png"
+    "escudo": "escudos/523.png"
    },
    "prob": [
     0.5094,
@@ -88,11 +88,11 @@
    "estadio": "MEWA Arena",
    "mandante": {
     "nome": "FSV Mainz 05",
-    "escudo": "https://media.api-sports.io/football/teams/164.png"
+    "escudo": "escudos/164.png"
    },
    "visitante": {
     "nome": "1. FC Köln",
-    "escudo": "https://media.api-sports.io/football/teams/192.png"
+    "escudo": "escudos/192.png"
    },
    "prob": [
     0.3891,
@@ -110,11 +110,11 @@
    "estadio": "BayArena",
    "mandante": {
     "nome": "Bayer Leverkusen",
-    "escudo": "https://media.api-sports.io/football/teams/168.png"
+    "escudo": "escudos/168.png"
    },
    "visitante": {
     "nome": "Eintracht Frankfurt",
-    "escudo": "https://media.api-sports.io/football/teams/169.png"
+    "escudo": "escudos/169.png"
    },
    "prob": [
     0.716,
@@ -132,11 +132,11 @@
    "estadio": "WWK Arena",
    "mandante": {
     "nome": "FC Augsburg",
-    "escudo": "https://media.api-sports.io/football/teams/170.png"
+    "escudo": "escudos/170.png"
    },
    "visitante": {
     "nome": "SC Paderborn 07",
-    "escudo": "https://media.api-sports.io/football/teams/185.png"
+    "escudo": "escudos/185.png"
    },
    "prob": [
     0.4729,
@@ -154,11 +154,11 @@
    "estadio": "Ursapharm-Arena an der Kaiserlinde",
    "mandante": {
     "nome": "SV Elversberg",
-    "escudo": "https://media.api-sports.io/football/teams/1660.png"
+    "escudo": "escudos/1660.png"
    },
    "visitante": {
     "nome": "Hamburger SV",
-    "escudo": "https://media.api-sports.io/football/teams/175.png"
+    "escudo": "escudos/175.png"
    },
    "prob": [
     0.535,
@@ -176,11 +176,11 @@
    "estadio": "Vitality Stadium",
    "mandante": {
     "nome": "Bournemouth",
-    "escudo": "https://media.api-sports.io/football/teams/35.png"
+    "escudo": "escudos/35.png"
    },
    "visitante": {
     "nome": "Coventry",
-    "escudo": "https://media.api-sports.io/football/teams/1346.png"
+    "escudo": "escudos/1346.png"
    },
    "prob": [
     0.7077,
@@ -198,11 +198,11 @@
    "estadio": "Etihad Stadium",
    "mandante": {
     "nome": "Manchester City",
-    "escudo": "https://media.api-sports.io/football/teams/50.png"
+    "escudo": "escudos/50.png"
    },
    "visitante": {
     "nome": "Hull City",
-    "escudo": "https://media.api-sports.io/football/teams/64.png"
+    "escudo": "escudos/64.png"
    },
    "prob": [
     0.6638,
@@ -220,11 +220,11 @@
    "estadio": "Elland Road",
    "mandante": {
     "nome": "Leeds",
-    "escudo": "https://media.api-sports.io/football/teams/63.png"
+    "escudo": "escudos/63.png"
    },
    "visitante": {
     "nome": "Fulham",
-    "escudo": "https://media.api-sports.io/football/teams/36.png"
+    "escudo": "escudos/36.png"
    },
    "prob": [
     0.517,
@@ -242,11 +242,11 @@
    "estadio": "Estadio de Mestalla",
    "mandante": {
     "nome": "Valencia",
-    "escudo": "https://media.api-sports.io/football/teams/532.png"
+    "escudo": "escudos/532.png"
    },
    "visitante": {
     "nome": "Espanyol",
-    "escudo": "https://media.api-sports.io/football/teams/540.png"
+    "escudo": "escudos/540.png"
    },
    "prob": [
     0.424,
@@ -264,11 +264,11 @@
    "estadio": "San Siro/Giuseppe Meazza",
    "mandante": {
     "nome": "AC Milan",
-    "escudo": "https://media.api-sports.io/football/teams/489.png"
+    "escudo": "escudos/489.png"
    },
    "visitante": {
     "nome": "Como",
-    "escudo": "https://media.api-sports.io/football/teams/895.png"
+    "escudo": "escudos/895.png"
    },
    "prob": [
     0.455,
@@ -286,11 +286,11 @@
    "estadio": "Anfield",
    "mandante": {
     "nome": "Liverpool",
-    "escudo": "https://media.api-sports.io/football/teams/40.png"
+    "escudo": "escudos/40.png"
    },
    "visitante": {
     "nome": "Tottenham",
-    "escudo": "https://media.api-sports.io/football/teams/47.png"
+    "escudo": "escudos/47.png"
    },
    "prob": [
     0.5979,
@@ -308,11 +308,11 @@
    "estadio": "Estadio El Sadar",
    "mandante": {
     "nome": "Osasuna",
-    "escudo": "https://media.api-sports.io/football/teams/727.png"
+    "escudo": "escudos/727.png"
    },
    "visitante": {
     "nome": "Villarreal",
-    "escudo": "https://media.api-sports.io/football/teams/533.png"
+    "escudo": "escudos/533.png"
    },
    "prob": [
     0.2325,
@@ -330,11 +330,11 @@
    "estadio": "Leipzig Red Bull Arena",
    "mandante": {
     "nome": "RB Leipzig",
-    "escudo": "https://media.api-sports.io/football/teams/173.png"
+    "escudo": "escudos/173.png"
    },
    "visitante": {
     "nome": "Borussia Dortmund",
-    "escudo": "https://media.api-sports.io/football/teams/165.png"
+    "escudo": "escudos/165.png"
    },
    "prob": [
     0.4335,
@@ -352,11 +352,11 @@
    "estadio": "Stadio Olimpico",
    "mandante": {
     "nome": "AS Roma",
-    "escudo": "https://media.api-sports.io/football/teams/497.png"
+    "escudo": "escudos/497.png"
    },
    "visitante": {
     "nome": "Juventus",
-    "escudo": "https://media.api-sports.io/football/teams/496.png"
+    "escudo": "escudos/496.png"
    },
    "prob": [
     0.5447,
@@ -374,11 +374,11 @@
    "estadio": "Spotify Camp Nou",
    "mandante": {
     "nome": "Barcelona",
-    "escudo": "https://media.api-sports.io/football/teams/529.png"
+    "escudo": "escudos/529.png"
    },
    "visitante": {
     "nome": "Real Sociedad",
-    "escudo": "https://media.api-sports.io/football/teams/548.png"
+    "escudo": "escudos/548.png"
    },
    "prob": [
     0.8786,
@@ -396,11 +396,11 @@
    "estadio": "Stadio Artemio Franchi",
    "mandante": {
     "nome": "Fiorentina",
-    "escudo": "https://media.api-sports.io/football/teams/502.png"
+    "escudo": "escudos/502.png"
    },
    "visitante": {
     "nome": "Bologna",
-    "escudo": "https://media.api-sports.io/football/teams/500.png"
+    "escudo": "escudos/500.png"
    },
    "prob": [
     0.4382,
@@ -418,11 +418,11 @@
    "estadio": "Estadio de Vallecas",
    "mandante": {
     "nome": "Rayo Vallecano",
-    "escudo": "https://media.api-sports.io/football/teams/728.png"
+    "escudo": "escudos/728.png"
    },
    "visitante": {
     "nome": "Malaga",
-    "escudo": "https://media.api-sports.io/football/teams/535.png"
+    "escudo": "escudos/535.png"
    },
    "prob": [
     0.6953,
@@ -440,11 +440,11 @@
    "estadio": "American Express Stadium",
    "mandante": {
     "nome": "Brighton",
-    "escudo": "https://media.api-sports.io/football/teams/51.png"
+    "escudo": "escudos/51.png"
    },
    "visitante": {
     "nome": "Ipswich",
-    "escudo": "https://media.api-sports.io/football/teams/57.png"
+    "escudo": "escudos/57.png"
    },
    "prob": [
     0.8123,
@@ -462,11 +462,11 @@
    "estadio": "City Ground",
    "mandante": {
     "nome": "Nottingham Forest",
-    "escudo": "https://media.api-sports.io/football/teams/65.png"
+    "escudo": "escudos/65.png"
    },
    "visitante": {
     "nome": "Everton",
-    "escudo": "https://media.api-sports.io/football/teams/45.png"
+    "escudo": "escudos/45.png"
    },
    "prob": [
     0.4849,
@@ -484,11 +484,11 @@
    "estadio": "Stadium of Light",
    "mandante": {
     "nome": "Sunderland",
-    "escudo": "https://media.api-sports.io/football/teams/746.png"
+    "escudo": "escudos/746.png"
    },
    "visitante": {
     "nome": "Crystal Palace",
-    "escudo": "https://media.api-sports.io/football/teams/52.png"
+    "escudo": "escudos/52.png"
    },
    "prob": [
     0.4528,
@@ -506,11 +506,11 @@
    "estadio": "Stadio Olimpico Grande Torino",
    "mandante": {
     "nome": "Torino",
-    "escudo": "https://media.api-sports.io/football/teams/503.png"
+    "escudo": "escudos/503.png"
    },
    "visitante": {
     "nome": "Cagliari",
-    "escudo": "https://media.api-sports.io/football/teams/490.png"
+    "escudo": "escudos/490.png"
    },
    "prob": [
     0.4915,
@@ -528,11 +528,11 @@
    "estadio": "Stadio Pier Luigi Penzo",
    "mandante": {
     "nome": "Venezia",
-    "escudo": "https://media.api-sports.io/football/teams/517.png"
+    "escudo": "escudos/517.png"
    },
    "visitante": {
     "nome": "Monza",
-    "escudo": "https://media.api-sports.io/football/teams/1579.png"
+    "escudo": "escudos/1579.png"
    },
    "prob": [
     0.5251,
@@ -550,11 +550,11 @@
    "estadio": "Europa-Park-Stadion",
    "mandante": {
     "nome": "SC Freiburg",
-    "escudo": "https://media.api-sports.io/football/teams/160.png"
+    "escudo": "escudos/160.png"
    },
    "visitante": {
     "nome": "VfB Stuttgart",
-    "escudo": "https://media.api-sports.io/football/teams/172.png"
+    "escudo": "escudos/172.png"
    },
    "prob": [
     0.4826,
@@ -572,11 +572,11 @@
    "estadio": "Municipal de Balaídos",
    "mandante": {
     "nome": "Celta Vigo",
-    "escudo": "https://media.api-sports.io/football/teams/538.png"
+    "escudo": "escudos/538.png"
    },
    "visitante": {
     "nome": "Atletico Madrid",
-    "escudo": "https://media.api-sports.io/football/teams/530.png"
+    "escudo": "escudos/530.png"
    },
    "prob": [
     0.2467,
@@ -594,11 +594,11 @@
    "estadio": "Emirates Stadium",
    "mandante": {
     "nome": "Arsenal",
-    "escudo": "https://media.api-sports.io/football/teams/42.png"
+    "escudo": "escudos/42.png"
    },
    "visitante": {
     "nome": "Manchester United",
-    "escudo": "https://media.api-sports.io/football/teams/33.png"
+    "escudo": "escudos/33.png"
    },
    "prob": [
     0.6892,
@@ -616,11 +616,11 @@
    "estadio": "An der Alten Försterei",
    "mandante": {
     "nome": "Union Berlin",
-    "escudo": "https://media.api-sports.io/football/teams/182.png"
+    "escudo": "escudos/182.png"
    },
    "visitante": {
     "nome": "1899 Hoffenheim",
-    "escudo": "https://media.api-sports.io/football/teams/167.png"
+    "escudo": "escudos/167.png"
    },
    "prob": [
     0.175,
@@ -638,11 +638,11 @@
    "estadio": "Luigi Ferraris",
    "mandante": {
     "nome": "Genoa",
-    "escudo": "https://media.api-sports.io/football/teams/495.png"
+    "escudo": "escudos/495.png"
    },
    "visitante": {
     "nome": "Udinese",
-    "escudo": "https://media.api-sports.io/football/teams/494.png"
+    "escudo": "escudos/494.png"
    },
    "prob": [
     0.5231,
@@ -660,11 +660,11 @@
    "estadio": "Estadio de Mendizorroza",
    "mandante": {
     "nome": "Alaves",
-    "escudo": "https://media.api-sports.io/football/teams/542.png"
+    "escudo": "escudos/542.png"
    },
    "visitante": {
     "nome": "Elche",
-    "escudo": "https://media.api-sports.io/football/teams/797.png"
+    "escudo": "escudos/797.png"
    },
    "prob": [
     0.5524,
@@ -682,11 +682,11 @@
    "estadio": "Coliseum Alfonso Pérez",
    "mandante": {
     "nome": "Getafe",
-    "escudo": "https://media.api-sports.io/football/teams/546.png"
+    "escudo": "escudos/546.png"
    },
    "visitante": {
     "nome": "Levante",
-    "escudo": "https://media.api-sports.io/football/teams/539.png"
+    "escudo": "escudos/539.png"
    },
    "prob": [
     0.3508,
@@ -704,11 +704,11 @@
    "estadio": "VELTINS-Arena",
    "mandante": {
     "nome": "FC Schalke 04",
-    "escudo": "https://media.api-sports.io/football/teams/174.png"
+    "escudo": "escudos/174.png"
    },
    "visitante": {
     "nome": "Borussia Mönchengladbach",
-    "escudo": "https://media.api-sports.io/football/teams/163.png"
+    "escudo": "escudos/163.png"
    },
    "prob": [
     0.4234,
@@ -726,11 +726,11 @@
    "estadio": "New Balance Arena",
    "mandante": {
     "nome": "Atalanta",
-    "escudo": "https://media.api-sports.io/football/teams/499.png"
+    "escudo": "escudos/499.png"
    },
    "visitante": {
     "nome": "Napoli",
-    "escudo": "https://media.api-sports.io/football/teams/492.png"
+    "escudo": "escudos/492.png"
    },
    "prob": [
     0.3562,
@@ -748,11 +748,11 @@
    "estadio": "Estadio de Riazor",
    "mandante": {
     "nome": "Deportivo La Coruna",
-    "escudo": "https://media.api-sports.io/football/teams/544.png"
+    "escudo": "escudos/544.png"
    },
    "visitante": {
     "nome": "Real Madrid",
-    "escudo": "https://media.api-sports.io/football/teams/541.png"
+    "escudo": "escudos/541.png"
    },
    "prob": [
     0.0631,
@@ -770,11 +770,11 @@
    "estadio": "Stamford Bridge",
    "mandante": {
     "nome": "Chelsea",
-    "escudo": "https://media.api-sports.io/football/teams/49.png"
+    "escudo": "escudos/49.png"
    },
    "visitante": {
     "nome": "Aston Villa",
-    "escudo": "https://media.api-sports.io/football/teams/66.png"
+    "escudo": "escudos/66.png"
    },
    "prob": [
     0.4132,
@@ -792,11 +792,11 @@
    "estadio": null,
    "mandante": {
     "nome": "Athletic Club",
-    "escudo": "https://media.api-sports.io/football/teams/531.png"
+    "escudo": "escudos/531.png"
    },
    "visitante": {
     "nome": "Real Betis",
-    "escudo": "https://media.api-sports.io/football/teams/543.png"
+    "escudo": "escudos/543.png"
    },
    "prob": [
     0.5012,
@@ -814,11 +814,11 @@
    "estadio": "Villa Park",
    "mandante": {
     "nome": "Aston Villa",
-    "escudo": "https://media.api-sports.io/football/teams/66.png"
+    "escudo": "escudos/66.png"
    },
    "visitante": {
     "nome": "Leeds",
-    "escudo": "https://media.api-sports.io/football/teams/63.png"
+    "escudo": "escudos/63.png"
    },
    "prob": [
     0.4343,
@@ -836,11 +836,11 @@
    "estadio": "PSC Arena",
    "mandante": {
     "nome": "Frosinone",
-    "escudo": "https://media.api-sports.io/football/teams/512.png"
+    "escudo": "escudos/512.png"
    },
    "visitante": {
     "nome": "Lazio",
-    "escudo": "https://media.api-sports.io/football/teams/487.png"
+    "escudo": "escudos/487.png"
    },
    "prob": [
     0.2876,
@@ -869,11 +869,11 @@
    "estadio": "Allianz Arena",
    "mandante": {
     "nome": "Bayern München",
-    "escudo": "https://media.api-sports.io/football/teams/157.png"
+    "escudo": "escudos/157.png"
    },
    "visitante": {
     "nome": "Werder Bremen",
-    "escudo": "https://media.api-sports.io/football/teams/162.png"
+    "escudo": "escudos/162.png"
    },
    "prob": [
     0.8116,
@@ -902,11 +902,11 @@
    "estadio": "Stadio Via del Mare",
    "mandante": {
     "nome": "Lecce",
-    "escudo": "https://media.api-sports.io/football/teams/867.png"
+    "escudo": "escudos/867.png"
    },
    "visitante": {
     "nome": "Inter",
-    "escudo": "https://media.api-sports.io/football/teams/505.png"
+    "escudo": "escudos/505.png"
    },
    "prob": [
     0.0712,
