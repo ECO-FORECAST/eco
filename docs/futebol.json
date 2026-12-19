@@ -1,40 +1,6 @@
 {
- "atualizado": "2026-12-19T18:32:00.763021-03:00",
+ "atualizado": "2026-12-19T18:47:01.625050-03:00",
  "jogos": [
-  {
-   "id": 1550238,
-   "liga": 135,
-   "competicao": "Italiano",
-   "status": "ao_vivo",
-   "data": "2026-12-19T19:45:00+00:00",
-   "estadio": "Stadio Olimpico",
-   "mandante": {
-    "nome": "AS Roma",
-    "escudo": "escudos/497.png"
-   },
-   "visitante": {
-    "nome": "Juventus",
-    "escudo": "escudos/496.png"
-   },
-   "prob": [
-    0.0,
-    0.0019,
-    0.998
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 87,
-   "placar": [
-    0,
-    3
-   ],
-   "prob_pre": [
-    0.5481,
-    0.2657,
-    0.1863
-   ],
-   "motivo": "Subiu com o gol de Juventus aos 79'.",
-   "motivo_en": "Up after Juventus scored (79')."
-  },
   {
    "id": 1570495,
    "liga": 140,
@@ -51,12 +17,12 @@
     "escudo": "escudos/548.png"
    },
    "prob": [
-    0.9986,
-    0.0013,
-    0.0001
+    0.9996,
+    0.0004,
+    0.0
    ],
    "escalacao_confirmada": true,
-   "minuto": 65,
+   "minuto": 80,
    "placar": [
     3,
     0
@@ -66,8 +32,8 @@
     0.0983,
     0.0201
    ],
-   "motivo": "Subiu com o gol de Barcelona aos 51'.",
-   "motivo_en": "Up after Barcelona scored (51')."
+   "motivo": "Subiu porque o tempo passa e o Barcelona segue na frente.",
+   "motivo_en": "Up: time is passing and Barcelona are still ahead."
   },
   {
    "id": 1550240,
@@ -1234,12 +1200,45 @@
    ],
    "lacrada": true,
    "resultado": 0
+  },
+  {
+   "id": 1550238,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "encerrado",
+   "data": "2026-12-19T19:45:00+00:00",
+   "estadio": "Stadio Olimpico",
+   "mandante": {
+    "nome": "AS Roma",
+    "escudo": "escudos/497.png"
+   },
+   "visitante": {
+    "nome": "Juventus",
+    "escudo": "escudos/496.png"
+   },
+   "prob": [
+    0.5481,
+    0.2657,
+    0.1863
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    0,
+    3
+   ],
+   "prob_pre": [
+    0.5447,
+    0.2669,
+    0.1884
+   ],
+   "lacrada": true,
+   "resultado": 2
   }
  ],
  "placar_eco": {
-  "jogos": 18,
-  "acerto": 0.667,
-  "rps": 0.1593,
+  "jogos": 19,
+  "acerto": 0.632,
+  "rps": 0.176,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
@@ -1248,8 +1247,8 @@
     "acerto": 0.8
    },
    "media": {
-    "jogos": 9,
-    "acerto": 0.667
+    "jogos": 10,
+    "acerto": 0.6
    },
    "baixa": {
     "jogos": 4,
@@ -1257,8 +1256,8 @@
    }
   },
   "t15": {
-   "jogos": 18,
-   "acerto": 0.667
+   "jogos": 19,
+   "acerto": 0.632
   }
  },
  "modelo": {
