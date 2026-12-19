@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T13:32:01.242495-03:00",
+ "atualizado": "2026-12-19T13:47:01.849682-03:00",
  "jogos": [
   {
    "id": 1557518,
@@ -17,23 +17,23 @@
     "escudo": "escudos/1346.png"
    },
    "prob": [
-    0.8927,
-    0.0984,
-    0.0088
+    0.1699,
+    0.7725,
+    0.0576
    ],
    "escalacao_confirmada": true,
-   "minuto": 75,
+   "minuto": 90,
    "placar": [
     1,
-    0
+    1
    ],
    "prob_pre": [
     0.7202,
     0.1936,
     0.0862
    ],
-   "motivo": "Subiu porque o tempo passa e o Bournemouth segue na frente.",
-   "motivo_en": "Up: time is passing and Bournemouth are still ahead."
+   "motivo": "Caiu com o gol de Coventry aos 88'.",
+   "motivo_en": "Down after Coventry scored (88')."
   },
   {
    "id": 1557524,
@@ -51,14 +51,14 @@
     "escudo": "escudos/64.png"
    },
    "prob": [
-    0.8484,
-    0.1328,
-    0.0188
+    0.9924,
+    0.0073,
+    0.0003
    ],
    "escalacao_confirmada": true,
-   "minuto": 69,
+   "minuto": 85,
    "placar": [
-    1,
+    2,
     0
    ],
    "prob_pre": [
@@ -66,8 +66,8 @@
     0.2,
     0.1189
    ],
-   "motivo": "Subiu porque o tempo passa e o Manchester City segue na frente.",
-   "motivo_en": "Up: time is passing and Manchester City are still ahead."
+   "motivo": "Subiu com o gol de Manchester City aos 76'.",
+   "motivo_en": "Up after Manchester City scored (76')."
   },
   {
    "id": 1557522,
@@ -85,14 +85,14 @@
     "escudo": "escudos/36.png"
    },
    "prob": [
-    0.4594,
-    0.4122,
-    0.1284
+    0.8894,
+    0.1022,
+    0.0085
    ],
    "escalacao_confirmada": true,
-   "minuto": 69,
+   "minuto": 84,
    "placar": [
-    0,
+    1,
     0
    ],
    "prob_pre": [
@@ -100,8 +100,8 @@
     0.2702,
     0.2237
    ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
+   "motivo": "Subiu com o gol de Leeds aos 78'.",
+   "motivo_en": "Up after Leeds scored (78')."
   },
   {
    "id": 1570502,
@@ -119,12 +119,12 @@
     "escudo": "escudos/540.png"
    },
    "prob": [
-    0.0221,
-    0.1115,
-    0.8665
+    0.0076,
+    0.0701,
+    0.9223
    ],
    "escalacao_confirmada": true,
-   "minuto": 55,
+   "minuto": 71,
    "placar": [
     0,
     2
@@ -134,8 +134,8 @@
     0.2691,
     0.3097
    ],
-   "motivo": "Subiu com o gol de Espanyol aos 45'.",
-   "motivo_en": "Up after Espanyol scored (45')."
+   "motivo": "Subiu porque o tempo passa e o Espanyol segue na frente.",
+   "motivo_en": "Up: time is passing and Espanyol are still ahead."
   },
   {
    "id": 1550237,
@@ -901,7 +901,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-19T12:30:00+00:00",
+   "data": "2026-12-19T09:30:00-03:00",
    "estadio": "Gtech Community Stadium",
    "mandante": {
     "nome": "Brentford",
@@ -934,7 +934,7 @@
    "liga": 140,
    "competicao": "La Liga",
    "status": "encerrado",
-   "data": "2026-12-19T13:00:00+00:00",
+   "data": "2026-12-19T10:00:00-03:00",
    "estadio": "Estadio Ramón Sánchez-Pizjuán",
    "mandante": {
     "nome": "Sevilla",
@@ -967,7 +967,7 @@
    "liga": 135,
    "competicao": "Italiano",
    "status": "encerrado",
-   "data": "2026-12-19T14:00:00+00:00",
+   "data": "2026-12-19T11:00:00-03:00",
    "estadio": "Mapei Stadium – Città del Tricolore",
    "mandante": {
     "nome": "Sassuolo",
@@ -1000,7 +1000,7 @@
    "liga": 78,
    "competicao": "Bundesliga",
    "status": "encerrado",
-   "data": "2026-12-19T14:30:00+00:00",
+   "data": "2026-12-19T11:30:00-03:00",
    "estadio": "MEWA Arena",
    "mandante": {
     "nome": "FSV Mainz 05",
@@ -1033,7 +1033,7 @@
    "liga": 78,
    "competicao": "Bundesliga",
    "status": "encerrado",
-   "data": "2026-12-19T14:30:00+00:00",
+   "data": "2026-12-19T11:30:00-03:00",
    "estadio": "BayArena",
    "mandante": {
     "nome": "Bayer Leverkusen",
@@ -1066,7 +1066,7 @@
    "liga": 78,
    "competicao": "Bundesliga",
    "status": "encerrado",
-   "data": "2026-12-19T14:30:00+00:00",
+   "data": "2026-12-19T11:30:00-03:00",
    "estadio": "WWK Arena",
    "mandante": {
     "nome": "FC Augsburg",
@@ -1099,7 +1099,7 @@
    "liga": 78,
    "competicao": "Bundesliga",
    "status": "encerrado",
-   "data": "2026-12-19T14:30:00+00:00",
+   "data": "2026-12-19T11:30:00-03:00",
    "estadio": "Ursapharm-Arena an der Kaiserlinde",
    "mandante": {
     "nome": "SV Elversberg",
