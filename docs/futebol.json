@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T10:47:01.736457-03:00",
+ "atualizado": "2026-12-19T11:02:01.483540-03:00",
  "jogos": [
   {
    "id": 1557519,
@@ -17,29 +17,29 @@
     "escudo": "escudos/34.png"
    },
    "prob": [
-    0.0178,
-    0.0969,
-    0.8853
+    0.0007,
+    0.0121,
+    0.9872
    ],
    "escalacao_confirmada": true,
-   "minuto": 57,
+   "minuto": 72,
    "placar": [
     1,
-    3
+    4
    ],
    "prob_pre": [
     0.4994,
     0.2768,
     0.2238
    ],
-   "motivo": "Subiu com o gol de Newcastle aos 51'.",
-   "motivo_en": "Up after Newcastle scored (51')."
+   "motivo": "Subiu com o gol de Newcastle aos 57'.",
+   "motivo_en": "Up after Newcastle scored (57')."
   },
   {
    "id": 1570501,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-19T13:00:00+00:00",
    "estadio": "Estadio Ramón Sánchez-Pizjuán",
    "mandante": {
@@ -67,13 +67,15 @@
     0.2217
    ],
    "motivo": "Subiu com o gol de Sevilla aos 34'.",
-   "motivo_en": "Up after Sevilla scored (34')."
+   "motivo_en": "Up after Sevilla scored (34').",
+   "retrato": "2 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Sevilla chega ao 2º tempo com vantagem.",
+   "retrato_en": "2–0, no red cards. With 45 minutes to play, Sevilla go into the second half ahead."
   },
   {
    "id": 1550244,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-19T14:00:00+00:00",
    "estadio": "Mapei Stadium – Città del Tricolore",
    "mandante": {
@@ -85,11 +87,23 @@
     "escudo": "escudos/523.png"
    },
    "prob": [
+    0.4828,
+    0.2616,
+    0.2557
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.4852,
     0.2689,
     0.2459
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1575265,
@@ -250,7 +264,7 @@
    "liga": 140,
    "competicao": "La Liga",
    "status": "agendado",
-   "data": "2026-12-19T12:15:00-03:00",
+   "data": "2026-12-19T15:15:00+00:00",
    "estadio": "Estadio de Mestalla",
    "mandante": {
     "nome": "Valencia",
