@@ -76,9 +76,9 @@
   <section class="cartao" id="topo" hidden>
     <div class="linha entre"><span class="mudo" id="competicao"></span><span id="situacao"></span></div>
     <div class="placar">
-      <div class="time"><img id="esc-m" alt="" hidden><span id="nome-m"></span></div>
+      <div class="time"><img id="esc-m" alt="" hidden referrerpolicy="no-referrer"><span id="nome-m"></span></div>
       <div class="gols" id="gols">– × –</div>
-      <div class="time"><img id="esc-v" alt="" hidden><span id="nome-v"></span></div>
+      <div class="time"><img id="esc-v" alt="" hidden referrerpolicy="no-referrer"><span id="nome-v"></span></div>
     </div>
     <p class="mudo" id="quando" style="text-align:center;margin:6px 0 0"></p>
   </section>
@@ -162,6 +162,13 @@
     return 'aovivo_fechada';
   };
   const nomes = (x) => [x.mandante, T('Empate', 'Draw'), x.visitante];
+  // o robô passa a cada 15 minutos; entre uma passada e outra, a página conta o relógio sozinha
+  const minutoTela = (x) => {
+    const m = x.minuto || 0, est = Math.min(m + Math.max(0, Math.floor((Date.now() - new Date(x.atualizado)) / MIN)), m + 16);
+    if (m <= 45 && est > 45) return '45+’';
+    if (est > 90) return '90+’';
+    return est + '’';
+  };
 
   // ---------- topo: placar, minuto, situação ----------
   function mostrarTopo() {
@@ -171,7 +178,7 @@
     const [gm, gv] = (j.placar || '').split('-');
     $('gols').textContent = j.placar ? `${gm} × ${gv}` : '– × –';
     const sit = $('situacao'); sit.className = 'selo';
-    if (j.status === 'ao_vivo') { sit.classList.add('vivo'); sit.textContent = T('Ao vivo', 'Live') + (j.minuto ? ' · ' + j.minuto + '’' : ''); }
+    if (j.status === 'ao_vivo') { sit.classList.add('vivo'); sit.textContent = T('Ao vivo', 'Live') + ' · ' + minutoTela(j); }
     else if (j.status === 'intervalo') { sit.classList.add('vivo'); sit.textContent = T('Intervalo', 'Half-time'); }
     else if (j.status === 'encerrado') sit.textContent = T('Encerrado', 'Full time');
     else if (j.status === 'adiado') sit.textContent = T('Adiado', 'Postponed');
@@ -378,6 +385,7 @@
   const passo = () => (j && (j.status === 'ao_vivo' || j.status === 'intervalo') ? 60 : 300) * 1000;
   const ciclo = async () => { if (!document.hidden) await carregar(false); setTimeout(ciclo, passo()); };
   setTimeout(ciclo, passo());
+  setInterval(() => { if (j && j.status === 'ao_vivo') mostrarTopo(); }, 30000);   // o minuto anda entre as atualizações
 })();
 </script>
 </body>

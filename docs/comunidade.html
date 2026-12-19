@@ -343,7 +343,8 @@
 
   function cartaoJogo(j, f, meuDe, comDe) {
     const ao = f.startsWith('aovivo');
-    const situacao = ao ? (j.status === 'intervalo' ? T('Intervalo', 'Half-time') : (j.placar ? j.placar.replace('-', ' × ') + ' · ' : '') + T('ao vivo', 'live') + (j.minuto ? ' · ' + j.minuto + '’' : ''))
+    const mt = () => { const m = j.minuto || 0, e = Math.min(minutoEst(j), m + 16); return m <= 45 && e > 45 ? '45+’' : e > 90 ? '90+’' : e + '’'; };
+    const situacao = ao ? (j.status === 'intervalo' ? T('Intervalo', 'Half-time') : (j.placar ? j.placar.replace('-', ' × ') + ' · ' : '') + T('ao vivo', 'live') + (j.status === 'ao_vivo' ? ' · ' + mt() : ''))
       : (j.competicao ? j.competicao + ' · ' : '') + quando(j.inicio);
     const card = el('div', { class: 'cartao' },
       el('div', { class: 'linha entre' }, el('b', {}, j.mandante + ' × ' + j.visitante), el('span', { class: ao ? 'selo' : 'mudo' }, situacao)));
