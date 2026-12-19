@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T18:17:01.028716-03:00",
+ "atualizado": "2026-12-19T18:32:00.763021-03:00",
  "jogos": [
   {
    "id": 1550238,
@@ -17,23 +17,23 @@
     "escudo": "escudos/496.png"
    },
    "prob": [
-    0.0096,
-    0.0814,
-    0.909
+    0.0,
+    0.0019,
+    0.998
    ],
    "escalacao_confirmada": true,
-   "minuto": 72,
+   "minuto": 87,
    "placar": [
     0,
-    2
+    3
    ],
    "prob_pre": [
     0.5481,
     0.2657,
     0.1863
    ],
-   "motivo": "Subiu porque o tempo passa e o Juventus segue na frente.",
-   "motivo_en": "Up: time is passing and Juventus are still ahead."
+   "motivo": "Subiu com o gol de Juventus aos 79'.",
+   "motivo_en": "Up after Juventus scored (79')."
   },
   {
    "id": 1570495,
@@ -51,14 +51,14 @@
     "escudo": "escudos/548.png"
    },
    "prob": [
-    0.982,
-    0.0162,
-    0.0017
+    0.9986,
+    0.0013,
+    0.0001
    ],
    "escalacao_confirmada": true,
-   "minuto": 50,
+   "minuto": 65,
    "placar": [
-    2,
+    3,
     0
    ],
    "prob_pre": [
@@ -66,8 +66,8 @@
     0.0983,
     0.0201
    ],
-   "motivo": "Subiu com a expulsão de um jogador de Barcelona aos 38'.",
-   "motivo_en": "Up after Barcelona had a player sent off (38')."
+   "motivo": "Subiu com o gol de Barcelona aos 51'.",
+   "motivo_en": "Up after Barcelona scored (51')."
   },
   {
    "id": 1550240,
