@@ -331,7 +331,7 @@
     $('form-coment').hidden = !pode;
     $('entre-para').hidden = pode;
     if (!pode) $('entre-para').replaceChildren(el('a', { href: 'comunidade.html' }, eu ? T('Escolha seu apelido na comunidade', 'Pick your nickname in the community') : T('Entre na comunidade', 'Join the community')), T(' para comentar.', ' to comment.'));
-    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido)').eq('evento', j.id).order('criado', { ascending: true }).limit(300);
+    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido,foto_url)').eq('evento', j.id).order('criado', { ascending: true }).limit(300);
     const caixa = $('comentarios');
     if (error) { caixa.replaceChildren(el('p', { class: 'erro-msg' }, T('Não deu para carregar os comentários.', 'Could not load comments.'))); return; }
     const filhos = new Map();
@@ -376,7 +376,7 @@
       const { error } = await sb.from('denuncias').insert({ post: p.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null });
       ev.target.textContent = error && !String(error.message).includes('duplicate') ? T('Não deu para denunciar.', 'Could not report.') : T('Denunciado. Obrigado.', 'Reported. Thank you.');
     } }, T('Denunciar', 'Report')));
-    return el('div', {}, el('div', { class: 'linha entre' }, el('span', {}, el('span', { class: 'autor' }, '@' + nome), el('span', { class: 'mudo' }, ' · ' + quando(p.criado)))),
+    return el('div', {}, el('div', { class: 'linha' }, ECO_SOCIAL.linkPerfil(p.perfis, true, 28), el('span', { class: 'mudo' }, quando(p.criado))),
       el('p', {}, ECO_SOCIAL.textoRico(p.texto)), acoes);
   }
   const erroTexto = (e) => {

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eco · Perfil</title>
+<meta name="description" content="Perfil na Comunidade Eco: palpites, taxa de acerto e comparação com o Eco.">
+<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script src="i18n.js"></script>
+<script src="social.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  .pilha > * + * { margin-top:12px; }
+  .linha { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .entre { justify-content:space-between; }
+  .mudo { color:var(--muted); font-size:.88rem; }
+  .b { border:0; background:var(--brand); color:#fff; border-radius:10px; padding:9px 14px; font:inherit; font-weight:600; cursor:pointer; }
+  .b:disabled { opacity:.5; cursor:default; }
+  .b2 { border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); border-radius:10px; padding:9px 14px; font:inherit; font-weight:600; cursor:pointer; }
+  .ok { color:#1a7f37; font-size:.85rem; }
+  .erro-msg { color:var(--danger); font-size:.88rem; }
+  input[type=text], textarea { width:100%; box-sizing:border-box; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); border-radius:10px; padding:10px 12px; font:inherit; }
+  textarea { min-height:70px; resize:vertical; }
+  label.campo { display:block; font-size:.85rem; font-weight:600; margin-bottom:4px; }
+  [hidden] { display:none !important; }
+
+  .cabeca { display:grid; grid-template-columns:auto 1fr; gap:22px; align-items:center; }
+  .numeros { display:grid; grid-template-columns:repeat(3, 1fr); text-align:center; }
+  .numeros b { display:block; font-size:1.2rem; }
+  .numeros span { font-size:.82rem; color:var(--muted); }
+  .quem { margin-top:12px; }
+  .quem .nome { font-weight:700; }
+  .quem .ap { color:var(--muted); font-size:.9rem; }
+  .quem .bio { margin:6px 0 0; white-space:pre-wrap; word-wrap:break-word; }
+  .acoes-perfil { display:grid; grid-template-columns:1fr; gap:8px; margin-top:14px; }
+  .acoes-perfil .b, .acoes-perfil .b2 { width:100%; }
+
+  .cred { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; }
+  .cred div { background:var(--bg); border-radius:12px; padding:12px; }
+  .cred b { display:block; font-size:1.35rem; }
+  .cred span { font-size:.8rem; color:var(--muted); }
+  .selos { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .selo { display:inline-block; font-size:.8rem; border-radius:999px; padding:4px 10px; background:var(--brand-soft); color:var(--brand); font-weight:600; }
+
+  .grade { display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; }
+  @media (min-width:620px) { .grade { grid-template-columns:repeat(3, 1fr); } }
+  .palpite { display:block; border:1px solid var(--line); border-radius:12px; padding:10px; background:var(--surface); color:inherit; text-decoration:none; font-size:.85rem; }
+  .palpite:hover { border-color:var(--brand); }
+  .palpite .jg { font-weight:700; line-height:1.25; }
+  .palpite .esc { display:flex; gap:4px; margin-bottom:6px; }
+  .palpite .esc img { width:22px; height:22px; object-fit:contain; }
+  .palpite .res { display:inline-block; margin-top:6px; font-weight:700; font-size:.8rem; border-radius:999px; padding:2px 8px; }
+  .res.certo { background:#e6f4ea; color:#1a7f37; } .res.errado { background:#fdecec; color:#b42318; } .res.espera { background:var(--bg); color:var(--muted); }
+</style>
+</head>
+<body>
+<header class="topo-site"><div class="dentro">
+  <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca">Inteligência para um mundo incerto</small></span></a>
+  <nav class="abas" aria-label="Seções"><a href="index.html" data-i18n="aba.chuva">Chuva</a><a href="futebol.html" data-i18n="aba.futebol">Futebol</a><a class="ativo" href="comunidade.html" data-i18n="aba.comunidade">Comunidade</a></nav>
+</div></header>
+
+<main class="pagina"><div class="dentro pilha" style="max-width:760px">
+  <p style="margin:0"><a href="comunidade.html" id="voltar" class="mudo">← Comunidade</a></p>
+  <p id="carregando" class="mudo">Carregando o perfil…</p>
+
+  <section class="cartao" id="topo" hidden>
+    <div class="cabeca">
+      <div id="foto"></div>
+      <div class="numeros">
+        <div><b id="n-palpites">0</b><span id="t-palpites">palpites</span></div>
+        <div><b id="n-seguidores">0</b><span id="t-seguidores">seguidores</span></div>
+        <div><b id="n-seguindo">0</b><span id="t-seguindo">seguindo</span></div>
+      </div>
+    </div>
+    <div class="quem">
+      <div class="nome" id="nome"></div>
+      <div class="ap" id="apelido"></div>
+      <p class="bio" id="bio" hidden></p>
+    </div>
+    <div class="acoes-perfil" id="acoes"></div>
+
+    <div id="editar" class="pilha" hidden style="margin-top:16px">
+      <div><label class="campo" for="ed-nome" id="t-ed-nome">Nome</label><input type="text" id="ed-nome" maxlength="40"></div>
+      <div><label class="campo" for="ed-bio" id="t-ed-bio">Bio</label><textarea id="ed-bio" maxlength="150"></textarea><span class="mudo" id="conta-bio">0/150</span></div>
+      <div id="ed-foto"></div>
+      <div class="linha entre"><span id="msg-ed"></span><span class="linha"><button class="b2" id="bt-cancelar">Cancelar</button><button class="b" id="bt-salvar">Salvar</button></span></div>
+    </div>
+  </section>
+
+  <section class="cartao" id="caixa-cred" hidden>
+    <b id="t-cred">Credibilidade</b>
+    <p class="mudo" id="t-cred-exp" style="margin:4px 0 10px">Conta só os votos em jogos que já terminaram.</p>
+    <div class="cred" id="cred"></div>
+    <div class="selos" id="selos"></div>
+  </section>
+
+  <section class="pilha" id="caixa-palpites" hidden>
+    <h2 style="margin:8px 0 0;font-size:1.1rem" id="t-grade">Palpites</h2>
+    <div class="grade" id="grade"></div>
+  </section>
+</div></main>
+
+<footer class="rodape"><div class="dentro"><div class="colunas"><div>
+  <p class="assinatura" data-i18n="assinatura">Eco · Inteligência para um mundo incerto</p>
+  <p><a href="termos.html" id="l-termos">Termos de Uso</a> · <a href="privacidade.html" id="l-priv">Política de Privacidade</a></p>
+</div></div></div></footer>
+
+<script>
+(async function () {
+  const SUPABASE_URL = 'https://ukkbripnrgsdegnxxqwa.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_x2Olc-rTdo1sA0lOJw1pGw_kTI1FvVU';   // chave pública: feita para ficar no site
+  const T = (pt, en) => ECO.t(pt, en);
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, attrs, ...filhos) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+    for (const f of filhos) if (f != null) e.append(f);
+    return e;
+  };
+  const pct = (v) => Math.round(Number(v) * 100) + '%';
+  const apelidoPedido = (new URLSearchParams(location.search).get('u') || '').trim().replace(/^@/, '');
+
+  if (ECO.en) {
+    for (const [k, v] of Object.entries({ voltar: '← Community', carregando: 'Loading profile…', 't-palpites': 'predictions', 't-seguidores': 'followers',
+      't-seguindo': 'following', 't-cred': 'Track record', 't-cred-exp': 'Only votes on matches that have finished count.', 't-grade': 'Predictions',
+      't-ed-nome': 'Name', 'bt-cancelar': 'Cancel', 'bt-salvar': 'Save', 'l-termos': 'Terms of Use', 'l-priv': 'Privacy Policy' })) if ($(k)) $(k).textContent = v;
+  }
+  if (!window.supabase) { $('carregando').textContent = T('Não foi possível carregar. Recarregue a página.', 'Could not load. Reload the page.'); return; }
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const { data: { session } } = await sb.auth.getSession();
+  const eu = session ? session.user : null;
+
+  // sem ?u= : abre o meu perfil
+  let perfil = null;
+  if (apelidoPedido) {
+    const { data } = await sb.from('perfis').select('id,apelido,nome,bio,foto_url,criado').eq('apelido', apelidoPedido).maybeSingle();
+    perfil = data;
+    if (!perfil) {   // o @ pode ter sido digitado com maiúsculas diferentes
+      const { data: d2 } = await sb.from('perfis').select('id,apelido,nome,bio,foto_url,criado').ilike('apelido', apelidoPedido.replace(/[\\%_]/g, (c) => '\\' + c)).limit(1);
+      perfil = d2 && d2[0];
+    }
+  } else if (eu) {
+    const { data } = await sb.from('perfis').select('id,apelido,nome,bio,foto_url,criado').eq('id', eu.id).maybeSingle();
+    perfil = data;
+  }
+  if (!perfil) {
+    $('carregando').replaceChildren(apelidoPedido ? T('Não encontramos ninguém com o apelido @', 'We could not find anyone called @') + apelidoPedido + '.' : T('Entre na comunidade para ver o seu perfil.', 'Sign in to the community to see your profile.'),
+      ' ', el('a', { href: 'comunidade.html' }, T('Ir para a Comunidade', 'Go to the Community')));
+    return;
+  }
+  const meu = !!(eu && eu.id === perfil.id);
+  document.title = 'Eco · @' + perfil.apelido;
+  if (!apelidoPedido) history.replaceState(null, '', 'perfil.html?u=' + encodeURIComponent(perfil.apelido) + (ECO.en ? '&lang=en' : ''));
+
+  // ---------- cabeçalho ----------
+  function mostrarTopo() {
+    $('foto').replaceChildren(ECO_SOCIAL.avatar(perfil, 86));
+    $('nome').textContent = perfil.nome || perfil.apelido;
+    $('apelido').textContent = '@' + perfil.apelido;
+    $('bio').hidden = !perfil.bio; $('bio').replaceChildren(perfil.bio ? ECO_SOCIAL.textoRico(perfil.bio) : '');
+    $('topo').hidden = false; $('carregando').hidden = true;
+  }
+  mostrarTopo();
+
+  async function contar(tabela, coluna) {
+    const { count } = await sb.from(tabela).select('*', { count: 'exact', head: true }).eq(coluna, perfil.id);
+    return count || 0;
+  }
+  let sigo = false;
+  async function numeros() {
+    const [seguidores, seguindo] = await Promise.all([contar('seguindo', 'segue'), contar('seguindo', 'usuario')]);
+    $('n-seguidores').textContent = seguidores; $('n-seguindo').textContent = seguindo;
+    if (eu && !meu) { const { data } = await sb.from('seguindo').select('segue').eq('usuario', eu.id).eq('segue', perfil.id); sigo = !!(data && data.length); }
+  }
+  await numeros();
+
+  // ---------- botões: editar (o meu) ou seguir (dos outros) ----------
+  function mostrarAcoes() {
+    const caixa = $('acoes'); caixa.replaceChildren();
+    if (meu) caixa.append(el('button', { class: 'b2', onclick: abrirEdicao }, T('Editar perfil', 'Edit profile')));
+    else if (eu) {
+      const b = el('button', { class: sigo ? 'b2' : 'b' }, sigo ? T('Seguindo ✓', 'Following ✓') : T('Seguir', 'Follow'));
+      b.onclick = async () => {
+        b.disabled = true;
+        const { error } = sigo ? await sb.from('seguindo').delete().eq('usuario', eu.id).eq('segue', perfil.id)
+                               : await sb.from('seguindo').insert({ usuario: eu.id, segue: perfil.id });
+        if (!error) sigo = !sigo;
+        await numeros(); mostrarAcoes();
+      };
+      caixa.append(b);
+    } else caixa.append(el('a', { class: 'b', href: 'comunidade.html', style: 'text-align:center;text-decoration:none' }, T('Entre na comunidade para seguir', 'Join the community to follow')));
+  }
+  mostrarAcoes();
+
+  // ---------- editar perfil ----------
+  const fotoGoogle = eu && ((eu.user_metadata || {}).avatar_url || (eu.user_metadata || {}).picture);
+  let fotoEscolhida = perfil.foto_url || null;
+  function caixaFoto() {
+    const c = $('ed-foto'); c.replaceChildren(el('label', { class: 'campo' }, T('Foto', 'Photo')));
+    const linha = el('div', { class: 'linha' }, ECO_SOCIAL.avatar({ apelido: perfil.apelido, foto_url: fotoEscolhida }, 48));
+    if (fotoEscolhida) linha.append(el('button', { class: 'b2', type: 'button', onclick: () => { fotoEscolhida = null; caixaFoto(); } }, T('Remover foto', 'Remove photo')));
+    else if (fotoGoogle && /^https:\/\/lh[0-9]\.googleusercontent\.com\//.test(fotoGoogle))
+      linha.append(el('button', { class: 'b2', type: 'button', onclick: () => { fotoEscolhida = fotoGoogle; caixaFoto(); } }, T('Usar minha foto do Google', 'Use my Google photo')));
+    else linha.append(el('span', { class: 'mudo' }, T('Sem foto: aparece a inicial do seu apelido. A foto do Google fica disponível para quem entrou com o Google.', 'No photo: your initial is shown. The Google photo is available if you signed in with Google.')));
+    c.append(linha, el('p', { class: 'mudo', style: 'margin:6px 0 0' }, T('A foto fica pública no seu perfil. Você pode remover quando quiser.', 'The photo is public on your profile. You can remove it at any time.')));
+  }
+  function abrirEdicao() {
+    $('ed-nome').value = perfil.nome || ''; $('ed-bio').value = perfil.bio || ''; $('ed-bio').oninput();
+    fotoEscolhida = perfil.foto_url || null; caixaFoto();
+    $('editar').hidden = false; $('acoes').hidden = true; $('msg-ed').textContent = ''; $('ed-nome').focus();
+  }
+  $('ed-bio').oninput = () => { $('conta-bio').textContent = $('ed-bio').value.length + '/150'; };
+  $('bt-cancelar').onclick = () => { $('editar').hidden = true; $('acoes').hidden = false; };
+  $('bt-salvar').onclick = async () => {
+    const nome = $('ed-nome').value.trim(), bio = $('ed-bio').value.trim();
+    $('bt-salvar').disabled = true;
+    const { data, error } = await sb.from('perfis').update({ nome: nome || null, bio: bio || null, foto_url: fotoEscolhida })
+      .eq('id', perfil.id).select('id,apelido,nome,bio,foto_url,criado').maybeSingle();
+    $('bt-salvar').disabled = false;
+    if (error || !data) {
+      const m = (error && error.message) || '';
+      $('msg-ed').className = 'erro-msg';
+      $('msg-ed').textContent = m.includes('ECO_FILTRO') ? T('O nome ou a bio têm palavras que não são permitidas no Eco.', 'Your name or bio contains words that are not allowed on Eco.')
+        : T('Não deu para salvar. Tente de novo.', 'Could not save. Try again.');
+      return;
+    }
+    perfil = data; mostrarTopo(); $('editar').hidden = true; $('acoes').hidden = false;
+  };
+
+  // ---------- palpites e credibilidade ----------
+  const { data: palp } = await sb.from('palpites')
+    .select('evento,rodada,p_casa,p_empate,p_fora,minuto,criado,eventos(id,mandante,visitante,inicio,status,resultado,placar,escudo_m,escudo_v)')
+    .eq('usuario', perfil.id).order('criado', { ascending: false }).limit(120);
+  const lista = (palp || []).filter((p) => p.eventos);
+  $('n-palpites').textContent = lista.length;
+  const escolha = (p) => [p.p_casa, p.p_empate, p.p_fora].indexOf(Math.max(p.p_casa, p.p_empate, p.p_fora));
+
+  // grade de palpites, como as fotos do Instagram
+  const grade = $('grade');
+  if (!lista.length) grade.append(el('p', { class: 'mudo', style: 'grid-column:1/-1' }, meu ? T('Seus votos aparecem aqui. Vote nos jogos da Comunidade!', 'Your votes show up here. Vote on matches in the Community!')
+    : T('Nenhum palpite visível ainda. Os votos aparecem quando a rodada fecha.', 'No visible predictions yet. Votes appear once a round closes.')));
+  for (const p of lista) {
+    const e = p.eventos, nm = [e.mandante, T('Empate', 'Draw'), e.visitante], c = escolha(p);
+    const fechado = e.resultado != null;
+    const res = fechado ? (c === e.resultado ? el('span', { class: 'res certo' }, T('✓ Acertou', '✓ Right')) : el('span', { class: 'res errado' }, T('✗ Errou', '✗ Wrong')))
+      : el('span', { class: 'res espera' }, T('Aguardando', 'Pending'));
+    const esc = el('div', { class: 'esc' });
+    for (const src of [e.escudo_m, e.escudo_v]) if (src) { const i = el('img', { alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }); i.src = src; i.onerror = () => i.remove(); esc.append(i); }
+    grade.append(el('a', { class: 'palpite', href: 'jogo.html?id=' + e.id + (ECO.en ? '&lang=en' : '') },
+      esc.children.length ? esc : null,
+      el('div', { class: 'jg' }, e.mandante + ' × ' + e.visitante + (e.placar && fechado ? ' (' + e.placar.replace('-', '×') + ')' : '')),
+      el('div', { class: 'mudo', style: 'font-size:.8rem;margin-top:2px' }, (p.rodada === 'pre' ? T('Antes do jogo', 'Pre-match') : T('Ao vivo', 'Live') + (p.minuto != null ? ' · ' + p.minuto + '’' : ''))),
+      el('div', { style: 'margin-top:4px' }, T('Votou: ', 'Picked: '), el('b', {}, nm[c])), res));
+  }
+  $('caixa-palpites').hidden = false;
+
+  // credibilidade: acerto, comparação com o Eco, posição e sequência
+  const { data: placar } = await sb.from('placar_usuarios').select('usuario,rodada,jogos,acertos,acerto,acerto_eco');
+  const minha = (r) => (placar || []).find((x) => x.usuario === perfil.id && x.rodada === r);
+  const pre = minha('pre'), vivo = minha('aovivo');
+  const ranking = (placar || []).filter((x) => x.rodada === 'pre').sort((a, b) => b.acerto - a.acerto || b.jogos - a.jogos);
+  const pos = pre ? ranking.findIndex((x) => x.usuario === perfil.id) + 1 : 0;
+  const fechados = lista.filter((p) => p.rodada === 'pre' && p.eventos.resultado != null).sort((a, b) => new Date(b.eventos.inicio) - new Date(a.eventos.inicio));
+  let seq = 0; for (const p of fechados) { if (escolha(p) === p.eventos.resultado) seq++; else break; }
+  const cred = $('cred');
+  const quadro = (num, txt) => el('div', {}, el('b', {}, num), el('span', {}, txt));
+  if (pre) {
+    cred.append(quadro(pct(pre.acerto), T(`de acerto antes do jogo (${pre.acertos} de ${pre.jogos})`, `right before kick-off (${pre.acertos} of ${pre.jogos})`)));
+    cred.append(quadro(pct(pre.acerto_eco), T('do Eco nos mesmos jogos', 'Eco on the same matches')));
+    cred.append(quadro('#' + pos, T(`no placar, entre ${ranking.length} ${ranking.length === 1 ? 'pessoa' : 'pessoas'}`, `on the leaderboard, of ${ranking.length}`)));
+    cred.append(quadro(String(seq), T(seq === 1 ? 'acerto seguido agora' : 'acertos seguidos agora', 'right in a row now')));
+  }
+  if (vivo) cred.append(quadro(pct(vivo.acerto), T(`de acerto ao vivo (${vivo.acertos} de ${vivo.jogos})`, `right in live rounds (${vivo.acertos} of ${vivo.jogos})`)));
+  if (!pre && !vivo) cred.append(el('p', { class: 'mudo', style: 'grid-column:1/-1;margin:0' }, T('Ainda sem jogos encerrados. A credibilidade aparece quando os primeiros jogos votados terminarem.', 'No finished matches yet. The track record appears once the first voted matches end.')));
+  const selos = $('selos');
+  if (pre && pre.jogos >= 10 && pre.acerto > pre.acerto_eco) selos.append(el('span', { class: 'selo' }, T('🎯 Acerta mais que o Eco', '🎯 Beats Eco')));
+  if (seq >= 5) selos.append(el('span', { class: 'selo' }, T(`🔥 ${seq} acertos seguidos`, `🔥 ${seq} in a row`)));
+  if (pre && pre.jogos >= 50) selos.append(el('span', { class: 'selo' }, T('📊 50+ jogos', '📊 50+ matches')));
+  if (new Date(perfil.criado) < new Date('2027-02-01T00:00:00-03:00')) selos.append(el('span', { class: 'selo' }, T('🌱 Pioneiro do Eco', '🌱 Eco pioneer')));
+  $('caixa-cred').hidden = false;
+})();
+</script>
+</body>
+</html>

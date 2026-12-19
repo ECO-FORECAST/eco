@@ -107,7 +107,7 @@
 
   <!-- conectado -->
   <div id="area" hidden>
-    <div class="linha entre"><span class="mudo"><span id="t-ola">Olá,</span> <b id="meu-apelido"></b></span><button class="lnk" id="bt-sair">Sair</button></div>
+    <div class="linha entre"><span class="mudo"><span id="t-ola">Olá,</span> <a id="meu-apelido" href="perfil.html" style="font-weight:700;color:inherit"></a> · <a href="perfil.html" id="t-meu-perfil">Meu perfil</a></span><button class="lnk" id="bt-sair">Sair</button></div>
     <div class="com-abas" role="tablist">
       <button data-aba="jogos" class="ativo" id="ab-jogos">Jogos</button>
       <button data-aba="meus" id="ab-meus">Meus resultados</button>
@@ -167,7 +167,7 @@
       't-entrar': 'Sign in', 't-entrar-exp': 'Type your email. We send you a link; click it to sign in. No password.',
       'bt-email': 'Send link', 't-google': 'Continue with Google', 'bt-mostra-email': 'No Google account? Sign in with email', 't-termos': 'By signing in you agree to treat the community with respect. Eco is not betting: no money is involved.',
       't-apelido': 'Choose your nickname', 't-apelido-exp': 'This is the name others will see. 3 to 24 characters: letters, digits, dot and underscore.',
-      'bt-apelido': 'Save', 't-ola': 'Hi,', 'bt-sair': 'Sign out', 'ab-jogos': 'Matches', 'ab-meus': 'My results',
+      'bt-apelido': 'Save', 't-ola': 'Hi,', 't-meu-perfil': 'My profile', 'bt-sair': 'Sign out', 'ab-jogos': 'Matches', 'ab-meus': 'My results',
       'ab-conversa': 'Talk', 'ab-placar': 'Leaderboard', 't-so-sigo': 'Only people I follow', 'bt-post': 'Post' };
     for (const [k, v] of Object.entries(tx)) if ($(k)) $(k).textContent = v;
     $('t-termos').innerHTML = 'Community for adults 18+ only. By continuing you agree to the <a href="termos.html">Terms of Use</a> and the <a href="privacidade.html">Privacy Policy</a> (Portuguese for now). Eco is not betting: no money is involved.';
@@ -444,7 +444,7 @@
 
   async function mostrarFeed() {
     const feed = $('feed'); feed.replaceChildren(el('p', { class: 'mudo' }, '…'));
-    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido)').is('evento', null).order('criado', { ascending: false }).limit(200);   // comentários de jogo ficam na página do jogo
+    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido,foto_url)').is('evento', null).order('criado', { ascending: false }).limit(200);   // comentários de jogo ficam na página do jogo
     if (error) { feed.replaceChildren(el('p', { class: 'erro-msg' }, erroAmigavel(error))); return; }
     const visiveis = (data || []).filter((p) => !bloqueados.has(p.usuario));
     const filhos = new Map();
@@ -507,7 +507,7 @@
       } }, T('Bloquear', 'Block')));
     }
     return el('div', {},
-      el('div', { class: 'linha entre' }, el('span', { class: 'autor' }, '@' + nome), el('span', { class: 'mudo' }, quando(p.criado))),
+      el('div', { class: 'linha entre' }, ECO_SOCIAL.linkPerfil(p.perfis, true, 28), el('span', { class: 'mudo' }, quando(p.criado))),
       el('p', {}, ECO_SOCIAL.textoRico(p.texto)), acoes);
   }
 
@@ -525,7 +525,7 @@
       if (!linhas.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('O placar começa quando os primeiros jogos com votos terminarem.', 'The leaderboard starts once the first matches with votes finish.'))); continue; }
       const corpo = el('tbody', {});
       linhas.forEach((x, i) => corpo.append(el('tr', { class: x.usuario === eu.id ? 'eu' : '' },
-        el('td', {}, ECO.ord(i + 1)), el('td', {}, x.apelido), el('td', { class: 'n' }, `${x.acertos}/${x.jogos}`),
+        el('td', {}, ECO.ord(i + 1)), el('td', {}, el('a', { href: 'perfil.html?u=' + encodeURIComponent(x.apelido), style: 'color:inherit' }, x.apelido)), el('td', { class: 'n' }, `${x.acertos}/${x.jogos}`),
         el('td', { class: 'n' }, pct(x.acerto)), el('td', { class: 'n' }, pct(x.acerto_eco)))));
       caixa.append(el('div', { class: 'cartao', style: 'overflow-x:auto' }, el('table', { class: 'tabela' },
         el('thead', {}, el('tr', {}, el('th', {}, '#'), el('th', {}, T('Pessoa', 'Person')), el('th', { class: 'n' }, T('Acertos', 'Correct')),

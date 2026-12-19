@@ -12,7 +12,8 @@
       if (m.index > ultimo) frag.append(texto.slice(ultimo, m.index));
       let p = m[0];
       if (p.startsWith('@')) {
-        const s = document.createElement('span'); s.className = 'mencao'; s.textContent = p.replace(/\.+$/, ''); frag.append(s);
+        const s = document.createElement('a'); s.className = 'mencao'; s.textContent = p.replace(/\.+$/, '');
+        s.href = 'perfil.html?u=' + encodeURIComponent(s.textContent.slice(1)); frag.append(s);
         if (p.endsWith('.')) frag.append(p.slice(s.textContent.length));
       } else {
         const fim = (p.match(/[.,;:!?)\]]+$/) || [''])[0];   // pontuação no fim não faz parte do link
@@ -90,5 +91,40 @@
     return b;
   }
 
-  window.ECO_SOCIAL = { textoRico, carregarCurtidas, botaoCurtir };
+  // foto do perfil: a foto do Google (se a pessoa escolheu usar) ou um círculo com a inicial
+  const CORES = ['#2445a6', '#0f7b6c', '#b54708', '#7a2e98', '#a61e4d', '#1d6fa5', '#5c6b1f', '#9c4221'];
+  function avatar(perfil, tamanho) {
+    const t = tamanho || 32, ap = (perfil && perfil.apelido) || '?';
+    const caixa = document.createElement('span'); caixa.className = 'avatar';
+    caixa.style.cssText = `width:${t}px;height:${t}px;flex:0 0 ${t}px;font-size:${Math.round(t * 0.42)}px`;
+    let h = 0; for (const c of ap) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const inicial = () => { caixa.textContent = ap[0].toUpperCase(); caixa.style.background = CORES[h % CORES.length]; };
+    if (perfil && perfil.foto_url) {
+      const i = document.createElement('img'); i.alt = ''; i.referrerPolicy = 'no-referrer'; i.loading = 'lazy';
+      i.src = perfil.foto_url.replace(/=s\d+(-c)?$/, '') + '=s' + Math.max(64, t * 2) + '-c';
+      i.onerror = () => { i.remove(); inicial(); };
+      caixa.append(i);
+    } else inicial();
+    return caixa;
+  }
+  // nome clicável que leva ao perfil
+  function linkPerfil(perfil, comFoto, tamanho) {
+    const ap = (perfil && perfil.apelido) || '—';
+    const a = document.createElement('a'); a.className = 'link-perfil'; a.href = 'perfil.html?u=' + encodeURIComponent(ap);
+    if (comFoto) a.append(avatar(perfil, tamanho || 28));
+    const n = document.createElement('span'); n.className = 'autor'; n.textContent = '@' + ap; a.append(n);
+    return a;
+  }
+  if (!document.getElementById('eco-avatar-css')) {
+    const st = document.createElement('style'); st.id = 'eco-avatar-css';
+    st.textContent = `
+      .avatar { display:inline-flex; align-items:center; justify-content:center; border-radius:50%; overflow:hidden; color:#fff; font-weight:700; background:var(--line, #ddd); }
+      .avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+      .link-perfil { display:inline-flex; align-items:center; gap:8px; color:inherit; text-decoration:none; }
+      .link-perfil:hover .autor { text-decoration:underline; }
+      a.mencao { text-decoration:none; } a.mencao:hover { text-decoration:underline; }`;
+    document.head.appendChild(st);
+  }
+
+  window.ECO_SOCIAL = { textoRico, carregarCurtidas, botaoCurtir, avatar, linkPerfil };
 })();
