@@ -1,74 +1,6 @@
 {
- "atualizado": "2026-12-19T13:47:01.849682-03:00",
+ "atualizado": "2026-12-19T14:02:01.137150-03:00",
  "jogos": [
-  {
-   "id": 1557518,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-19T15:00:00+00:00",
-   "estadio": "Vitality Stadium",
-   "mandante": {
-    "nome": "Bournemouth",
-    "escudo": "escudos/35.png"
-   },
-   "visitante": {
-    "nome": "Coventry",
-    "escudo": "escudos/1346.png"
-   },
-   "prob": [
-    0.1699,
-    0.7725,
-    0.0576
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 90,
-   "placar": [
-    1,
-    1
-   ],
-   "prob_pre": [
-    0.7202,
-    0.1936,
-    0.0862
-   ],
-   "motivo": "Caiu com o gol de Coventry aos 88'.",
-   "motivo_en": "Down after Coventry scored (88')."
-  },
-  {
-   "id": 1557524,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-19T15:00:00+00:00",
-   "estadio": "Etihad Stadium",
-   "mandante": {
-    "nome": "Manchester City",
-    "escudo": "escudos/50.png"
-   },
-   "visitante": {
-    "nome": "Hull City",
-    "escudo": "escudos/64.png"
-   },
-   "prob": [
-    0.9924,
-    0.0073,
-    0.0003
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 85,
-   "placar": [
-    2,
-    0
-   ],
-   "prob_pre": [
-    0.6811,
-    0.2,
-    0.1189
-   ],
-   "motivo": "Subiu com o gol de Manchester City aos 76'.",
-   "motivo_en": "Up after Manchester City scored (76')."
-  },
   {
    "id": 1557522,
    "liga": 39,
@@ -85,14 +17,14 @@
     "escudo": "escudos/36.png"
    },
    "prob": [
-    0.8894,
-    0.1022,
-    0.0085
+    0.9998,
+    0.0002,
+    0.0
    ],
    "escalacao_confirmada": true,
-   "minuto": 84,
+   "minuto": 90,
    "placar": [
-    1,
+    3,
     0
    ],
    "prob_pre": [
@@ -100,8 +32,8 @@
     0.2702,
     0.2237
    ],
-   "motivo": "Subiu com o gol de Leeds aos 78'.",
-   "motivo_en": "Up after Leeds scored (78')."
+   "motivo": "Subiu com o gol de Leeds aos 90'.",
+   "motivo_en": "Up after Leeds scored (90')."
   },
   {
    "id": 1570502,
@@ -119,12 +51,12 @@
     "escudo": "escudos/540.png"
    },
    "prob": [
-    0.0076,
-    0.0701,
-    0.9223
+    0.001,
+    0.024,
+    0.975
    ],
    "escalacao_confirmada": true,
-   "minuto": 71,
+   "minuto": 85,
    "placar": [
     0,
     2
@@ -769,9 +701,9 @@
     "escudo": "escudos/35.png"
    },
    "prob": [
-    0.3885,
-    0.2889,
-    0.3226
+    0.3907,
+    0.29,
+    0.3193
    ],
    "escalacao_confirmada": false
   },
@@ -1126,18 +1058,84 @@
    ],
    "lacrada": true,
    "resultado": 1
+  },
+  {
+   "id": 1557518,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-19T15:00:00+00:00",
+   "estadio": "Vitality Stadium",
+   "mandante": {
+    "nome": "Bournemouth",
+    "escudo": "escudos/35.png"
+   },
+   "visitante": {
+    "nome": "Coventry",
+    "escudo": "escudos/1346.png"
+   },
+   "prob": [
+    0.7202,
+    0.1936,
+    0.0862
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    1,
+    1
+   ],
+   "prob_pre": [
+    0.7077,
+    0.2004,
+    0.0919
+   ],
+   "lacrada": true,
+   "resultado": 1
+  },
+  {
+   "id": 1557524,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-19T15:00:00+00:00",
+   "estadio": "Etihad Stadium",
+   "mandante": {
+    "nome": "Manchester City",
+    "escudo": "escudos/50.png"
+   },
+   "visitante": {
+    "nome": "Hull City",
+    "escudo": "escudos/64.png"
+   },
+   "prob": [
+    0.6811,
+    0.2,
+    0.1189
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    2,
+    1
+   ],
+   "prob_pre": [
+    0.6638,
+    0.2079,
+    0.1282
+   ],
+   "lacrada": true,
+   "resultado": 0
   }
  ],
  "placar_eco": {
-  "jogos": 10,
-  "acerto": 0.7,
-  "rps": 0.1489,
+  "jogos": 12,
+  "acerto": 0.667,
+  "rps": 0.1507,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
    "alta": {
-    "jogos": 3,
-    "acerto": 1.0
+    "jogos": 5,
+    "acerto": 0.8
    },
    "media": {
     "jogos": 5,
@@ -1149,8 +1147,8 @@
    }
   },
   "t15": {
-   "jogos": 10,
-   "acerto": 0.7
+   "jogos": 12,
+   "acerto": 0.667
   }
  },
  "modelo": {
