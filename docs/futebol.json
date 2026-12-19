@@ -1,79 +1,11 @@
 {
- "atualizado": "2026-12-19T14:02:01.137150-03:00",
+ "atualizado": "2026-12-19T14:17:02.047264-03:00",
  "jogos": [
-  {
-   "id": 1557522,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-19T15:00:00+00:00",
-   "estadio": "Elland Road",
-   "mandante": {
-    "nome": "Leeds",
-    "escudo": "escudos/63.png"
-   },
-   "visitante": {
-    "nome": "Fulham",
-    "escudo": "escudos/36.png"
-   },
-   "prob": [
-    0.9998,
-    0.0002,
-    0.0
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 90,
-   "placar": [
-    3,
-    0
-   ],
-   "prob_pre": [
-    0.5061,
-    0.2702,
-    0.2237
-   ],
-   "motivo": "Subiu com o gol de Leeds aos 90'.",
-   "motivo_en": "Up after Leeds scored (90')."
-  },
-  {
-   "id": 1570502,
-   "liga": 140,
-   "competicao": "La Liga",
-   "status": "ao_vivo",
-   "data": "2026-12-19T15:15:00+00:00",
-   "estadio": "Estadio de Mestalla",
-   "mandante": {
-    "nome": "Valencia",
-    "escudo": "escudos/532.png"
-   },
-   "visitante": {
-    "nome": "Espanyol",
-    "escudo": "escudos/540.png"
-   },
-   "prob": [
-    0.001,
-    0.024,
-    0.975
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 85,
-   "placar": [
-    0,
-    2
-   ],
-   "prob_pre": [
-    0.4213,
-    0.2691,
-    0.3097
-   ],
-   "motivo": "Subiu porque o tempo passa e o Espanyol segue na frente.",
-   "motivo_en": "Up: time is passing and Espanyol are still ahead."
-  },
   {
    "id": 1550237,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-19T17:00:00+00:00",
    "estadio": "San Siro/Giuseppe Meazza",
    "mandante": {
@@ -85,11 +17,23 @@
     "escudo": "escudos/895.png"
    },
    "prob": [
+    0.4137,
+    0.3085,
+    0.2777
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 16,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.4307,
     0.2897,
     0.2797
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557523,
@@ -107,11 +51,11 @@
     "escudo": "escudos/47.png"
    },
    "prob": [
-    0.5979,
-    0.2431,
-    0.159
+    0.5674,
+    0.2549,
+    0.1777
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1570499,
@@ -129,11 +73,11 @@
     "escudo": "escudos/533.png"
    },
    "prob": [
-    0.2325,
-    0.2728,
-    0.4947
+    0.2166,
+    0.2705,
+    0.5129
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1575258,
@@ -151,11 +95,11 @@
     "escudo": "escudos/165.png"
    },
    "prob": [
-    0.4335,
-    0.2744,
-    0.2921
+    0.4721,
+    0.2664,
+    0.2615
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1550238,
@@ -635,9 +579,9 @@
     "escudo": "escudos/63.png"
    },
    "prob": [
-    0.4343,
-    0.2722,
-    0.2935
+    0.4081,
+    0.2794,
+    0.3124
    ],
    "escalacao_confirmada": false
   },
@@ -657,9 +601,9 @@
     "escudo": "escudos/51.png"
    },
    "prob": [
-    0.2648,
-    0.2743,
-    0.4609
+    0.1983,
+    0.2524,
+    0.5493
    ],
    "escalacao_confirmada": false
   },
@@ -1124,12 +1068,78 @@
    ],
    "lacrada": true,
    "resultado": 0
+  },
+  {
+   "id": 1557522,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-19T15:00:00+00:00",
+   "estadio": "Elland Road",
+   "mandante": {
+    "nome": "Leeds",
+    "escudo": "escudos/63.png"
+   },
+   "visitante": {
+    "nome": "Fulham",
+    "escudo": "escudos/36.png"
+   },
+   "prob": [
+    0.5061,
+    0.2702,
+    0.2237
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    3,
+    0
+   ],
+   "prob_pre": [
+    0.517,
+    0.2666,
+    0.2164
+   ],
+   "lacrada": true,
+   "resultado": 0
+  },
+  {
+   "id": 1570502,
+   "liga": 140,
+   "competicao": "La Liga",
+   "status": "encerrado",
+   "data": "2026-12-19T15:15:00+00:00",
+   "estadio": "Estadio de Mestalla",
+   "mandante": {
+    "nome": "Valencia",
+    "escudo": "escudos/532.png"
+   },
+   "visitante": {
+    "nome": "Espanyol",
+    "escudo": "escudos/540.png"
+   },
+   "prob": [
+    0.4213,
+    0.2691,
+    0.3097
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    0,
+    2
+   ],
+   "prob_pre": [
+    0.424,
+    0.2681,
+    0.3079
+   ],
+   "lacrada": true,
+   "resultado": 2
   }
  ],
  "placar_eco": {
-  "jogos": 12,
-  "acerto": 0.667,
-  "rps": 0.1507,
+  "jogos": 14,
+  "acerto": 0.643,
+  "rps": 0.1627,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
@@ -1138,17 +1148,17 @@
     "acerto": 0.8
    },
    "media": {
-    "jogos": 5,
-    "acerto": 0.6
+    "jogos": 6,
+    "acerto": 0.667
    },
    "baixa": {
-    "jogos": 2,
-    "acerto": 0.5
+    "jogos": 3,
+    "acerto": 0.333
    }
   },
   "t15": {
-   "jogos": 12,
-   "acerto": 0.667
+   "jogos": 14,
+   "acerto": 0.643
   }
  },
  "modelo": {
