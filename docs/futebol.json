@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T15:32:57.920012-03:00",
+ "atualizado": "2026-12-19T15:47:01.482047-03:00",
  "jogos": [
   {
    "id": 1550237,
@@ -17,12 +17,12 @@
     "escudo": "escudos/895.png"
    },
    "prob": [
-    0.2597,
-    0.5424,
-    0.1979
+    0.1724,
+    0.6873,
+    0.1403
    ],
    "escalacao_confirmada": true,
-   "minuto": 70,
+   "minuto": 84,
    "placar": [
     1,
     1
@@ -32,8 +32,8 @@
     0.2897,
     0.2797
    ],
-   "motivo": "Caiu com o gol de Como aos 62'.",
-   "motivo_en": "Down after Como scored (62')."
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1557523,
@@ -51,29 +51,29 @@
     "escudo": "escudos/47.png"
    },
    "prob": [
-    0.7873,
-    0.168,
-    0.0447
+    0.3719,
+    0.4564,
+    0.1717
    ],
    "escalacao_confirmada": true,
-   "minuto": 46,
+   "minuto": 60,
    "placar": [
     1,
-    0
+    1
    ],
    "prob_pre": [
     0.5674,
     0.2549,
     0.1777
    ],
-   "motivo": "Subiu com o gol de Liverpool aos 37'.",
-   "motivo_en": "Up after Liverpool scored (37')."
+   "motivo": "Caiu com o gol de Tottenham aos 55'.",
+   "motivo_en": "Down after Tottenham scored (55')."
   },
   {
    "id": 1570499,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-19T17:30:00+00:00",
    "estadio": "Estadio El Sadar",
    "mandante": {
@@ -85,12 +85,12 @@
     "escudo": "escudos/533.png"
    },
    "prob": [
-    0.0053,
-    0.0409,
-    0.9538
+    0.0041,
+    0.0385,
+    0.9574
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 53,
    "placar": [
     1,
     3
@@ -101,15 +101,13 @@
     0.5129
    ],
    "motivo": "Subiu com a expulsão de um jogador de Osasuna aos 45'.",
-   "motivo_en": "Up after Osasuna had a player sent off (45').",
-   "retrato": "1 a 3, 1 expulsão. Com 45 minutos pela frente, o Villarreal chega ao 2º tempo com vantagem.",
-   "retrato_en": "1–3, 1 red card. With 45 minutes to play, Villarreal go into the second half ahead."
+   "motivo_en": "Up after Osasuna had a player sent off (45')."
   },
   {
    "id": 1575258,
    "liga": 78,
    "competicao": "Bundesliga",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-19T17:30:00+00:00",
    "estadio": "Leipzig Red Bull Arena",
    "mandante": {
@@ -121,12 +119,12 @@
     "escudo": "escudos/165.png"
    },
    "prob": [
-    0.8176,
-    0.1374,
-    0.0449
+    0.815,
+    0.1462,
+    0.0389
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 56,
    "placar": [
     1,
     0
@@ -137,9 +135,7 @@
     0.2615
    ],
    "motivo": "Subiu com a expulsão de um jogador de Borussia Dortmund aos 36'.",
-   "motivo_en": "Up after Borussia Dortmund had a player sent off (36').",
-   "retrato": "1 a 0, 1 expulsão. Com 45 minutos pela frente, o RB Leipzig chega ao 2º tempo com vantagem.",
-   "retrato_en": "1–0, 1 red card. With 45 minutes to play, RB Leipzig go into the second half ahead."
+   "motivo_en": "Up after Borussia Dortmund had a player sent off (36')."
   },
   {
    "id": 1550238,
@@ -168,7 +164,7 @@
    "liga": 140,
    "competicao": "La Liga",
    "status": "agendado",
-   "data": "2026-12-19T17:00:00-03:00",
+   "data": "2026-12-19T20:00:00+00:00",
    "estadio": "Spotify Camp Nou",
    "mandante": {
     "nome": "Barcelona",
