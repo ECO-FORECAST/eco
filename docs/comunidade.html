@@ -42,6 +42,11 @@
   .bt-google { display:flex; align-items:center; justify-content:center; gap:12px; width:100%; max-width:360px; margin:6px auto 0; padding:13px 18px;
     border:1.5px solid var(--line-strong); border-radius:999px; background:#fff; color:#1f1f1f; font:inherit; font-weight:600; font-size:1rem; cursor:pointer; }
   .bt-google:hover { border-color:var(--brand); box-shadow:var(--shadow); }
+  #gis-botao { display:flex; justify-content:center; min-height:44px; margin:6px auto 0; }
+  .aviso-app { background:var(--brand-soft); border-radius:14px; padding:14px 16px; text-align:left; }
+  .aviso-app b { display:block; margin-bottom:4px; }
+  .aviso-app .linha { margin-top:10px; gap:8px; flex-wrap:wrap; }
+  .aviso-app a.b { text-decoration:none; }
   .escolhas { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:10px 0 8px; }
   .escolhas button { border:1.5px solid var(--line-strong); background:var(--surface); color:var(--ink); border-radius:12px; padding:12px 6px; font:inherit; font-weight:600; cursor:pointer; line-height:1.2; }
   .escolhas button:hover { border-color:var(--brand); }
@@ -66,6 +71,13 @@
   <!-- entrar -->
   <section class="cartao pilha" id="caixa-entrar" hidden style="text-align:center">
     <h2 style="margin:0" id="t-entrar">Entrar</h2>
+    <div class="aviso-app" id="aviso-app" hidden>
+      <b id="t-app-tit">Abra no navegador para entrar com o Google</b>
+      <span id="t-app-exp">Você abriu o Eco por dentro de outro aplicativo. Por segurança, o Google só permite entrar pelo Safari ou pelo Chrome.</span>
+      <div class="linha"><a class="b" id="bt-abrir-chrome" hidden>Abrir no Chrome</a><button class="b" id="bt-copiar-link">Copiar o link</button></div>
+      <span class="mudo" id="t-app-dica" style="display:block;margin-top:8px;font-size:.85rem">No iPhone: toque em ⋯ ou no ícone de compartilhar e escolha "Abrir no Safari".</span>
+    </div>
+    <div id="gis-botao" hidden></div>
     <button class="bt-google" id="bt-google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="t-google">Continuar com Google</span></button>
     <button class="lnk" id="bt-mostra-email" style="margin:0 auto;text-decoration:underline">Não tem conta Google? Entrar por e-mail</button>
     <div id="form-email" class="pilha" hidden style="text-align:left">
@@ -177,6 +189,63 @@
     const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: volta } });
     if (error) $('msg-entrar').textContent = erroAmigavel(error);
   };
+  // ---------- Google direto no site (mostra "ecoforecast.ai", não o endereço do Supabase) ----------
+  const GOOGLE_CLIENT_ID = '112284362445-prpicl50v88oep3mjpm8uj0k2jaheadf.apps.googleusercontent.com';  // público por natureza
+  const ua = navigator.userAgent || '';
+  const ehIOS = /iPhone|iPad|iPod/.test(ua);
+  const ehAndroid = /Android/.test(ua);
+  const dentroDeApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly|Bytedance|Twitter|LinkedInApp|Snapchat|Pinterest|WhatsApp|Claude/i.test(ua)
+    || (ehAndroid && /; wv\)/.test(ua))
+    || (ehIOS && !/Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua));
+  if (dentroDeApp) {
+    $('bt-google').hidden = true;
+    $('aviso-app').hidden = false;
+    if (ehAndroid) {
+      const a = $('bt-abrir-chrome');
+      a.hidden = false;
+      a.href = 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=https;package=com.android.chrome;end';
+      $('t-app-dica').hidden = true;
+    }
+    if (ECO.en) {
+      $('t-app-tit').textContent = 'Open in your browser to sign in with Google';
+      $('t-app-exp').textContent = 'You opened Eco inside another app. For security, Google only allows sign-in from Safari or Chrome.';
+      $('bt-abrir-chrome').textContent = 'Open in Chrome';
+      $('t-app-dica').textContent = 'On iPhone: tap ⋯ or the share icon and choose "Open in Safari".';
+    }
+    $('bt-copiar-link').textContent = T('Copiar o link', 'Copy link');
+    $('bt-copiar-link').onclick = async () => {
+      try { await navigator.clipboard.writeText(location.href); $('bt-copiar-link').textContent = T('Link copiado! Cole no Safari ou Chrome', 'Copied! Paste it in Safari or Chrome'); }
+      catch (e) { prompt(T('Copie este link e abra no Safari ou Chrome:', 'Copy this link and open it in Safari or Chrome:'), location.href); }
+    };
+  } else {
+    // botão oficial do Google; se não carregar em 5 s, fica o botão antigo
+    const sha256 = async (txt) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt))))
+      .map((b) => b.toString(16).padStart(2, '0')).join('');
+    const nonceCru = Array.from(crypto.getRandomValues(new Uint8Array(16))).map((b) => b.toString(16).padStart(2, '0')).join('');
+    const sc = document.createElement('script');
+    sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+    sc.onload = async () => {
+      try {
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          nonce: await sha256(nonceCru),
+          ux_mode: 'popup',
+          itp_support: true,
+          callback: async (resp) => {
+            $('msg-entrar').textContent = T('Entrando…', 'Signing in…');
+            const { error } = await sb.auth.signInWithIdToken({ provider: 'google', token: resp.credential, nonce: nonceCru });
+            $('msg-entrar').textContent = error ? erroAmigavel(error) : '';
+          },
+        });
+        const w = $('caixa-entrar').clientWidth; const largura = w ? Math.min(360, Math.max(240, w - 40)) : 320;
+        google.accounts.id.renderButton($('gis-botao'), { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with',
+          logo_alignment: 'center', width: largura, locale: ECO.en ? 'en' : 'pt-BR' });
+        $('gis-botao').hidden = false;
+        $('bt-google').hidden = true;
+      } catch (e) { /* fica o botão antigo */ }
+    };
+    document.head.appendChild(sc);
+  }
   $('bt-mostra-email').onclick = () => { $('form-email').hidden = false; $('bt-mostra-email').hidden = true; $('email').focus(); };
   $('bt-sair').onclick = async () => { await sb.auth.signOut(); location.reload(); };
 
