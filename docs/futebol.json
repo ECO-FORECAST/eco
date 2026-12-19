@@ -1,40 +1,6 @@
 {
- "atualizado": "2026-12-19T19:02:01.139142-03:00",
+ "atualizado": "2026-12-19T19:17:01.427241-03:00",
  "jogos": [
-  {
-   "id": 1570495,
-   "liga": 140,
-   "competicao": "La Liga",
-   "status": "ao_vivo",
-   "data": "2026-12-19T20:00:00+00:00",
-   "estadio": "Spotify Camp Nou",
-   "mandante": {
-    "nome": "Barcelona",
-    "escudo": "escudos/529.png"
-   },
-   "visitante": {
-    "nome": "Real Sociedad",
-    "escudo": "escudos/548.png"
-   },
-   "prob": [
-    0.9999,
-    0.0001,
-    0.0
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 90,
-   "placar": [
-    3,
-    0
-   ],
-   "prob_pre": [
-    0.8816,
-    0.0983,
-    0.0201
-   ],
-   "motivo": "Subiu porque o tempo passa e o Barcelona segue na frente.",
-   "motivo_en": "Up: time is passing and Barcelona are still ahead."
-  },
   {
    "id": 1550240,
    "liga": 135,
@@ -1233,18 +1199,51 @@
    ],
    "lacrada": true,
    "resultado": 2
+  },
+  {
+   "id": 1570495,
+   "liga": 140,
+   "competicao": "La Liga",
+   "status": "encerrado",
+   "data": "2026-12-19T20:00:00+00:00",
+   "estadio": "Spotify Camp Nou",
+   "mandante": {
+    "nome": "Barcelona",
+    "escudo": "escudos/529.png"
+   },
+   "visitante": {
+    "nome": "Real Sociedad",
+    "escudo": "escudos/548.png"
+   },
+   "prob": [
+    0.8816,
+    0.0983,
+    0.0201
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    3,
+    0
+   ],
+   "prob_pre": [
+    0.8786,
+    0.1005,
+    0.0209
+   ],
+   "lacrada": true,
+   "resultado": 0
   }
  ],
  "placar_eco": {
-  "jogos": 19,
-  "acerto": 0.632,
-  "rps": 0.176,
+  "jogos": 20,
+  "acerto": 0.65,
+  "rps": 0.1676,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
    "alta": {
-    "jogos": 5,
-    "acerto": 0.8
+    "jogos": 6,
+    "acerto": 0.833
    },
    "media": {
     "jogos": 10,
@@ -1256,8 +1255,8 @@
    }
   },
   "t15": {
-   "jogos": 19,
-   "acerto": 0.632
+   "jogos": 20,
+   "acerto": 0.65
   }
  },
  "modelo": {
