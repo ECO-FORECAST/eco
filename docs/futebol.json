@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T08:32:00.850150-03:00",
+ "atualizado": "2026-12-19T08:47:01.841604-03:00",
  "jogos": [
   {
    "id": 1557519,
@@ -28,7 +28,7 @@
    "liga": 140,
    "competicao": "La Liga",
    "status": "agendado",
-   "data": "2026-12-19T10:00:00-03:00",
+   "data": "2026-12-19T13:00:00+00:00",
    "estadio": "Estadio Ramón Sánchez-Pizjuán",
    "mandante": {
     "nome": "Sevilla",
