@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T10:02:01.501647-03:00",
+ "atualizado": "2026-12-19T10:04:12.169661-03:00",
  "jogos": [
   {
    "id": 1557519,
@@ -17,15 +17,15 @@
     "escudo": "escudos/34.png"
    },
    "prob": [
-    0.5688,
-    0.2529,
-    0.1783
+    0.3073,
+    0.3221,
+    0.3706
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 35,
    "placar": [
     1,
-    0
+    1
    ],
    "prob_pre": [
     0.4994,
@@ -39,7 +39,7 @@
    "id": 1570501,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-19T13:00:00+00:00",
    "estadio": "Estadio Ramón Sánchez-Pizjuán",
    "mandante": {
@@ -51,11 +51,23 @@
     "escudo": "escudos/4665.png"
    },
    "prob": [
+    0.5081,
+    0.2555,
+    0.2364
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 3,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.5204,
     0.2579,
     0.2217
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1550244,
