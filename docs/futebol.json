@@ -1,40 +1,6 @@
 {
- "atualizado": "2026-12-19T11:17:02.024749-03:00",
+ "atualizado": "2026-12-19T11:32:01.488530-03:00",
  "jogos": [
-  {
-   "id": 1557519,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-19T12:30:00+00:00",
-   "estadio": "Gtech Community Stadium",
-   "mandante": {
-    "nome": "Brentford",
-    "escudo": "escudos/55.png"
-   },
-   "visitante": {
-    "nome": "Newcastle",
-    "escudo": "escudos/34.png"
-   },
-   "prob": [
-    0.0,
-    0.0015,
-    0.9985
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 87,
-   "placar": [
-    1,
-    4
-   ],
-   "prob_pre": [
-    0.4994,
-    0.2768,
-    0.2238
-   ],
-   "motivo": "Subiu com o gol de Newcastle aos 85'.",
-   "motivo_en": "Up after Newcastle scored (85')."
-  },
   {
    "id": 1570501,
    "liga": 140,
@@ -51,12 +17,12 @@
     "escudo": "escudos/4665.png"
    },
    "prob": [
-    0.9367,
-    0.054,
-    0.0093
+    0.9618,
+    0.0344,
+    0.0038
    ],
    "escalacao_confirmada": true,
-   "minuto": 56,
+   "minuto": 71,
    "placar": [
     2,
     0
@@ -85,12 +51,12 @@
     "escudo": "escudos/523.png"
    },
    "prob": [
-    0.4549,
-    0.2945,
-    0.2506
+    0.4216,
+    0.3361,
+    0.2423
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     0,
     0
@@ -100,14 +66,14 @@
     0.2689,
     0.2459
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1575265,
    "liga": 78,
    "competicao": "Bundesliga",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-19T14:30:00+00:00",
    "estadio": "MEWA Arena",
    "mandante": {
@@ -119,17 +85,29 @@
     "escudo": "escudos/192.png"
    },
    "prob": [
+    0.435,
+    0.2617,
+    0.3033
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.4349,
     0.2649,
     0.3001
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1575259,
    "liga": 78,
    "competicao": "Bundesliga",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-19T14:30:00+00:00",
    "estadio": "BayArena",
    "mandante": {
@@ -141,17 +119,29 @@
     "escudo": "escudos/169.png"
    },
    "prob": [
+    0.6699,
+    0.2087,
+    0.1214
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.7009,
     0.2046,
     0.0945
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1575261,
    "liga": 78,
    "competicao": "Bundesliga",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-19T14:30:00+00:00",
    "estadio": "WWK Arena",
    "mandante": {
@@ -163,11 +153,23 @@
     "escudo": "escudos/185.png"
    },
    "prob": [
+    0.5199,
+    0.2479,
+    0.2322
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.5293,
     0.2531,
     0.2177
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1575264,
@@ -949,12 +951,45 @@
    ],
    "lacrada": true,
    "resultado": 2
+  },
+  {
+   "id": 1557519,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-19T12:30:00+00:00",
+   "estadio": "Gtech Community Stadium",
+   "mandante": {
+    "nome": "Brentford",
+    "escudo": "escudos/55.png"
+   },
+   "visitante": {
+    "nome": "Newcastle",
+    "escudo": "escudos/34.png"
+   },
+   "prob": [
+    0.4994,
+    0.2768,
+    0.2238
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    1,
+    4
+   ],
+   "prob_pre": [
+    0.5183,
+    0.271,
+    0.2107
+   ],
+   "lacrada": true,
+   "resultado": 2
   }
  ],
  "placar_eco": {
-  "jogos": 3,
-  "acerto": 1.0,
-  "rps": 0.0821,
+  "jogos": 4,
+  "acerto": 0.75,
+  "rps": 0.173,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
@@ -962,14 +997,18 @@
     "jogos": 2,
     "acerto": 1.0
    },
+   "media": {
+    "jogos": 1,
+    "acerto": 0.0
+   },
    "baixa": {
     "jogos": 1,
     "acerto": 1.0
    }
   },
   "t15": {
-   "jogos": 3,
-   "acerto": 1.0
+   "jogos": 4,
+   "acerto": 0.75
   }
  },
  "modelo": {
