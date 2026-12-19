@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T11:32:01.488530-03:00",
+ "atualizado": "2026-12-19T11:47:01.920699-03:00",
  "jogos": [
   {
    "id": 1570501,
@@ -17,14 +17,14 @@
     "escudo": "escudos/4665.png"
    },
    "prob": [
-    0.9618,
-    0.0344,
-    0.0038
+    0.9992,
+    0.0007,
+    0.0
    ],
    "escalacao_confirmada": true,
-   "minuto": 71,
+   "minuto": 86,
    "placar": [
-    2,
+    3,
     0
    ],
    "prob_pre": [
@@ -32,8 +32,8 @@
     0.2579,
     0.2217
    ],
-   "motivo": "Subiu porque o tempo passa e o Sevilla segue na frente.",
-   "motivo_en": "Up: time is passing and Sevilla are still ahead."
+   "motivo": "Subiu com o gol de Sevilla aos 83'.",
+   "motivo_en": "Up after Sevilla scored (83')."
   },
   {
    "id": 1550244,
@@ -51,23 +51,23 @@
     "escudo": "escudos/523.png"
    },
    "prob": [
-    0.4216,
-    0.3361,
-    0.2423
+    0.1419,
+    0.2938,
+    0.5643
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     0,
-    0
+    1
    ],
    "prob_pre": [
     0.4852,
     0.2689,
     0.2459
    ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
+   "motivo": "Subiu com o gol de Parma aos 40'.",
+   "motivo_en": "Up after Parma scored (40')."
   },
   {
    "id": 1575265,
@@ -85,14 +85,14 @@
     "escudo": "escudos/192.png"
    },
    "prob": [
-    0.435,
-    0.2617,
-    0.3033
+    0.85,
+    0.1051,
+    0.0449
    ],
    "escalacao_confirmada": true,
-   "minuto": 2,
+   "minuto": 17,
    "placar": [
-    0,
+    2,
     0
    ],
    "prob_pre": [
@@ -100,8 +100,8 @@
     0.2649,
     0.3001
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu com o gol de FSV Mainz 05 aos 11'.",
+   "motivo_en": "Up after FSV Mainz 05 scored (11')."
   },
   {
    "id": 1575259,
@@ -119,14 +119,14 @@
     "escudo": "escudos/169.png"
    },
    "prob": [
-    0.6699,
-    0.2087,
-    0.1214
+    0.859,
+    0.1078,
+    0.0332
    ],
    "escalacao_confirmada": true,
-   "minuto": 2,
+   "minuto": 17,
    "placar": [
-    0,
+    1,
     0
    ],
    "prob_pre": [
@@ -134,8 +134,8 @@
     0.2046,
     0.0945
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu com o gol de Bayer Leverkusen aos 11'.",
+   "motivo_en": "Up after Bayer Leverkusen scored (11')."
   },
   {
    "id": 1575261,
@@ -153,12 +153,12 @@
     "escudo": "escudos/185.png"
    },
    "prob": [
-    0.5199,
-    0.2479,
-    0.2322
+    0.4897,
+    0.2803,
+    0.23
    ],
    "escalacao_confirmada": true,
-   "minuto": 2,
+   "minuto": 17,
    "placar": [
     0,
     0
@@ -175,7 +175,7 @@
    "id": 1575264,
    "liga": 78,
    "competicao": "Bundesliga",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-19T14:30:00+00:00",
    "estadio": "Ursapharm-Arena an der Kaiserlinde",
    "mandante": {
@@ -187,11 +187,23 @@
     "escudo": "escudos/175.png"
    },
    "prob": [
+    0.5383,
+    0.272,
+    0.1896
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 16,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.5892,
     0.2432,
     0.1677
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557518,
@@ -209,11 +221,11 @@
     "escudo": "escudos/1346.png"
    },
    "prob": [
-    0.7077,
-    0.2004,
-    0.0919
+    0.7202,
+    0.1936,
+    0.0862
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1557524,
@@ -231,11 +243,11 @@
     "escudo": "escudos/64.png"
    },
    "prob": [
-    0.6638,
-    0.2079,
-    0.1282
+    0.6811,
+    0.2,
+    0.1189
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1557522,
@@ -253,11 +265,11 @@
     "escudo": "escudos/36.png"
    },
    "prob": [
-    0.517,
-    0.2666,
-    0.2164
+    0.5061,
+    0.2702,
+    0.2237
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1570502,
@@ -275,11 +287,11 @@
     "escudo": "escudos/540.png"
    },
    "prob": [
-    0.424,
-    0.2681,
-    0.3079
+    0.4213,
+    0.2691,
+    0.3097
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1550237,
