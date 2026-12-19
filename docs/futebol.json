@@ -1,45 +1,11 @@
 {
- "atualizado": "2026-12-19T11:47:01.920699-03:00",
+ "atualizado": "2026-12-19T12:02:01.494090-03:00",
  "jogos": [
-  {
-   "id": 1570501,
-   "liga": 140,
-   "competicao": "La Liga",
-   "status": "ao_vivo",
-   "data": "2026-12-19T13:00:00+00:00",
-   "estadio": "Estadio Ramón Sánchez-Pizjuán",
-   "mandante": {
-    "nome": "Sevilla",
-    "escudo": "escudos/536.png"
-   },
-   "visitante": {
-    "nome": "Racing Santander",
-    "escudo": "escudos/4665.png"
-   },
-   "prob": [
-    0.9992,
-    0.0007,
-    0.0
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 86,
-   "placar": [
-    3,
-    0
-   ],
-   "prob_pre": [
-    0.5204,
-    0.2579,
-    0.2217
-   ],
-   "motivo": "Subiu com o gol de Sevilla aos 83'.",
-   "motivo_en": "Up after Sevilla scored (83')."
-  },
   {
    "id": 1550244,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-19T14:00:00+00:00",
    "estadio": "Mapei Stadium – Città del Tricolore",
    "mandante": {
@@ -67,7 +33,9 @@
     0.2459
    ],
    "motivo": "Subiu com o gol de Parma aos 40'.",
-   "motivo_en": "Up after Parma scored (40')."
+   "motivo_en": "Up after Parma scored (40').",
+   "retrato": "0 a 1, nenhuma expulsão. Com 45 minutos pela frente, o Parma chega ao 2º tempo com vantagem.",
+   "retrato_en": "0–1, no red cards. With 45 minutes to play, Parma go into the second half ahead."
   },
   {
    "id": 1575265,
@@ -85,23 +53,23 @@
     "escudo": "escudos/192.png"
    },
    "prob": [
-    0.85,
-    0.1051,
-    0.0449
+    0.6757,
+    0.2169,
+    0.1073
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     2,
-    0
+    1
    ],
    "prob_pre": [
     0.4349,
     0.2649,
     0.3001
    ],
-   "motivo": "Subiu com o gol de FSV Mainz 05 aos 11'.",
-   "motivo_en": "Up after FSV Mainz 05 scored (11')."
+   "motivo": "Subiu com o gol de 1. FC Köln aos 21'.",
+   "motivo_en": "Up after 1. FC Köln scored (21')."
   },
   {
    "id": 1575259,
@@ -119,12 +87,12 @@
     "escudo": "escudos/169.png"
    },
    "prob": [
-    0.859,
-    0.1078,
-    0.0332
+    0.8539,
+    0.1167,
+    0.0295
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     1,
     0
@@ -134,8 +102,8 @@
     0.2046,
     0.0945
    ],
-   "motivo": "Subiu com o gol de Bayer Leverkusen aos 11'.",
-   "motivo_en": "Up after Bayer Leverkusen scored (11')."
+   "motivo": "Subiu porque o tempo passa e o Bayer Leverkusen segue na frente.",
+   "motivo_en": "Up: time is passing and Bayer Leverkusen are still ahead."
   },
   {
    "id": 1575261,
@@ -153,23 +121,23 @@
     "escudo": "escudos/185.png"
    },
    "prob": [
-    0.4897,
-    0.2803,
-    0.23
+    0.2106,
+    0.2926,
+    0.4968
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     0,
-    0
+    1
    ],
    "prob_pre": [
     0.5293,
     0.2531,
     0.2177
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu com o gol de SC Paderborn 07 aos 20'.",
+   "motivo_en": "Up after SC Paderborn 07 scored (20')."
   },
   {
    "id": 1575264,
@@ -187,12 +155,12 @@
     "escudo": "escudos/175.png"
    },
    "prob": [
-    0.5383,
-    0.272,
-    0.1896
+    0.4974,
+    0.3148,
+    0.1877
    ],
    "escalacao_confirmada": true,
-   "minuto": 16,
+   "minuto": 31,
    "placar": [
     0,
     0
@@ -202,14 +170,14 @@
     0.2432,
     0.1677
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Caiu com o gol de SV Elversberg aos 22'.",
+   "motivo_en": "Down after SV Elversberg scored (22')."
   },
   {
    "id": 1557518,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-19T15:00:00+00:00",
    "estadio": "Vitality Stadium",
    "mandante": {
@@ -221,11 +189,57 @@
     "escudo": "escudos/1346.png"
    },
    "prob": [
+    0.6891,
+    0.1999,
+    0.111
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.7202,
     0.1936,
     0.0862
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
+  },
+  {
+   "id": 1557522,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "ao_vivo",
+   "data": "2026-12-19T15:00:00+00:00",
+   "estadio": "Elland Road",
+   "mandante": {
+    "nome": "Leeds",
+    "escudo": "escudos/63.png"
+   },
+   "visitante": {
+    "nome": "Fulham",
+    "escudo": "escudos/36.png"
+   },
+   "prob": [
+    0.4998,
+    0.2614,
+    0.2387
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
+    0.5061,
+    0.2702,
+    0.2237
+   ],
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557524,
@@ -246,28 +260,6 @@
     0.6811,
     0.2,
     0.1189
-   ],
-   "escalacao_confirmada": true
-  },
-  {
-   "id": 1557522,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "agendado",
-   "data": "2026-12-19T15:00:00+00:00",
-   "estadio": "Elland Road",
-   "mandante": {
-    "nome": "Leeds",
-    "escudo": "escudos/63.png"
-   },
-   "visitante": {
-    "nome": "Fulham",
-    "escudo": "escudos/36.png"
-   },
-   "prob": [
-    0.5061,
-    0.2702,
-    0.2237
    ],
    "escalacao_confirmada": true
   },
@@ -866,6 +858,94 @@
    "escalacao_confirmada": false
   },
   {
+   "id": 1557531,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-26T12:00:00-03:00",
+   "estadio": "Craven Cottage",
+   "mandante": {
+    "nome": "Fulham",
+    "escudo": "escudos/36.png"
+   },
+   "visitante": {
+    "nome": "Brighton",
+    "escudo": "escudos/51.png"
+   },
+   "prob": [
+    0.2648,
+    0.2743,
+    0.4609
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557530,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-26T12:00:00-03:00",
+   "estadio": "Hill Dickinson Stadium",
+   "mandante": {
+    "nome": "Everton",
+    "escudo": "escudos/45.png"
+   },
+   "visitante": {
+    "nome": "Sunderland",
+    "escudo": "escudos/746.png"
+   },
+   "prob": [
+    0.4916,
+    0.2725,
+    0.2359
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557536,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-26T12:00:00-03:00",
+   "estadio": "Tottenham Hotspur Stadium",
+   "mandante": {
+    "nome": "Tottenham",
+    "escudo": "escudos/47.png"
+   },
+   "visitante": {
+    "nome": "Bournemouth",
+    "escudo": "escudos/35.png"
+   },
+   "prob": [
+    0.3885,
+    0.2889,
+    0.3226
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557533,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-26T12:00:00-03:00",
+   "estadio": "Portman Road",
+   "mandante": {
+    "nome": "Ipswich",
+    "escudo": "escudos/57.png"
+   },
+   "visitante": {
+    "nome": "Brentford",
+    "escudo": "escudos/55.png"
+   },
+   "prob": [
+    0.1825,
+    0.2609,
+    0.5566
+   ],
+   "escalacao_confirmada": false
+  },
+  {
    "id": 1550241,
    "liga": 135,
    "competicao": "Italiano",
@@ -996,12 +1076,45 @@
    ],
    "lacrada": true,
    "resultado": 2
+  },
+  {
+   "id": 1570501,
+   "liga": 140,
+   "competicao": "La Liga",
+   "status": "encerrado",
+   "data": "2026-12-19T13:00:00+00:00",
+   "estadio": "Estadio Ramón Sánchez-Pizjuán",
+   "mandante": {
+    "nome": "Sevilla",
+    "escudo": "escudos/536.png"
+   },
+   "visitante": {
+    "nome": "Racing Santander",
+    "escudo": "escudos/4665.png"
+   },
+   "prob": [
+    0.5204,
+    0.2579,
+    0.2217
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    4,
+    0
+   ],
+   "prob_pre": [
+    0.5243,
+    0.2563,
+    0.2194
+   ],
+   "lacrada": true,
+   "resultado": 0
   }
  ],
  "placar_eco": {
-  "jogos": 4,
-  "acerto": 0.75,
-  "rps": 0.173,
+  "jogos": 5,
+  "acerto": 0.8,
+  "rps": 0.1659,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
@@ -1010,8 +1123,8 @@
     "acerto": 1.0
    },
    "media": {
-    "jogos": 1,
-    "acerto": 0.0
+    "jogos": 2,
+    "acerto": 0.5
    },
    "baixa": {
     "jogos": 1,
@@ -1019,8 +1132,8 @@
    }
   },
   "t15": {
-   "jogos": 4,
-   "acerto": 0.75
+   "jogos": 5,
+   "acerto": 0.8
   }
  },
  "modelo": {
