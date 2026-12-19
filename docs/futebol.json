@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T19:47:01.100818-03:00",
+ "atualizado": "2026-12-19T20:02:01.369223-03:00",
  "jogos": [
   {
    "id": 1550240,
@@ -908,7 +908,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-19T15:00:00+00:00",
+   "data": "2026-12-19T12:00:00-03:00",
    "estadio": "Vitality Stadium",
    "mandante": {
     "nome": "Bournemouth",
@@ -941,7 +941,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-19T15:00:00+00:00",
+   "data": "2026-12-19T12:00:00-03:00",
    "estadio": "Etihad Stadium",
    "mandante": {
     "nome": "Manchester City",
@@ -974,7 +974,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-19T15:00:00+00:00",
+   "data": "2026-12-19T12:00:00-03:00",
    "estadio": "Elland Road",
    "mandante": {
     "nome": "Leeds",
@@ -1007,7 +1007,7 @@
    "liga": 140,
    "competicao": "La Liga",
    "status": "encerrado",
-   "data": "2026-12-19T15:15:00+00:00",
+   "data": "2026-12-19T12:15:00-03:00",
    "estadio": "Estadio de Mestalla",
    "mandante": {
     "nome": "Valencia",
@@ -1040,7 +1040,7 @@
    "liga": 135,
    "competicao": "Italiano",
    "status": "encerrado",
-   "data": "2026-12-19T17:00:00+00:00",
+   "data": "2026-12-19T14:00:00-03:00",
    "estadio": "San Siro/Giuseppe Meazza",
    "mandante": {
     "nome": "AC Milan",
@@ -1073,7 +1073,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-19T17:30:00+00:00",
+   "data": "2026-12-19T14:30:00-03:00",
    "estadio": "Anfield",
    "mandante": {
     "nome": "Liverpool",
@@ -1106,7 +1106,7 @@
    "liga": 140,
    "competicao": "La Liga",
    "status": "encerrado",
-   "data": "2026-12-19T17:30:00+00:00",
+   "data": "2026-12-19T14:30:00-03:00",
    "estadio": "Estadio El Sadar",
    "mandante": {
     "nome": "Osasuna",
@@ -1139,7 +1139,7 @@
    "liga": 78,
    "competicao": "Bundesliga",
    "status": "encerrado",
-   "data": "2026-12-19T17:30:00+00:00",
+   "data": "2026-12-19T14:30:00-03:00",
    "estadio": "Leipzig Red Bull Arena",
    "mandante": {
     "nome": "RB Leipzig",
@@ -1172,7 +1172,7 @@
    "liga": 135,
    "competicao": "Italiano",
    "status": "encerrado",
-   "data": "2026-12-19T19:45:00+00:00",
+   "data": "2026-12-19T16:45:00-03:00",
    "estadio": "Stadio Olimpico",
    "mandante": {
     "nome": "AS Roma",
@@ -1205,7 +1205,7 @@
    "liga": 140,
    "competicao": "La Liga",
    "status": "encerrado",
-   "data": "2026-12-19T20:00:00+00:00",
+   "data": "2026-12-19T17:00:00-03:00",
    "estadio": "Spotify Camp Nou",
    "mandante": {
     "nome": "Barcelona",
