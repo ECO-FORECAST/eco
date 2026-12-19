@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T11:02:01.483540-03:00",
+ "atualizado": "2026-12-19T11:17:02.024749-03:00",
  "jogos": [
   {
    "id": 1557519,
@@ -17,12 +17,12 @@
     "escudo": "escudos/34.png"
    },
    "prob": [
-    0.0007,
-    0.0121,
-    0.9872
+    0.0,
+    0.0015,
+    0.9985
    ],
    "escalacao_confirmada": true,
-   "minuto": 72,
+   "minuto": 87,
    "placar": [
     1,
     4
@@ -32,14 +32,14 @@
     0.2768,
     0.2238
    ],
-   "motivo": "Subiu com o gol de Newcastle aos 57'.",
-   "motivo_en": "Up after Newcastle scored (57')."
+   "motivo": "Subiu com o gol de Newcastle aos 85'.",
+   "motivo_en": "Up after Newcastle scored (85')."
   },
   {
    "id": 1570501,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-19T13:00:00+00:00",
    "estadio": "Estadio Ramón Sánchez-Pizjuán",
    "mandante": {
@@ -51,12 +51,12 @@
     "escudo": "escudos/4665.png"
    },
    "prob": [
-    0.9218,
-    0.0641,
-    0.0141
+    0.9367,
+    0.054,
+    0.0093
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 56,
    "placar": [
     2,
     0
@@ -66,10 +66,8 @@
     0.2579,
     0.2217
    ],
-   "motivo": "Subiu com o gol de Sevilla aos 34'.",
-   "motivo_en": "Up after Sevilla scored (34').",
-   "retrato": "2 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Sevilla chega ao 2º tempo com vantagem.",
-   "retrato_en": "2–0, no red cards. With 45 minutes to play, Sevilla go into the second half ahead."
+   "motivo": "Subiu porque o tempo passa e o Sevilla segue na frente.",
+   "motivo_en": "Up: time is passing and Sevilla are still ahead."
   },
   {
    "id": 1550244,
@@ -87,12 +85,12 @@
     "escudo": "escudos/523.png"
    },
    "prob": [
-    0.4828,
-    0.2616,
-    0.2557
+    0.4549,
+    0.2945,
+    0.2506
    ],
    "escalacao_confirmada": true,
-   "minuto": 2,
+   "minuto": 17,
    "placar": [
     0,
     0
@@ -121,11 +119,11 @@
     "escudo": "escudos/192.png"
    },
    "prob": [
-    0.3891,
-    0.2722,
-    0.3387
+    0.4349,
+    0.2649,
+    0.3001
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1575259,
@@ -143,11 +141,11 @@
     "escudo": "escudos/169.png"
    },
    "prob": [
-    0.716,
-    0.1967,
-    0.0873
+    0.7009,
+    0.2046,
+    0.0945
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1575261,
@@ -165,11 +163,11 @@
     "escudo": "escudos/185.png"
    },
    "prob": [
-    0.4729,
-    0.2691,
-    0.258
+    0.5293,
+    0.2531,
+    0.2177
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1575264,
@@ -187,11 +185,11 @@
     "escudo": "escudos/175.png"
    },
    "prob": [
-    0.535,
-    0.2621,
-    0.2029
+    0.5892,
+    0.2432,
+    0.1677
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1557518,
