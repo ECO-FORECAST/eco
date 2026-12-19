@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T12:32:01.043761-03:00",
+ "atualizado": "2026-12-19T12:47:01.177631-03:00",
  "jogos": [
   {
    "id": 1550244,
@@ -17,12 +17,12 @@
     "escudo": "escudos/523.png"
    },
    "prob": [
-    0.2648,
-    0.559,
-    0.1762
+    0.1379,
+    0.7598,
+    0.1023
    ],
    "escalacao_confirmada": true,
-   "minuto": 74,
+   "minuto": 89,
    "placar": [
     1,
     1
@@ -32,14 +32,14 @@
     0.2689,
     0.2459
    ],
-   "motivo": "Caiu com o gol de Sassuolo aos 68'.",
-   "motivo_en": "Down after Sassuolo scored (68')."
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1575265,
    "liga": 78,
    "competicao": "Bundesliga",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-19T14:30:00+00:00",
    "estadio": "MEWA Arena",
    "mandante": {
@@ -51,12 +51,12 @@
     "escudo": "escudos/192.png"
    },
    "prob": [
-    0.6898,
-    0.2223,
-    0.0879
+    0.7151,
+    0.2194,
+    0.0655
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 58,
    "placar": [
     2,
     1
@@ -67,15 +67,13 @@
     0.3001
    ],
    "motivo": "Subiu porque o tempo passa e o FSV Mainz 05 segue na frente.",
-   "motivo_en": "Up: time is passing and FSV Mainz 05 are still ahead.",
-   "retrato": "2 a 1, nenhuma expulsão. Com 45 minutos pela frente, o FSV Mainz 05 chega ao 2º tempo com vantagem.",
-   "retrato_en": "2–1, no red cards. With 45 minutes to play, FSV Mainz 05 go into the second half ahead."
+   "motivo_en": "Up: time is passing and FSV Mainz 05 are still ahead."
   },
   {
    "id": 1575259,
    "liga": 78,
    "competicao": "Bundesliga",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-19T14:30:00+00:00",
    "estadio": "BayArena",
    "mandante": {
@@ -87,12 +85,12 @@
     "escudo": "escudos/169.png"
    },
    "prob": [
-    0.8533,
-    0.1217,
-    0.025
+    0.8595,
+    0.1214,
+    0.0191
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 58,
    "placar": [
     1,
     0
@@ -103,15 +101,13 @@
     0.0945
    ],
    "motivo": "Subiu porque o tempo passa e o Bayer Leverkusen segue na frente.",
-   "motivo_en": "Up: time is passing and Bayer Leverkusen are still ahead.",
-   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Bayer Leverkusen chega ao 2º tempo com vantagem.",
-   "retrato_en": "1–0, no red cards. With 45 minutes to play, Bayer Leverkusen go into the second half ahead."
+   "motivo_en": "Up: time is passing and Bayer Leverkusen are still ahead."
   },
   {
    "id": 1575261,
    "liga": 78,
    "competicao": "Bundesliga",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-19T14:30:00+00:00",
    "estadio": "WWK Arena",
    "mandante": {
@@ -123,12 +119,12 @@
     "escudo": "escudos/185.png"
    },
    "prob": [
-    0.1657,
-    0.303,
-    0.5313
+    0.1136,
+    0.302,
+    0.5844
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 59,
    "placar": [
     0,
     1
@@ -139,15 +135,13 @@
     0.2177
    ],
    "motivo": "Subiu porque o tempo passa e o SC Paderborn 07 segue na frente.",
-   "motivo_en": "Up: time is passing and SC Paderborn 07 are still ahead.",
-   "retrato": "0 a 1, nenhuma expulsão. Com 45 minutos pela frente, o SC Paderborn 07 chega ao 2º tempo com vantagem.",
-   "retrato_en": "0–1, no red cards. With 45 minutes to play, SC Paderborn 07 go into the second half ahead."
+   "motivo_en": "Up: time is passing and SC Paderborn 07 are still ahead."
   },
   {
    "id": 1575264,
    "liga": 78,
    "competicao": "Bundesliga",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-19T14:30:00+00:00",
    "estadio": "Ursapharm-Arena an der Kaiserlinde",
    "mandante": {
@@ -159,25 +153,23 @@
     "escudo": "escudos/175.png"
    },
    "prob": [
-    0.451,
-    0.3669,
-    0.1821
+    0.397,
+    0.4316,
+    0.1714
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 58,
    "placar": [
-    0,
-    0
+    1,
+    1
    ],
    "prob_pre": [
     0.5892,
     0.2432,
     0.1677
    ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level.",
-   "retrato": "0 a 0, nenhuma expulsão. Com 45 minutos pela frente, o empate ganhou força.",
-   "retrato_en": "0–0, no red cards. With 45 minutes to play, the draw has gained ground."
+   "motivo": "Caiu com o gol de SV Elversberg aos 52'.",
+   "motivo_en": "Down after SV Elversberg scored (52')."
   },
   {
    "id": 1557518,
@@ -195,14 +187,14 @@
     "escudo": "escudos/1346.png"
    },
    "prob": [
-    0.5965,
-    0.2843,
-    0.1192
+    0.8626,
+    0.1148,
+    0.0226
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
-    0,
+    1,
     0
    ],
    "prob_pre": [
@@ -210,8 +202,8 @@
     0.1936,
     0.0862
    ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
+   "motivo": "Subiu com o gol de Bournemouth aos 45'.",
+   "motivo_en": "Up after Bournemouth scored (45')."
   },
   {
    "id": 1557524,
@@ -229,14 +221,14 @@
     "escudo": "escudos/64.png"
    },
    "prob": [
-    0.5698,
-    0.2808,
-    0.1493
+    0.8254,
+    0.1397,
+    0.0349
    ],
    "escalacao_confirmada": true,
-   "minuto": 30,
+   "minuto": 45,
    "placar": [
-    0,
+    1,
     0
    ],
    "prob_pre": [
@@ -244,8 +236,8 @@
     0.2,
     0.1189
    ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
+   "motivo": "Subiu com o gol de Manchester City aos 42'.",
+   "motivo_en": "Up after Manchester City scored (42')."
   },
   {
    "id": 1557522,
@@ -263,12 +255,12 @@
     "escudo": "escudos/36.png"
    },
    "prob": [
-    0.4345,
-    0.3378,
-    0.2276
+    0.3971,
+    0.3855,
+    0.2174
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     0,
     0
@@ -297,12 +289,12 @@
     "escudo": "escudos/540.png"
    },
    "prob": [
-    0.196,
-    0.2528,
-    0.5512
+    0.1628,
+    0.2669,
+    0.5704
    ],
    "escalacao_confirmada": true,
-   "minuto": 14,
+   "minuto": 29,
    "placar": [
     0,
     1
@@ -320,7 +312,7 @@
    "liga": 135,
    "competicao": "Italiano",
    "status": "agendado",
-   "data": "2026-12-19T14:00:00-03:00",
+   "data": "2026-12-19T17:00:00+00:00",
    "estadio": "San Siro/Giuseppe Meazza",
    "mandante": {
     "nome": "AC Milan",
