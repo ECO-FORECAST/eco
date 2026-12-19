@@ -1,0 +1,39 @@
+name: Eco Mercado - perguntas de mercado a cada 6 horas
+
+# O código fica no repositório PRIVADO eco-motor. Este robô busca o motor com a chave MOTOR_TOKEN,
+# calcula a chance do Eco nas perguntas de mercado (Bitcoin e dólar), cria as novas e confere as que venceram.
+# Escreve só no ECO Social (Supabase); não grava nada neste repositório.
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eco-mercado
+  cancel-in-progress: false
+
+jobs:
+  prever:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Buscar o motor (repositório privado)
+        uses: actions/checkout@v4
+        with:
+          repository: ECO-FORECAST/eco-motor
+          token: ${{ secrets.MOTOR_TOKEN }}
+          path: motor
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Calcular e publicar
+        env:
+          SUPABASE_URL: https://ukkbripnrgsdegnxxqwa.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python motor/prever_mercado.py
