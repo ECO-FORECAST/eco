@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T09:02:01.214909-03:00",
+ "atualizado": "2026-12-19T09:17:01.088199-03:00",
  "jogos": [
   {
    "id": 1557519,
@@ -17,11 +17,11 @@
     "escudo": "https://media.api-sports.io/football/teams/34.png"
    },
    "prob": [
-    0.5183,
-    0.271,
-    0.2107
+    0.4994,
+    0.2768,
+    0.2238
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1570501,
