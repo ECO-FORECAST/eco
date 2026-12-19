@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-19T14:47:01.429063-03:00",
+ "atualizado": "2026-12-19T15:02:01.695455-03:00",
  "jogos": [
   {
    "id": 1550237,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-19T17:00:00+00:00",
    "estadio": "San Siro/Giuseppe Meazza",
    "mandante": {
@@ -33,7 +33,9 @@
     0.2797
    ],
    "motivo": "Subiu com o gol de AC Milan aos 40'.",
-   "motivo_en": "Up after AC Milan scored (40')."
+   "motivo_en": "Up after AC Milan scored (40').",
+   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o AC Milan chega ao 2º tempo com vantagem.",
+   "retrato_en": "1–0, no red cards. With 45 minutes to play, AC Milan go into the second half ahead."
   },
   {
    "id": 1557523,
@@ -51,12 +53,12 @@
     "escudo": "escudos/47.png"
    },
    "prob": [
-    0.5171,
-    0.2859,
-    0.1969
+    0.4765,
+    0.3302,
+    0.1933
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     0,
     0
@@ -66,8 +68,8 @@
     0.2549,
     0.1777
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1570499,
@@ -85,12 +87,12 @@
     "escudo": "escudos/533.png"
    },
    "prob": [
-    0.241,
-    0.3032,
-    0.4558
+    0.2314,
+    0.345,
+    0.4236
    ],
    "escalacao_confirmada": true,
-   "minuto": 16,
+   "minuto": 31,
    "placar": [
     1,
     1
@@ -100,8 +102,8 @@
     0.2705,
     0.5129
    ],
-   "motivo": "Caiu com o gol de Villarreal aos 8'.",
-   "motivo_en": "Down after Villarreal scored (8')."
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1575258,
@@ -119,12 +121,12 @@
     "escudo": "escudos/165.png"
    },
    "prob": [
-    0.7031,
-    0.191,
-    0.1059
+    0.7087,
+    0.2017,
+    0.0896
    ],
    "escalacao_confirmada": true,
-   "minuto": 16,
+   "minuto": 32,
    "placar": [
     1,
     0
@@ -134,8 +136,8 @@
     0.2664,
     0.2615
    ],
-   "motivo": "Subiu com o gol de RB Leipzig aos 10'.",
-   "motivo_en": "Up after RB Leipzig scored (10')."
+   "motivo": "Subiu porque o tempo passa e o RB Leipzig segue na frente.",
+   "motivo_en": "Up: time is passing and RB Leipzig are still ahead."
   },
   {
    "id": 1550238,
