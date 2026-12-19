@@ -1,40 +1,6 @@
 {
- "atualizado": "2026-12-19T12:47:01.177631-03:00",
+ "atualizado": "2026-12-19T13:02:01.782407-03:00",
  "jogos": [
-  {
-   "id": 1550244,
-   "liga": 135,
-   "competicao": "Italiano",
-   "status": "ao_vivo",
-   "data": "2026-12-19T14:00:00+00:00",
-   "estadio": "Mapei Stadium – Città del Tricolore",
-   "mandante": {
-    "nome": "Sassuolo",
-    "escudo": "escudos/488.png"
-   },
-   "visitante": {
-    "nome": "Parma",
-    "escudo": "escudos/523.png"
-   },
-   "prob": [
-    0.1379,
-    0.7598,
-    0.1023
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 89,
-   "placar": [
-    1,
-    1
-   ],
-   "prob_pre": [
-    0.4852,
-    0.2689,
-    0.2459
-   ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
-  },
   {
    "id": 1575265,
    "liga": 78,
@@ -51,23 +17,23 @@
     "escudo": "escudos/192.png"
    },
    "prob": [
-    0.7151,
-    0.2194,
-    0.0655
+    0.2541,
+    0.5404,
+    0.2055
    ],
    "escalacao_confirmada": true,
-   "minuto": 58,
+   "minuto": 73,
    "placar": [
     2,
-    1
+    2
    ],
    "prob_pre": [
     0.4349,
     0.2649,
     0.3001
    ],
-   "motivo": "Subiu porque o tempo passa e o FSV Mainz 05 segue na frente.",
-   "motivo_en": "Up: time is passing and FSV Mainz 05 are still ahead."
+   "motivo": "Caiu com o gol de 1. FC Köln aos 65'.",
+   "motivo_en": "Down after 1. FC Köln scored (65')."
   },
   {
    "id": 1575259,
@@ -85,12 +51,12 @@
     "escudo": "escudos/169.png"
    },
    "prob": [
-    0.8595,
-    0.1214,
-    0.0191
+    0.9122,
+    0.0799,
+    0.0078
    ],
    "escalacao_confirmada": true,
-   "minuto": 58,
+   "minuto": 73,
    "placar": [
     1,
     0
@@ -100,8 +66,8 @@
     0.2046,
     0.0945
    ],
-   "motivo": "Subiu porque o tempo passa e o Bayer Leverkusen segue na frente.",
-   "motivo_en": "Up: time is passing and Bayer Leverkusen are still ahead."
+   "motivo": "Subiu com a expulsão de um jogador de Eintracht Frankfurt aos 63'.",
+   "motivo_en": "Up after Eintracht Frankfurt had a player sent off (63')."
   },
   {
    "id": 1575261,
@@ -119,14 +85,14 @@
     "escudo": "escudos/185.png"
    },
    "prob": [
-    0.1136,
-    0.302,
-    0.5844
+    0.8119,
+    0.1631,
+    0.025
    ],
    "escalacao_confirmada": true,
-   "minuto": 59,
+   "minuto": 74,
    "placar": [
-    0,
+    2,
     1
    ],
    "prob_pre": [
@@ -134,8 +100,8 @@
     0.2531,
     0.2177
    ],
-   "motivo": "Subiu porque o tempo passa e o SC Paderborn 07 segue na frente.",
-   "motivo_en": "Up: time is passing and SC Paderborn 07 are still ahead."
+   "motivo": "Subiu com o gol de FC Augsburg aos 71'.",
+   "motivo_en": "Up after FC Augsburg scored (71')."
   },
   {
    "id": 1575264,
@@ -153,12 +119,12 @@
     "escudo": "escudos/175.png"
    },
    "prob": [
-    0.397,
-    0.4316,
-    0.1714
+    0.3125,
+    0.5402,
+    0.1473
    ],
    "escalacao_confirmada": true,
-   "minuto": 58,
+   "minuto": 73,
    "placar": [
     1,
     1
@@ -168,14 +134,14 @@
     0.2432,
     0.1677
    ],
-   "motivo": "Caiu com o gol de SV Elversberg aos 52'.",
-   "motivo_en": "Down after SV Elversberg scored (52')."
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1557518,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-19T15:00:00+00:00",
    "estadio": "Vitality Stadium",
    "mandante": {
@@ -203,13 +169,15 @@
     0.0862
    ],
    "motivo": "Subiu com o gol de Bournemouth aos 45'.",
-   "motivo_en": "Up after Bournemouth scored (45')."
+   "motivo_en": "Up after Bournemouth scored (45').",
+   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Bournemouth chega ao 2º tempo com vantagem.",
+   "retrato_en": "1–0, no red cards. With 45 minutes to play, Bournemouth go into the second half ahead."
   },
   {
    "id": 1557524,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-19T15:00:00+00:00",
    "estadio": "Etihad Stadium",
    "mandante": {
@@ -237,13 +205,15 @@
     0.1189
    ],
    "motivo": "Subiu com o gol de Manchester City aos 42'.",
-   "motivo_en": "Up after Manchester City scored (42')."
+   "motivo_en": "Up after Manchester City scored (42').",
+   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Manchester City chega ao 2º tempo com vantagem.",
+   "retrato_en": "1–0, no red cards. With 45 minutes to play, Manchester City go into the second half ahead."
   },
   {
    "id": 1557522,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-19T15:00:00+00:00",
    "estadio": "Elland Road",
    "mandante": {
@@ -255,9 +225,9 @@
     "escudo": "escudos/36.png"
    },
    "prob": [
-    0.3971,
-    0.3855,
-    0.2174
+    0.5965,
+    0.2729,
+    0.1305
    ],
    "escalacao_confirmada": true,
    "minuto": 45,
@@ -270,8 +240,10 @@
     0.2702,
     0.2237
    ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
+   "motivo": "Subiu com a expulsão de um jogador de Fulham aos 45'.",
+   "motivo_en": "Up after Fulham had a player sent off (45').",
+   "retrato": "0 a 0, 1 expulsão. Com 45 minutos pela frente, o empate ganhou força.",
+   "retrato_en": "0–0, 1 red card. With 45 minutes to play, the draw has gained ground."
   },
   {
    "id": 1570502,
@@ -289,12 +261,12 @@
     "escudo": "escudos/540.png"
    },
    "prob": [
-    0.1628,
-    0.2669,
-    0.5704
+    0.1255,
+    0.2759,
+    0.5985
    ],
    "escalacao_confirmada": true,
-   "minuto": 29,
+   "minuto": 44,
    "placar": [
     0,
     1
@@ -304,8 +276,8 @@
     0.2691,
     0.3097
    ],
-   "motivo": "Subiu com o gol de Espanyol aos 9'.",
-   "motivo_en": "Up after Espanyol scored (9')."
+   "motivo": "Subiu porque o tempo passa e o Espanyol segue na frente.",
+   "motivo_en": "Up: time is passing and Espanyol are still ahead."
   },
   {
    "id": 1550237,
@@ -1131,12 +1103,45 @@
    ],
    "lacrada": true,
    "resultado": 0
+  },
+  {
+   "id": 1550244,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "encerrado",
+   "data": "2026-12-19T14:00:00+00:00",
+   "estadio": "Mapei Stadium – Città del Tricolore",
+   "mandante": {
+    "nome": "Sassuolo",
+    "escudo": "escudos/488.png"
+   },
+   "visitante": {
+    "nome": "Parma",
+    "escudo": "escudos/523.png"
+   },
+   "prob": [
+    0.4852,
+    0.2689,
+    0.2459
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    4,
+    1
+   ],
+   "prob_pre": [
+    0.5094,
+    0.2627,
+    0.228
+   ],
+   "lacrada": true,
+   "resultado": 0
   }
  ],
  "placar_eco": {
-  "jogos": 5,
-  "acerto": 0.8,
-  "rps": 0.1659,
+  "jogos": 6,
+  "acerto": 0.833,
+  "rps": 0.1626,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
@@ -1145,8 +1150,8 @@
     "acerto": 1.0
    },
    "media": {
-    "jogos": 2,
-    "acerto": 0.5
+    "jogos": 3,
+    "acerto": 0.667
    },
    "baixa": {
     "jogos": 1,
@@ -1154,8 +1159,8 @@
    }
   },
   "t15": {
-   "jogos": 5,
-   "acerto": 0.8
+   "jogos": 6,
+   "acerto": 0.833
   }
  },
  "modelo": {
