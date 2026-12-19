@@ -101,7 +101,8 @@
     const inicial = () => { caixa.textContent = ap[0].toUpperCase(); caixa.style.background = CORES[h % CORES.length]; };
     if (perfil && perfil.foto_url) {
       const i = document.createElement('img'); i.alt = ''; i.referrerPolicy = 'no-referrer'; i.loading = 'lazy';
-      i.src = perfil.foto_url.replace(/=s\d+(-c)?$/, '') + '=s' + Math.max(64, t * 2) + '-c';
+      i.src = /googleusercontent\.com\//.test(perfil.foto_url)   // foto do Google: pede no tamanho certo
+        ? perfil.foto_url.replace(/=s\d+(-c)?$/, '') + '=s' + Math.max(64, t * 2) + '-c' : perfil.foto_url;
       i.onerror = () => { i.remove(); inicial(); };
       caixa.append(i);
     } else inicial();

@@ -8,7 +8,7 @@
 <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
 <script src="i18n.js"></script>
-<script src="social.js?v=20261219b"></script>
+<script src="social.js?v=20261219c"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .pilha > * + * { margin-top:12px; }
@@ -189,6 +189,15 @@
         await numeros(); mostrarAcoes();
       };
       caixa.append(b);
+      const den = el('button', { class: 'lnk', type: 'button', style: 'justify-self:center;border:0;background:none;color:var(--muted);font:inherit;font-size:.82rem;cursor:pointer' }, T('Denunciar perfil', 'Report profile'));
+      den.onclick = async () => {
+        const motivo = prompt(T('O que há de errado neste perfil? (foto, nome ou bio)', 'What is wrong with this profile? (photo, name or bio)'));
+        if (motivo === null) return;
+        const { error } = await sb.from('denuncias_perfil').insert({ perfil: perfil.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null });
+        den.textContent = !error || String(error.message).includes('duplicate') ? T('Denunciado. Obrigado.', 'Reported. Thank you.') : T('Não deu para denunciar.', 'Could not report.');
+        den.disabled = true;
+      };
+      caixa.append(den);
     } else caixa.append(el('a', { class: 'b', href: 'comunidade.html', style: 'text-align:center;text-decoration:none' }, T('Entre na comunidade para seguir', 'Join the community to follow')));
   }
   mostrarAcoes();
@@ -196,14 +205,38 @@
   // ---------- editar perfil ----------
   const fotoGoogle = eu && ((eu.user_metadata || {}).avatar_url || (eu.user_metadata || {}).picture);
   let fotoEscolhida = perfil.foto_url || null;
+  // foto enviada do computador ou do celular: corta em quadrado, reduz para 400 px e guarda na pasta da pessoa
+  async function enviarFoto(arquivo, msg) {
+    if (!/^image\//.test(arquivo.type)) { msg.textContent = T('Escolha uma imagem (JPG, PNG ou WebP).', 'Pick an image (JPG, PNG or WebP).'); return; }
+    msg.className = 'mudo'; msg.textContent = T('Enviando…', 'Uploading…');
+    try {
+      const img = await new Promise((ok, falha) => { const i = new Image(); i.onload = () => ok(i); i.onerror = falha; i.src = URL.createObjectURL(arquivo); });
+      const lado = Math.min(img.naturalWidth, img.naturalHeight), alvo = Math.min(400, lado);
+      const cv = document.createElement('canvas'); cv.width = cv.height = alvo;
+      cv.getContext('2d').drawImage(img, (img.naturalWidth - lado) / 2, (img.naturalHeight - lado) / 2, lado, lado, 0, 0, alvo, alvo);
+      const blob = await new Promise((ok) => cv.toBlob(ok, 'image/jpeg', 0.86));
+      const caminho = `${eu.id}/foto-${Date.now()}.jpg`;
+      const { error } = await sb.storage.from('fotos').upload(caminho, blob, { contentType: 'image/jpeg', upsert: false });
+      if (error) throw error;
+      fotoEscolhida = sb.storage.from('fotos').getPublicUrl(caminho).data.publicUrl;
+      caixaFoto();
+    } catch (e) {
+      msg.className = 'erro-msg';
+      msg.textContent = T('Não deu para usar essa imagem. Tente outra (JPG ou PNG, até 2 MB).', 'Could not use this image. Try another one (JPG or PNG, up to 2 MB).');
+    }
+  }
   function caixaFoto() {
     const c = $('ed-foto'); c.replaceChildren(el('label', { class: 'campo' }, T('Foto', 'Photo')));
-    const linha = el('div', { class: 'linha' }, ECO_SOCIAL.avatar({ apelido: perfil.apelido, foto_url: fotoEscolhida }, 48));
-    if (fotoEscolhida) linha.append(el('button', { class: 'b2', type: 'button', onclick: () => { fotoEscolhida = null; caixaFoto(); } }, T('Remover foto', 'Remove photo')));
-    else if (fotoGoogle && /^https:\/\/lh[0-9]\.googleusercontent\.com\//.test(fotoGoogle))
-      linha.append(el('button', { class: 'b2', type: 'button', onclick: () => { fotoEscolhida = fotoGoogle; caixaFoto(); } }, T('Usar minha foto do Google', 'Use my Google photo')));
-    else linha.append(el('span', { class: 'mudo' }, T('Sem foto: aparece a inicial do seu apelido. A foto do Google fica disponível para quem entrou com o Google.', 'No photo: your initial is shown. The Google photo is available if you signed in with Google.')));
-    c.append(linha, el('p', { class: 'mudo', style: 'margin:6px 0 0' }, T('A foto fica pública no seu perfil. Você pode remover quando quiser.', 'The photo is public on your profile. You can remove it at any time.')));
+    const linha = el('div', { class: 'linha' }, ECO_SOCIAL.avatar({ apelido: perfil.apelido, foto_url: fotoEscolhida }, 64));
+    const arq = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp,image/*', hidden: '' });
+    const msg = el('span', { class: 'mudo' });
+    arq.onchange = () => { if (arq.files && arq.files[0]) enviarFoto(arq.files[0], msg); };
+    linha.append(arq, el('button', { class: 'b2', type: 'button', onclick: () => arq.click() }, fotoEscolhida ? T('Trocar foto', 'Change photo') : T('Escolher foto', 'Choose photo')));
+    if (!fotoEscolhida && fotoGoogle && /^https:\/\/lh[0-9]\.googleusercontent\.com\//.test(fotoGoogle))
+      linha.append(el('button', { class: 'b2', type: 'button', onclick: () => { fotoEscolhida = fotoGoogle; caixaFoto(); } }, T('Usar a do Google', 'Use my Google photo')));
+    if (fotoEscolhida) linha.append(el('button', { class: 'b2', type: 'button', onclick: () => { fotoEscolhida = null; caixaFoto(); } }, T('Remover', 'Remove')));
+    c.append(linha, msg, el('p', { class: 'mudo', style: 'margin:6px 0 0' }, T('Do computador ou do rolo da câmera. A foto fica pública no seu perfil; não use foto de outra pessoa nem imagem imprópria. Toque em Salvar para confirmar.',
+      'From your computer or camera roll. The photo is public on your profile; do not use someone else’s photo or an inappropriate image. Tap Save to confirm.')));
   }
   function abrirEdicao() {
     $('ed-nome').value = perfil.nome || ''; $('ed-bio').value = perfil.bio || ''; $('ed-bio').oninput();
@@ -226,6 +259,12 @@
       return;
     }
     perfil = data; mostrarTopo(); $('editar').hidden = true; $('acoes').hidden = false;
+    try {   // fotos enviadas antes e que não são mais a do perfil: apaga para não acumular
+      const { data: arqs } = await sb.storage.from('fotos').list(eu.id);
+      const atual = (perfil.foto_url || '').split('/').pop();
+      const velhas = (arqs || []).map((a) => a.name).filter((n) => n !== atual).map((n) => eu.id + '/' + n);
+      if (velhas.length) await sb.storage.from('fotos').remove(velhas);
+    } catch (e) {}
   };
 
   // ---------- palpites e credibilidade ----------
