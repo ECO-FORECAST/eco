@@ -195,7 +195,7 @@
   function cartaoJogo(j) {
     const c = el('article', 'jogo' + (j.status === 'ao_vivo' || j.status === 'intervalo' ? ' aovivo' : ''));
     const topo = el('div', 'topo');
-    if (j.status === 'ao_vivo') topo.append(el('span', 'selo', `${j.minuto}' · ${t('ao vivo', 'live')}`));
+    if (j.status === 'ao_vivo') topo.append(el('span', 'selo', `${(j.minuto || 0) > 90 ? t('Prorrogação', 'Extra time') : (j.minuto || 0) > 45 ? t('2º tempo', '2nd half') : t('1º tempo', '1st half')} · ${j.minuto}'`));
     else if (j.status === 'intervalo') topo.append(el('span', 'selo intervalo', t('Intervalo', 'Half-time')));
     else if (j.status === 'encerrado') topo.append(el('span', null, t('Encerrado', 'Full-time')));
     else if (j.status === 'adiado') topo.append(el('span', null, t('Adiado', 'Postponed')));

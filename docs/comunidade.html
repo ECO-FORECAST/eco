@@ -53,9 +53,6 @@
   .escolhas button:hover { border-color:var(--brand); }
   .escolhas button.sel { background:var(--brand); border-color:var(--brand); color:#fff; }
   .escolhas button:disabled { cursor:default; }
-  .curtir { border:0; background:none; color:var(--muted); font:inherit; font-size:.9rem; cursor:pointer; padding:2px 6px 2px 0; }
-  .curtir.minha { color:#d6336c; font-weight:700; }
-  .curtir:disabled { cursor:default; }
   .mencao { color:var(--brand); font-weight:600; }
   .secao-jogos { font-size:1.05rem; margin:18px 0 0; display:flex; align-items:center; gap:8px; }
   .ponto-vivo { width:9px; height:9px; border-radius:50%; background:#d93a3a; display:inline-block; animation:pulsa 1.4s infinite; }
@@ -361,7 +358,7 @@
   function cartaoJogo(j, f, meuDe, comDe) {
     const ao = f.startsWith('aovivo');
     const mt = () => { const m = j.minuto || 0, e = Math.min(minutoEst(j), m + 16); return m <= 45 && e > 45 ? '45+’' : e > 90 ? '90+’' : e + '’'; };
-    const situacao = ao ? (j.status === 'intervalo' ? T('Intervalo', 'Half-time') : (j.placar ? j.placar.replace('-', ' × ') + ' · ' : '') + T('ao vivo', 'live') + (j.status === 'ao_vivo' ? ' · ' + mt() : ''))
+    const situacao = ao ? (j.status === 'intervalo' ? T('Intervalo', 'Half-time') : (j.placar ? j.placar.replace('-', ' × ') + ' · ' : '') + (j.status === 'ao_vivo' ? ((j.minuto || 0) > 45 ? T('2º tempo', '2nd half') : T('1º tempo', '1st half')) + ' · ' + mt() : T('ao vivo', 'live')))
       : (j.competicao ? j.competicao + ' · ' : '') + quando(j.inicio);
     const card = el('div', { class: 'cartao' },
       el('div', { class: 'linha entre' }, el('b', {}, j.mandante + ' × ' + j.visitante), el('span', { class: ao ? 'selo' : 'mudo' }, situacao)));

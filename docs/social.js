@@ -47,13 +47,30 @@
     return mapa;
   }
 
-  // botão ♥ com a contagem; sem login, só mostra a contagem
+  // estilo do coração, do tamanho do Instagram (24 px), colocado uma vez na página
+  if (!document.getElementById('eco-social-css')) {
+    const st = document.createElement('style'); st.id = 'eco-social-css';
+    st.textContent = `
+      .curtir { display:inline-flex; align-items:center; gap:6px; border:0; background:none; color:var(--ink, #1f2328); font:inherit; font-size:.95rem; font-weight:600;
+                cursor:pointer; padding:4px 8px 4px 0; line-height:1; -webkit-tap-highlight-color:transparent; }
+      .curtir svg { width:24px; height:24px; flex:0 0 24px; }
+      .curtir svg path { fill:none; stroke:currentColor; stroke-width:1.9; stroke-linejoin:round; }
+      .curtir.minha svg path { fill:#ed4956; stroke:#ed4956; }
+      .curtir.minha .n { color:var(--ink, #1f2328); }
+      .curtir:disabled { cursor:default; opacity:.85; }
+      .curtir.pulou svg { animation:eco-pula .35s ease; }
+      @keyframes eco-pula { 0% { transform:scale(1); } 40% { transform:scale(1.25); } 100% { transform:scale(1); } }`;
+    document.head.appendChild(st);
+  }
+  const CORACAO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6s-7.6-4.6-9.6-9.3C1 7.9 3 4.6 6.4 4.4c2.1-.1 3.7 1 4.6 2.6.9-1.6 2.5-2.7 4.6-2.6 3.4.2 5.4 3.5 4 6.9-2 4.7-9.6 9.3-9.6 9.3z"/></svg>';
+
+  // botão do coração com a contagem; sem login, só mostra a contagem
   function botaoCurtir(sb, postId, info, euId) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'curtir';
     const pinta = () => {
       b.classList.toggle('minha', info.minha);
-      b.textContent = (info.minha ? '♥' : '♡') + (info.n ? ' ' + info.n : '');
+      b.innerHTML = CORACAO + '<span class="n">' + (info.n || '') + '</span>';
       b.title = info.minha ? T('Descurtir', 'Unlike') : T('Curtir', 'Like');
       b.setAttribute('aria-pressed', info.minha ? 'true' : 'false');
     };
@@ -63,6 +80,7 @@
       b.disabled = true;
       const antes = { ...info };
       info.minha = !info.minha; info.n += info.minha ? 1 : -1; pinta();   // muda na hora; desfaz se o banco recusar
+      if (info.minha) { b.classList.remove('pulou'); void b.offsetWidth; b.classList.add('pulou'); }
       const { error } = antes.minha
         ? await sb.from('curtidas').delete().eq('post', postId).eq('usuario', euId)
         : await sb.from('curtidas').insert({ post: postId, usuario: euId });

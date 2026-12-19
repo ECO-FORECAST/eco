@@ -28,9 +28,6 @@
   .selo.vivo::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:#d93a3a; margin-right:6px; vertical-align:1px; animation:pulsa 1.4s infinite; }
   @keyframes pulsa { 50% { opacity:.25; } }
   [hidden] { display:none !important; }
-  .curtir { border:0; background:none; color:var(--muted); font:inherit; font-size:.9rem; cursor:pointer; padding:2px 6px 2px 0; }
-  .curtir.minha { color:#d6336c; font-weight:700; }
-  .curtir:disabled { cursor:default; }
   .mencao { color:var(--brand); font-weight:600; }
   .link-fora { color:var(--brand); word-break:break-all; }
 
@@ -48,6 +45,7 @@
   .lances { list-style:none; margin:0; padding:0; }
   .lances li { display:grid; grid-template-columns:52px 26px 1fr; gap:8px; align-items:start; padding:9px 0; border-bottom:1px solid var(--line); }
   .lances li:last-child { border-bottom:0; }
+  .lances li.parte { display:block; padding:12px 0 4px; border-bottom:0; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--brand); }
   .lances .min { font-weight:700; font-variant-numeric:tabular-nums; color:var(--muted); }
   .lances .ic { font-size:1.05rem; text-align:center; }
   .lances .txt small { display:block; color:var(--muted); font-size:.8rem; }
@@ -169,6 +167,7 @@
   };
   const nomes = (x) => [x.mandante, T('Empate', 'Draw'), x.visitante];
   // o robô passa a cada 15 minutos; entre uma passada e outra, a página conta o relógio sozinha
+  const tempoDe = (x) => { const m = x.minuto || 0; return m > 90 ? T('Prorrogação', 'Extra time') : m > 45 ? T('2º tempo', '2nd half') : T('1º tempo', '1st half'); };
   const minutoTela = (x) => {
     const m = x.minuto || 0, est = Math.min(m + Math.max(0, Math.floor((Date.now() - new Date(x.atualizado)) / MIN)), m + 16);
     if (m <= 45 && est > 45) return '45+’';
@@ -184,7 +183,7 @@
     const [gm, gv] = (j.placar || '').split('-');
     $('gols').textContent = j.placar ? `${gm} × ${gv}` : '– × –';
     const sit = $('situacao'); sit.className = 'selo';
-    if (j.status === 'ao_vivo') { sit.classList.add('vivo'); sit.textContent = T('Ao vivo', 'Live') + ' · ' + minutoTela(j); }
+    if (j.status === 'ao_vivo') { sit.classList.add('vivo'); sit.textContent = tempoDe(j) + ' · ' + minutoTela(j); }
     else if (j.status === 'intervalo') { sit.classList.add('vivo'); sit.textContent = T('Intervalo', 'Half-time'); }
     else if (j.status === 'encerrado') sit.textContent = T('Encerrado', 'Full time');
     else if (j.status === 'adiado') sit.textContent = T('Adiado', 'Postponed');
@@ -230,7 +229,21 @@
     }
     lista.sort((a, b) => ((b.min || 0) + (b.extra || 0) / 100) - ((a.min || 0) + (a.extra || 0) / 100));   // o mais recente em cima
     const ICONE = { gol: '⚽', gol_penalti: '⚽', gol_contra: '⚽', penalti_perdido: '❌', amarelo: '🟨', segundo_amarelo: '🟥', vermelho: '🟥', sub: '🔁', var: '📺' };
-    caixa.replaceChildren(...lista.map((l) => {
+    // separa os lances por tempo, do mais recente para o mais antigo
+    const parte = (l) => (l.min || 0) > 90 ? 3 : (l.min || 0) > 45 ? 2 : 1;
+    const NOME_PARTE = { 1: T('1º tempo', '1st half'), 2: T('2º tempo', '2nd half'), 3: T('Prorrogação', 'Extra time') };
+    const itens = [];
+    let atual = null;
+    for (const l of lista) {
+      if (parte(l) !== atual) { atual = parte(l); itens.push(el('li', { class: 'parte' }, NOME_PARTE[atual])); }
+      itens.push(linhaLance(l));
+    }
+    caixa.replaceChildren(...itens);
+    $('caixa-lances').hidden = false;
+  }
+  function linhaLance(l) {
+    const ICONE = { gol: '⚽', gol_penalti: '⚽', gol_contra: '⚽', penalti_perdido: '❌', amarelo: '🟨', segundo_amarelo: '🟥', vermelho: '🟥', sub: '🔁', var: '📺' };
+    {
       const time = l.lado === 'm' ? j.mandante : j.visitante;
       const quem = l.jogador || T('jogador não informado', 'player not given');
       let txt;
@@ -255,8 +268,7 @@
       return el('li', { class: (l.tipo || '').startsWith('gol') ? 'gol ' + l.lado : l.lado },
         el('span', { class: 'min' }, min), el('span', { class: 'ic' }, ICONE[l.tipo] || '•'),
         el('span', { class: 'txt' }, ...txt, el('small', {}, time)));
-    }));
-    $('caixa-lances').hidden = false;
+    }
   }
 
   // ---------- votação (as mesmas duas rodadas da comunidade) ----------
