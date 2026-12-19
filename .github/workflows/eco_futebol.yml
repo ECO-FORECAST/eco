@@ -67,8 +67,11 @@ jobs:
             grep -v '^  ' /tmp/saida.log || true   # o diário, sem linhas de código
             salvar motor "Eco Futebol: $(date -u +%Y-%m-%dT%H:%MZ)" \
               docs/futebol.json docs/campeao.json historico/futebol_*.json modelos/futebol_estado.json
+            [ -d motor/docs/escudos ] && salvar motor "Eco Futebol: escudos" docs/escudos
             cp motor/docs/futebol.json motor/docs/campeao.json docs/ 2>/dev/null || true
+            [ -d motor/docs/escudos ] && mkdir -p docs/escudos && cp -n motor/docs/escudos/* docs/escudos/ 2>/dev/null || true   # escudos dos times no próprio site
             salvar . "Eco Futebol: $(date -u +%Y-%m-%dT%H:%MZ)" docs/futebol.json docs/campeao.json
+            [ -d docs/escudos ] && salvar . "Eco Futebol: escudos" docs/escudos || true
             min=$(date -u +%-M); seg=$(date -u +%-S)
             espera=$(( (15 - (min + 13) % 15) * 60 - seg ))   # próximo :02, :17, :32 ou :47
             if [ $(( $(date +%s) + espera - inicio )) -gt 20400 ]; then
