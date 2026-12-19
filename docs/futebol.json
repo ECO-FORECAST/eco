@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T17:02:01.663145-03:00",
+ "atualizado": "2026-12-19T17:17:01.078631-03:00",
  "jogos": [
   {
    "id": 1550238,
@@ -17,29 +17,29 @@
     "escudo": "escudos/496.png"
    },
    "prob": [
-    0.509,
-    0.2859,
-    0.2051
+    0.2116,
+    0.3003,
+    0.4882
    ],
    "escalacao_confirmada": true,
-   "minuto": 16,
+   "minuto": 31,
    "placar": [
     0,
-    0
+    1
    ],
    "prob_pre": [
     0.5481,
     0.2657,
     0.1863
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu com o gol de Juventus aos 18'.",
+   "motivo_en": "Up after Juventus scored (18')."
   },
   {
    "id": 1570495,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-19T20:00:00+00:00",
    "estadio": "Spotify Camp Nou",
    "mandante": {
@@ -51,11 +51,23 @@
     "escudo": "escudos/548.png"
    },
    "prob": [
+    0.9933,
+    0.006,
+    0.0006
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 13,
+   "placar": [
+    2,
+    0
+   ],
+   "prob_pre": [
     0.8816,
     0.0983,
     0.0201
    ],
-   "escalacao_confirmada": true
+   "motivo": "Subiu com o gol de Barcelona aos 5'.",
+   "motivo_en": "Up after Barcelona scored (5')."
   },
   {
    "id": 1550240,
