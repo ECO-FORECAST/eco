@@ -1,142 +1,6 @@
 {
- "atualizado": "2026-12-19T13:17:01.507570-03:00",
+ "atualizado": "2026-12-19T13:32:01.242495-03:00",
  "jogos": [
-  {
-   "id": 1575265,
-   "liga": 78,
-   "competicao": "Bundesliga",
-   "status": "ao_vivo",
-   "data": "2026-12-19T14:30:00+00:00",
-   "estadio": "MEWA Arena",
-   "mandante": {
-    "nome": "FSV Mainz 05",
-    "escudo": "escudos/164.png"
-   },
-   "visitante": {
-    "nome": "1. FC Köln",
-    "escudo": "escudos/192.png"
-   },
-   "prob": [
-    0.143,
-    0.7311,
-    0.1259
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 88,
-   "placar": [
-    2,
-    2
-   ],
-   "prob_pre": [
-    0.4349,
-    0.2649,
-    0.3001
-   ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
-  },
-  {
-   "id": 1575259,
-   "liga": 78,
-   "competicao": "Bundesliga",
-   "status": "ao_vivo",
-   "data": "2026-12-19T14:30:00+00:00",
-   "estadio": "BayArena",
-   "mandante": {
-    "nome": "Bayer Leverkusen",
-    "escudo": "escudos/168.png"
-   },
-   "visitante": {
-    "nome": "Eintracht Frankfurt",
-    "escudo": "escudos/169.png"
-   },
-   "prob": [
-    0.9971,
-    0.0028,
-    0.0001
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 88,
-   "placar": [
-    2,
-    0
-   ],
-   "prob_pre": [
-    0.7009,
-    0.2046,
-    0.0945
-   ],
-   "motivo": "Subiu com o gol de Bayer Leverkusen aos 83'.",
-   "motivo_en": "Up after Bayer Leverkusen scored (83')."
-  },
-  {
-   "id": 1575261,
-   "liga": 78,
-   "competicao": "Bundesliga",
-   "status": "ao_vivo",
-   "data": "2026-12-19T14:30:00+00:00",
-   "estadio": "WWK Arena",
-   "mandante": {
-    "nome": "FC Augsburg",
-    "escudo": "escudos/170.png"
-   },
-   "visitante": {
-    "nome": "SC Paderborn 07",
-    "escudo": "escudos/185.png"
-   },
-   "prob": [
-    0.9195,
-    0.0763,
-    0.0042
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 89,
-   "placar": [
-    3,
-    2
-   ],
-   "prob_pre": [
-    0.5293,
-    0.2531,
-    0.2177
-   ],
-   "motivo": "Subiu com o gol de SC Paderborn 07 aos 82'.",
-   "motivo_en": "Up after SC Paderborn 07 scored (82')."
-  },
-  {
-   "id": 1575264,
-   "liga": 78,
-   "competicao": "Bundesliga",
-   "status": "ao_vivo",
-   "data": "2026-12-19T14:30:00+00:00",
-   "estadio": "Ursapharm-Arena an der Kaiserlinde",
-   "mandante": {
-    "nome": "SV Elversberg",
-    "escudo": "escudos/1660.png"
-   },
-   "visitante": {
-    "nome": "Hamburger SV",
-    "escudo": "escudos/175.png"
-   },
-   "prob": [
-    0.1725,
-    0.735,
-    0.0925
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 88,
-   "placar": [
-    1,
-    1
-   ],
-   "prob_pre": [
-    0.5892,
-    0.2432,
-    0.1677
-   ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
-  },
   {
    "id": 1557518,
    "liga": 39,
@@ -153,12 +17,12 @@
     "escudo": "escudos/1346.png"
    },
    "prob": [
-    0.8691,
-    0.1145,
-    0.0165
+    0.8927,
+    0.0984,
+    0.0088
    ],
    "escalacao_confirmada": true,
-   "minuto": 60,
+   "minuto": 75,
    "placar": [
     1,
     0
@@ -168,8 +32,8 @@
     0.1936,
     0.0862
    ],
-   "motivo": "Subiu com o gol de Bournemouth aos 45'.",
-   "motivo_en": "Up after Bournemouth scored (45')."
+   "motivo": "Subiu porque o tempo passa e o Bournemouth segue na frente.",
+   "motivo_en": "Up: time is passing and Bournemouth are still ahead."
   },
   {
    "id": 1557524,
@@ -187,12 +51,12 @@
     "escudo": "escudos/64.png"
    },
    "prob": [
-    0.8289,
-    0.1414,
-    0.0296
+    0.8484,
+    0.1328,
+    0.0188
    ],
    "escalacao_confirmada": true,
-   "minuto": 54,
+   "minuto": 69,
    "placar": [
     1,
     0
@@ -202,8 +66,8 @@
     0.2,
     0.1189
    ],
-   "motivo": "Subiu com o gol de Manchester City aos 42'.",
-   "motivo_en": "Up after Manchester City scored (42')."
+   "motivo": "Subiu porque o tempo passa e o Manchester City segue na frente.",
+   "motivo_en": "Up: time is passing and Manchester City are still ahead."
   },
   {
    "id": 1557522,
@@ -221,12 +85,12 @@
     "escudo": "escudos/36.png"
    },
    "prob": [
-    0.5535,
-    0.3141,
-    0.1324
+    0.4594,
+    0.4122,
+    0.1284
    ],
    "escalacao_confirmada": true,
-   "minuto": 54,
+   "minuto": 69,
    "placar": [
     0,
     0
@@ -236,14 +100,14 @@
     0.2702,
     0.2237
    ],
-   "motivo": "Subiu com a expulsão de um jogador de Fulham aos 45'.",
-   "motivo_en": "Up after Fulham had a player sent off (45')."
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1570502,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-19T15:15:00+00:00",
    "estadio": "Estadio de Mestalla",
    "mandante": {
@@ -255,12 +119,12 @@
     "escudo": "escudos/540.png"
    },
    "prob": [
-    0.0337,
-    0.1295,
-    0.8368
+    0.0221,
+    0.1115,
+    0.8665
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 55,
    "placar": [
     0,
     2
@@ -271,9 +135,7 @@
     0.3097
    ],
    "motivo": "Subiu com o gol de Espanyol aos 45'.",
-   "motivo_en": "Up after Espanyol scored (45').",
-   "retrato": "0 a 2, nenhuma expulsão. Com 45 minutos pela frente, o Espanyol chega ao 2º tempo com vantagem.",
-   "retrato_en": "0–2, no red cards. With 45 minutes to play, Espanyol go into the second half ahead."
+   "motivo_en": "Up after Espanyol scored (45')."
   },
   {
    "id": 1550237,
@@ -291,11 +153,11 @@
     "escudo": "escudos/895.png"
    },
    "prob": [
-    0.455,
-    0.2828,
-    0.2622
+    0.4307,
+    0.2897,
+    0.2797
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1557523,
@@ -1132,31 +994,163 @@
    ],
    "lacrada": true,
    "resultado": 0
+  },
+  {
+   "id": 1575265,
+   "liga": 78,
+   "competicao": "Bundesliga",
+   "status": "encerrado",
+   "data": "2026-12-19T14:30:00+00:00",
+   "estadio": "MEWA Arena",
+   "mandante": {
+    "nome": "FSV Mainz 05",
+    "escudo": "escudos/164.png"
+   },
+   "visitante": {
+    "nome": "1. FC Köln",
+    "escudo": "escudos/192.png"
+   },
+   "prob": [
+    0.4349,
+    0.2649,
+    0.3001
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    2,
+    2
+   ],
+   "prob_pre": [
+    0.3891,
+    0.2722,
+    0.3387
+   ],
+   "lacrada": true,
+   "resultado": 1
+  },
+  {
+   "id": 1575259,
+   "liga": 78,
+   "competicao": "Bundesliga",
+   "status": "encerrado",
+   "data": "2026-12-19T14:30:00+00:00",
+   "estadio": "BayArena",
+   "mandante": {
+    "nome": "Bayer Leverkusen",
+    "escudo": "escudos/168.png"
+   },
+   "visitante": {
+    "nome": "Eintracht Frankfurt",
+    "escudo": "escudos/169.png"
+   },
+   "prob": [
+    0.7009,
+    0.2046,
+    0.0945
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    4,
+    1
+   ],
+   "prob_pre": [
+    0.716,
+    0.1967,
+    0.0873
+   ],
+   "lacrada": true,
+   "resultado": 0
+  },
+  {
+   "id": 1575261,
+   "liga": 78,
+   "competicao": "Bundesliga",
+   "status": "encerrado",
+   "data": "2026-12-19T14:30:00+00:00",
+   "estadio": "WWK Arena",
+   "mandante": {
+    "nome": "FC Augsburg",
+    "escudo": "escudos/170.png"
+   },
+   "visitante": {
+    "nome": "SC Paderborn 07",
+    "escudo": "escudos/185.png"
+   },
+   "prob": [
+    0.5293,
+    0.2531,
+    0.2177
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    3,
+    2
+   ],
+   "prob_pre": [
+    0.4729,
+    0.2691,
+    0.258
+   ],
+   "lacrada": true,
+   "resultado": 0
+  },
+  {
+   "id": 1575264,
+   "liga": 78,
+   "competicao": "Bundesliga",
+   "status": "encerrado",
+   "data": "2026-12-19T14:30:00+00:00",
+   "estadio": "Ursapharm-Arena an der Kaiserlinde",
+   "mandante": {
+    "nome": "SV Elversberg",
+    "escudo": "escudos/1660.png"
+   },
+   "visitante": {
+    "nome": "Hamburger SV",
+    "escudo": "escudos/175.png"
+   },
+   "prob": [
+    0.5892,
+    0.2432,
+    0.1677
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    1,
+    1
+   ],
+   "prob_pre": [
+    0.535,
+    0.2621,
+    0.2029
+   ],
+   "lacrada": true,
+   "resultado": 1
   }
  ],
  "placar_eco": {
-  "jogos": 6,
-  "acerto": 0.833,
-  "rps": 0.1626,
+  "jogos": 10,
+  "acerto": 0.7,
+  "rps": 0.1489,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
    "alta": {
-    "jogos": 2,
+    "jogos": 3,
     "acerto": 1.0
    },
    "media": {
-    "jogos": 3,
-    "acerto": 0.667
+    "jogos": 5,
+    "acerto": 0.6
    },
    "baixa": {
-    "jogos": 1,
-    "acerto": 1.0
+    "jogos": 2,
+    "acerto": 0.5
    }
   },
   "t15": {
-   "jogos": 6,
-   "acerto": 0.833
+   "jogos": 10,
+   "acerto": 0.7
   }
  },
  "modelo": {
