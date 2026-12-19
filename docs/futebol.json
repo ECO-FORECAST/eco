@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T14:17:02.047264-03:00",
+ "atualizado": "2026-12-19T14:32:01.690320-03:00",
  "jogos": [
   {
    "id": 1550237,
@@ -17,12 +17,12 @@
     "escudo": "escudos/895.png"
    },
    "prob": [
-    0.4137,
-    0.3085,
-    0.2777
+    0.3842,
+    0.3503,
+    0.2656
    ],
    "escalacao_confirmada": true,
-   "minuto": 16,
+   "minuto": 31,
    "placar": [
     0,
     0
@@ -32,14 +32,14 @@
     0.2897,
     0.2797
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1557523,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-19T17:30:00+00:00",
    "estadio": "Anfield",
    "mandante": {
@@ -51,17 +51,29 @@
     "escudo": "escudos/47.png"
    },
    "prob": [
+    0.5514,
+    0.2509,
+    0.1977
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.5674,
     0.2549,
     0.1777
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1570499,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-19T17:30:00+00:00",
    "estadio": "Estadio El Sadar",
    "mandante": {
@@ -73,17 +85,29 @@
     "escudo": "escudos/533.png"
    },
    "prob": [
+    0.2472,
+    0.2699,
+    0.4829
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 1,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.2166,
     0.2705,
     0.5129
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1575258,
    "liga": 78,
    "competicao": "Bundesliga",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-19T17:30:00+00:00",
    "estadio": "Leipzig Red Bull Arena",
    "mandante": {
@@ -95,11 +119,23 @@
     "escudo": "escudos/165.png"
    },
    "prob": [
+    0.4735,
+    0.2576,
+    0.269
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 1,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.4721,
     0.2664,
     0.2615
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1550238,
@@ -670,6 +706,28 @@
     0.1825,
     0.2609,
     0.5566
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557532,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-26T14:30:00-03:00",
+   "estadio": "MKM Stadium",
+   "mandante": {
+    "nome": "Hull City",
+    "escudo": "escudos/64.png"
+   },
+   "visitante": {
+    "nome": "Liverpool",
+    "escudo": "escudos/40.png"
+   },
+   "prob": [
+    0.1808,
+    0.2532,
+    0.566
    ],
    "escalacao_confirmada": false
   },
