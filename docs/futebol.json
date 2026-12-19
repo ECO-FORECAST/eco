@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-19T17:32:01.556370-03:00",
+ "atualizado": "2026-12-19T17:47:01.529646-03:00",
  "jogos": [
   {
    "id": 1550238,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-19T19:45:00+00:00",
    "estadio": "Stadio Olimpico",
    "mandante": {
@@ -33,7 +33,9 @@
     0.1863
    ],
    "motivo": "Subiu com o gol de Juventus aos 42'.",
-   "motivo_en": "Up after Juventus scored (42')."
+   "motivo_en": "Up after Juventus scored (42').",
+   "retrato": "0 a 2, nenhuma expulsão. Com 45 minutos pela frente, o Juventus chega ao 2º tempo com vantagem.",
+   "retrato_en": "0–2, no red cards. With 45 minutes to play, Juventus go into the second half ahead."
   },
   {
    "id": 1570495,
@@ -51,12 +53,12 @@
     "escudo": "escudos/548.png"
    },
    "prob": [
-    0.9932,
-    0.0063,
-    0.0006
+    0.9808,
+    0.0172,
+    0.0021
    ],
    "escalacao_confirmada": true,
-   "minuto": 28,
+   "minuto": 43,
    "placar": [
     2,
     0
@@ -66,8 +68,8 @@
     0.0983,
     0.0201
    ],
-   "motivo": "Subiu porque o tempo passa e o Barcelona segue na frente.",
-   "motivo_en": "Up: time is passing and Barcelona are still ahead."
+   "motivo": "Subiu com a expulsão de um jogador de Barcelona aos 38'.",
+   "motivo_en": "Up after Barcelona had a player sent off (38')."
   },
   {
    "id": 1550240,
