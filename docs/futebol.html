@@ -88,9 +88,12 @@
   .dist div { background:var(--brand); border-radius:2px 2px 0 0; min-height:1px; opacity:.85; }
   .dist-rot { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:2px; font-size:.62rem; color:var(--muted); text-align:center; }
   .detalhe p { margin:0; font-size:.82rem; }
-  .visoes { display:grid; grid-template-columns:repeat(3, 1fr); background:var(--surface); border:1px solid var(--line); border-radius:12px;
+  .visoes { display:flex; background:var(--surface); border:1px solid var(--line); border-radius:12px;
             padding:4px; gap:4px; margin:20px 0 0; box-shadow:var(--shadow); position:sticky; top:58px; z-index:5; }
-  .visoes button { font:inherit; font-size:.92rem; font-weight:600; color:var(--muted); background:none; border:0; border-radius:9px;
+  .visoes button[hidden] { display:none; }
+  .visoes button span { white-space:nowrap; }
+  @media (max-width:440px) { .visoes button { font-size:.84rem; padding:9px 3px; gap:5px; } }
+  .visoes button { flex:1 1 0; min-width:0; font:inherit; font-size:.92rem; font-weight:600; color:var(--muted); background:none; border:0; border-radius:9px;
                    padding:9px 6px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px; }
   .visoes button.ativo { background:var(--brand); color:#fff; }
   .visoes button.ativo .ponto { background:#fff; }
@@ -115,18 +118,22 @@
     </div>
   </section>
   <nav class="visoes" id="visoes" role="tablist" data-i18n-aria="fut.visoes" aria-label="O que ver">
-    <button type="button" role="tab" data-v="jogos"><span class="ponto" id="ponto-vivo" hidden></span><span data-i18n="fut.v.jogos">Jogos</span></button>
+    <button type="button" role="tab" data-v="aovivo" id="aba-vivo" hidden><span class="ponto"></span><span id="t-aba-vivo">Ao vivo</span></button>
+    <button type="button" role="tab" data-v="jogos"><span data-i18n="fut.v.jogos">Jogos</span></button>
     <button type="button" role="tab" data-v="resultados"><span data-i18n="fut.v.resultados">Resultados</span></button>
     <button type="button" role="tab" data-v="campeoes"><span data-i18n="fut.v.campeoes">Campeões</span></button>
   </nav>
   <div class="filtros" id="filtros" role="tablist" data-i18n-aria="fut.filtros" aria-label="Filtrar por competição"></div>
   <div id="aviso"></div>
 
-  <div class="visao" data-visao="jogos">
-    <section id="sec-vivo" hidden>
+  <div class="visao" data-visao="aovivo" hidden>
+    <section id="sec-vivo">
       <h2><span class="ponto"></span> <span data-i18n="fut.vivo">Ao vivo</span></h2>
       <div id="vivo"></div>
     </section>
+  </div>
+
+  <div class="visao" data-visao="jogos">
     <section id="sec-prox" hidden>
       <h2 data-i18n="fut.prox">Próximos jogos</h2>
       <div id="prox"></div>
@@ -297,8 +304,8 @@
     const presentes = [...new Set(TODOS.map((j) => j.competicao).filter(Boolean))];
     presentes.sort((a, b) => (ORDEM.indexOf(a) + 1 || 99) - (ORDEM.indexOf(b) + 1 || 99) || a.localeCompare(b, ECO.loc));
     const opcoes = ['Todos'];
-    if (presentes.some((c) => BRASIL.includes(c))) opcoes.push('Brasil');
-    if (presentes.some((c) => EUROPA.includes(c))) opcoes.push('Europa');
+    const temBr = presentes.some((c) => BRASIL.includes(c)), temEu = presentes.some((c) => EUROPA.includes(c));
+    if (temBr && temEu) opcoes.push('Brasil', 'Europa');   // com um lado só, seriam iguais a "Todos"
     opcoes.push(...presentes);
     if (!opcoes.includes(filtro)) filtro = 'Todos';
     if (opcoes.length <= 2) return;
@@ -312,7 +319,7 @@
 
   function desenhar() {
     ['vivo', 'prox', 'fim'].forEach((g) => $(g).replaceChildren());
-    $('sec-vivo').hidden = true; $('sec-prox').hidden = true;
+    $('sec-prox').hidden = true;
     const grupos = { vivo: [], prox: [], fim: [] };
     TODOS.filter(passa).forEach((j) => {
       const g = j.status === 'ao_vivo' || j.status === 'intervalo' ? 'vivo' : j.status === 'encerrado' ? 'fim' : 'prox';
@@ -322,11 +329,12 @@
     grupos.prox.sort((a, b) => new Date(a.data) - new Date(b.data));  // próximos: o mais cedo primeiro, pelo horário real
     grupos.vivo.sort((a, b) => new Date(a.data) - new Date(b.data));
     for (const [g, lista] of Object.entries(grupos)) {
-      if (g !== 'fim' && lista.length) $('sec-' + g).hidden = false;
+      if (g === 'prox' && lista.length) $('sec-prox').hidden = false;
       lista.forEach((j) => $(g).append(cartaoJogo(j)));
     }
     const qual = filtro === 'Todos' ? '' : nomeComp(filtro);
-    if (!grupos.vivo.length && !grupos.prox.length) {
+    if (!grupos.vivo.length) $('vivo').append(el('p', 'vazio-msg', qual ? t(`Nenhum jogo de ${qual} rolando agora.`, `No ${qual} matches on right now.`) : t('Nenhum jogo rolando agora.', 'No matches on right now.')));
+    if (!grupos.prox.length) {
       $('sec-prox').hidden = false;
       $('prox').append(el('p', 'vazio-msg', qual ? t(`Nenhum jogo de ${qual} nos próximos dias.`, `No ${qual} matches in the next few days.`)
         : t('Nenhum jogo nos próximos dias.', 'No matches in the next few days.')));
@@ -335,14 +343,21 @@
       $('fim').append(el('p', 'vazio-msg', qual ? t(`Nenhum jogo de ${qual} terminou nos últimos dias.`, `No ${qual} matches finished in the last few days.`)
         : t('Nenhum jogo terminou nos últimos dias.', 'No matches finished in the last few days.')));
     }
-    // bolinha vermelha na aba Jogos quando tem jogo rolando (em qualquer competição)
-    $('ponto-vivo').hidden = !TODOS.some((j) => j.status === 'ao_vivo' || j.status === 'intervalo');
+    // aba Ao vivo: só aparece com jogo rolando (em qualquer competição), com a quantidade
+    const nVivo = TODOS.filter((j) => j.status === 'ao_vivo' || j.status === 'intervalo').length;
+    const tinhaVivo = !$('aba-vivo').hidden;
+    $('aba-vivo').hidden = !nVivo;
+    $('t-aba-vivo').textContent = t('Ao vivo', 'Live') + (nVivo ? ` (${nVivo})` : '');
+    if (!nVivo && visaoAtual === 'aovivo') mostrarVisao('jogos');
+    if (nVivo && !tinhaVivo && !escolheuAba) mostrarVisao('aovivo');   // chegou com jogo rolando: abre no ao vivo
   }
 
   // abas: Jogos | Resultados | Campeões (fica no endereço: futebol.html#resultados)
-  const VISOES = ['jogos', 'resultados', 'campeoes'];
+  const VISOES = ['aovivo', 'jogos', 'resultados', 'campeoes'];
+  let visaoAtual = 'jogos', escolheuAba = !!location.hash.slice(1) && location.hash.slice(1) !== 'aovivo';
   function mostrarVisao(v, rolar) {
-    if (!VISOES.includes(v)) v = 'jogos';
+    if (!VISOES.includes(v) || (v === 'aovivo' && $('aba-vivo').hidden)) v = 'jogos';
+    visaoAtual = v;
     document.querySelectorAll('#visoes button').forEach((b) => {
       const ativo = b.dataset.v === v; b.classList.toggle('ativo', ativo); b.setAttribute('aria-selected', ativo);
     });
@@ -354,7 +369,7 @@
     }
   }
   document.querySelectorAll('#visoes button').forEach((b) => {
-    b.onclick = () => { history.replaceState(null, '', '#' + b.dataset.v); mostrarVisao(b.dataset.v, true); };
+    b.onclick = () => { escolheuAba = true; history.replaceState(null, '', '#' + b.dataset.v); mostrarVisao(b.dataset.v, true); };
   });
   window.addEventListener('hashchange', () => mostrarVisao(location.hash.slice(1)));
   mostrarVisao(location.hash.slice(1));

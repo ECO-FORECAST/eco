@@ -8,6 +8,7 @@
 <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
 <script src="i18n.js"></script>
+<script src="social.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .com-abas { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 14px; }
@@ -52,6 +53,14 @@
   .escolhas button:hover { border-color:var(--brand); }
   .escolhas button.sel { background:var(--brand); border-color:var(--brand); color:#fff; }
   .escolhas button:disabled { cursor:default; }
+  .curtir { border:0; background:none; color:var(--muted); font:inherit; font-size:.9rem; cursor:pointer; padding:2px 6px 2px 0; }
+  .curtir.minha { color:#d6336c; font-weight:700; }
+  .curtir:disabled { cursor:default; }
+  .mencao { color:var(--brand); font-weight:600; }
+  .secao-jogos { font-size:1.05rem; margin:18px 0 0; display:flex; align-items:center; gap:8px; }
+  .ponto-vivo { width:9px; height:9px; border-radius:50%; background:#d93a3a; display:inline-block; animation:pulsa 1.4s infinite; }
+  @keyframes pulsa { 50% { opacity:.25; } }
+  .link-fora { color:var(--brand); word-break:break-all; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -306,7 +315,15 @@
       T('Cada jogo tem duas rodadas. Antes do jogo: escolha quem vence, ou empate, até 15 minutos antes do apito (cada pessoa vota uma vez, sem mudar depois); nessa hora a votação fecha e o resultado da comunidade aparece. Ao vivo: a votação reabre no apito e fecha aos 85 minutos, quando o resultado aparece. Enquanto a rodada está aberta, ninguém vê o voto dos outros.',
         'Each match has two rounds. Pre-match: pick the winner, or a draw, until 15 minutes before kick-off (one vote per person, no changes); then voting closes and the community result is shown. Live: voting reopens at kick-off and closes at 85 minutes, when the result is shown. While a round is open, nobody sees other people’s votes.')));
     if (!jogos || !jogos.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('Nenhum jogo nos próximos dias. Os próximos aparecem aqui assim que entram na agenda.', 'No matches in the coming days. New ones appear here as soon as they are scheduled.'))); return; }
-    for (const j of jogos) caixa.append(cartaoJogo(j, fase(j), (r) => mapa.get(chave(j.id, r)), (r) => com.get(chave(j.id, r))));
+    // ao vivo em cima, separado dos próximos
+    const vivos = jogos.filter((j) => fase(j).startsWith('aovivo')), proximos = jogos.filter((j) => !fase(j).startsWith('aovivo'));
+    const secao = (titulo, lista, vivo) => {
+      if (!lista.length) return;
+      caixa.append(el('h2', { class: 'secao-jogos' }, vivo ? el('span', { class: 'ponto-vivo' }) : null, titulo));
+      for (const j of lista) caixa.append(cartaoJogo(j, fase(j), (r) => mapa.get(chave(j.id, r)), (r) => com.get(chave(j.id, r))));
+    };
+    secao(T('Ao vivo agora', 'Live now') + ` (${vivos.length})`, vivos, true);
+    secao(T('Próximos jogos', 'Upcoming matches'), proximos, false);
   }
 
   const escolhaDe = (v) => v ? [v.p_casa, v.p_empate, v.p_fora].indexOf(Math.max(v.p_casa, v.p_empate, v.p_fora)) : null;
@@ -437,11 +454,20 @@
     for (const p of visiveis) if (p.resposta) { if (!filhos.has(p.resposta)) filhos.set(p.resposta, []); filhos.get(p.resposta).push(p); }
     let raiz = visiveis.filter((p) => !p.resposta);
     if ($('so-sigo').checked) raiz = raiz.filter((p) => sigo.has(p.usuario) || p.usuario === eu.id);
+    raiz = raiz.slice(0, 50);
+    const mostrados = raiz.flatMap((p) => [p, ...(filhos.get(p.id) || [])]).map((p) => p.id);
+    curtidas = await ECO_SOCIAL.carregarCurtidas(sb, mostrados, eu.id);
     feed.replaceChildren();
     if (!raiz.length) { feed.append(el('p', { class: 'cartao vazio-msg' }, T('Nada por aqui ainda. Comece a conversa!', 'Nothing here yet. Start the conversation!'))); return; }
-    for (const p of raiz.slice(0, 50)) {
+    for (const p of raiz) {
       const resp = (filhos.get(p.id) || []).sort((a, b) => a.criado.localeCompare(b.criado));
-      const caixaResp = el('div', { class: 'respostas pilha' }, ...resp.map((r) => blocoPost(r, false)));
+      // responder: a resposta fica na mesma conversa; respondendo a uma resposta, já vem o @ de quem escreveu
+      const abrir = (apelido) => {
+        formResp.hidden = false;
+        if (apelido && !area.value.includes('@' + apelido)) area.value = '@' + apelido + ' ' + area.value;
+        area.focus(); area.setSelectionRange(area.value.length, area.value.length);
+      };
+      const caixaResp = el('div', { class: 'respostas pilha' }, ...resp.map((r) => blocoPost(r, false, () => abrir(r.perfis && r.perfis.apelido))));
       const area = el('textarea', { maxlength: '200', placeholder: T('Responder…', 'Reply…'), style: 'min-height:44px' });
       const m = el('span', { class: 'erro-msg' });
       const formResp = el('div', { class: 'pilha', hidden: '' }, area, el('div', { class: 'linha' }, el('button', { class: 'b2', onclick: async () => {
@@ -449,16 +475,18 @@
         const { error } = await sb.from('posts').insert({ usuario: eu.id, texto, resposta: p.id });
         if (error) m.textContent = erroAmigavel(error); else mostrarFeed();
       } }, T('Responder', 'Reply')), m));
-      const card = el('div', { class: 'cartao post' }, blocoPost(p, true, () => { formResp.hidden = !formResp.hidden; }), caixaResp, formResp);
+      const card = el('div', { class: 'cartao post' }, blocoPost(p, true, () => { if (formResp.hidden) abrir(p.usuario === eu.id ? null : p.perfis && p.perfis.apelido); else formResp.hidden = true; }), caixaResp, formResp);
       if (!resp.length) caixaResp.hidden = true;
       feed.append(card);
     }
   }
 
+  let curtidas = new Map();
   function blocoPost(p, principal, abrirResposta) {
     const meu = p.usuario === eu.id, nome = (p.perfis && p.perfis.apelido) || '—';
     const acoes = el('div', { class: 'linha' });
-    if (principal) acoes.append(el('button', { class: 'lnk', onclick: abrirResposta }, T('Responder', 'Reply')));
+    acoes.append(ECO_SOCIAL.botaoCurtir(sb, p.id, curtidas.get(p.id) || { n: 0, minha: false }, eu.id));
+    if (abrirResposta) acoes.append(el('button', { class: 'lnk', onclick: abrirResposta }, T('Responder', 'Reply')));
     if (meu) acoes.append(el('button', { class: 'lnk', onclick: async () => {
       if (!confirm(T('Apagar esta publicação?', 'Delete this post?'))) return;
       await sb.from('posts').delete().eq('id', p.id); mostrarFeed();
@@ -482,8 +510,8 @@
       } }, T('Bloquear', 'Block')));
     }
     return el('div', {},
-      el('div', { class: 'linha entre' }, el('span', { class: 'autor' }, nome), el('span', { class: 'mudo' }, quando(p.criado))),
-      el('p', {}, p.texto), acoes);
+      el('div', { class: 'linha entre' }, el('span', { class: 'autor' }, '@' + nome), el('span', { class: 'mudo' }, quando(p.criado))),
+      el('p', {}, ECO_SOCIAL.textoRico(p.texto)), acoes);
   }
 
   // ---------- placar ----------

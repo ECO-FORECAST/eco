@@ -8,6 +8,7 @@
 <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
 <script src="i18n.js"></script>
+<script src="social.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .pilha > * + * { margin-top:12px; }
@@ -27,6 +28,11 @@
   .selo.vivo::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:#d93a3a; margin-right:6px; vertical-align:1px; animation:pulsa 1.4s infinite; }
   @keyframes pulsa { 50% { opacity:.25; } }
   [hidden] { display:none !important; }
+  .curtir { border:0; background:none; color:var(--muted); font:inherit; font-size:.9rem; cursor:pointer; padding:2px 6px 2px 0; }
+  .curtir.minha { color:#d6336c; font-weight:700; }
+  .curtir:disabled { cursor:default; }
+  .mencao { color:var(--brand); font-weight:600; }
+  .link-fora { color:var(--brand); word-break:break-all; }
 
   .placar { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; text-align:center; margin-top:10px; }
   .placar .time { display:flex; flex-direction:column; align-items:center; gap:6px; font-weight:700; line-height:1.2; }
@@ -319,6 +325,7 @@
     const filhos = new Map();
     for (const p of data || []) if (p.resposta) { if (!filhos.has(p.resposta)) filhos.set(p.resposta, []); filhos.get(p.resposta).push(p); }
     const raiz = (data || []).filter((p) => !p.resposta).reverse();   // o mais novo em cima
+    curtidas = await ECO_SOCIAL.carregarCurtidas(sb, (data || []).map((p) => p.id), eu ? eu.id : null);
     if (!raiz.length) { caixa.replaceChildren(el('p', { class: 'mudo', style: 'margin:0' }, T('Ninguém comentou ainda. Seja o primeiro!', 'No comments yet. Be the first!'))); return; }
     caixa.replaceChildren(...raiz.map((p) => {
       const resp = filhos.get(p.id) || [];
@@ -331,13 +338,21 @@
         if (error) m.textContent = erroTexto(error); else { abertos.delete(p.id); rascunhos.delete(p.id); mostrarComentarios(); }
       } }, T('Responder', 'Reply')), m));
       formResp.hidden = !abertos.has(p.id);
-      return el('div', { class: 'coment' }, linhaComent(p, pode ? () => { formResp.hidden = !formResp.hidden; formResp.hidden ? abertos.delete(p.id) : abertos.add(p.id); if (!formResp.hidden) area.focus(); } : null),
-        resp.length ? el('div', { class: 'respostas' }, ...resp.map((r) => linhaComent(r, null))) : null, formResp);
+      // responder: fica na mesma conversa; respondendo a uma resposta, já vem o @ de quem escreveu
+      const abrir = (apelido) => {
+        formResp.hidden = false; abertos.add(p.id);
+        if (apelido && (!eu || apelido !== meuApelido) && !area.value.includes('@' + apelido)) { area.value = '@' + apelido + ' ' + area.value; rascunhos.set(p.id, area.value); }
+        area.focus(); area.setSelectionRange(area.value.length, area.value.length);
+      };
+      return el('div', { class: 'coment' }, linhaComent(p, pode ? () => { if (formResp.hidden) abrir(null); else { formResp.hidden = true; abertos.delete(p.id); } } : null),
+        resp.length ? el('div', { class: 'respostas' }, ...resp.map((r) => linhaComent(r, pode ? () => abrir(r.perfis && r.perfis.apelido) : null))) : null, formResp);
     }));
   }
+  let curtidas = new Map();
   function linhaComent(p, responder) {
     const nome = (p.perfis && p.perfis.apelido) || '—';
     const acoes = el('div', { class: 'linha' });
+    acoes.append(ECO_SOCIAL.botaoCurtir(sb, p.id, curtidas.get(p.id) || { n: 0, minha: false }, eu && meuApelido ? eu.id : null));
     if (responder) acoes.append(el('button', { class: 'lnk', onclick: responder }, T('Responder', 'Reply')));
     if (eu && p.usuario === eu.id) acoes.append(el('button', { class: 'lnk', onclick: async () => {
       if (!confirm(T('Apagar este comentário?', 'Delete this comment?'))) return;
@@ -350,7 +365,7 @@
       ev.target.textContent = error && !String(error.message).includes('duplicate') ? T('Não deu para denunciar.', 'Could not report.') : T('Denunciado. Obrigado.', 'Reported. Thank you.');
     } }, T('Denunciar', 'Report')));
     return el('div', {}, el('div', { class: 'linha entre' }, el('span', {}, el('span', { class: 'autor' }, '@' + nome), el('span', { class: 'mudo' }, ' · ' + quando(p.criado)))),
-      el('p', {}, p.texto), acoes);
+      el('p', {}, ECO_SOCIAL.textoRico(p.texto)), acoes);
   }
   const erroTexto = (e) => {
     const m = (e && e.message) || '';
