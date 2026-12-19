@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T10:04:12.169661-03:00",
+ "atualizado": "2026-12-19T10:17:01.692403-03:00",
  "jogos": [
   {
    "id": 1557519,
@@ -17,12 +17,12 @@
     "escudo": "escudos/34.png"
    },
    "prob": [
-    0.3073,
-    0.3221,
-    0.3706
+    0.2934,
+    0.3548,
+    0.3517
    ],
    "escalacao_confirmada": true,
-   "minuto": 35,
+   "minuto": 45,
    "placar": [
     1,
     1
@@ -32,8 +32,8 @@
     0.2768,
     0.2238
    ],
-   "motivo": "Subiu com a expulsão de um jogador de Brentford aos 31'.",
-   "motivo_en": "Up after Brentford had a player sent off (31')."
+   "motivo": "Subiu com o gol de Newcastle aos 34'.",
+   "motivo_en": "Up after Newcastle scored (34')."
   },
   {
    "id": 1570501,
@@ -51,14 +51,14 @@
     "escudo": "escudos/4665.png"
    },
    "prob": [
-    0.5081,
-    0.2555,
-    0.2364
+    0.7362,
+    0.1749,
+    0.0889
    ],
    "escalacao_confirmada": true,
-   "minuto": 3,
+   "minuto": 15,
    "placar": [
-    0,
+    1,
     0
    ],
    "prob_pre": [
@@ -66,8 +66,8 @@
     0.2579,
     0.2217
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu com o gol de Sevilla aos 14'.",
+   "motivo_en": "Up after Sevilla scored (14')."
   },
   {
    "id": 1550244,
@@ -96,7 +96,7 @@
    "liga": 78,
    "competicao": "Bundesliga",
    "status": "agendado",
-   "data": "2026-12-19T11:30:00-03:00",
+   "data": "2026-12-19T14:30:00+00:00",
    "estadio": "MEWA Arena",
    "mandante": {
     "nome": "FSV Mainz 05",
@@ -118,7 +118,7 @@
    "liga": 78,
    "competicao": "Bundesliga",
    "status": "agendado",
-   "data": "2026-12-19T11:30:00-03:00",
+   "data": "2026-12-19T14:30:00+00:00",
    "estadio": "BayArena",
    "mandante": {
     "nome": "Bayer Leverkusen",
@@ -140,7 +140,7 @@
    "liga": 78,
    "competicao": "Bundesliga",
    "status": "agendado",
-   "data": "2026-12-19T11:30:00-03:00",
+   "data": "2026-12-19T14:30:00+00:00",
    "estadio": "WWK Arena",
    "mandante": {
     "nome": "FC Augsburg",
@@ -162,7 +162,7 @@
    "liga": 78,
    "competicao": "Bundesliga",
    "status": "agendado",
-   "data": "2026-12-19T11:30:00-03:00",
+   "data": "2026-12-19T14:30:00+00:00",
    "estadio": "Ursapharm-Arena an der Kaiserlinde",
    "mandante": {
     "nome": "SV Elversberg",
