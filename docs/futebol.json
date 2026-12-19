@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T15:17:01.500346-03:00",
+ "atualizado": "2026-12-19T15:32:01.185659-03:00",
  "jogos": [
   {
    "id": 1550237,
@@ -17,23 +17,23 @@
     "escudo": "escudos/895.png"
    },
    "prob": [
-    0.734,
-    0.2078,
-    0.0583
+    0.2644,
+    0.5347,
+    0.2008
    ],
    "escalacao_confirmada": true,
-   "minuto": 54,
+   "minuto": 69,
    "placar": [
     1,
-    0
+    1
    ],
    "prob_pre": [
     0.4307,
     0.2897,
     0.2797
    ],
-   "motivo": "Subiu com o gol de AC Milan aos 40'.",
-   "motivo_en": "Up after AC Milan scored (40')."
+   "motivo": "Caiu com o gol de Como aos 62'.",
+   "motivo_en": "Down after Como scored (62')."
   },
   {
    "id": 1557523,
@@ -75,7 +75,7 @@
    "id": 1570499,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-19T17:30:00+00:00",
    "estadio": "Estadio El Sadar",
    "mandante": {
@@ -87,9 +87,9 @@
     "escudo": "escudos/533.png"
    },
    "prob": [
-    0.0096,
-    0.0656,
-    0.9249
+    0.0053,
+    0.0409,
+    0.9538
    ],
    "escalacao_confirmada": true,
    "minuto": 45,
@@ -102,14 +102,16 @@
     0.2705,
     0.5129
    ],
-   "motivo": "Subiu com o gol de Villarreal aos 35'.",
-   "motivo_en": "Up after Villarreal scored (35')."
+   "motivo": "Subiu com a expulsão de um jogador de Osasuna aos 45'.",
+   "motivo_en": "Up after Osasuna had a player sent off (45').",
+   "retrato": "1 a 3, 1 expulsão. Com 45 minutos pela frente, o Villarreal chega ao 2º tempo com vantagem.",
+   "retrato_en": "1–3, 1 red card. With 45 minutes to play, Villarreal go into the second half ahead."
   },
   {
    "id": 1575258,
    "liga": 78,
    "competicao": "Bundesliga",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-19T17:30:00+00:00",
    "estadio": "Leipzig Red Bull Arena",
    "mandante": {
@@ -137,14 +139,16 @@
     0.2615
    ],
    "motivo": "Subiu com a expulsão de um jogador de Borussia Dortmund aos 36'.",
-   "motivo_en": "Up after Borussia Dortmund had a player sent off (36')."
+   "motivo_en": "Up after Borussia Dortmund had a player sent off (36').",
+   "retrato": "1 a 0, 1 expulsão. Com 45 minutos pela frente, o RB Leipzig chega ao 2º tempo com vantagem.",
+   "retrato_en": "1–0, 1 red card. With 45 minutes to play, RB Leipzig go into the second half ahead."
   },
   {
    "id": 1550238,
    "liga": 135,
    "competicao": "Italiano",
    "status": "agendado",
-   "data": "2026-12-19T16:45:00-03:00",
+   "data": "2026-12-19T19:45:00+00:00",
    "estadio": "Stadio Olimpico",
    "mandante": {
     "nome": "AS Roma",
