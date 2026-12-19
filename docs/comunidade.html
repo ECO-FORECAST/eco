@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eco · Comunidade</title>
 <meta name="description" content="Comunidade Eco: a rede social global de inteligência preditiva. Vote nos jogos, veja o resultado da comunidade e compare com o Eco.">
+<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
 <script src="i18n.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -183,7 +184,12 @@
     const ap = $('apelido').value.trim();
     if (!$('aceite').checked) { $('msg-apelido').textContent = T('Para continuar, confirme que tem 18 anos ou mais e aceita os Termos e a Política.', 'To continue, confirm you are 18 or older and accept the Terms and the Policy.'); return; }
     const { error } = await sb.from('perfis').insert({ id: eu.id, apelido: ap, maior_18: true, aceite_versao: VERSAO_TERMOS });
-    if (error) { $('msg-apelido').textContent = erroAmigavel(error); return; }
+    if (error) {
+      const m = error.message || '';
+      $('msg-apelido').textContent = m.includes('row-level security')
+        ? T('Esse apelido está reservado. Escolha outro.', 'That nickname is reserved. Pick another one.') : erroAmigavel(error);
+      return;
+    }
     iniciar();
   };
 

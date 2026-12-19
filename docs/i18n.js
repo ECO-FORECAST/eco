@@ -23,7 +23,8 @@
   const EN = {
     // comum
     'marca': 'Intelligence for an Uncertain World',
-    'aba.chuva': 'Rain', 'aba.futebol': 'Football',
+    'aba.chuva': 'Rain', 'aba.futebol': 'Football', 'aba.comunidade': 'Community',
+    'com.faixa.t': 'Eco Community', 'com.faixa.s': 'the global social network for predictive intelligence', 'com.faixa.cta': 'Vote on matches and compare with Eco →',
     'breve.titulo': 'Coming soon to Eco',
     'breve.1': 'Economy', 'breve.2': 'Stocks', 'breve.3': 'Politics', 'breve.4': 'Elections', 'breve.5': 'Conflicts',
     'assinatura': 'Eco · Intelligence for an Uncertain World',

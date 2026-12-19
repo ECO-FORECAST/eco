@@ -6,6 +6,7 @@
 <title>Eco · Futebol</title>
 <meta name="eco-titulo" content="fut.titulo">
 <meta name="description" data-i18n="fut.descricao" content="Eco Futebol: chance de vitória, empate e derrota em cada jogo, antes e durante a partida, com placar público de acertos.">
+<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
 <script src="i18n.js"></script>
 <style>
@@ -165,7 +166,8 @@
   const $ = (id) => document.getElementById(id);
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const t = ECO.t;
-  const pct = (p) => p < 0.01 ? t('menos de 1%', 'under 1%') : Math.round(p * 100) + '%';
+  // honestidade: o Eco nunca diz 100% nem 0%; nos extremos mostra 'mais de 99%' e 'menos de 1%'
+  const pct = (p) => p < 0.01 ? t('menos de 1%', 'under 1%') : p > 0.99 ? t('mais de 99%', 'over 99%') : Math.min(99, Math.max(1, Math.round(p * 100))) + '%';
   // horário no fuso de quem está lendo (no Brasil, o de Brasília; em Londres, o de Londres)
   const hora = (iso) => new Date(iso).toLocaleString(ECO.loc, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   // nomes das competições em inglês (o resto já é nome próprio)
@@ -226,7 +228,7 @@
       const lado = p[0] >= p[2] ? 0 : 2;
       const nome = lado === 0 ? j.mandante.nome : j.visitante.nome;
       const m = el('p', 'mudou');
-      m.append(t(`Chance de vitória do ${nome}: antes do jogo ${pct(j.prob_pre[lado])} `, `${nome} win chance: before kick-off ${pct(j.prob_pre[lado])} `),
+      m.append(t(`Chance de vitória — ${nome}: antes do jogo ${pct(j.prob_pre[lado])} `, `${nome} win chance: before kick-off ${pct(j.prob_pre[lado])} `),
                el('span', 'seta', '→'), t(` agora ${pct(p[lado])}.`, ` now ${pct(p[lado])}.`));
       const mot = ECO.en ? j.motivo_en : j.motivo;
       if (mot) m.append(' ' + mot);
@@ -309,6 +311,8 @@
       grupos[g].push(j);
     });
     grupos.fim.sort((a, b) => new Date(b.data) - new Date(a.data));   // resultado mais recente primeiro
+    grupos.prox.sort((a, b) => new Date(a.data) - new Date(b.data));  // próximos: o mais cedo primeiro, pelo horário real
+    grupos.vivo.sort((a, b) => new Date(a.data) - new Date(b.data));
     for (const [g, lista] of Object.entries(grupos)) {
       if (g !== 'fim' && lista.length) $('sec-' + g).hidden = false;
       lista.forEach((j) => $(g).append(cartaoJogo(j)));
