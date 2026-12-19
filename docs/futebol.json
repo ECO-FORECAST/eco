@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T15:32:01.185659-03:00",
+ "atualizado": "2026-12-19T15:32:57.920012-03:00",
  "jogos": [
   {
    "id": 1550237,
@@ -17,12 +17,12 @@
     "escudo": "escudos/895.png"
    },
    "prob": [
-    0.2644,
-    0.5347,
-    0.2008
+    0.2597,
+    0.5424,
+    0.1979
    ],
    "escalacao_confirmada": true,
-   "minuto": 69,
+   "minuto": 70,
    "placar": [
     1,
     1
@@ -39,7 +39,7 @@
    "id": 1557523,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-19T17:30:00+00:00",
    "estadio": "Anfield",
    "mandante": {
@@ -51,12 +51,12 @@
     "escudo": "escudos/47.png"
    },
    "prob": [
-    0.7866,
-    0.1679,
-    0.0455
+    0.7873,
+    0.168,
+    0.0447
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 46,
    "placar": [
     1,
     0
@@ -67,9 +67,7 @@
     0.1777
    ],
    "motivo": "Subiu com o gol de Liverpool aos 37'.",
-   "motivo_en": "Up after Liverpool scored (37').",
-   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Liverpool chega ao 2º tempo com vantagem.",
-   "retrato_en": "1–0, no red cards. With 45 minutes to play, Liverpool go into the second half ahead."
+   "motivo_en": "Up after Liverpool scored (37')."
   },
   {
    "id": 1570499,
