@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-19T16:32:01.568981-03:00",
+ "atualizado": "2026-12-19T16:47:01.095230-03:00",
  "jogos": [
   {
    "id": 1550238,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-19T19:45:00+00:00",
    "estadio": "Stadio Olimpico",
    "mandante": {
@@ -17,11 +17,23 @@
     "escudo": "escudos/496.png"
    },
    "prob": [
+    0.542,
+    0.2516,
+    0.2064
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 1,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.5481,
     0.2657,
     0.1863
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1570495,
