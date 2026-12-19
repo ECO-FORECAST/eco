@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T09:32:00.915042-03:00",
+ "atualizado": "2026-12-19T09:47:01.256296-03:00",
  "jogos": [
   {
    "id": 1557519,
@@ -17,14 +17,14 @@
     "escudo": "https://media.api-sports.io/football/teams/34.png"
    },
    "prob": [
-    0.4945,
-    0.2657,
-    0.2398
+    0.7376,
+    0.1788,
+    0.0836
    ],
    "escalacao_confirmada": true,
-   "minuto": 2,
+   "minuto": 17,
    "placar": [
-    0,
+    1,
     0
    ],
    "prob_pre": [
@@ -32,8 +32,8 @@
     0.2768,
     0.2238
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu com o gol de Brentford aos 4'.",
+   "motivo_en": "Up after Brentford scored (4')."
   },
   {
    "id": 1570501,
@@ -51,18 +51,18 @@
     "escudo": "https://media.api-sports.io/football/teams/4665.png"
    },
    "prob": [
-    0.5243,
-    0.2563,
-    0.2194
+    0.5204,
+    0.2579,
+    0.2217
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1550244,
    "liga": 135,
    "competicao": "Italiano",
    "status": "agendado",
-   "data": "2026-12-19T11:00:00-03:00",
+   "data": "2026-12-19T14:00:00+00:00",
    "estadio": "Mapei Stadium – Città del Tricolore",
    "mandante": {
     "nome": "Sassuolo",
