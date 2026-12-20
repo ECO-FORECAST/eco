@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T16:02:01.628589-03:00",
+ "atualizado": "2026-12-20T16:17:01.452534-03:00",
  "jogos": [
   {
    "id": 1570493,
@@ -17,12 +17,12 @@
     "escudo": "escudos/797.png"
    },
    "prob": [
-    0.9694,
-    0.028,
-    0.0026
+    0.9943,
+    0.0055,
+    0.0002
    ],
    "escalacao_confirmada": true,
-   "minuto": 74,
+   "minuto": 89,
    "placar": [
     2,
     0
@@ -51,12 +51,12 @@
     "escudo": "escudos/539.png"
    },
    "prob": [
-    0.2139,
-    0.5434,
-    0.2427
+    0.1341,
+    0.7085,
+    0.1574
    ],
    "escalacao_confirmada": true,
-   "minuto": 71,
+   "minuto": 86,
    "placar": [
     0,
     0
@@ -73,7 +73,7 @@
    "id": 1575263,
    "liga": 78,
    "competicao": "Bundesliga",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-20T18:30:00+00:00",
    "estadio": "VELTINS-Arena",
    "mandante": {
@@ -85,12 +85,12 @@
     "escudo": "escudos/163.png"
    },
    "prob": [
-    0.6721,
-    0.2301,
-    0.0978
+    0.6917,
+    0.2298,
+    0.0786
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     1,
     0
@@ -101,7 +101,9 @@
     0.3071
    ],
    "motivo": "Subiu com o gol de FC Schalke 04 aos 30'.",
-   "motivo_en": "Up after FC Schalke 04 scored (30')."
+   "motivo_en": "Up after FC Schalke 04 scored (30').",
+   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o FC Schalke 04 chega ao 2º tempo com vantagem.",
+   "retrato_en": "1–0, no red cards. With 45 minutes to play, FC Schalke 04 go into the second half ahead."
   },
   {
    "id": 1550239,
@@ -119,11 +121,11 @@
     "escudo": "escudos/492.png"
    },
    "prob": [
-    0.3562,
-    0.2844,
-    0.3594
+    0.3737,
+    0.2821,
+    0.3442
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1570497,
