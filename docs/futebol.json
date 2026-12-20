@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-20T12:02:01.670280-03:00",
+ "atualizado": "2026-12-20T12:17:02.048330-03:00",
  "jogos": [
   {
    "id": 1557520,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-20T14:00:00+00:00",
    "estadio": "American Express Stadium",
    "mandante": {
@@ -17,12 +17,12 @@
     "escudo": "escudos/57.png"
    },
    "prob": [
-    0.9176,
-    0.0738,
-    0.0086
+    0.9167,
+    0.0762,
+    0.0072
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 58,
    "placar": [
     1,
     0
@@ -32,16 +32,14 @@
     0.1492,
     0.0433
    ],
-   "motivo": "Subiu com o gol de Brighton aos 36'.",
-   "motivo_en": "Up after Brighton scored (36').",
-   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Brighton chega ao 2º tempo com vantagem.",
-   "retrato_en": "1–0, no red cards. With 45 minutes to play, Brighton go into the second half ahead."
+   "motivo": "Subiu porque o tempo passa e o Brighton segue na frente.",
+   "motivo_en": "Up: time is passing and Brighton are still ahead."
   },
   {
    "id": 1557525,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-20T14:00:00+00:00",
    "estadio": "City Ground",
    "mandante": {
@@ -53,12 +51,12 @@
     "escudo": "escudos/45.png"
    },
    "prob": [
-    0.7231,
-    0.2087,
-    0.0682
+    0.7355,
+    0.2067,
+    0.0578
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 53,
    "placar": [
     1,
     0
@@ -69,15 +67,13 @@
     0.2553
    ],
    "motivo": "Subiu com o gol de Nottingham Forest aos 42'.",
-   "motivo_en": "Up after Nottingham Forest scored (42').",
-   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Nottingham Forest chega ao 2º tempo com vantagem.",
-   "retrato_en": "1–0, no red cards. With 45 minutes to play, Nottingham Forest go into the second half ahead."
+   "motivo_en": "Up after Nottingham Forest scored (42')."
   },
   {
    "id": 1557526,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-20T14:00:00+00:00",
    "estadio": "Stadium of Light",
    "mandante": {
@@ -89,14 +85,14 @@
     "escudo": "escudos/52.png"
    },
    "prob": [
-    0.0288,
-    0.125,
-    0.8462
+    0.0811,
+    0.2739,
+    0.645
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 57,
    "placar": [
-    0,
+    1,
     2
    ],
    "prob_pre": [
@@ -104,16 +100,14 @@
     0.2834,
     0.3104
    ],
-   "motivo": "Subiu com o gol de Crystal Palace aos 45'.",
-   "motivo_en": "Up after Crystal Palace scored (45').",
-   "retrato": "0 a 2, nenhuma expulsão. Com 45 minutos pela frente, o Crystal Palace chega ao 2º tempo com vantagem.",
-   "retrato_en": "0–2, no red cards. With 45 minutes to play, Crystal Palace go into the second half ahead."
+   "motivo": "Subiu com o gol de Sunderland aos 54'.",
+   "motivo_en": "Up after Sunderland scored (54')."
   },
   {
    "id": 1550245,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-20T14:00:00+00:00",
    "estadio": "Stadio Olimpico Grande Torino",
    "mandante": {
@@ -125,12 +119,12 @@
     "escudo": "escudos/490.png"
    },
    "prob": [
-    0.731,
-    0.2038,
-    0.0651
+    0.7505,
+    0.1995,
+    0.05
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 57,
    "placar": [
     1,
     0
@@ -140,16 +134,14 @@
     0.2697,
     0.2463
    ],
-   "motivo": "Subiu com o gol de Torino aos 31'.",
-   "motivo_en": "Up after Torino scored (31').",
-   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Torino chega ao 2º tempo com vantagem.",
-   "retrato_en": "1–0, no red cards. With 45 minutes to play, Torino go into the second half ahead."
+   "motivo": "Subiu porque o tempo passa e o Torino segue na frente.",
+   "motivo_en": "Up: time is passing and Torino are still ahead."
   },
   {
    "id": 1550246,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-20T14:00:00+00:00",
    "estadio": "Stadio Pier Luigi Penzo",
    "mandante": {
@@ -161,12 +153,12 @@
     "escudo": "escudos/1579.png"
    },
    "prob": [
-    0.3842,
-    0.4072,
-    0.2086
+    0.3378,
+    0.4686,
+    0.1936
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 58,
    "placar": [
     1,
     1
@@ -176,10 +168,8 @@
     0.2816,
     0.227
    ],
-   "motivo": "Caiu com o gol de Monza aos 28'.",
-   "motivo_en": "Down after Monza scored (28').",
-   "retrato": "1 a 1, nenhuma expulsão. Com 45 minutos pela frente, o empate ganhou força.",
-   "retrato_en": "1–1, no red cards. With 45 minutes to play, the draw has gained ground."
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1575260,
@@ -197,12 +187,12 @@
     "escudo": "escudos/172.png"
    },
    "prob": [
-    0.7262,
-    0.1998,
-    0.074
+    0.7377,
+    0.2015,
+    0.0608
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     1,
     0
@@ -212,14 +202,14 @@
     0.2769,
     0.2387
    ],
-   "motivo": "Subiu com o gol de SC Freiburg aos 16'.",
-   "motivo_en": "Up after SC Freiburg scored (16')."
+   "motivo": "Subiu porque o tempo passa e o SC Freiburg segue na frente.",
+   "motivo_en": "Up: time is passing and SC Freiburg are still ahead."
   },
   {
    "id": 1570496,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-20T15:15:00+00:00",
    "estadio": "Municipal de Balaídos",
    "mandante": {
@@ -231,18 +221,30 @@
     "escudo": "escudos/530.png"
    },
    "prob": [
+    0.2613,
+    0.2849,
+    0.4538
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.2618,
     0.2811,
     0.4571
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557517,
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-20T13:30:00-03:00",
+   "data": "2026-12-20T16:30:00+00:00",
    "estadio": "Emirates Stadium",
    "mandante": {
     "nome": "Arsenal",
@@ -264,7 +266,7 @@
    "liga": 78,
    "competicao": "Bundesliga",
    "status": "agendado",
-   "data": "2026-12-20T13:30:00-03:00",
+   "data": "2026-12-20T16:30:00+00:00",
    "estadio": "An der Alten Försterei",
    "mandante": {
     "nome": "Union Berlin",
