@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-20T16:32:01.458851-03:00",
+ "atualizado": "2026-12-20T16:47:01.376512-03:00",
  "jogos": [
   {
    "id": 1575263,
    "liga": 78,
    "competicao": "Bundesliga",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-20T18:30:00+00:00",
    "estadio": "VELTINS-Arena",
    "mandante": {
@@ -17,31 +17,29 @@
     "escudo": "escudos/163.png"
    },
    "prob": [
-    0.6917,
-    0.2298,
-    0.0786
+    0.283,
+    0.4804,
+    0.2365
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 59,
    "placar": [
     1,
-    0
+    1
    ],
    "prob_pre": [
     0.3979,
     0.295,
     0.3071
    ],
-   "motivo": "Subiu com o gol de FC Schalke 04 aos 30'.",
-   "motivo_en": "Up after FC Schalke 04 scored (30').",
-   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o FC Schalke 04 chega ao 2º tempo com vantagem.",
-   "retrato_en": "1–0, no red cards. With 45 minutes to play, FC Schalke 04 go into the second half ahead."
+   "motivo": "Caiu com o gol de Borussia Mönchengladbach aos 50'.",
+   "motivo_en": "Down after Borussia Mönchengladbach scored (50')."
   },
   {
    "id": 1550239,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-20T19:45:00+00:00",
    "estadio": "New Balance Arena",
    "mandante": {
@@ -53,11 +51,23 @@
     "escudo": "escudos/492.png"
    },
    "prob": [
+    0.3717,
+    0.2858,
+    0.3425
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.3737,
     0.2821,
     0.3442
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1570497,
@@ -75,11 +85,11 @@
     "escudo": "escudos/541.png"
    },
    "prob": [
-    0.0631,
-    0.1773,
-    0.7595
+    0.0686,
+    0.1832,
+    0.7482
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1557521,
