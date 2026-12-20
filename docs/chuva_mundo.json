@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T22:56+00:00",
+ "atualizado": "2026-12-20T23:50+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -24,6 +24,11 @@
     "acerto": 0.9148,
     "acerto_clima": 0.823,
     "chove_agora_n": 3392
+   },
+   "placar_30d": {
+    "n": 1,
+    "acerto": 1.0,
+    "brier": 0.0022
    }
   },
   {
@@ -32,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 43,
+   "prob_3h": 14,
    "chovendo": false,
    "temp": 6,
-   "hora_local": "23:30",
-   "boletim": "METAR LFPG 202230Z 33007KT 9999 FEW011 SCT035 06/06 Q1002 RERA TEMPO 4000 RA BKN012 SCT025TCU",
-   "atualizado": "2026-12-20T22:30+00:00",
+   "hora_local": "00:30",
+   "boletim": "METAR LFPG 202330Z 33007KT 9999 SCT035 06/06 Q1003 NOSIG",
+   "atualizado": "2026-12-20T23:30+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -47,6 +52,11 @@
     "acerto": 0.864,
     "acerto_clima": 0.7899,
     "chove_agora_n": 3484
+   },
+   "placar_30d": {
+    "n": 1,
+    "acerto": 1.0,
+    "brier": 0.1962
    }
   },
   {
@@ -55,12 +65,12 @@
    "nome_en": "Tokyo",
    "aeroporto": "Haneda",
    "icao": "RJTT",
-   "prob_3h": 80,
+   "prob_3h": 79,
    "chovendo": true,
    "temp": 3,
-   "hora_local": "07:30",
-   "boletim": "METAR RJTT 202230Z 35013KT 9999 -RASN FEW010 BKN030 03/01 Q1021 NOSIG",
-   "atualizado": "2026-12-20T22:30+00:00",
+   "hora_local": "08:30",
+   "boletim": "METAR RJTT 202330Z 36011KT 9999 -RASN FEW009 BKN035 03/02 Q1022 TEMPO FEW005 BKN008",
+   "atualizado": "2026-12-20T23:30+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -70,6 +80,11 @@
     "acerto": 0.9044,
     "acerto_clima": 0.7926,
     "chove_agora_n": 4039
+   },
+   "placar_30d": {
+    "n": 1,
+    "acerto": 1.0,
+    "brier": 0.0014
    }
   }
  ]
