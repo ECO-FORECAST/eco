@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T02:17:00.870491-03:00",
+ "atualizado": "2026-12-20T02:32:01.338279-03:00",
  "jogos": [
   {
    "id": 1550240,
@@ -572,39 +572,6 @@
     0.4538
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1550241,
-   "liga": 135,
-   "competicao": "Italiano",
-   "status": "encerrado",
-   "data": "2026-12-18T14:30:00-03:00",
-   "estadio": "PSC Arena",
-   "mandante": {
-    "nome": "Frosinone",
-    "escudo": "escudos/512.png"
-   },
-   "visitante": {
-    "nome": "Lazio",
-    "escudo": "escudos/487.png"
-   },
-   "prob": [
-    0.2876,
-    0.2735,
-    0.4389
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    2,
-    6
-   ],
-   "prob_pre": [
-    0.2837,
-    0.2733,
-    0.443
-   ],
-   "lacrada": true,
-   "resultado": 2
   },
   {
    "id": 1575257,
