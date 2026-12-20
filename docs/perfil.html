@@ -63,6 +63,10 @@
   .palpite .esc img { width:22px; height:22px; object-fit:contain; }
   .palpite .res { display:inline-block; margin-top:6px; font-weight:700; font-size:.8rem; border-radius:999px; padding:2px 8px; }
   .res.certo { background:#e6f4ea; color:#1a7f37; } .res.errado { background:#fdecec; color:#b42318; } .res.espera { background:var(--bg); color:var(--muted); }
+  .num-bt { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; display:block; width:100%; text-align:center; }
+  .num-bt:hover span { text-decoration:underline; }
+  .seg-item { display:flex; align-items:center; gap:10px; padding:8px 10px; border:1px solid var(--line); border-radius:12px; text-decoration:none; color:inherit; background:var(--surface); }
+  .seg-item:hover { border-color:var(--line-strong); }
 </style>
 </head>
 <body>
@@ -80,8 +84,8 @@
       <div id="foto"></div>
       <div class="numeros">
         <div><b id="n-palpites">0</b><span id="t-palpites">palpites</span></div>
-        <div><b id="n-seguidores">0</b><span id="t-seguidores">seguidores</span></div>
-        <div><b id="n-seguindo">0</b><span id="t-seguindo">seguindo</span></div>
+        <button type="button" class="num-bt" id="bt-seguidores"><b id="n-seguidores">0</b><span id="t-seguidores">seguidores</span></button>
+        <button type="button" class="num-bt" id="bt-seguindo"><b id="n-seguindo">0</b><span id="t-seguindo">seguindo</span></button>
       </div>
     </div>
     <div class="quem">
@@ -90,6 +94,10 @@
       <p class="bio" id="bio" hidden></p>
     </div>
     <div class="acoes-perfil" id="acoes"></div>
+    <div id="lista-seg" hidden style="margin-top:14px">
+      <div class="linha entre" style="margin-bottom:6px"><b id="lista-seg-tit"></b><button type="button" class="b2" id="lista-seg-fechar" style="padding:4px 10px">✕</button></div>
+      <div id="lista-seg-itens" class="pilha" style="gap:6px"></div>
+    </div>
 
     <div id="editar" class="pilha" hidden style="margin-top:16px">
       <div><label class="campo" for="ed-nome" id="t-ed-nome">Nome</label><input type="text" id="ed-nome" maxlength="40"></div>
@@ -192,6 +200,37 @@
     if (eu && !meu) { const { data } = await sb.from('seguindo').select('segue').eq('usuario', eu.id).eq('segue', perfil.id); sigo = !!(data && data.length); }
   }
   await numeros();
+
+  // ---------- quem segue / quem é seguido (toque no número) ----------
+  let listaAberta = null;
+  async function abrirLista(qual) {
+    const box = $('lista-seg');
+    if (listaAberta === qual && !box.hidden) { box.hidden = true; listaAberta = null; return; }
+    listaAberta = qual; box.hidden = false;
+    $('lista-seg-tit').textContent = qual === 'seguidores' ? T('Seguidores de @', 'Followers of @') + perfil.apelido : T('@' + perfil.apelido + ' segue', '@' + perfil.apelido + ' follows');
+    const itens = $('lista-seg-itens'); itens.replaceChildren(el('p', { class: 'mudo' }, T('carregando…', 'loading…')));
+    const col = qual === 'seguidores' ? 'segue' : 'usuario', outra = qual === 'seguidores' ? 'usuario' : 'segue';
+    const { data: ligs } = await sb.from('seguindo').select(outra + ',criado').eq(col, perfil.id).order('criado', { ascending: false }).limit(500);
+    const ids = (ligs || []).map((r) => r[outra]);
+    if (!ids.length) { itens.replaceChildren(el('p', { class: 'mudo' }, qual === 'seguidores' ? T('Ninguém segue este perfil ainda.', 'Nobody follows this profile yet.') : T('Este perfil ainda não segue ninguém.', 'This profile doesn’t follow anyone yet.'))); return; }
+    const { data: pfs } = await sb.from('perfis').select('id,apelido,nome,foto_url,selo').in('id', ids);
+    const porId = new Map((pfs || []).map((x) => [x.id, x]));
+    itens.replaceChildren();
+    ids.forEach((id) => {
+      const x = porId.get(id); if (!x) return;
+      const a = el('a', { class: 'seg-item', href: 'perfil.html?u=' + encodeURIComponent(x.apelido) + (ECO.en ? '&lang=en' : '') });
+      const nome = el('div', {}, el('b', {}, x.nome || x.apelido));
+      const sl = ECO_SOCIAL.selo(x.selo); if (sl) nome.firstChild.append(' ', sl);
+      nome.append(el('div', { class: 'mudo', style: 'font-size:.85rem' }, '@' + x.apelido));
+      a.append(ECO_SOCIAL.avatar(x, 40), nome);
+      itens.append(a);
+    });
+  }
+  $('bt-seguidores').onclick = () => abrirLista('seguidores');
+  $('bt-seguindo').onclick = () => abrirLista('seguindo');
+  $('lista-seg-fechar').onclick = () => { $('lista-seg').hidden = true; listaAberta = null; };
+  const listaPedida = new URLSearchParams(location.search).get('lista');
+  if (listaPedida === 'seguidores' || listaPedida === 'seguindo') abrirLista(listaPedida);
 
   // ---------- botões: editar (o meu) ou seguir (dos outros) ----------
   function mostrarAcoes() {

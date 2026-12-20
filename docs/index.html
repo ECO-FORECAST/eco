@@ -698,17 +698,17 @@
         el('div', { class: 'mudo', style: 'font-size:.88rem' }, T('Pergunte qualquer coisa e veja o que a galera acha. Crie sua conta grátis →', 'Ask anything and see what everyone thinks. Create your free account →'))));
     const card = el('div', { class: 'card compor' });
     let modo = 'texto';
-    const abas = el('div', { class: 'chips', style: 'position:static;padding:0 0 10px' });
+    const abas = el('div', { class: 'linha', style: 'gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.88rem' });
     const corpo = el('div', {});
-    const MODOS = [['texto', T('💬 Publicação', '💬 Post')], ['enquete', T('📊 Enquete', '📊 Poll')], ['previsao', T('🎯 Previsão', '🎯 Prediction')]];
-    MODOS.forEach(([k, nome]) => abas.append(el('button', { 'data-m': k, onclick: () => { modo = k; montar(); } }, nome)));
+    const MODOS = [['texto', T('✏️ Escrever', '✏️ Write')], ['enquete', T('📊 Criar enquete', '📊 Create a poll')], ['previsao', T('🎯 Criar previsão', '🎯 Create a prediction')]];
+    const btsModo = MODOS.map(([k, nome]) => el('button', { type: 'button', class: 'lnk', 'data-m': k, style: 'font-weight:600;color:var(--brand)', onclick: () => { modo = k; montar(); } }, nome));
     const inp = (attrs) => el('input', { type: 'text', style: 'width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:10px;padding:9px 11px;font:inherit;background:var(--surface);color:var(--ink)', ...attrs });
     function montar() {
-      abas.querySelectorAll('button').forEach((b) => b.classList.toggle('ativo', b.dataset.m === modo));
+      abas.replaceChildren(el('span', { class: 'mudo' }, T('Ou:', 'Or:')), ...btsModo.filter((b) => b.dataset.m !== modo));
       corpo.replaceChildren();
       const m = el('span', { class: 'erro-msg' });
       if (modo === 'texto') {
-        const area = el('textarea', { maxlength: '500', placeholder: T('O que você acha que vai acontecer?', 'What do you think will happen?') });
+        const area = el('textarea', { maxlength: '500', placeholder: T('Escreva o que quiser: um comentário, uma opinião, um palpite, uma notícia…', 'Write anything: a comment, an opinion, a hunch, some news…') });
         const bt = el('button', { class: 'b' }, T('Publicar', 'Post'));
         bt.onclick = async () => {
           const texto = area.value.trim(); if (!texto) return;
@@ -760,7 +760,7 @@
         el('div', { class: 'linha entre', style: 'margin-top:8px' }, m, bt));
     }
     montar();
-    card.append(abas, corpo);
+    card.append(corpo, abas);
     return card;
   }
   // "em alta": mais votos e mais recentes primeiro
@@ -852,10 +852,10 @@
         P(sb.from('palpites').select('evento', { count: 'exact', head: true }).eq('usuario', eu.id)).then((r) => r.count || 0),
         P(sb.from('votos').select('pergunta', { count: 'exact', head: true }).eq('usuario', eu.id)).then((r) => r.count || 0)]);
       const link = 'perfil.html?u=' + encodeURIComponent(meuPerfil.apelido);
-      const num = (n, rot) => el('a', { href: link }, el('b', {}, String(n)), el('span', {}, rot));
+      const num = (n, rot, lista) => el('a', { href: link + (lista ? '&lista=' + lista : '') }, el('b', {}, String(n)), el('span', {}, rot));
       c.append(el('a', { href: link, style: 'display:inline-block' }, ECO_SOCIAL.avatar(meuPerfil, 64)),
         el('div', { class: 'nome' }, meuPerfil.nome || meuPerfil.apelido, ' ', ECO_SOCIAL.selo(meuPerfil.selo) || ''), el('div', { class: 'mudo' }, '@' + meuPerfil.apelido),
-        el('div', { class: 'numeros' }, num(palp + vot, T('palpites', 'predictions')), num(seguidores, T('seguidores', 'followers')), num(seguindo, T('seguindo', 'following'))));
+        el('div', { class: 'numeros' }, num(palp + vot, T('palpites', 'predictions')), num(seguidores, T('seguidores', 'followers'), 'seguidores'), num(seguindo, T('seguindo', 'following'), 'seguindo')));
     }
     const top = $('top');
     const [{ data: fu }, { data: pe }] = await Promise.all([
