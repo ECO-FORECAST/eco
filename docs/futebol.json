@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T09:02:01.497159-03:00",
+ "atualizado": "2026-12-20T09:17:02.039599-03:00",
  "jogos": [
   {
    "id": 1550240,
@@ -17,12 +17,12 @@
     "escudo": "escudos/500.png"
    },
    "prob": [
-    0.6946,
-    0.2106,
-    0.0949
+    0.7087,
+    0.2152,
+    0.0761
    ],
    "escalacao_confirmada": true,
-   "minuto": 30,
+   "minuto": 45,
    "placar": [
     1,
     0
@@ -32,8 +32,8 @@
     0.2676,
     0.274
    ],
-   "motivo": "Subiu com o gol de Fiorentina aos 12'.",
-   "motivo_en": "Up after Fiorentina scored (12')."
+   "motivo": "Subiu porque o tempo passa e o Fiorentina segue na frente.",
+   "motivo_en": "Up: time is passing and Fiorentina are still ahead."
   },
   {
    "id": 1570500,
