@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T12:32:01.476603-03:00",
+ "atualizado": "2026-12-20T12:47:01.723681-03:00",
  "jogos": [
   {
    "id": 1557520,
@@ -17,14 +17,14 @@
     "escudo": "escudos/57.png"
    },
    "prob": [
-    0.9996,
-    0.0004,
+    0.9999,
+    0.0,
     0.0
    ],
    "escalacao_confirmada": true,
-   "minuto": 73,
+   "minuto": 88,
    "placar": [
-    3,
+    4,
     0
    ],
    "prob_pre": [
@@ -32,8 +32,8 @@
     0.1492,
     0.0433
    ],
-   "motivo": "Subiu com o gol de Brighton aos 68'.",
-   "motivo_en": "Up after Brighton scored (68')."
+   "motivo": "Subiu com o gol de Brighton aos 82'.",
+   "motivo_en": "Up after Brighton scored (82')."
   },
   {
    "id": 1557525,
@@ -51,23 +51,23 @@
     "escudo": "escudos/45.png"
    },
    "prob": [
-    0.951,
-    0.0435,
-    0.0055
+    0.856,
+    0.1313,
+    0.0128
    ],
    "escalacao_confirmada": true,
-   "minuto": 68,
+   "minuto": 83,
    "placar": [
     2,
-    0
+    1
    ],
    "prob_pre": [
     0.4721,
     0.2726,
     0.2553
    ],
-   "motivo": "Subiu com o gol de Nottingham Forest aos 60'.",
-   "motivo_en": "Up after Nottingham Forest scored (60')."
+   "motivo": "Subiu com o gol de Everton aos 75'.",
+   "motivo_en": "Up after Everton scored (75')."
   },
   {
    "id": 1557526,
@@ -85,12 +85,12 @@
     "escudo": "escudos/52.png"
    },
    "prob": [
-    0.0425,
-    0.241,
-    0.7165
+    0.0087,
+    0.1403,
+    0.8509
    ],
    "escalacao_confirmada": true,
-   "minuto": 72,
+   "minuto": 87,
    "placar": [
     1,
     2
@@ -100,8 +100,8 @@
     0.2834,
     0.3104
    ],
-   "motivo": "Subiu com o gol de Sunderland aos 54'.",
-   "motivo_en": "Up after Sunderland scored (54')."
+   "motivo": "Subiu porque o tempo passa e o Crystal Palace segue na frente.",
+   "motivo_en": "Up: time is passing and Crystal Palace are still ahead."
   },
   {
    "id": 1550245,
@@ -119,12 +119,12 @@
     "escudo": "escudos/490.png"
    },
    "prob": [
-    0.7968,
-    0.1747,
-    0.0284
+    0.8927,
+    0.1004,
+    0.0069
    ],
    "escalacao_confirmada": true,
-   "minuto": 72,
+   "minuto": 87,
    "placar": [
     1,
     0
@@ -153,12 +153,12 @@
     "escudo": "escudos/1579.png"
    },
    "prob": [
-    0.0464,
-    0.2556,
-    0.6981
+    0.0079,
+    0.1365,
+    0.8556
    ],
    "escalacao_confirmada": true,
-   "minuto": 73,
+   "minuto": 88,
    "placar": [
     1,
     2
@@ -168,14 +168,14 @@
     0.2816,
     0.227
    ],
-   "motivo": "Subiu com o gol de Monza aos 63'.",
-   "motivo_en": "Up after Monza scored (63')."
+   "motivo": "Subiu porque o tempo passa e o Monza segue na frente.",
+   "motivo_en": "Up: time is passing and Monza are still ahead."
   },
   {
    "id": 1575260,
    "liga": 78,
    "competicao": "Bundesliga",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-20T14:30:00+00:00",
    "estadio": "Europa-Park-Stadion",
    "mandante": {
@@ -187,25 +187,23 @@
     "escudo": "escudos/172.png"
    },
    "prob": [
-    0.7377,
-    0.2015,
-    0.0608
+    0.341,
+    0.4544,
+    0.2046
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 57,
    "placar": [
     1,
-    0
+    1
    ],
    "prob_pre": [
     0.4844,
     0.2769,
     0.2387
    ],
-   "motivo": "Subiu porque o tempo passa e o SC Freiburg segue na frente.",
-   "motivo_en": "Up: time is passing and SC Freiburg are still ahead.",
-   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o SC Freiburg chega ao 2º tempo com vantagem.",
-   "retrato_en": "1–0, no red cards. With 45 minutes to play, SC Freiburg go into the second half ahead."
+   "motivo": "Caiu com o gol de VfB Stuttgart aos 48'.",
+   "motivo_en": "Down after VfB Stuttgart scored (48')."
   },
   {
    "id": 1570496,
@@ -223,12 +221,12 @@
     "escudo": "escudos/530.png"
    },
    "prob": [
-    0.2559,
-    0.3172,
-    0.427
+    0.2466,
+    0.3579,
+    0.3955
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     0,
     0
@@ -238,8 +236,8 @@
     0.2811,
     0.4571
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1557517,
@@ -290,7 +288,7 @@
    "liga": 135,
    "competicao": "Italiano",
    "status": "agendado",
-   "data": "2026-12-20T14:00:00-03:00",
+   "data": "2026-12-20T17:00:00+00:00",
    "estadio": "Luigi Ferraris",
    "mandante": {
     "nome": "Genoa",
