@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T10:02:01.065209-03:00",
+ "atualizado": "2026-12-20T10:17:01.966040-03:00",
  "jogos": [
   {
    "id": 1550240,
@@ -17,12 +17,12 @@
     "escudo": "escudos/500.png"
    },
    "prob": [
-    0.0493,
-    0.2295,
-    0.7212
+    0.0159,
+    0.1706,
+    0.8135
    ],
    "escalacao_confirmada": true,
-   "minuto": 69,
+   "minuto": 84,
    "placar": [
     1,
     2
@@ -39,7 +39,7 @@
    "id": 1570500,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-20T13:00:00+00:00",
    "estadio": "Estadio de Vallecas",
    "mandante": {
@@ -51,11 +51,23 @@
     "escudo": "escudos/535.png"
    },
    "prob": [
+    0.3895,
+    0.3066,
+    0.3038
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 15,
+   "placar": [
+    0,
+    1
+   ],
+   "prob_pre": [
     0.6864,
     0.2126,
     0.101
    ],
-   "escalacao_confirmada": true
+   "motivo": "Caiu com o gol de Malaga aos 3'.",
+   "motivo_en": "Down after Malaga scored (3')."
   },
   {
    "id": 1557520,
@@ -172,7 +184,7 @@
    "liga": 78,
    "competicao": "Bundesliga",
    "status": "agendado",
-   "data": "2026-12-20T11:30:00-03:00",
+   "data": "2026-12-20T14:30:00+00:00",
    "estadio": "Europa-Park-Stadion",
    "mandante": {
     "nome": "SC Freiburg",
