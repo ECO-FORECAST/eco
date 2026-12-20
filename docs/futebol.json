@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-20T08:32:01.207043-03:00",
+ "atualizado": "2026-12-20T08:47:01.515996-03:00",
  "jogos": [
   {
    "id": 1550240,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-20T11:30:00+00:00",
    "estadio": "Stadio Artemio Franchi",
    "mandante": {
@@ -17,18 +17,30 @@
     "escudo": "escudos/500.png"
    },
    "prob": [
+    0.6886,
+    0.2011,
+    0.1102
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 15,
+   "placar": [
+    1,
+    0
+   ],
+   "prob_pre": [
     0.4584,
     0.2676,
     0.274
    ],
-   "escalacao_confirmada": true
+   "motivo": "Subiu com o gol de Fiorentina aos 12'.",
+   "motivo_en": "Up after Fiorentina scored (12')."
   },
   {
    "id": 1570500,
    "liga": 140,
    "competicao": "La Liga",
    "status": "agendado",
-   "data": "2026-12-20T10:00:00-03:00",
+   "data": "2026-12-20T13:00:00+00:00",
    "estadio": "Estadio de Vallecas",
    "mandante": {
     "nome": "Rayo Vallecano",
