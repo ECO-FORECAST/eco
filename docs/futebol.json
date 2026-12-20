@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T20:32:01.338722-03:00",
+ "atualizado": "2026-12-20T20:47:00.885099-03:00",
  "jogos": [
   {
    "id": 1557521,
@@ -1128,7 +1128,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-20T16:30:00+00:00",
+   "data": "2026-12-20T13:30:00-03:00",
    "estadio": "Emirates Stadium",
    "mandante": {
     "nome": "Arsenal",
@@ -1161,7 +1161,7 @@
    "liga": 78,
    "competicao": "Bundesliga",
    "status": "encerrado",
-   "data": "2026-12-20T16:30:00+00:00",
+   "data": "2026-12-20T13:30:00-03:00",
    "estadio": "An der Alten Försterei",
    "mandante": {
     "nome": "Union Berlin",
@@ -1194,7 +1194,7 @@
    "liga": 135,
    "competicao": "Italiano",
    "status": "encerrado",
-   "data": "2026-12-20T17:00:00+00:00",
+   "data": "2026-12-20T14:00:00-03:00",
    "estadio": "Luigi Ferraris",
    "mandante": {
     "nome": "Genoa",
@@ -1227,7 +1227,7 @@
    "liga": 140,
    "competicao": "La Liga",
    "status": "encerrado",
-   "data": "2026-12-20T17:30:00+00:00",
+   "data": "2026-12-20T14:30:00-03:00",
    "estadio": "Estadio de Mendizorroza",
    "mandante": {
     "nome": "Alaves",
@@ -1260,7 +1260,7 @@
    "liga": 140,
    "competicao": "La Liga",
    "status": "encerrado",
-   "data": "2026-12-20T17:30:00+00:00",
+   "data": "2026-12-20T14:30:00-03:00",
    "estadio": "Coliseum Alfonso Pérez",
    "mandante": {
     "nome": "Getafe",
@@ -1293,7 +1293,7 @@
    "liga": 78,
    "competicao": "Bundesliga",
    "status": "encerrado",
-   "data": "2026-12-20T18:30:00+00:00",
+   "data": "2026-12-20T15:30:00-03:00",
    "estadio": "VELTINS-Arena",
    "mandante": {
     "nome": "FC Schalke 04",
@@ -1326,7 +1326,7 @@
    "liga": 135,
    "competicao": "Italiano",
    "status": "encerrado",
-   "data": "2026-12-20T19:45:00+00:00",
+   "data": "2026-12-20T16:45:00-03:00",
    "estadio": "New Balance Arena",
    "mandante": {
     "nome": "Atalanta",
@@ -1359,7 +1359,7 @@
    "liga": 140,
    "competicao": "La Liga",
    "status": "encerrado",
-   "data": "2026-12-20T20:00:00+00:00",
+   "data": "2026-12-20T17:00:00-03:00",
    "estadio": "Estadio de Riazor",
    "mandante": {
     "nome": "Deportivo La Coruna",
