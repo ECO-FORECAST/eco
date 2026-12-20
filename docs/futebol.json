@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-20T09:32:01.548115-03:00",
+ "atualizado": "2026-12-20T09:47:01.450978-03:00",
  "jogos": [
   {
    "id": 1550240,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-20T11:30:00+00:00",
    "estadio": "Stadio Artemio Franchi",
    "mandante": {
@@ -17,25 +17,23 @@
     "escudo": "escudos/500.png"
    },
    "prob": [
-    0.7087,
-    0.2152,
-    0.0761
+    0.34,
+    0.426,
+    0.2339
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 54,
    "placar": [
     1,
-    0
+    1
    ],
    "prob_pre": [
     0.4584,
     0.2676,
     0.274
    ],
-   "motivo": "Subiu porque o tempo passa e o Fiorentina segue na frente.",
-   "motivo_en": "Up: time is passing and Fiorentina are still ahead.",
-   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Fiorentina chega ao 2º tempo com vantagem.",
-   "retrato_en": "1–0, no red cards. With 45 minutes to play, Fiorentina go into the second half ahead."
+   "motivo": "Caiu com o gol de Bologna aos 51'.",
+   "motivo_en": "Down after Bologna scored (51')."
   },
   {
    "id": 1570500,
@@ -53,18 +51,18 @@
     "escudo": "escudos/535.png"
    },
    "prob": [
-    0.6953,
-    0.2084,
-    0.0964
+    0.6864,
+    0.2126,
+    0.101
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1557520,
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-20T11:00:00-03:00",
+   "data": "2026-12-20T14:00:00+00:00",
    "estadio": "American Express Stadium",
    "mandante": {
     "nome": "Brighton",
@@ -86,7 +84,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-20T11:00:00-03:00",
+   "data": "2026-12-20T14:00:00+00:00",
    "estadio": "City Ground",
    "mandante": {
     "nome": "Nottingham Forest",
@@ -108,7 +106,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-20T11:00:00-03:00",
+   "data": "2026-12-20T14:00:00+00:00",
    "estadio": "Stadium of Light",
    "mandante": {
     "nome": "Sunderland",
@@ -130,7 +128,7 @@
    "liga": 135,
    "competicao": "Italiano",
    "status": "agendado",
-   "data": "2026-12-20T11:00:00-03:00",
+   "data": "2026-12-20T14:00:00+00:00",
    "estadio": "Stadio Olimpico Grande Torino",
    "mandante": {
     "nome": "Torino",
@@ -152,7 +150,7 @@
    "liga": 135,
    "competicao": "Italiano",
    "status": "agendado",
-   "data": "2026-12-20T11:00:00-03:00",
+   "data": "2026-12-20T14:00:00+00:00",
    "estadio": "Stadio Pier Luigi Penzo",
    "mandante": {
     "nome": "Venezia",
