@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-20T17:47:01.091692-03:00",
+ "atualizado": "2026-12-20T18:02:01.371885-03:00",
  "jogos": [
   {
    "id": 1550239,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-20T19:45:00+00:00",
    "estadio": "New Balance Arena",
    "mandante": {
@@ -17,12 +17,12 @@
     "escudo": "escudos/492.png"
    },
    "prob": [
-    0.0988,
-    0.2662,
-    0.635
+    0.0724,
+    0.2606,
+    0.667
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 57,
    "placar": [
     1,
     2
@@ -33,9 +33,7 @@
     0.3442
    ],
    "motivo": "Subiu com o gol de Napoli aos 45'.",
-   "motivo_en": "Up after Napoli scored (45').",
-   "retrato": "1 a 2, nenhuma expulsão. Com 45 minutos pela frente, o Napoli chega ao 2º tempo com vantagem.",
-   "retrato_en": "1–2, no red cards. With 45 minutes to play, Napoli go into the second half ahead."
+   "motivo_en": "Up after Napoli scored (45')."
   },
   {
    "id": 1570497,
