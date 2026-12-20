@@ -4,8 +4,8 @@
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-20T17:30:00",
-  "janela": "17:30 às 20:30 de 20/12",
+  "leitura_local": "2026-12-20T17:35:00",
+  "janela": "17:35 às 20:35 de 20/12",
   "estacoes": [
    {
     "cod": 1,
@@ -23,7 +23,7 @@
     "lon": -43.16667,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 17.6
+    "chuva_24h_mm": 17.4
    },
    {
     "cod": 3,
@@ -32,16 +32,16 @@
     "lon": -43.245,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 31.2
+    "chuva_24h_mm": 31.0
    },
    {
     "cod": 4,
     "nome": "Tijuca",
     "lat": -22.93194,
     "lon": -43.22167,
-    "prob_3h": 6,
-    "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 27.0
+    "prob_3h": null,
+    "chuva_1h_mm": null,
+    "chuva_24h_mm": 25.6
    },
    {
     "cod": 5,
@@ -59,7 +59,7 @@
     "lon": -43.18944,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 21.0
+    "chuva_24h_mm": 20.2
    },
    {
     "cod": 7,
@@ -68,7 +68,7 @@
     "lon": -43.2675,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 29.8
+    "chuva_24h_mm": 25.4
    },
    {
     "cod": 8,
@@ -77,7 +77,7 @@
     "lon": -43.21028,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 39.2
+    "chuva_24h_mm": 36.6
    },
    {
     "cod": 9,
@@ -95,7 +95,7 @@
     "lon": -43.33889,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 30.0
+    "chuva_24h_mm": 25.0
    },
    {
     "cod": 11,
@@ -104,7 +104,7 @@
     "lon": -43.33694,
     "prob_3h": 6,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 18.4
+    "chuva_24h_mm": 17.4
    },
    {
     "cod": 12,
@@ -122,7 +122,7 @@
     "lon": -43.31005,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 21.0
+    "chuva_24h_mm": 17.0
    },
    {
     "cod": 14,
@@ -131,7 +131,7 @@
     "lon": -43.36472,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 34.0
+    "chuva_24h_mm": 30.4
    },
    {
     "cod": 15,
@@ -140,7 +140,7 @@
     "lon": -43.18786,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 13.0
+    "chuva_24h_mm": 12.8
    },
    {
     "cod": 16,
@@ -167,7 +167,7 @@
     "lon": -43.36278,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 26.8
+    "chuva_24h_mm": 26.4
    },
    {
     "cod": 19,
@@ -194,7 +194,7 @@
     "lon": -43.31583,
     "prob_3h": 6,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 36.0
+    "chuva_24h_mm": 34.4
    },
    {
     "cod": 22,
@@ -212,7 +212,7 @@
     "lon": -43.27806,
     "prob_3h": 5,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 26.0
+    "chuva_24h_mm": 23.8
    },
    {
     "cod": 24,
@@ -221,7 +221,7 @@
     "lon": -43.40333,
     "prob_3h": 8,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 22.2
+    "chuva_24h_mm": 19.8
    },
    {
     "cod": 25,
@@ -257,7 +257,7 @@
     "lon": -43.27833,
     "prob_3h": 9,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 51.8
+    "chuva_24h_mm": 51.4
    },
    {
     "cod": 29,
@@ -302,7 +302,7 @@
     "lon": -43.24333,
     "prob_3h": 7,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 31.2
+    "chuva_24h_mm": 28.6
    }
   ],
   "placar": {
