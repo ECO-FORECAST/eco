@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eco · Comunidade</title>
+<title>Eco · Entrar</title>
 <meta name="description" content="Comunidade Eco: a rede social global de inteligência preditiva. Vote nos jogos, veja o resultado da comunidade e compare com o Eco.">
 <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
@@ -64,7 +64,7 @@
 <body>
 <header class="topo-site"><div class="dentro">
   <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca">Inteligência para um mundo incerto</small></span></a>
-  <nav class="abas" aria-label="Seções"><a href="chuva.html" data-i18n="aba.chuva">Chuva</a><a href="futebol.html" data-i18n="aba.futebol">Futebol</a><a class="ativo" href="comunidade.html" id="aba-com">Comunidade</a></nav>
+  <nav class="abas" aria-label="Menu"><a href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav>
 </div></header>
 
 <main class="pagina"><div class="dentro pilha" style="max-width:760px">
@@ -129,6 +129,7 @@
   <p class="mudo" id="carregando">…</p>
 </div></main>
 
+<nav class="barra-baixo" aria-label="Menu"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.inicio">Início</span></a><a href="placar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10zm6 0V4h4v17zm6 0v-7h4v7z"/></svg><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg><span data-i18n="nav.perfil">Perfil</span></a></nav>
 <footer class="rodape"><div class="dentro"><div class="colunas"><div>
   <p class="assinatura" data-i18n="assinatura">Eco · Inteligência para um mundo incerto</p>
   <p><a href="termos.html" data-i18n="rod.termos">Termos de Uso</a> · <a href="privacidade.html" data-i18n="rod.priv">Política de Privacidade</a></p>
@@ -555,7 +556,9 @@
       return;
     }
     if (!perfil) { $('caixa-apelido').hidden = false; return; }
-    meuPerfil = perfil; $('meu-apelido').textContent = perfil.apelido; $('area').hidden = false;
+    meuPerfil = perfil;
+    if (!new URLSearchParams(location.search).has('ficar')) { location.replace('index.html' + (ECO.en ? '?lang=en' : '')); return; }   // o Eco agora é um feed só
+    $('meu-apelido').textContent = perfil.apelido; $('area').hidden = false;
     const [{ data: bl }, { data: sg }] = await Promise.all([
       sb.from('bloqueios').select('bloqueado').eq('usuario', eu.id),
       sb.from('seguindo').select('segue').eq('usuario', eu.id)]);

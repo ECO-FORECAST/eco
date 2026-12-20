@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eco · Placar</title>
+<meta name="description" content="Placar do Eco: quem acerta mais, as pessoas ou o Eco? Acertos conferidos em público, em futebol, mercado e outros temas.">
+<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script src="i18n.js"></script>
+<script src="social.js?v=20261220a"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 14px; }
+  .chips button { font:inherit; font-size:.9rem; font-weight:600; padding:7px 14px; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); cursor:pointer; }
+  .chips button.ativo { background:var(--ink); color:var(--surface); border-color:var(--ink); }
+  .eco-linha { display:flex; align-items:center; gap:12px; background:var(--brand-soft); border-radius:14px; padding:14px 16px; margin-bottom:12px; }
+  .eco-linha .ic { width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg, var(--brand), var(--rain)); color:#fff; display:grid; place-items:center; font-weight:800; }
+  .eco-linha b { font-size:1.4rem; }
+  .lista { display:grid; gap:0; padding:4px 0; }
+  .linha-p { display:grid; grid-template-columns:34px 1fr auto auto; align-items:center; gap:10px; padding:10px 16px; border-top:1px solid var(--line); }
+  .linha-p:first-child { border-top:0; }
+  .linha-p.eu { background:var(--brand-soft); }
+  .linha-p .pos { font-weight:800; color:var(--muted); text-align:center; }
+  .linha-p .pos.ouro { color:#c69214; } .linha-p .pos.prata { color:#8a96a8; } .linha-p .pos.bronze { color:#b46a35; }
+  .linha-p .quem { display:flex; align-items:center; gap:10px; min-width:0; }
+  .linha-p .quem a { color:inherit; text-decoration:none; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .linha-p .pct { font-weight:800; font-size:1.05rem; text-align:right; }
+  .linha-p .det { font-size:.78rem; color:var(--muted); text-align:right; min-width:86px; }
+  .mudo { color:var(--muted); }
+</style>
+</head>
+<body>
+<header class="topo-site"><div class="dentro">
+  <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca">Inteligência para um mundo incerto</small></span></a>
+  <nav class="abas" aria-label="Menu"><a href="index.html"><span data-i18n="nav.inicio">Início</span></a><a class="ativo" href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav>
+</div></header>
+
+<main class="pagina"><div class="dentro" style="max-width:720px">
+  <h1 style="margin:6px 0 4px" id="t-tit">Placar</h1>
+  <p class="mudo" id="t-sub" style="margin:0 0 12px">Quem acerta mais: as pessoas ou o Eco? Só contam votos em perguntas que já tiveram resultado.</p>
+  <div class="chips" id="chips"></div>
+  <div id="caixa"><p class="mudo">…</p></div>
+</div></main>
+
+<nav class="barra-baixo" aria-label="Menu"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.inicio">Início</span></a><a class="ativo" href="placar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10zm6 0V4h4v17zm6 0v-7h4v7z"/></svg><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg><span data-i18n="nav.perfil">Perfil</span></a></nav>
+<footer class="rodape"><div class="dentro"><div class="colunas"><div>
+  <p class="assinatura" data-i18n="assinatura">Eco · Inteligência para um mundo incerto</p>
+  <p><a href="termos.html" data-i18n="rod.termos">Termos de Uso</a> · <a href="privacidade.html" data-i18n="rod.priv">Política de Privacidade</a></p>
+</div></div></div></footer>
+
+<script>
+(async function () {
+  const T = (pt, en) => ECO.t(pt, en);
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, attrs, ...filhos) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+    for (const f of filhos) if (f != null) e.append(f);
+    return e;
+  };
+  const pct = (v) => Math.round(Number(v) * 100) + '%';
+  if (ECO.en) { $('t-tit').textContent = 'Leaderboard'; $('t-sub').textContent = 'Who gets it right more often: people or Eco? Only votes on questions that already have a result count.'; document.title = 'Eco · Leaderboard'; }
+  if (!window.supabase) { $('caixa').replaceChildren(el('p', { class: 'mudo' }, T('Não foi possível carregar. Recarregue a página.', 'Could not load. Reload the page.'))); return; }
+  const sb = window.supabase.createClient('https://ukkbripnrgsdegnxxqwa.supabase.co', 'sb_publishable_x2Olc-rTdo1sA0lOJw1pGw_kTI1FvVU');
+  let euId = null;
+  try { const { data: { session } } = await sb.auth.getSession(); euId = session && session.user && session.user.id; } catch (e) {}
+
+  const [fut, per] = await Promise.all([
+    sb.from('placar_usuarios').select('usuario,apelido,rodada,jogos,acertos,acerto,acerto_eco').limit(2000),
+    sb.from('placar_perguntas').select('usuario,apelido,tema,perguntas,acertos,acerto,acerto_eco').limit(2000)]);
+  // junta tudo por pessoa e por recorte
+  const recortes = {
+    tudo: { nome: T('Tudo', 'All'), linhas: [] },
+    futebol: { nome: T('⚽ Futebol', '⚽ Football'), linhas: [] },
+    aovivo: { nome: T('⚽ Ao vivo', '⚽ Live'), linhas: [] },
+    perguntas: { nome: T('📈 Mercado', '📈 Markets'), linhas: [] },
+  };
+  const soma = new Map();
+  const add = (chave, x, n, a, ae) => {
+    const m = recortes[chave].linhas; let r = m.find((y) => y.usuario === x.usuario);
+    if (!r) { r = { usuario: x.usuario, apelido: x.apelido, n: 0, a: 0, ae: 0 }; m.push(r); }
+    r.n += n; r.a += a; r.ae += ae * n;
+  };
+  for (const x of fut.data || []) { const n = Number(x.jogos), a = Number(x.acertos), ae = Number(x.acerto_eco || 0);
+    add(x.rodada === 'pre' ? 'futebol' : 'aovivo', x, n, a, ae); add('tudo', x, n, a, ae); }
+  for (const x of per.data || []) { const n = Number(x.perguntas), a = Number(x.acertos), ae = Number(x.acerto_eco || 0);
+    add('perguntas', x, n, a, ae); add('tudo', x, n, a, ae); }
+
+  let atual = 'tudo';
+  const chips = $('chips');
+  for (const [k, r] of Object.entries(recortes)) chips.append(el('button', { 'data-k': k, class: k === atual ? 'ativo' : '', onclick: () => { atual = k; desenhar(); } }, r.nome));
+
+  // fotos de quem aparece
+  const ids = [...new Set(Object.values(recortes).flatMap((r) => r.linhas.map((x) => x.usuario)))];
+  const fotos = new Map();
+  if (ids.length) { const { data } = await sb.from('perfis').select('id,apelido,foto_url').in('id', ids.slice(0, 500)); (data || []).forEach((p) => fotos.set(p.id, p)); }
+
+  function desenhar() {
+    chips.querySelectorAll('button').forEach((b) => b.classList.toggle('ativo', b.dataset.k === atual));
+    const caixa = $('caixa'); caixa.replaceChildren();
+    const linhas = recortes[atual].linhas.map((r) => ({ ...r, acerto: r.n ? r.a / r.n : 0, eco: r.n ? r.ae / r.n : 0 }))
+      .sort((a, b) => b.acerto - a.acerto || b.n - a.n);
+    if (!linhas.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('O placar começa quando as primeiras perguntas com votos tiverem resultado.', 'The leaderboard starts when the first questions with votes have a result.'))); return; }
+    const tn = linhas.reduce((s, r) => s + r.n, 0), te = linhas.reduce((s, r) => s + r.ae, 0), ta = linhas.reduce((s, r) => s + r.a, 0);
+    caixa.append(el('div', { class: 'eco-linha' }, el('span', { class: 'ic' }, 'e'),
+      el('div', {}, el('div', {}, el('b', {}, pct(te / tn)), ' ', el('span', { class: 'mudo' }, T('de acerto do Eco', 'Eco accuracy'))),
+        el('div', { class: 'mudo', style: 'font-size:.85rem' }, T(`nas mesmas perguntas, a comunidade acertou ${pct(ta / tn)}`, `on the same questions, the community got ${pct(ta / tn)}`)))));
+    const lista = el('div', { class: 'cartao lista', style: 'padding:0' });
+    linhas.slice(0, 100).forEach((r, i) => {
+      const pf = fotos.get(r.usuario) || { apelido: r.apelido };
+      const classe = ['ouro', 'prata', 'bronze'][i] || '';
+      lista.append(el('div', { class: 'linha-p' + (r.usuario === euId ? ' eu' : '') },
+        el('span', { class: 'pos ' + classe }, String(i + 1)),
+        el('div', { class: 'quem' }, ECO_SOCIAL.linkPerfil(pf, true, 34)),
+        el('span', { class: 'det' }, `${r.a}/${r.n} · Eco ${pct(r.eco)}`),
+        el('span', { class: 'pct' }, pct(r.acerto))));
+    });
+    caixa.append(lista);
+    caixa.append(el('p', { class: 'mudo', style: 'font-size:.82rem;margin-top:10px' }, T(
+      '“Eco” ao lado de cada pessoa: quanto o Eco acertou nas mesmas perguntas que ela votou. Antes do jogo vale a previsão lacrada 15 minutos antes do apito; ao vivo, a do momento do voto.',
+      '“Eco” next to each person: how often Eco was right on the same questions they voted on. Pre-match uses the forecast sealed 15 minutes before kick-off; live, the one from the moment of the vote.')));
+  }
+  desenhar();
+})();
+</script>
+</body>
+</html>

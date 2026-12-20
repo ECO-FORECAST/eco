@@ -96,3 +96,16 @@ html.traduzindo body { visibility: hidden; }
 
 /* marca nova (dez/2026): ícone do olho com as três barras no lugar do "e" */
 .logo .marca-icone { background: url("marca/eco-icone.svg") center / cover no-repeat !important; color: transparent !important; font-size: 0 !important; }
+
+/* ---------- menu: Início, Placar, Perfil (no celular, barra fixa embaixo, como no Instagram) ---------- */
+.barra-baixo { display: none; }
+@media (max-width: 760px) {
+  .topo-site .abas { display: none; }
+  .barra-baixo { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; justify-content: space-around;
+    background: color-mix(in srgb, var(--surface) 96%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--line);
+    padding: 6px 0 calc(6px + env(safe-area-inset-bottom)); }
+  .barra-baixo a { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; text-decoration: none; color: var(--muted); font-size: .7rem; font-weight: 600; }
+  .barra-baixo svg { width: 25px; height: 25px; fill: currentColor; }
+  .barra-baixo a.ativo { color: var(--ink); }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+}

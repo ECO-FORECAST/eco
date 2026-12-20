@@ -80,11 +80,11 @@
 <body>
 <header class="topo-site"><div class="dentro">
   <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca">Inteligência para um mundo incerto</small></span></a>
-  <nav class="abas" aria-label="Seções"><a href="chuva.html" data-i18n="aba.chuva">Chuva</a><a href="futebol.html" data-i18n="aba.futebol">Futebol</a><a class="ativo" href="comunidade.html" data-i18n="aba.comunidade">Comunidade</a></nav>
+  <nav class="abas" aria-label="Menu"><a class="ativo" href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav>
 </div></header>
 
 <main class="pagina"><div class="dentro pilha" style="max-width:760px">
-  <p style="margin:0"><a href="perguntas.html" id="voltar" class="mudo">← Todas as perguntas</a></p>
+  <p style="margin:0"><a href="index.html" id="voltar" class="mudo">← Início</a></p>
   <p id="carregando" class="mudo">…</p>
   <section class="cartao" id="topo" hidden>
     <div class="linha entre"><span class="mudo" id="tema"></span><span class="selo" id="situacao"></span></div>
@@ -116,6 +116,7 @@
   </section>
 </div></main>
 
+<nav class="barra-baixo" aria-label="Menu"><a class="ativo" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.inicio">Início</span></a><a href="placar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10zm6 0V4h4v17zm6 0v-7h4v7z"/></svg><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg><span data-i18n="nav.perfil">Perfil</span></a></nav>
 <footer class="rodape"><div class="dentro"><div class="colunas"><div>
   <p class="assinatura" data-i18n="assinatura">Eco · Inteligência para um mundo incerto</p>
   <p><a href="termos.html" data-i18n="rod.termos">Termos de Uso</a> · <a href="privacidade.html" data-i18n="rod.priv">Política de Privacidade</a></p>
@@ -137,7 +138,7 @@
   const data = (iso) => new Date(iso).toLocaleString(ECO.loc, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   const id = Number(new URLSearchParams(location.search).get('id'));
   if (ECO.en) {
-    for (const [k, v] of Object.entries({ voltar: '← All questions', 't-hist': 'How Eco’s odds changed', 't-fonte': 'How it is settled', 't-coment': 'Comments', 'bt-coment': 'Comment', 'bt-votar': 'Vote' })) $(k).textContent = v;
+    for (const [k, v] of Object.entries({ voltar: '← Home', 't-hist': 'How Eco’s odds changed', 't-fonte': 'How it is settled', 't-coment': 'Comments', 'bt-coment': 'Comment', 'bt-votar': 'Vote' })) $(k).textContent = v;
   }
   $('novo-coment').placeholder = T('O que você acha?', 'What do you think?');
   if (!window.supabase || !id) { $('carregando').textContent = T('Pergunta não encontrada.', 'Question not found.'); return; }
@@ -180,7 +181,7 @@
   $('legenda').textContent = T('Porcentagens: chance segundo o Eco', 'Percentages: Eco’s odds') + (q.eco_atualizado ? T(', atualizada em ', ', updated ') + data(q.eco_atualizado) : '') + '.';
   if (meu != null) { $('msg-voto').className = 'ok'; $('msg-voto').textContent = T('Seu voto: ', 'Your vote: ') + ops[meu] + (resolvida ? (meu === q.resultado ? T(' · acertou!', ' · right!') : T(' · errou', ' · wrong')) : ''); }
   else if (podeVotar) { $('bt-votar').hidden = false; $('bt-votar').disabled = true; }
-  else if (aberta) $('msg-voto').replaceChildren(el('a', { href: 'comunidade.html' }, T('Entre na Comunidade', 'Join the Community')), T(' para votar.', ' to vote.'));
+  else if (aberta) $('msg-voto').replaceChildren(el('a', { href: 'comunidade.html' }, T('Crie sua conta grátis', 'Create your free account')), T(' para votar e ver como a galera votou.', ' to vote and see how everyone voted.'));
   $('bt-votar').onclick = async () => {
     if (escolha == null) return;
     if (!confirm(T(`Confirmar voto em "${ops[escolha]}"? Depois de votar não dá para mudar.`, `Confirm your vote for "${ops[escolha]}"? You can’t change it afterwards.`))) return;
@@ -190,8 +191,9 @@
     location.reload();
   };
   const { data: r } = await sb.from('perguntas_resumo').select('*').eq('pergunta', q.id).maybeSingle();
-  $('comunidade').textContent = r ? T(`Comunidade (${r.pessoas} ${r.pessoas === 1 ? 'pessoa' : 'pessoas'}): `, `Community (${r.pessoas}): `) + r.por_opcao.map((n, i) => ops[i] + ' ' + Math.round((n / r.pessoas) * 100) + '%').join(' · ')
-    : aberta ? T('O voto da comunidade aparece quando a votação fechar.', 'The community vote appears when voting closes.') : '';
+  $('comunidade').textContent = r && r.por_opcao ? T(`A galera (${r.pessoas} ${r.pessoas === 1 ? 'voto' : 'votos'}): `, `Everyone (${r.pessoas}): `) + r.por_opcao.map((n, i) => ops[i] + ' ' + Math.round((n / r.pessoas) * 100) + '%').join(' · ')
+    : r ? T(`${r.pessoas} ${r.pessoas === 1 ? 'pessoa votou' : 'pessoas votaram'} · vote para ver como a galera votou.`, `${r.pessoas} ${r.pessoas === 1 ? 'person has' : 'people have'} voted · vote to see how everyone voted.`)
+    : aberta ? T('Ninguém votou ainda. Seja o primeiro!', 'No votes yet. Be the first!') : '';
 
   // histórico da chance do Eco (linha da opção que o Eco acha mais provável hoje)
   const { data: hist } = await sb.from('perguntas_eco').select('momento,p').eq('pergunta', q.id).order('momento').limit(500);
@@ -219,7 +221,7 @@
     const pode = !!(eu && meuApelido);
     $('form-coment').hidden = !pode;
     $('entre-para').hidden = pode;
-    if (!pode) $('entre-para').replaceChildren(el('a', { href: 'comunidade.html' }, eu ? T('Escolha seu apelido na comunidade', 'Pick your nickname in the community') : T('Entre na comunidade', 'Join the community')), T(' para comentar.', ' to comment.'));
+    if (!pode) $('entre-para').replaceChildren(el('a', { href: 'comunidade.html' }, eu ? T('Escolha seu apelido', 'Pick your nickname') : T('Entre no Eco', 'Sign in')), T(' para comentar.', ' to comment.'));
     const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido,foto_url)').eq('pergunta', q.id).order('criado', { ascending: true }).limit(300);
     const caixa = $('comentarios');
     if (error) { caixa.replaceChildren(el('p', { class: 'erro-msg' }, T('Não deu para carregar os comentários.', 'Could not load comments.'))); return; }
