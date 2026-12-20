@@ -24,7 +24,7 @@
     // comum
     'marca': 'Intelligence for an Uncertain World',
     'feed.boas': 'See Eco’s odds, make your call and compare who gets it right. No betting: here what counts is being right.', 'feed.entrar': 'Sign in',
-    'nav.inicio': 'Home', 'nav.placar': 'Leaderboard', 'nav.perfil': 'Profile',
+    'nav.inicio': 'Home', 'nav.buscar': 'Search', 'nav.placar': 'Leaderboard', 'nav.perfil': 'Profile',
     'aba.chuva': 'Rain', 'rod.termos': 'Terms of Use', 'rod.priv': 'Privacy Policy',
     'ini.sobre': 'Eco · Intelligence for an Uncertain World', 'ini.h1': 'The global social network for predictive intelligence.',
     'ini.sub': 'Eco works out the chance of what will happen, logs every forecast in advance and checks it in public. Vote too, compare with Eco and see who gets it right more often.',

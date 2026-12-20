@@ -116,7 +116,7 @@
 <body>
 <header class="topo-site"><div class="dentro">
   <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca">Inteligência para um mundo incerto</small></span></a>
-  <nav class="abas" aria-label="Menu"><a class="ativo" href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav>
+  <nav class="abas" aria-label="Menu"><a class="ativo" href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="buscar.html"><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav>
 </div></header>
 
 <div class="grade">
@@ -145,7 +145,7 @@
   </aside>
 </div>
 
-<nav class="barra-baixo" aria-label="Menu"><a class="ativo" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.inicio">Início</span></a><a href="placar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10zm6 0V4h4v17zm6 0v-7h4v7z"/></svg><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg><span data-i18n="nav.perfil">Perfil</span></a></nav>
+<nav class="barra-baixo" aria-label="Menu"><a class="ativo" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.inicio">Início</span></a><a href="buscar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24-1.42 1.42-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10zm6 0V4h4v17zm6 0v-7h4v7z"/></svg><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg><span data-i18n="nav.perfil">Perfil</span></a></nav>
 <footer class="rodape"><div class="dentro"><div class="colunas"><div>
   <p class="assinatura" data-i18n="assinatura">Eco · Inteligência para um mundo incerto</p>
   <p><a href="termos.html" data-i18n="rod.termos">Termos de Uso</a> · <a href="privacidade.html" data-i18n="rod.priv">Política de Privacidade</a> · <a href="metodo.html" data-i18n="btn.metodo">Como medimos nossos acertos</a></p>
@@ -195,7 +195,7 @@
 
   // ---------- dados ----------
   const P = (b) => Promise.resolve(b);   // o pedido ao banco vira uma promessa comum
-  const CAMPOS_Q = 'id,chave,tipo,autor,criado,tema,titulo,titulo_en,descricao,fonte,opcoes,fecha_votos,prazo,eco_p,eco_atualizado,resultado,anulada,perfis!perguntas_autor_fkey(apelido,foto_url,selo)';
+  const CAMPOS_Q = 'id,chave,tipo,autor,criado,resolvida_em,tema,titulo,titulo_en,descricao,fonte,opcoes,fecha_votos,prazo,eco_p,eco_atualizado,resultado,anulada,perfis!perguntas_autor_fkey(apelido,foto_url,selo)';
   const pegarJSON = (u) => fetch(u, { cache: 'no-store' }).then((r) => r.json()).catch(() => null);
   const [fut, chuva, pergs, temas] = await Promise.all([
     pegarJSON('futebol.json'), pegarJSON('alertario.json'),
@@ -383,51 +383,38 @@
     if (m.includes('ECO_LIMITE')) return T('Muitas publicações seguidas. Tente de novo daqui a pouco.', 'Too many posts in a row. Try again in a while.');
     return T('Algo deu errado: ', 'Something went wrong: ') + m;
   }
-  async function conversa(caixa, limite, soSeguindo) {
-    if (!sb) return;
-    if (podeAgir && filtro === 'conversa') {
-      const area = el('textarea', { maxlength: '500', placeholder: T('O que você acha que vai acontecer?', 'What do you think will happen?') });
-      const m = el('span', { class: 'erro-msg' });
-      const bt = el('button', { class: 'b' }, T('Publicar', 'Post'));
-      bt.onclick = async () => {
-        const texto = area.value.trim(); if (!texto) return;
-        bt.disabled = true;
-        const { error } = await sb.from('posts').insert({ usuario: eu.id, texto });
-        bt.disabled = false;
-        if (error) { m.textContent = erroAmigavel(error); return; }
-        area.value = ''; desenhar();
-      };
-      caixa.append(el('div', { class: 'card compor' }, el('div', { class: 'linha', style: 'margin-bottom:8px' }, ECO_SOCIAL.avatar(meuPerfil, 32), el('b', {}, '@' + meuPerfil.apelido)), area,
-        el('div', { class: 'linha entre', style: 'margin-top:8px' }, m, bt)));
-    }
-    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido,foto_url,selo)').is('evento', null).is('pergunta', null).order('criado', { ascending: false }).limit(300);
-    if (error) return;
-    const vis = (data || []).filter((p) => !bloqueados.has(p.usuario) && (!soSeguindo || sigo.has(p.usuario) || p.usuario === eu.id));
-    const filhos = new Map();
-    for (const p of vis) if (p.resposta) { if (!filhos.has(p.resposta)) filhos.set(p.resposta, []); filhos.get(p.resposta).push(p); }
-    const raiz = vis.filter((p) => !p.resposta).slice(0, limite);
-    curtidas = await ECO_SOCIAL.carregarCurtidas(sb, raiz.flatMap((p) => [p, ...(filhos.get(p.id) || [])]).map((p) => p.id), eu && eu.id);
-    if (!raiz.length) { caixa.append(el('p', { class: 'card mudo' }, T('Nada por aqui ainda. Comece a conversa!', 'Nothing here yet. Start the conversation!'))); return; }
-    for (const p of raiz) {
-      const resp = (filhos.get(p.id) || []).sort((a, b) => a.criado.localeCompare(b.criado));
-      const area = el('textarea', { maxlength: '200', placeholder: T('Responder…', 'Reply…'), style: 'min-height:44px;width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:10px;padding:8px;font:inherit;background:var(--surface);color:var(--ink)' });
-      const m = el('span', { class: 'erro-msg' });
-      const formResp = el('div', { class: 'pilha', hidden: '' }, area, el('div', { class: 'linha' }, el('button', { class: 'b2', onclick: async () => {
-        const texto = area.value.trim(); if (!texto) return;
-        const { error } = await sb.from('posts').insert({ usuario: eu.id, texto, resposta: p.id });
-        if (error) m.textContent = erroAmigavel(error); else desenhar();
-      } }, T('Responder', 'Reply')), m));
-      const abrir = (apelido) => { formResp.hidden = false; if (apelido && !area.value.includes('@' + apelido)) area.value = '@' + apelido + ' ' + area.value; area.focus(); };
-      const caixaResp = el('div', { class: 'respostas' }, ...resp.map((r) => blocoPost(r, podeAgir ? () => abrir(r.perfis && r.perfis.apelido) : null)));
-      if (!resp.length) caixaResp.hidden = true;
-      caixa.append(el('article', { class: 'card post' }, blocoPost(p, podeAgir ? () => { if (formResp.hidden) abrir(p.usuario === eu.id ? null : p.perfis && p.perfis.apelido); else formResp.hidden = true; } : null), caixaResp, formResp));
-    }
+  // publicações livres: carregadas uma vez, desenhadas como cartões no meio da linha do tempo
+  let POSTS = null, FILHOS = new Map();
+  async function carregarPosts() {
+    if (POSTS || !sb) return;
+    const { data } = await P(sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido,foto_url,selo)').is('evento', null).is('pergunta', null).order('criado', { ascending: false }).limit(300));
+    const vis = (data || []).filter((p) => !bloqueados.has(p.usuario));
+    FILHOS = new Map();
+    for (const p of vis) if (p.resposta) { if (!FILHOS.has(p.resposta)) FILHOS.set(p.resposta, []); FILHOS.get(p.resposta).push(p); }
+    POSTS = vis.filter((p) => !p.resposta);
+    curtidas = await ECO_SOCIAL.carregarCurtidas(sb, vis.map((p) => p.id), eu && eu.id);
   }
+  function cartaoPost(p) {
+    const resp = (FILHOS.get(p.id) || []).slice().sort((a, b) => a.criado.localeCompare(b.criado));
+    const area = el('textarea', { maxlength: '200', placeholder: T('Responder…', 'Reply…'), style: 'min-height:44px;width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:10px;padding:8px;font:inherit;background:var(--surface);color:var(--ink)' });
+    const m = el('span', { class: 'erro-msg' });
+    const formResp = el('div', { class: 'pilha', hidden: '' }, area, el('div', { class: 'linha' }, el('button', { class: 'b2', onclick: async () => {
+      const texto = area.value.trim(); if (!texto) return;
+      const { error } = await P(sb.from('posts').insert({ usuario: eu.id, texto, resposta: p.id }));
+      if (error) m.textContent = erroAmigavel(error); else recarregar();
+    } }, T('Responder', 'Reply')), m));
+    const abrir = (apelido) => { formResp.hidden = false; if (apelido && !area.value.includes('@' + apelido)) area.value = '@' + apelido + ' ' + area.value; area.focus(); };
+    const caixaResp = el('div', { class: 'respostas' }, ...resp.map((r) => blocoPost(r, podeAgir ? () => abrir(r.perfis && r.perfis.apelido) : null)));
+    if (!resp.length) caixaResp.hidden = true;
+    return el('article', { class: 'card post' }, blocoPost(p, podeAgir ? () => { if (formResp.hidden) abrir(p.usuario === eu.id ? null : p.perfis && p.perfis.apelido); else formResp.hidden = true; } : null), caixaResp, formResp);
+  }
+  async function recarregar() { POSTS = null; await carregarPosts(); desenhar(); }
+
   function blocoPost(p, responder) {
     const meu = eu && p.usuario === eu.id, nome = (p.perfis && p.perfis.apelido) || '—';
     const acoes = el('div', { class: 'linha' }, ECO_SOCIAL.botaoCurtir(sb, p.id, curtidas.get(p.id) || { n: 0, minha: false }, podeAgir ? eu.id : null));
     if (responder) acoes.append(el('button', { class: 'lnk', onclick: responder }, T('Responder', 'Reply')));
-    if (meu) acoes.append(el('button', { class: 'lnk', onclick: async () => { if (!confirm(T('Apagar esta publicação?', 'Delete this post?'))) return; await sb.from('posts').delete().eq('id', p.id); desenhar(); } }, T('Apagar', 'Delete')));
+    if (meu) acoes.append(el('button', { class: 'lnk', onclick: async () => { if (!confirm(T('Apagar esta publicação?', 'Delete this post?'))) return; await sb.from('posts').delete().eq('id', p.id); recarregar(); } }, T('Apagar', 'Delete')));
     else if (podeAgir) {
       acoes.append(el('button', { class: 'lnk', onclick: async () => {
         if (sigo.has(p.usuario)) { await sb.from('seguindo').delete().eq('usuario', eu.id).eq('segue', p.usuario); sigo.delete(p.usuario); }
@@ -441,7 +428,7 @@
       } }, T('Denunciar', 'Report')));
       acoes.append(el('button', { class: 'lnk', onclick: async () => {
         if (!confirm(T(`Bloquear ${nome}? Você não verá mais as publicações dessa pessoa.`, `Block ${nome}? You will no longer see their posts.`))) return;
-        await sb.from('bloqueios').insert({ usuario: eu.id, bloqueado: p.usuario }); bloqueados.add(p.usuario); desenhar();
+        await sb.from('bloqueios').insert({ usuario: eu.id, bloqueado: p.usuario }); bloqueados.add(p.usuario); recarregar();
       } }, T('Bloquear', 'Block')));
     }
     return el('div', {}, el('div', { class: 'linha entre' }, ECO_SOCIAL.linkPerfil(p.perfis, true, 32), el('span', { class: 'mudo', style: 'font-size:.8rem' }, quando(p.criado))),
@@ -477,7 +464,7 @@
           const texto = area.value.trim(); if (!texto) return;
           bt.disabled = true; const { error } = await P(sb.from('posts').insert({ usuario: eu.id, texto })); bt.disabled = false;
           if (error) { m.textContent = erroAmigavel(error); return; }
-          area.value = ''; filtro = 'conversa'; desenhar();
+          area.value = ''; await recarregar(); window.scrollTo({ top: 0, behavior: 'smooth' });
         };
         corpo.append(area, el('div', { class: 'linha entre', style: 'margin-top:8px' }, m, bt));
         return;
@@ -511,7 +498,7 @@
           fecha_votos: fecha.toISOString(), prazo: fecha.toISOString(), fonte: prev ? (fonte.value.trim() || null) : null }));
         bt.disabled = false;
         if (error) { m.textContent = erroQ(error); return; }
-        location.href = 'index.html?f=seguindo' + lang;
+        location.href = 'index.html' + (ECO.en ? '?lang=en' : '');
       };
       corpo.append(titulo, el('div', { class: 'pilha', style: 'margin-top:8px' }, lista), maisOp,
         el('div', { class: 'linha', style: 'margin-top:6px' }, el('span', { class: 'mudo', style: 'font-size:.85rem' }, T('Tema:', 'Topic:')), tema,
@@ -538,7 +525,7 @@
   let filtro = new URLSearchParams(location.search).get('f') || 'tudo';
   if (!FILTROS.some(([k]) => k === filtro)) filtro = 'tudo';
   const chips = $('chips');
-  FILTROS.forEach(([k, nome]) => chips.append(el('button', { 'data-k': k, onclick: () => { filtro = k; history.replaceState(null, '', k === 'tudo' ? location.pathname + (ECO.en ? '?lang=en' : '') : '?f=' + k + lang); desenhar(); window.scrollTo({ top: 0 }); } }, nome)));
+  FILTROS.forEach(([k, nome]) => chips.append(el('button', { 'data-k': k, onclick: () => { filtro = k; mostrar = 30; history.replaceState(null, '', k === 'tudo' ? location.pathname + (ECO.en ? '?lang=en' : '') : '?f=' + k + lang); desenhar(); window.scrollTo({ top: 0 }); } }, nome)));
 
   const IMPORTANTE = /bras|liberta|copa do brasil|sul-?americ|champions|carioca|paulista/i;
   const vivos = jogos.filter(aoVivo);
@@ -549,69 +536,53 @@
   const abertasDe = (tema) => recentes.filter((q) => q.tipo === 'eco' && (!tema || q.tema === tema) && q.resultado == null);
   const dasPessoas = (tema) => recentes.filter((q) => q.tipo !== 'eco' && (!tema || q.tema === tema));
 
-  let desenhando = 0;
+  // Linha do tempo: tudo é cartão com uma hora (publicação, enquete, previsão, pergunta do Eco, jogo, chuva) e o mais novo fica em cima.
+  // Nada fica preso no topo: o que é novo sobe, o que é velho vai descendo.
+  function horaDoJogo(j) {
+    if (aoVivo(j)) return new Date(j.data).getTime();                  // começou: entra na hora do apito
+    return new Date(j.data).getTime() - 12 * 3600000;                  // agendado: aparece 12 h antes
+  }
+  function itensLinha(f) {
+    const agoraMs = Date.now(), L = [];
+    const pode = (u) => f !== 'seguindo' || (podeAgir && (sigo.has(u) || u === eu.id));
+    if (f === 'tudo' || f === 'seguindo' || f === 'conversa') for (const p of POSTS || []) if (pode(p.usuario)) L.push({ t: new Date(p.criado).getTime(), c: () => cartaoPost(p) });
+    if (f !== 'conversa' && f !== 'chuva') for (const q of recentes) {
+      if (f === 'mercado' && !(q.tema === 'mercado' || q.tema === 'economia')) continue;
+      if (f === 'futebol' && q.tema !== 'futebol') continue;
+      if (!pode(q.autor)) continue;
+      const t = q.resultado != null && q.resolvida_em ? new Date(q.resolvida_em).getTime() : new Date(q.criado).getTime();
+      L.push({ t, c: () => cartaoPergunta(q) });
+    }
+    if (f === 'tudo' || f === 'futebol') {
+      const jogosLinha = f === 'futebol' ? [...vivos, ...proximos] : [...vivos, ...destaque()];
+      for (const j of jogosLinha) { const t = horaDoJogo(j); if (f === 'futebol' || t <= agoraMs) L.push({ t: Math.min(t, agoraMs), c: () => cartaoJogo(j) }); }
+    }
+    if (f === 'tudo' || f === 'chuva') {
+      const pc = chuva && chuva.previsao, est = pc && pc.estacoes ? pc.estacoes : [];
+      const forte = est.some((e) => e.prob_3h >= 30) || est.filter((e) => e.chuva_1h_mm > 0).length >= 3;
+      if (pc && (f === 'chuva' || forte)) { const cc = cartaoChuva(); if (cc) L.push({ t: new Date(pc.leitura_local + '-03:00').getTime(), c: () => cc }); }
+    }
+    return L.sort((a, b) => b.t - a.t);
+  }
+
+  let desenhando = 0, mostrar = 30;
   async function desenhar() {
     const vez = ++desenhando;
     chips.querySelectorAll('button').forEach((b) => b.classList.toggle('ativo', b.dataset.k === filtro));
     const f = el('div', { class: 'feed', id: 'feed' });
-    const sec = (txt, vivo) => f.append(el('h2', { class: 'sec' }, vivo ? el('span', { class: 'ponto-vivo' }) : null, txt));
-    const trocar = () => $('feed').replaceWith(f);
-    if (filtro === 'tudo') {
-      const cr = criar(); if (cr) f.append(cr);
-      if (vivos.length) { sec(T('Ao vivo agora', 'Live now'), true); vivos.forEach((j) => f.append(cartaoJogo(j))); sec(T('Em destaque', 'Featured')); }
-      const mistura = [];
-      const pj = destaque(), pq = abertasDe(null).sort((a, b) => new Date(a.prazo) - new Date(b.prazo)), cc = cartaoChuva(), pp = emAlta(dasPessoas(null).filter((q) => q.resultado == null));
-      if (pj.length) mistura.push(cartaoJogo(pj.shift()));
-      if (cc) mistura.push(cc);
-      while (pj.length || pq.length || pp.length) {
-        if (pp.length) mistura.push(cartaoPergunta(pp.shift()));
-        if (pq.length) mistura.push(cartaoPergunta(pq.shift()));
-        if (pj.length) mistura.push(cartaoJogo(pj.shift()));
-        if (pp.length) mistura.push(cartaoPergunta(pp.shift()));
-        if (pj.length) mistura.push(cartaoJogo(pj.shift()));
-      }
-      mistura.forEach((c) => f.append(c));
-      if (!mistura.length && !vivos.length) f.append(el('p', { class: 'card mudo' }, T('Nada em destaque agora. Volte daqui a pouco.', 'Nothing featured right now. Check back soon.')));
-      sec(T('💬 Conversa', '💬 Talk'));
-      const cv = el('div', { class: 'feed' }); f.append(cv);
-      trocar();
-      await conversa(cv, 10);
-      if (vez !== desenhando) return;
-      cv.append(el('p', { style: 'margin:0;text-align:center' }, el('button', { class: 'b2', onclick: () => chips.querySelector('[data-k=conversa]').click() }, T('Ver toda a conversa', 'See the whole conversation'))));
-      return;
+    if (filtro === 'tudo' || filtro === 'conversa') { const cr = criar(); if (cr) f.append(cr); }
+    if (filtro === 'seguindo' && !podeAgir) {
+      f.append(el('p', { class: 'card mudo' }, T('Entre no Eco para seguir pessoas e ver aqui o que elas publicam.', 'Sign in to follow people and see their posts here.'), ' ', el('a', { href: 'comunidade.html' }, T('Criar conta grátis →', 'Create free account →'))));
+      $('feed').replaceWith(f); return;
     }
-    if (filtro === 'futebol') {
-      if (vivos.length) { sec(T('Ao vivo agora', 'Live now'), true); vivos.forEach((j) => f.append(cartaoJogo(j))); }
-      const grupos = new Map();
-      proximos.forEach((j) => { const c = j.competicao || ''; if (!grupos.has(c)) grupos.set(c, []); grupos.get(c).push(j); });
-      [...grupos.keys()].sort((a, b) => (IMPORTANTE.test(b) - IMPORTANTE.test(a)) || a.localeCompare(b))
-        .forEach((c) => { sec(c === 'Italiano' && ECO.en ? 'Serie A' : c); grupos.get(c).forEach((j) => f.append(cartaoJogo(j))); });
-      abertasDe('futebol').forEach((q) => f.append(cartaoPergunta(q)));
-      const pf = emAlta(dasPessoas('futebol')); if (pf.length) { sec(T('Enquetes e previsões da galera', 'Polls and predictions from the community')); pf.forEach((q) => f.append(cartaoPergunta(q))); }
-      if (!vivos.length && !proximos.length) f.append(el('p', { class: 'card mudo' }, T('Nenhum jogo nos próximos dias.', 'No matches in the next few days.')));
-      f.append(el('p', { style: 'margin:4px 0 0' }, el('a', { href: 'futebol.html' + (ECO.en ? '?lang=en' : '') }, T('Resultados, campeão e o placar do Eco no futebol →', 'Results, title odds and Eco’s football track record →'))));
-    }
-    if (filtro === 'mercado') {
-      const qs = recentes.filter((q) => q.tipo === 'eco' && (q.tema === 'mercado' || q.tema === 'economia')).sort((a, b) => (a.resultado != null) - (b.resultado != null) || new Date(a.prazo) - new Date(b.prazo));
-      qs.forEach((q) => f.append(cartaoPergunta(q)));
-      if (!qs.length) f.append(el('p', { class: 'card mudo' }, T('As perguntas de mercado aparecem aqui em breve.', 'Market questions will appear here soon.')));
-      const pm2 = emAlta(dasPessoas().filter((q) => q.tema === 'mercado' || q.tema === 'economia')); if (pm2.length) { sec(T('Enquetes e previsões da galera', 'Polls and predictions from the community')); pm2.forEach((q) => f.append(cartaoPergunta(q))); }
-    }
-    if (filtro === 'chuva') {
-      const cc = cartaoChuva(); f.append(cc || el('p', { class: 'card mudo' }, T('Previsão da chuva indisponível agora.', 'Rain forecast unavailable right now.')));
-      abertasDe('chuva').forEach((q) => f.append(cartaoPergunta(q)));
-    }
-    if (filtro === 'seguindo') {
-      if (!podeAgir) { f.append(el('p', { class: 'card mudo' }, T('Entre no Eco para seguir pessoas e ver aqui o que elas publicam.', 'Sign in to follow people and see their posts here.'), ' ', el('a', { href: 'comunidade.html' }, T('Criar conta grátis →', 'Create free account →')))); trocar(); return; }
-      const qs = recentes.filter((q) => (sigo.has(q.autor) || q.autor === eu.id) && (q.tipo !== 'eco' || q.resultado == null)).sort((a, b) => new Date(b.criado) - new Date(a.criado));
-      qs.forEach((q) => f.append(cartaoPergunta(q)));
-      sec(T('💬 Publicações de quem você segue', '💬 Posts from people you follow'));
-      const cv = el('div', { class: 'feed' }); f.append(cv); trocar();
-      await conversa(cv, 40, true);
-      return;
-    }
-    if (filtro === 'conversa') { trocar(); await conversa(f, 60); return; }
-    trocar();
+    await carregarPosts();
+    if (vez !== desenhando) return;
+    const L = itensLinha(filtro);
+    L.slice(0, mostrar).forEach((x) => { const c = x.c(); if (c) f.append(c); });
+    if (!L.length) f.append(el('p', { class: 'card mudo' }, filtro === 'seguindo' ? T('Quem você segue ainda não publicou nada. Siga mais pessoas, ou o @eco!', 'People you follow haven’t posted yet. Follow more people, or @eco!') : T('Nada por aqui ainda. Comece a conversa!', 'Nothing here yet. Start the conversation!')));
+    if (L.length > mostrar) f.append(el('p', { style: 'margin:0;text-align:center' }, el('button', { class: 'b2', onclick: () => { mostrar += 30; desenhar(); } }, T('Ver mais', 'See more'))));
+    if (filtro === 'futebol') f.append(el('p', { style: 'margin:4px 0 0' }, el('a', { href: 'futebol.html' + (ECO.en ? '?lang=en' : '') }, T('Resultados, campeão e o placar do Eco no futebol →', 'Results, title odds and Eco’s football track record →'))));
+    $('feed').replaceWith(f);
   }
 
   // ---------- coluna da direita (computador) ----------
