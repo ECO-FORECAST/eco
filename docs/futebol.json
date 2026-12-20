@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T15:02:01.275095-03:00",
+ "atualizado": "2026-12-20T15:17:01.779021-03:00",
  "jogos": [
   {
    "id": 1557517,
@@ -17,12 +17,12 @@
     "escudo": "escudos/33.png"
    },
    "prob": [
-    0.876,
-    0.112,
-    0.012
+    0.9303,
+    0.0666,
+    0.0031
    ],
    "escalacao_confirmada": true,
-   "minuto": 72,
+   "minuto": 87,
    "placar": [
     3,
     2
@@ -32,8 +32,8 @@
     0.1902,
     0.0942
    ],
-   "motivo": "Subiu com o gol de Manchester United aos 52'.",
-   "motivo_en": "Up after Manchester United scored (52')."
+   "motivo": "Subiu porque o tempo passa e o Arsenal segue na frente.",
+   "motivo_en": "Up: time is passing and Arsenal are still ahead."
   },
   {
    "id": 1575262,
@@ -56,9 +56,9 @@
     0.9996
    ],
    "escalacao_confirmada": true,
-   "minuto": 73,
+   "minuto": 88,
    "placar": [
-    0,
+    1,
     4
    ],
    "prob_pre": [
@@ -66,14 +66,14 @@
     0.2686,
     0.5201
    ],
-   "motivo": "Subiu com o gol de 1899 Hoffenheim aos 64'.",
-   "motivo_en": "Up after 1899 Hoffenheim scored (64')."
+   "motivo": "Subiu com o gol de Union Berlin aos 79'.",
+   "motivo_en": "Up after Union Berlin scored (79')."
   },
   {
    "id": 1550242,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-20T17:00:00+00:00",
    "estadio": "Luigi Ferraris",
    "mandante": {
@@ -85,12 +85,12 @@
     "escudo": "escudos/494.png"
    },
    "prob": [
-    0.4112,
-    0.3888,
-    0.2
+    0.3529,
+    0.4621,
+    0.185
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 60,
    "placar": [
     0,
     0
@@ -101,9 +101,7 @@
     0.21
    ],
    "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level.",
-   "retrato": "0 a 0, nenhuma expulsão. Com 45 minutos pela frente, o empate ganhou força.",
-   "retrato_en": "0–0, no red cards. With 45 minutes to play, the draw has gained ground."
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1570493,
@@ -121,12 +119,12 @@
     "escudo": "escudos/797.png"
    },
    "prob": [
-    0.4815,
-    0.3183,
-    0.2002
+    0.4366,
+    0.368,
+    0.1954
    ],
    "escalacao_confirmada": true,
-   "minuto": 31,
+   "minuto": 45,
    "placar": [
     0,
     0
@@ -136,8 +134,8 @@
     0.2435,
     0.1989
    ],
-   "motivo": "Caiu com o gol de Alaves aos 26'.",
-   "motivo_en": "Down after Alaves scored (26')."
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1570498,
@@ -155,12 +153,12 @@
     "escudo": "escudos/539.png"
    },
    "prob": [
-    0.3017,
-    0.3501,
-    0.3483
+    0.2801,
+    0.4001,
+    0.3197
    ],
    "escalacao_confirmada": true,
-   "minuto": 30,
+   "minuto": 45,
    "placar": [
     0,
     0
@@ -189,11 +187,11 @@
     "escudo": "escudos/163.png"
    },
    "prob": [
-    0.4234,
-    0.2883,
-    0.2884
+    0.3979,
+    0.295,
+    0.3071
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1550239,
