@@ -1,12 +1,12 @@
 {
- "atualizado": "2026-12-20T07:02:00.894168-03:00",
+ "atualizado": "2026-12-20T07:17:01.147346-03:00",
  "jogos": [
   {
    "id": 1550240,
    "liga": 135,
    "competicao": "Italiano",
    "status": "agendado",
-   "data": "2026-12-20T08:30:00-03:00",
+   "data": "2026-12-20T11:30:00+00:00",
    "estadio": "Stadio Artemio Franchi",
    "mandante": {
     "nome": "Fiorentina",
