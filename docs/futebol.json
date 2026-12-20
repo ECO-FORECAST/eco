@@ -1,40 +1,6 @@
 {
- "atualizado": "2026-12-20T15:47:01.869484-03:00",
+ "atualizado": "2026-12-20T16:02:01.628589-03:00",
  "jogos": [
-  {
-   "id": 1550242,
-   "liga": 135,
-   "competicao": "Italiano",
-   "status": "ao_vivo",
-   "data": "2026-12-20T17:00:00+00:00",
-   "estadio": "Luigi Ferraris",
-   "mandante": {
-    "nome": "Genoa",
-    "escudo": "escudos/495.png"
-   },
-   "visitante": {
-    "nome": "Udinese",
-    "escudo": "escudos/494.png"
-   },
-   "prob": [
-    0.0002,
-    0.0104,
-    0.9894
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 90,
-   "placar": [
-    0,
-    2
-   ],
-   "prob_pre": [
-    0.5268,
-    0.2632,
-    0.21
-   ],
-   "motivo": "Subiu com o gol de Udinese aos 77'.",
-   "motivo_en": "Up after Udinese scored (77')."
-  },
   {
    "id": 1570493,
    "liga": 140,
@@ -51,14 +17,14 @@
     "escudo": "escudos/797.png"
    },
    "prob": [
-    0.3801,
-    0.4358,
-    0.1841
+    0.9694,
+    0.028,
+    0.0026
    ],
    "escalacao_confirmada": true,
-   "minuto": 59,
+   "minuto": 74,
    "placar": [
-    0,
+    2,
     0
    ],
    "prob_pre": [
@@ -66,8 +32,8 @@
     0.2435,
     0.1989
    ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
+   "motivo": "Subiu com o gol de Alaves aos 71'.",
+   "motivo_en": "Up after Alaves scored (71')."
   },
   {
    "id": 1570498,
@@ -85,12 +51,12 @@
     "escudo": "escudos/539.png"
    },
    "prob": [
-    0.2582,
-    0.4489,
-    0.293
+    0.2139,
+    0.5434,
+    0.2427
    ],
    "escalacao_confirmada": true,
-   "minuto": 56,
+   "minuto": 71,
    "placar": [
     0,
     0
@@ -119,14 +85,14 @@
     "escudo": "escudos/163.png"
    },
    "prob": [
-    0.3748,
-    0.3304,
-    0.2948
+    0.6721,
+    0.2301,
+    0.0978
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
-    0,
+    1,
     0
    ],
    "prob_pre": [
@@ -134,8 +100,8 @@
     0.295,
     0.3071
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu com o gol de FC Schalke 04 aos 30'.",
+   "motivo_en": "Up after FC Schalke 04 scored (30')."
   },
   {
    "id": 1550239,
@@ -420,6 +386,28 @@
     0.4528,
     0.2736,
     0.2736
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557529,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-27T16:00:00-03:00",
+   "estadio": "Selhurst Park",
+   "mandante": {
+    "nome": "Crystal Palace",
+    "escudo": "escudos/52.png"
+   },
+   "visitante": {
+    "nome": "Arsenal",
+    "escudo": "escudos/42.png"
+   },
+   "prob": [
+    0.1398,
+    0.2479,
+    0.6122
    ],
    "escalacao_confirmada": false
   },
@@ -1346,12 +1334,45 @@
    ],
    "lacrada": true,
    "resultado": 2
+  },
+  {
+   "id": 1550242,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "encerrado",
+   "data": "2026-12-20T17:00:00+00:00",
+   "estadio": "Luigi Ferraris",
+   "mandante": {
+    "nome": "Genoa",
+    "escudo": "escudos/495.png"
+   },
+   "visitante": {
+    "nome": "Udinese",
+    "escudo": "escudos/494.png"
+   },
+   "prob": [
+    0.5268,
+    0.2632,
+    0.21
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    0,
+    2
+   ],
+   "prob_pre": [
+    0.5231,
+    0.2635,
+    0.2135
+   ],
+   "lacrada": true,
+   "resultado": 2
   }
  ],
  "placar_eco": {
-  "jogos": 31,
-  "acerto": 0.677,
-  "rps": 0.1671,
+  "jogos": 32,
+  "acerto": 0.656,
+  "rps": 0.1759,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
@@ -1360,8 +1381,8 @@
     "acerto": 0.889
    },
    "media": {
-    "jogos": 17,
-    "acerto": 0.647
+    "jogos": 18,
+    "acerto": 0.611
    },
    "baixa": {
     "jogos": 5,
@@ -1369,8 +1390,8 @@
    }
   },
   "t15": {
-   "jogos": 31,
-   "acerto": 0.677
+   "jogos": 32,
+   "acerto": 0.656
   }
  },
  "modelo": {
