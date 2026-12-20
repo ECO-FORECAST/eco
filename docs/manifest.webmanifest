@@ -1,0 +1,18 @@
+{
+  "name": "Eco · A rede social global de inteligência preditiva",
+  "short_name": "Eco",
+  "description": "Veja a chance do Eco para futebol, mercado e chuva, dê o seu palpite e compare quem acerta mais. Sem apostas.",
+  "id": "/",
+  "start_url": "/?origem=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f6f8",
+  "theme_color": "#1E7BEF",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/marca/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/marca/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/marca/app-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

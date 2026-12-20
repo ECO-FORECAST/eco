@@ -136,3 +136,43 @@
     dec: (v, casas) => (v == null ? '—' : Number(v).toLocaleString(en ? 'en-GB' : 'pt-BR', { maximumFractionDigits: casas ?? 1 })),
   };
 })();
+
+// ---------- Eco como aplicativo: "Adicionar à Tela de Início" ----------
+(function () {
+  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  const instalado = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const celular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  const naHome = /\/(index\.html)?$/.test(location.pathname);
+  let pedido = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pedido = e; mostrar(); });
+  const T = (pt, en) => (window.ECO && ECO.en ? en : pt);
+  const dispensou = () => { try { return Date.now() - Number(localStorage.getItem('eco_app_nao') || 0) < 14 * 86400000; } catch (e) { return false; } };
+  function mostrar() {
+    if (instalado || !celular || !naHome || dispensou() || document.getElementById('eco-app')) return;
+    if (!ios && !pedido) return;   // no Android, só aparece quando o navegador deixa instalar
+    const main = document.querySelector('main'); if (!main) return;
+    const box = document.createElement('div'); box.id = 'eco-app';
+    box.style.cssText = 'display:flex;align-items:center;gap:12px;background:var(--surface,#fff);border:1px solid var(--line,#e3e6ea);border-radius:14px;padding:12px 14px;margin:0 0 12px;box-shadow:0 2px 10px rgba(0,0,0,.05)';
+    const ic = document.createElement('img'); ic.src = '/marca/app-192.png'; ic.alt = ''; ic.style.cssText = 'width:44px;height:44px;border-radius:10px;flex:0 0 44px';
+    const tx = document.createElement('div'); tx.style.cssText = 'flex:1;font-size:.88rem;line-height:1.35';
+    const b = document.createElement('b'); b.textContent = T('Tenha o Eco como aplicativo', 'Get Eco as an app');
+    const s = document.createElement('div'); s.style.color = 'var(--muted,#667)';
+    s.textContent = ios ? T('No Safari, toque em Compartilhar (o quadrado com a seta ⬆) e depois em "Adicionar à Tela de Início".', 'In Safari, tap Share (the square with the ⬆ arrow), then "Add to Home Screen".')
+                        : T('Grátis, sem loja: fica na tela do seu celular.', 'Free, no app store: it sits on your home screen.');
+    tx.append(b, s);
+    box.append(ic, tx);
+    if (!ios) {
+      const ok = document.createElement('button'); ok.type = 'button'; ok.textContent = T('Instalar', 'Install');
+      ok.style.cssText = 'font:inherit;font-weight:700;background:#1E7BEF;color:#fff;border:0;border-radius:999px;padding:8px 14px;cursor:pointer';
+      ok.onclick = async () => { if (!pedido) return; pedido.prompt(); try { await pedido.userChoice; } catch (e) {} pedido = null; box.remove(); };
+      box.append(ok);
+    }
+    const x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', T('Agora não', 'Not now')); x.textContent = '✕';
+    x.style.cssText = 'font:inherit;background:none;border:0;color:var(--muted,#667);font-size:1rem;padding:4px;cursor:pointer';
+    x.onclick = () => { try { localStorage.setItem('eco_app_nao', String(Date.now())); } catch (e) {} box.remove(); };
+    box.append(x);
+    main.prepend(box);
+  }
+  if (ios) { if (document.readyState === 'complete') setTimeout(mostrar, 2500); else window.addEventListener('load', () => setTimeout(mostrar, 2500)); }
+})();
