@@ -1,40 +1,6 @@
 {
- "atualizado": "2026-12-20T14:02:01.676481-03:00",
+ "atualizado": "2026-12-20T14:17:01.234779-03:00",
  "jogos": [
-  {
-   "id": 1570496,
-   "liga": 140,
-   "competicao": "La Liga",
-   "status": "ao_vivo",
-   "data": "2026-12-20T15:15:00+00:00",
-   "estadio": "Municipal de Balaídos",
-   "mandante": {
-    "nome": "Celta Vigo",
-    "escudo": "escudos/538.png"
-   },
-   "visitante": {
-    "nome": "Atletico Madrid",
-    "escudo": "escudos/530.png"
-   },
-   "prob": [
-    0.0001,
-    0.0081,
-    0.9918
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 88,
-   "placar": [
-    0,
-    2
-   ],
-   "prob_pre": [
-    0.2618,
-    0.2811,
-    0.4571
-   ],
-   "motivo": "Subiu com o gol de Atletico Madrid aos 84'.",
-   "motivo_en": "Up after Atletico Madrid scored (84')."
-  },
   {
    "id": 1557517,
    "liga": 39,
@@ -51,12 +17,12 @@
     "escudo": "escudos/33.png"
    },
    "prob": [
-    0.9637,
-    0.0313,
-    0.005
+    0.9676,
+    0.0287,
+    0.0038
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     2,
     0
@@ -85,23 +51,23 @@
     "escudo": "escudos/167.png"
    },
    "prob": [
-    0.0119,
-    0.0696,
-    0.9185
+    0.0011,
+    0.0138,
+    0.9852
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     0,
-    2
+    3
    ],
    "prob_pre": [
     0.2113,
     0.2686,
     0.5201
    ],
-   "motivo": "Subiu com o gol de 1899 Hoffenheim aos 14'.",
-   "motivo_en": "Up after 1899 Hoffenheim scored (14')."
+   "motivo": "Subiu com o gol de 1899 Hoffenheim aos 43'.",
+   "motivo_en": "Up after 1899 Hoffenheim scored (43')."
   },
   {
    "id": 1550242,
@@ -119,12 +85,12 @@
     "escudo": "escudos/494.png"
    },
    "prob": [
-    0.5248,
-    0.2652,
+    0.4922,
+    0.2978,
     0.21
    ],
    "escalacao_confirmada": true,
-   "minuto": 1,
+   "minuto": 16,
    "placar": [
     0,
     0
@@ -186,7 +152,7 @@
    "liga": 78,
    "competicao": "Bundesliga",
    "status": "agendado",
-   "data": "2026-12-20T15:30:00-03:00",
+   "data": "2026-12-20T18:30:00+00:00",
    "estadio": "VELTINS-Arena",
    "mandante": {
     "nome": "FC Schalke 04",
@@ -1313,12 +1279,45 @@
    ],
    "lacrada": true,
    "resultado": 0
+  },
+  {
+   "id": 1570496,
+   "liga": 140,
+   "competicao": "La Liga",
+   "status": "encerrado",
+   "data": "2026-12-20T15:15:00+00:00",
+   "estadio": "Municipal de Balaídos",
+   "mandante": {
+    "nome": "Celta Vigo",
+    "escudo": "escudos/538.png"
+   },
+   "visitante": {
+    "nome": "Atletico Madrid",
+    "escudo": "escudos/530.png"
+   },
+   "prob": [
+    0.2618,
+    0.2811,
+    0.4571
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    0,
+    2
+   ],
+   "prob_pre": [
+    0.2467,
+    0.2801,
+    0.4732
+   ],
+   "lacrada": true,
+   "resultado": 2
   }
  ],
  "placar_eco": {
-  "jogos": 28,
-  "acerto": 0.643,
-  "rps": 0.1731,
+  "jogos": 29,
+  "acerto": 0.655,
+  "rps": 0.173,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
@@ -1327,8 +1326,8 @@
     "acerto": 0.875
    },
    "media": {
-    "jogos": 15,
-    "acerto": 0.6
+    "jogos": 16,
+    "acerto": 0.625
    },
    "baixa": {
     "jogos": 5,
@@ -1336,8 +1335,8 @@
    }
   },
   "t15": {
-   "jogos": 28,
-   "acerto": 0.643
+   "jogos": 29,
+   "acerto": 0.655
   }
  },
  "modelo": {
