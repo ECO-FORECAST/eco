@@ -1,40 +1,6 @@
 {
- "atualizado": "2026-12-20T18:47:01.619052-03:00",
+ "atualizado": "2026-12-20T19:02:01.710121-03:00",
  "jogos": [
-  {
-   "id": 1570497,
-   "liga": 140,
-   "competicao": "La Liga",
-   "status": "ao_vivo",
-   "data": "2026-12-20T20:00:00+00:00",
-   "estadio": "Estadio de Riazor",
-   "mandante": {
-    "nome": "Deportivo La Coruna",
-    "escudo": "escudos/544.png"
-   },
-   "visitante": {
-    "nome": "Real Madrid",
-    "escudo": "escudos/541.png"
-   },
-   "prob": [
-    0.0,
-    0.0001,
-    0.9999
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 89,
-   "placar": [
-    0,
-    3
-   ],
-   "prob_pre": [
-    0.0686,
-    0.1832,
-    0.7482
-   ],
-   "motivo": "Subiu com o gol de Real Madrid aos 78'.",
-   "motivo_en": "Up after Real Madrid scored (78')."
-  },
   {
    "id": 1557521,
    "liga": 39,
@@ -1387,18 +1353,51 @@
    ],
    "lacrada": true,
    "resultado": 1
+  },
+  {
+   "id": 1570497,
+   "liga": 140,
+   "competicao": "La Liga",
+   "status": "encerrado",
+   "data": "2026-12-20T20:00:00+00:00",
+   "estadio": "Estadio de Riazor",
+   "mandante": {
+    "nome": "Deportivo La Coruna",
+    "escudo": "escudos/544.png"
+   },
+   "visitante": {
+    "nome": "Real Madrid",
+    "escudo": "escudos/541.png"
+   },
+   "prob": [
+    0.0686,
+    0.1832,
+    0.7482
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    0,
+    3
+   ],
+   "prob_pre": [
+    0.0631,
+    0.1773,
+    0.7595
+   ],
+   "lacrada": true,
+   "resultado": 2
   }
  ],
  "placar_eco": {
-  "jogos": 36,
-  "acerto": 0.639,
-  "rps": 0.1768,
+  "jogos": 37,
+  "acerto": 0.649,
+  "rps": 0.1728,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
    "alta": {
-    "jogos": 9,
-    "acerto": 0.889
+    "jogos": 10,
+    "acerto": 0.9
    },
    "media": {
     "jogos": 19,
@@ -1410,8 +1409,8 @@
    }
   },
   "t15": {
-   "jogos": 36,
-   "acerto": 0.639
+   "jogos": 37,
+   "acerto": 0.649
   }
  },
  "modelo": {
