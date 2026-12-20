@@ -146,7 +146,9 @@
       .menu-compartilhar { position:absolute; z-index:30; top:calc(100% + 6px); left:0; min-width:250px; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.15); padding:6px; display:grid; }
       .menu-compartilhar[hidden] { display:none; }
       .menu-compartilhar a, .menu-compartilhar button { display:block; text-align:left; padding:9px 12px; border-radius:10px; color:var(--ink); text-decoration:none; font:inherit; font-size:.92rem; background:none; border:0; cursor:pointer; }
-      .menu-compartilhar a:hover, .menu-compartilhar button:hover { background:var(--bg); }`;
+      .menu-compartilhar a:hover, .menu-compartilhar button:hover { background:var(--bg); }
+      .menu-compartilhar .no-eco { font-weight:700; color:var(--brand); border-bottom:1px solid var(--line); border-radius:10px 10px 0 0; }
+      .bt-compartilhar.mini { padding:5px 10px; font-size:.82rem; }`;
     document.head.appendChild(st);
   }
 
@@ -160,7 +162,7 @@
   }, true);
   // Compartilhar: no celular abre o menu do próprio aparelho (WhatsApp, mensagens, Instagram, Facebook, Telegram…);
   // no computador abre um menu com WhatsApp, Facebook, X e "Copiar link" (o Instagram não aceita link pelo computador).
-  function botaoCompartilhar(texto, url) {
+  function botaoCompartilhar(texto, url, extra) {   // extra = { rotulo, acao }: ex. "No meu perfil"
     const en = window.ECO && ECO.en, T = (pt, e) => (en ? e : pt);
     const caixa = document.createElement('span'); caixa.className = 'compartilhar';
     const b = document.createElement('button');
@@ -180,6 +182,18 @@
       const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = nome;
       a.onclick = () => { menu.hidden = true; }; menu.append(a);
     }
+    const celular = !!(navigator.share && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent));
+    if (extra) {   // primeiro: compartilhar dentro do Eco
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'no-eco'; x.textContent = extra.rotulo;
+      x.onclick = (ev) => { ev.preventDefault(); ev.stopPropagation(); menu.hidden = true; extra.acao(); };
+      menu.prepend(x);
+      if (celular) {   // no celular, os apps do aparelho (WhatsApp, Instagram…) vêm num item só
+        [...menu.querySelectorAll('a')].forEach((a) => a.remove());
+        const apps = document.createElement('button'); apps.type = 'button'; apps.textContent = T('WhatsApp, Instagram e outros apps…', 'WhatsApp, Instagram and other apps…');
+        apps.onclick = async (ev) => { ev.stopPropagation(); menu.hidden = true; try { await navigator.share({ text: texto, url }); } catch (e) {} };
+        x.after(apps);
+      }
+    }
     const copiar = document.createElement('button'); copiar.type = 'button'; copiar.textContent = T('Copiar link (para Instagram e outros)', 'Copy link (for Instagram and others)');
     copiar.onclick = async () => {
       try { await navigator.clipboard.writeText(msg); copiar.textContent = T('Link copiado ✓', 'Link copied ✓'); }
@@ -187,8 +201,9 @@
       setTimeout(() => { menu.hidden = true; copiar.textContent = T('Copiar link (para Instagram e outros)', 'Copy link (for Instagram and others)'); }, 1200);
     };
     menu.append(copiar);
-    b.onclick = async () => {
-      if (navigator.share && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) {   // celular: menu do aparelho, com todos os apps
+    b.onclick = async (ev) => {
+      ev.preventDefault(); ev.stopPropagation();
+      if (!extra && celular) {   // celular: menu do aparelho, com todos os apps
         try { await navigator.share({ text: texto, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
       }
       menu.hidden = !menu.hidden;

@@ -8,7 +8,7 @@
 <link rel="icon" href="marca/favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css?v=20261220">
 <script src="i18n.js"></script>
-<script src="social.js?v=20261220i"></script>
+<script src="social.js?v=20261220j"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .pilha > * + * { margin-top:12px; }
@@ -325,6 +325,55 @@
   const pos = pre ? ranking.findIndex((x) => x.usuario === perfil.id) + 1 : 0;
   const fechados = lista.filter((p) => p.rodada === 'pre' && p.eventos.resultado != null).sort((a, b) => new Date(b.eventos.inicio) - new Date(a.eventos.inicio));
   let seq = 0; for (const p of fechados) { if (escolha(p) === p.eventos.resultado) seq++; else break; }
+  // Histórico público do @eco: cada previsão já conferida, com acerto ou erro (o Eco mostra quando erra)
+  async function historicoEco() {
+    const [{ data: evs }, { data: qs }] = await Promise.all([
+      sb.from('eventos').select('id,competicao,mandante,visitante,inicio,placar,resultado,eco_p').not('resultado', 'is', null).not('eco_p', 'is', null).order('inicio', { ascending: false }).limit(500),
+      sb.from('perguntas').select('id,titulo,titulo_en,opcoes,eco_p,resultado,resolvida_em,prazo').eq('tipo', 'eco').not('resultado', 'is', null).order('prazo', { ascending: false }).limit(500)]);
+    const itens = [];
+    for (const e of evs || []) {
+      const pe = e.eco_p.map(Number), k = pe.indexOf(Math.max(...pe));
+      const nomes = [e.mandante, T('Empate', 'Draw'), e.visitante];
+      itens.push({ area: 'futebol', t: new Date(e.inicio), ok: k === e.resultado, href: 'jogo.html?id=' + e.id,
+        titulo: e.mandante + (e.placar ? ' ' + e.placar.replace('-', ' × ') + ' ' : ' × ') + e.visitante,
+        detalhe: T('Eco: ', 'Eco: ') + nomes[k] + ' ' + Math.round(pe[k] * 100) + '% · ' + (e.competicao || '') });
+    }
+    for (const q of qs || []) {
+      if (!q.eco_p) continue;
+      const pe = q.eco_p.map(Number), k = pe.indexOf(Math.max(...pe)), ops = q.opcoes.map((o) => (ECO.en ? o.en || o.pt : o.pt));
+      itens.push({ area: 'mercado', t: new Date(q.resolvida_em || q.prazo), ok: k === q.resultado, href: 'pergunta.html?id=' + q.id,
+        titulo: ECO.en ? q.titulo_en || q.titulo : q.titulo, detalhe: T('Eco: ', 'Eco: ') + ops[k] + ' ' + Math.round(pe[k] * 100) + '% · ' + T('Resultado: ', 'Result: ') + ops[q.resultado] });
+    }
+    itens.sort((a, b) => b.t - a.t);
+    const sec = el('section', { class: 'pilha', id: 'historico' });
+    $('caixa-cred').after(sec);
+    const taxa = (l) => l.length ? Math.round((l.filter((x) => x.ok).length / l.length) * 100) + '%' : '—';
+    const fut = itens.filter((x) => x.area === 'futebol'), mer = itens.filter((x) => x.area === 'mercado');
+    sec.append(el('h2', { style: 'margin:8px 0 0;font-size:1.1rem' }, T('Acertos e erros', 'Hits and misses')),
+      el('p', { class: 'mudo', style: 'margin:0;font-size:.88rem' }, T('Toda previsão do Eco fica registrada antes e é conferida depois, aqui, acertando ou errando. No futebol vale a previsão lacrada antes do apito e o resultado dos 90 minutos.', 'Every Eco forecast is recorded beforehand and checked afterwards, here, right or wrong. In football it’s the forecast sealed before kick-off against the 90-minute result.')));
+    const resumo = el('div', { class: 'cartao', style: 'display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center' },
+      el('div', {}, el('b', { style: 'font-size:1.3rem;display:block' }, taxa(itens)), el('span', { class: 'mudo', style: 'font-size:.8rem' }, T(`geral (${itens.length})`, `overall (${itens.length})`))),
+      el('div', {}, el('b', { style: 'font-size:1.3rem;display:block' }, taxa(fut)), el('span', { class: 'mudo', style: 'font-size:.8rem' }, T(`⚽ futebol (${fut.length})`, `⚽ football (${fut.length})`))),
+      el('div', {}, el('b', { style: 'font-size:1.3rem;display:block' }, taxa(mer)), el('span', { class: 'mudo', style: 'font-size:.8rem' }, T(`📈 mercado (${mer.length})`, `📈 markets (${mer.length})`))));
+    sec.append(resumo);
+    const chips = el('div', { class: 'linha', style: 'gap:6px' }), lista = el('div', { class: 'cartao', style: 'padding:0;overflow:hidden' });
+    let area = 'tudo', n = 30;
+    const desenhar = () => {
+      chips.querySelectorAll('button').forEach((b) => { const on = b.dataset.a === area; b.style.background = on ? 'var(--ink)' : 'var(--surface)'; b.style.color = on ? 'var(--surface)' : 'var(--ink)'; });
+      const l = itens.filter((x) => area === 'tudo' || x.area === area);
+      lista.replaceChildren(...l.slice(0, n).map((x) => el('a', { href: x.href + (ECO.en ? '&lang=en' : ''), style: 'display:flex;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);color:inherit;text-decoration:none' },
+        el('span', { style: `flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:${x.ok ? '#1a7f37' : '#c0262d'}` }, x.ok ? '✓' : '✗'),
+        el('div', { style: 'min-width:0;flex:1' }, el('b', { style: 'display:block' }, x.titulo), el('span', { class: 'mudo', style: 'font-size:.8rem' }, x.detalhe)),
+        el('span', { class: 'mudo', style: 'font-size:.78rem;white-space:nowrap' }, x.t.toLocaleDateString(ECO.loc, { day: '2-digit', month: '2-digit' })))));
+      if (!l.length) lista.append(el('p', { class: 'mudo', style: 'padding:12px 14px;margin:0' }, area === 'mercado' ? T('As primeiras perguntas de mercado vencem em 31/12.', 'The first market questions settle on Dec 31.') : T('Ainda nada conferido aqui.', 'Nothing checked here yet.')));
+      if (l.length > n) lista.append(el('button', { class: 'b2', style: 'margin:10px 14px', onclick: () => { n += 30; desenhar(); } }, T('Ver mais', 'See more')));
+    };
+    [['tudo', T('Tudo', 'All')], ['futebol', T('⚽ Futebol', '⚽ Football')], ['mercado', T('📈 Mercado', '📈 Markets')]].forEach(([k, nome]) =>
+      chips.append(el('button', { 'data-a': k, style: 'font:inherit;font-weight:600;font-size:.88rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);cursor:pointer', onclick: () => { area = k; n = 30; desenhar(); } }, nome)));
+    sec.append(chips, lista);
+    desenhar();
+    if (location.hash === '#historico') sec.scrollIntoView({ behavior: 'smooth' });
+  }
   const cred = $('cred');
   const quadro = (num, txt) => el('div', {}, el('b', {}, num), el('span', {}, txt));
   if (perfil.apelido === 'eco') {   // o @eco mostra o acerto do próprio Eco, medido antes e conferido em público
@@ -337,6 +386,7 @@
     cred.append(quadro((res || []).length ? ok + '/' + res.length : '—', T('perguntas de mercado acertadas (as primeiras vencem em 31/12)', 'market questions right (the first ones settle on Dec 31)')));
     $('selos').append(el('a', { href: 'metodo.html' + (ECO.en ? '?lang=en' : '') }, T('Como medimos nossos acertos →', 'How we measure our accuracy →')));
     $('caixa-cred').hidden = false; $('caixa-palpites').hidden = true;
+    await historicoEco();
     return;
   }
   if (pre) {
