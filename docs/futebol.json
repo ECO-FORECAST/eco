@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T13:32:37.627962-03:00",
+ "atualizado": "2026-12-20T13:47:01.518456-03:00",
  "jogos": [
   {
    "id": 1570496,
@@ -17,12 +17,12 @@
     "escudo": "escudos/530.png"
    },
    "prob": [
-    0.0431,
-    0.2165,
-    0.7404
+    0.0231,
+    0.1883,
+    0.7886
    ],
    "escalacao_confirmada": true,
-   "minuto": 59,
+   "minuto": 73,
    "placar": [
     0,
     1
@@ -32,8 +32,8 @@
     0.2811,
     0.4571
    ],
-   "motivo": "Subiu com o gol de Atletico Madrid aos 45'.",
-   "motivo_en": "Up after Atletico Madrid scored (45')."
+   "motivo": "Subiu porque o tempo passa e o Atletico Madrid segue na frente.",
+   "motivo_en": "Up: time is passing and Atletico Madrid are still ahead."
   },
   {
    "id": 1557517,
@@ -51,14 +51,14 @@
     "escudo": "escudos/33.png"
    },
    "prob": [
-    0.7075,
-    0.1967,
-    0.0958
+    0.8686,
+    0.1031,
+    0.0283
    ],
    "escalacao_confirmada": true,
-   "minuto": 3,
+   "minuto": 17,
    "placar": [
-    0,
+    1,
     0
    ],
    "prob_pre": [
@@ -66,8 +66,8 @@
     0.1902,
     0.0942
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu com o gol de Arsenal aos 7'.",
+   "motivo_en": "Up after Arsenal scored (7')."
   },
   {
    "id": 1575262,
@@ -85,23 +85,23 @@
     "escudo": "escudos/167.png"
    },
    "prob": [
-    0.2114,
-    0.2747,
-    0.5138
+    0.0163,
+    0.0752,
+    0.9085
    ],
    "escalacao_confirmada": true,
-   "minuto": 3,
+   "minuto": 17,
    "placar": [
     0,
-    0
+    2
    ],
    "prob_pre": [
     0.2113,
     0.2686,
     0.5201
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu com o gol de 1899 Hoffenheim aos 14'.",
+   "motivo_en": "Up after 1899 Hoffenheim scored (14')."
   },
   {
    "id": 1550242,
