@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-20T14:35:00",
+  "atualizado_local": "2026-12-20T15:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-20T14:30:00",
-  "janela": "14:30 às 17:30 de 20/12",
+  "leitura_local": "2026-12-20T15:00:00",
+  "janela": "15:00 às 18:00 de 20/12",
   "estacoes": [
    {
     "cod": 1,
@@ -30,7 +30,7 @@
     "nome": "Rocinha",
     "lat": -22.98583,
     "lon": -43.245,
-    "prob_3h": 4,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 31.8
    },
@@ -48,7 +48,7 @@
     "nome": "Santa Teresa",
     "lat": -22.93167,
     "lon": -43.19639,
-    "prob_3h": 4,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 28.8
    },
@@ -129,7 +129,7 @@
     "nome": "Jacarepaguá/Tanque",
     "lat": -22.9125,
     "lon": -43.36472,
-    "prob_3h": 4,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 36.8
    },
@@ -174,7 +174,7 @@
     "nome": "Barra/Riocentro",
     "lat": -22.97721,
     "lon": -43.39155,
-    "prob_3h": 4,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 38.4
    },
@@ -255,7 +255,7 @@
     "nome": "Alto da Boa Vista",
     "lat": -22.96583,
     "lon": -43.27833,
-    "prob_3h": 8,
+    "prob_3h": 9,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 55.8
    },
@@ -264,7 +264,7 @@
     "nome": "Av. Brasil/Mendanha",
     "lat": -22.85694,
     "lon": -43.54111,
-    "prob_3h": 8,
+    "prob_3h": 9,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 20.8
    },
@@ -306,12 +306,12 @@
    }
   ],
   "placar": {
-   "n": 6126,
+   "n": 6192,
    "dias": 8,
    "desde": "13/12/2026",
-   "chuva_pct": 20.6,
+   "chuva_pct": 20.4,
    "ganho_pct": 59.1,
-   "acerto_pct": 90.7
+   "acerto_pct": 90.8
   }
  }
 }
