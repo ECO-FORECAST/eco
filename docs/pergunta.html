@@ -153,7 +153,7 @@
   const data = (iso) => new Date(iso).toLocaleString(ECO.loc, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   const id = Number(new URLSearchParams(location.search).get('id'));
   if (ECO.en) {
-    for (const [k, v] of Object.entries({ voltar: '← Home', 't-hist': 'How Eco’s odds changed', 't-fonte': 'How it works', 't-coment': 'Comments', 'bt-coment': 'Comment', 'bt-votar': 'Vote' })) $(k).textContent = ECO.tr(v);
+    for (const [k, v] of Object.entries({ voltar: '← Home', 't-hist': 'How Eco’s forecast changed', 't-fonte': 'How it works', 't-coment': 'Comments', 'bt-coment': 'Comment', 'bt-votar': 'Vote' })) $(k).textContent = ECO.tr(v);
   }
   $('novo-coment').placeholder = T('O que você acha?', 'What do you think?');
   if (!window.supabase || !id) { $('carregando').textContent = T('Pergunta não encontrada.', 'Question not found.'); return; }
@@ -176,7 +176,7 @@
     const url = 'https://ecoforecast.ai/pergunta.html?id=' + q.id;
     const opsTxt = q.opcoes.map((o) => (ECO.en ? ECO.tr(o.en || o.pt) : o.pt));
     let texto;
-    if (q.eco_p && q.resultado == null) { const pe = q.eco_p.map(Number), k = pe.indexOf(Math.max(...pe)); texto = T(`🔮 ${titulo} O Eco diz "${opsTxt[k]}" com ${Math.round(pe[k] * 100)}% de chance. E você? Vote e veja como a galera votou:`, `🔮 ${titulo} Eco says "${opsTxt[k]}" with ${Math.round(pe[k] * 100)}% odds. What about you? Vote and see how everyone voted:`); }
+    if (q.eco_p && q.resultado == null) { const pe = q.eco_p.map(Number), k = pe.indexOf(Math.max(...pe)); texto = T(`🔮 ${titulo} O Eco diz "${opsTxt[k]}" com ${Math.round(pe[k] * 100)}% de chance. E você? Vote e veja como a galera votou:`, `🔮 ${titulo} Eco says "${opsTxt[k]}" with ${Math.round(pe[k] * 100)}% chance. What about you? Vote and see how everyone voted:`); }
     else texto = T(`${q.tipo === 'enquete' ? '📊' : '🎯'} ${titulo} Vote e veja o que a galera acha:`, `${q.tipo === 'enquete' ? '📊' : '🎯'} ${titulo} Vote and see what everyone thinks:`);
     $('titulo').after(el('div', { style: 'margin:4px 0 8px' }, ECO_SOCIAL.botaoCompartilhar(texto, url)));
   }
@@ -196,7 +196,7 @@
   const podeVotar = aberta && eu && meuApelido && meu == null;
   let escolha = meu;
   const botoes = ops.map((nome, i) => {
-    const p = q.eco_p ? Number(q.eco_p[i]) : null;
+    const p = q.eco_p ? ECO.soma100(q.eco_p)[i] : null;
     const b = el('button', { type: 'button', class: 'op' + (resolvida && i === q.resultado ? ' certa' : '') },
       el('i', { class: 'fundo', style: `width:${p != null ? (p * 100).toFixed(1) : 0}%` }), el('span', {}, nome), el('span', { class: 'pc' }, p != null ? pct(p) : ''));
     if (!podeVotar) b.disabled = true;
@@ -205,7 +205,7 @@
   });
   botoes.forEach((b, i) => b.classList.toggle('sel', i === meu));
   $('opcoes').replaceChildren(...botoes);
-  $('legenda').textContent = T('Porcentagens: chance segundo o Eco', 'Percentages: Eco’s odds') + (q.eco_atualizado ? T(', atualizada em ', ', updated ') + data(q.eco_atualizado) : '') + '.';
+  $('legenda').textContent = T('Porcentagens: chance segundo o Eco', 'Percentages: Eco’s forecast') + (q.eco_atualizado ? T(', atualizada em ', ', updated ') + data(q.eco_atualizado) : '') + '.';
   if (meu != null) { $('msg-voto').className = 'ok'; $('msg-voto').textContent = T('Seu voto: ', 'Your vote: ') + ops[meu] + (resolvida ? (meu === q.resultado ? T(' · acertou!', ' · right!') : T(' · errou', ' · wrong')) : ''); }
   else if (podeVotar) { $('bt-votar').hidden = false; $('bt-votar').disabled = true; }
   else if (aberta) $('msg-voto').replaceChildren(el('a', { href: 'comunidade.html' }, T('Crie sua conta grátis', 'Create your free account')), T(' para votar e ver como a galera votou.', ' to vote and see how everyone voted.'));
@@ -232,7 +232,7 @@
     svg.innerHTML = '<line x1="0" x2="600" y1="60" y2="60" stroke="var(--line)" stroke-dasharray="4 4"/>' +
       `<polyline fill="none" stroke="var(--brand)" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${pts.map((p) => p.map((x) => x.toFixed(1)).join(',')).join(' ')}"/>`;
     $('hist-leg').textContent = T(`Chance de "${ops[alvo]}" desde ${data(hist[0].momento)}: de ${pct(hist[0].p[alvo])} para ${pct(hist[hist.length - 1].p[alvo])}. A linha tracejada marca 50%.`,
-      `Odds of "${ops[alvo]}" since ${data(hist[0].momento)}: from ${pct(hist[0].p[alvo])} to ${pct(hist[hist.length - 1].p[alvo])}. The dashed line marks 50%.`);
+      `Chance of "${ops[alvo]}" since ${data(hist[0].momento)}: from ${pct(hist[0].p[alvo])} to ${pct(hist[hist.length - 1].p[alvo])}. The dashed line marks 50%.`);
     $('caixa-hist').hidden = false;
   }
   // fonte e método

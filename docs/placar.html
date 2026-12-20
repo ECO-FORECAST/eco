@@ -119,8 +119,9 @@
     if (!linhas.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('O placar começa quando as primeiras perguntas com votos tiverem resultado.', 'The leaderboard starts when the first questions with votes have a result.'))); return; }
     const tn = linhas.reduce((s, r) => s + r.n, 0), ne = linhas.reduce((s, r) => s + r.ne, 0), te = linhas.reduce((s, r) => s + r.ae, 0), ta = linhas.reduce((s, r) => s + r.a, 0);
     caixa.append(el('div', { class: 'eco-linha' }, el('span', { class: 'ic' }, 'e'),
-      el('div', {}, el('div', {}, el('b', {}, ne ? pct(te / ne) : '—'), ' ', el('span', { class: 'mudo' }, T('de acerto do Eco', 'Eco accuracy'))),
-        el('div', { class: 'mudo', style: 'font-size:.85rem' }, T(`nas mesmas perguntas, a comunidade acertou ${pct(ta / tn)}`, `on the same questions, the community got ${pct(ta / tn)}`)))));
+      el('div', {}, el('div', {}, el('b', {}, ne ? pct(te / ne) : '—'), ' ', el('span', { class: 'mudo' }, T('de acerto do Eco', 'Eco accuracy') + (ne ? ` (${te} ${T('de', 'of')} ${ne})` : ''))),
+        el('div', { class: 'mudo', style: 'font-size:.85rem' }, T(`nas mesmas perguntas, a comunidade acertou ${pct(ta / tn)} (${ta} de ${tn})`, `on the same questions, the community got ${pct(ta / tn)} (${ta} of ${tn})`)),
+        tn < 30 ? el('div', { class: 'mudo', style: 'font-size:.8rem;margin-top:4px' }, T('Amostra ainda pequena: os percentuais mudam muito a cada novo resultado.', 'Still a small sample: the percentages will swing a lot with each new result.')) : '')));
     const lista = el('div', { class: 'cartao lista', style: 'padding:0' });
     linhas.slice(0, 100).forEach((r, i) => {
       const pf = fotos.get(r.usuario) || { apelido: r.apelido };

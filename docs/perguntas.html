@@ -86,8 +86,8 @@
   const data = (iso) => new Date(iso).toLocaleString(ECO.loc, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   if (ECO.en) {
     $('t-sobre').textContent = 'Eco questions';
-    $('t-h1').textContent = 'What will happen? See Eco’s odds and make your call.';
-    $('t-sub').textContent = 'Every question has a deadline and an official source that settles it. Eco’s odds are logged with date and time, and the community vote appears when voting closes.';
+    $('t-h1').textContent = 'What will happen? See Eco’s forecast and make your call.';
+    $('t-sub').textContent = 'Every question has a deadline and an official source that settles it. Eco’s forecasts are logged with date and time, and the community vote appears when voting closes.';
     document.title = 'Eco · Questions';
   }
   if (!window.supabase) { $('lista').replaceChildren(el('p', { class: 'vazio' }, T('Não foi possível carregar. Recarregue a página.', 'Could not load. Reload the page.'))); return; }
@@ -98,7 +98,7 @@
   if (eu) { const { data } = await sb.from('perfis').select('id').eq('id', eu.id).maybeSingle(); temPerfil = !!data; }
   if (!eu || !temPerfil) {
     $('aviso-login').hidden = false;
-    $('aviso-login').replaceChildren(el('a', { href: 'comunidade.html' }, eu ? T('Escolha seu apelido na Comunidade', 'Pick your nickname in the Community') : T('Entre na Comunidade', 'Join the Community')), T(' para votar. Ver as chances é livre.', ' to vote. Viewing the odds is open to everyone.'));
+    $('aviso-login').replaceChildren(el('a', { href: 'comunidade.html' }, eu ? T('Escolha seu apelido na Comunidade', 'Pick your nickname in the Community') : T('Entre na Comunidade', 'Join the Community')), T(' para votar. Ver as chances é livre.', ' to vote. Viewing the forecasts is open to everyone.'));
   }
 
   const [{ data: temas }, { data: pergs, error }] = await Promise.all([
@@ -135,7 +135,7 @@
     const msg = el('span', {});
     const bt = el('button', { class: 'b' }, T('Votar', 'Vote'));
     const botoes = ops.map((nome, i) => {
-      const p = q.eco_p ? Number(q.eco_p[i]) : null;
+      const p = q.eco_p ? ECO.soma100(q.eco_p)[i] : null;
       const b = el('button', { type: 'button', class: 'op' + (resolvida && i === q.resultado ? ' certa' : '') },
         el('i', { class: 'fundo', style: `width:${p != null ? (p * 100).toFixed(1) : 0}%` }), el('span', {}, nome), el('span', { class: 'pc' }, p != null ? pct(p) : '—'));
       b.onclick = () => { if (!podeVotar) return; escolha = i; marcar(); };
@@ -146,7 +146,7 @@
     botoes.forEach((b) => { if (!podeVotar) b.disabled = true; });
     marcar();
     card.append(...botoes);
-    card.append(el('div', { class: 'legenda-eco' }, T('Barras e porcentagens: chance segundo o Eco', 'Bars and percentages: Eco’s odds') + (q.eco_atualizado ? T(', atualizada em ', ', updated ') + data(q.eco_atualizado) : '')));
+    card.append(el('div', { class: 'legenda-eco' }, T('Barras e porcentagens: chance segundo o Eco', 'Bars and percentages: Eco’s forecast') + (q.eco_atualizado ? T(', atualizada em ', ', updated ') + data(q.eco_atualizado) : '')));
     const rod = el('div', { class: 'rodape-perg' });
     if (meu != null) rod.append(el('span', { class: 'ok' }, T('Seu voto: ', 'Your vote: ') + ops[meu] + (resolvida ? (meu === q.resultado ? T(' · acertou!', ' · right!') : T(' · errou', ' · wrong')) : '')));
     else if (podeVotar) { rod.append(msg, bt); }

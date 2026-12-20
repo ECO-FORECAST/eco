@@ -221,11 +221,15 @@
       obs = j.status === 'encerrado' ? T('Previsão do Eco feita antes do jogo.', 'Eco’s forecast made before the match.') : T('Previsão do Eco antes do apito.', 'Eco’s pre-match forecast.');
     }
     if (!p) { $('caixa-eco').hidden = true; return; }
-    p = p.map(Number);
+    p = ECO.soma100(p.map(Number));
     $('barra').replaceChildren(...p.map((v, i) => el('span', { class: 'c' + i, style: `width:${(v * 100).toFixed(1)}%` })));
     const nm = nomes(j);
     $('legenda').replaceChildren(...p.map((v, i) => el('div', {}, el('b', {}, pct(v)), nm[i])));
     if (j.status === 'encerrado' && j.resultado != null) obs += ' ' + T('Resultado: ', 'Result: ') + nm[j.resultado] + '.';
+    if ((j.status === 'ao_vivo' || j.status === 'intervalo') && (j.eco_p15 || j.eco_p) && obs.indexOf('·') < 0) {
+      const q0 = ECO.soma100((j.eco_p15 || j.eco_p).map(Number));
+      if (q0.some((v, i) => v !== p[i])) obs += ' ' + T('Antes do jogo:', 'Before kick-off:') + ' ' + nm.map((n, i) => n + ' ' + pct(q0[i])).join(' · ') + '.';
+    }
     $('eco-obs').textContent = obs;
     $('caixa-eco').hidden = false;
     // compartilhar: a mensagem já leva a chance do Eco e o convite para votar

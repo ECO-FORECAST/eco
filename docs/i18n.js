@@ -52,7 +52,7 @@
     // comum
     'marca': 'Intelligence for an Uncertain World',
     'marca.rede': 'The global social network for predictive intelligence',
-    'feed.boas': 'See Eco’s odds, make your call and compare who gets it right. No betting: here what counts is being right.', 'feed.entrar': 'Sign in',
+    'feed.boas': 'See Eco’s forecasts, make your call and compare who gets it right. No betting: here what counts is being right.', 'feed.entrar': 'Sign in', 'feed.ver': 'See live forecasts',
     'nav.inicio': 'Home', 'nav.buscar': 'Search', 'nav.placar': 'Leaderboard', 'nav.perfil': 'Profile',
     'aba.chuva': 'Rain', 'rod.termos': 'Terms of Use', 'rod.priv': 'Privacy Policy',
     'ini.sobre': 'Eco · Intelligence for an Uncertain World', 'ini.h1': 'The global social network for predictive intelligence.',
@@ -64,8 +64,8 @@
     'ini.chu.n': 'better than the historical average, tested on 2022–2024',
     'ini.com.t': 'Community', 'ini.com.p': 'Vote before kick-off and live, comment on matches, follow the best forecasters and build your own track record.',
     'ini.com.n': 'You × Eco <small>who gets it right more?</small>',
-    'ini.mer.t': 'Markets', 'ini.mer.p': 'Where will Bitcoin and the dollar be at the end of the month? The odds of each range, settled by the official source.',
-    'ini.mer.n': 'New <small>Bitcoin and the dollar (PTAX)</small>', 'ini.todas': 'See all Eco questions →',
+    'ini.mer.t': 'Markets', 'ini.mer.p': 'How will Bitcoin and the world’s main stock markets close this month? Eco’s chance, settled by the official source.',
+    'ini.mer.n': 'New <small>Bitcoin and world stock markets</small>', 'ini.todas': 'See all Eco questions →',
     'ini.breve': 'Coming soon: economics (inflation, interest rates) and more topics, always with a public scoreboard.',
     'ini.conf.t': 'Why trust Eco?', 'ini.conf.p': 'Every forecast is logged before the event and never changes afterwards. Hits and misses are shown on the scoreboard. Eco is not a bookmaker and does not encourage betting.', 'aba.futebol': 'Football', 'aba.comunidade': 'Community',
     'com.faixa.t': 'Eco Community', 'com.faixa.s': 'the global social network for predictive intelligence', 'com.faixa.cta': 'Vote on matches and compare with Eco →',
@@ -155,6 +155,12 @@
     tr: traduzir,
     loc: LOCAL[lang],
     ord: (n) => ({ pt: n + 'º', en: ORD_EN(n), es: n + '.º', it: n + 'º', fr: n === 1 ? '1er' : n + 'e', de: n + '.', ja: n + '位' }[lang]),
+    soma100: (arr) => {   // arredonda probabilidades para os inteiros somarem exatamente 100 (evita 55% + 46% = 101%)
+      const v = arr.map((x) => Math.max(0, Number(x) || 0) * 100), base = v.map(Math.floor);
+      let falta = 100 - base.reduce((a, b) => a + b, 0);
+      v.map((x, i) => [x - base[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (falta > 0) { base[i]++; falta--; } });
+      return base.map((x) => x / 100);
+    },
     dec: (v, casas) => (v == null ? '—' : Number(v).toLocaleString(LOCAL[lang], { maximumFractionDigits: casas ?? 1 })),
   };
 })();

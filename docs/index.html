@@ -51,6 +51,7 @@
   .boas h1 { font-size:1.35rem; line-height:1.2; margin:0 0 6px; letter-spacing:-.01em; }
   .boas p { margin:0 0 12px; color:var(--ink); font-size:.95rem; }
   .bt1 { display:inline-flex; align-items:center; gap:6px; padding:10px 18px; border-radius:999px; font-weight:700; text-decoration:none; background:var(--brand); color:#fff; border:0; font:inherit; cursor:pointer; }
+  .bt2 { display:inline-flex; align-items:center; gap:6px; padding:9px 17px; border-radius:999px; font-weight:700; text-decoration:none; background:var(--surface); color:var(--brand); border:1px solid var(--line-strong); }
   .chips { display:flex; gap:8px; overflow-x:auto; padding:2px 0 10px; scrollbar-width:none; position:sticky; top:57px; z-index:5; background:var(--bg); }
   .chips::-webkit-scrollbar { display:none; }
   .chips button { flex:0 0 auto; font:inherit; font-size:.9rem; font-weight:600; padding:7px 14px; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); cursor:pointer; }
@@ -152,7 +153,10 @@
     <section class="boas" id="boas" hidden>
       <h1 data-i18n="ini.h1">A rede social global de inteligência preditiva.</h1>
       <p data-i18n="feed.boas">Veja a chance do Eco, dê o seu palpite e compare quem acerta mais. Sem apostas: aqui o que vale é acertar.</p>
-      <a class="bt1" href="comunidade.html" id="bt-entrar" data-i18n="feed.entrar">Entrar</a>
+      <div class="linha" style="gap:10px;flex-wrap:wrap">
+        <a class="bt1" href="index.html?f=futebol" id="bt-ver" data-i18n="feed.ver">Ver previsões ao vivo</a>
+        <a class="bt2" href="comunidade.html" id="bt-entrar" data-i18n="feed.entrar">Entrar</a>
+      </div>
     </section>
     <div class="chips" id="chips"></div>
     <div class="feed" id="feed"><p class="mudo" data-i18n="carregando">carregando…</p></div>
@@ -325,12 +329,16 @@
     const tm = el('div', { class: 't' }, escudo(j.mandante), el('span', {}, j.mandante.nome));
     const tv = el('div', { class: 't fora' }, el('span', {}, j.visitante.nome), escudo(j.visitante));
     a.append(el('div', { class: 'times' }, tm, el('div', { class: 'placar' }, j.placar ? j.placar[0] + '–' + j.placar[1] : '×'), tv));
-    const p = j.prob || [0, 0, 0];
+    const p = ECO.soma100(j.prob || [0, 0, 0]);
     const barra = el('div', { class: 'barra' });
     [[p[0], 'var(--home)'], [p[1], 'var(--draw)'], [p[2], 'var(--away)']].forEach(([v, cor]) => barra.append(el('i', { style: `width:${v * 100}%;background:${cor}` })));
     const nums = el('div', { class: 'nums' });
     [[p[0], j.mandante.nome], [p[1], T('Empate', 'Draw')], [p[2], j.visitante.nome]].forEach(([v, rot]) => nums.append(el('div', {}, el('b', {}, pct(v)), el('br'), rot)));
-    a.append(el('div', { class: 'mudo', style: 'font-size:.76rem;margin-bottom:4px' }, T('Chance segundo o Eco', 'Eco’s odds')), barra, nums);
+    a.append(el('div', { class: 'mudo', style: 'font-size:.76rem;margin-bottom:4px' }, T('Chance segundo o Eco', 'Eco’s forecast')), barra, nums);
+    if ((j.status === 'ao_vivo' || j.status === 'intervalo') && j.prob_pre) {   // quanto mudou desde o apito
+      const q0 = ECO.soma100(j.prob_pre);
+      a.append(el('div', { class: 'mudo', style: 'font-size:.8rem;margin-top:6px' }, T('Antes do jogo:', 'Before kick-off:') + ' ' + `${j.mandante.nome} ${pct(q0[0])} · ${T('Empate', 'Draw')} ${pct(q0[1])} · ${j.visitante.nome} ${pct(q0[2])}`));
+    }
     const k = p.indexOf(Math.max(...p));
     const frase = k === 1 ? T(`o empate tem ${pct(p[k])} de chance, segundo o Eco`, `a draw has a ${pct(p[k])} chance, according to Eco`) : T(`${k === 0 ? j.mandante.nome : j.visitante.nome} tem ${pct(p[k])} de chance de vencer, segundo o Eco`, `${k === 0 ? j.mandante.nome : j.visitante.nome} has a ${pct(p[k])} chance of winning, according to Eco`);
     const texto = T(`⚽ ${j.mandante.nome} × ${j.visitante.nome}: ${frase}. Você concorda? Vote e veja quem acerta mais, você ou o Eco:`, `⚽ ${j.mandante.nome} vs ${j.visitante.nome}: ${frase}. Do you agree? Vote and see who gets it right, you or Eco:`);
@@ -437,7 +445,7 @@
     svg.innerHTML = `<line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="var(--line-strong)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>`
       + `<polyline fill="none" stroke="var(--brand)" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ')}"/>`;
     const ops = q.opcoes.map((o) => (ECO.en ? ECO.tr(o.en || o.pt) : o.pt));
-    return el('div', {}, svg, el('div', { class: 'mudo', style: 'font-size:.74rem' }, T(`Chance de "${ops[k]}" desde ${data(h[0].momento)}`, `Odds of "${ops[k]}" since ${data(h[0].momento)}`)));
+    return el('div', {}, svg, el('div', { class: 'mudo', style: 'font-size:.74rem' }, T(`Chance de "${ops[k]}" desde ${data(h[0].momento)}`, `Chance of "${ops[k]}" since ${data(h[0].momento)}`)));
   }
   function cartaoPergunta(q) {
     const aberta = q.resultado == null && new Date() < new Date(q.fecha_votos), resolvida = q.resultado != null;
@@ -457,7 +465,7 @@
     const podeVotar = aberta && podeAgir && meu == null;
     const msg = el('span', {}), bt = el('button', { class: 'b' }, T('Votar', 'Vote'));
     const botoes = ops.map((nome, i) => {
-      const p = q.eco_p ? Number(q.eco_p[i]) : null;
+      const p = q.eco_p ? ECO.soma100(q.eco_p)[i] : null;
       const b = el('button', { type: 'button', class: 'op' + (resolvida && i === q.resultado ? ' certa' : '') },
         el('i', { class: 'fundo', style: `width:${p != null ? (p * 100).toFixed(1) : 0}%` }), el('span', {}, nome), el('span', { class: 'pc' }, p != null ? pct(p) : ''));
       b.onclick = () => { if (!podeVotar) { if (aberta && !podeAgir) location.href = 'comunidade.html'; return; } escolha = i; marcar(); };
@@ -466,7 +474,7 @@
     });
     const marcar = () => { botoes.forEach((b, i) => b.classList.toggle('sel', i === escolha)); bt.disabled = escolha == null; };
     marcar();
-    card.append(q.eco_p ? el('div', { class: 'mudo', style: 'font-size:.76rem;margin-bottom:-2px' }, T('Chance segundo o Eco', 'Eco’s odds')) : '', ...botoes);
+    card.append(q.eco_p ? el('div', { class: 'mudo', style: 'font-size:.76rem;margin-bottom:-2px' }, T('Chance segundo o Eco', 'Eco’s forecast')) : '', ...botoes);
     if (q.tipo === 'previsao' && q.fonte) card.append(el('div', { class: 'mudo', style: 'font-size:.8rem;margin-top:6px' }, T('Como saber o resultado: ', 'How it’s settled: ') + q.fonte));
     const regra = (() => { try { return JSON.parse((q.descricao || '').split('[eco:')[1].replace(/\]\s*$/, '')); } catch (e) { return null; } })();
     if (regra && regra.atual != null) {
@@ -492,7 +500,7 @@
     {
       const pe2 = q.eco_p ? q.eco_p.map(Number) : null, k = pe2 ? pe2.indexOf(Math.max(...pe2)) : -1;
       const tit = ECO.en ? q.titulo_en || q.titulo : q.titulo;
-      const texto = pe2 && !resolvida ? T(`🔮 ${tit} O Eco diz "${ops[k]}" com ${Math.round(pe2[k] * 100)}% de chance. E você? Vote e veja como a galera votou:`, `🔮 ${tit} Eco says "${ops[k]}" with ${Math.round(pe2[k] * 100)}% odds. What about you? Vote and see how everyone voted:`)
+      const texto = pe2 && !resolvida ? T(`🔮 ${tit} O Eco diz "${ops[k]}" com ${Math.round(pe2[k] * 100)}% de chance. E você? Vote e veja como a galera votou:`, `🔮 ${tit} Eco says "${ops[k]}" with ${Math.round(pe2[k] * 100)}% chance. What about you? Vote and see how everyone voted:`)
         : T(`${q.tipo === 'enquete' ? '📊' : '🎯'} ${tit} Vote e veja o que a galera acha:`, `${q.tipo === 'enquete' ? '📊' : '🎯'} ${tit} Vote and see what everyone thinks:`);
       pe.append(el('span', { class: 'linha' }, compartilhar(texto, 'https://ecoforecast.ai/pergunta.html?id=' + q.id, 'pergunta', q.id),
         el('a', { class: 'ir', href: link, style: 'text-decoration:none' }, T('Abrir →', 'Open →'))));
@@ -575,7 +583,7 @@
     const lista = el('div', { class: 'bairros' });
     est.slice(0, 3).forEach((e) => lista.append(el('div', { class: 'bairro' }, el('div', { class: 'tr' }, el('i', { style: `width:${e.prob_3h}%` }), el('span', {}, e.nome)), el('b', {}, e.prob_3h + '%'))));
     a.append(lista);
-    a.append(el('div', { class: 'pe' }, el('span', {}, chovendo ? T(`Chovendo agora em ${chovendo} de ${p.estacoes.length} pontos da cidade`, `Raining now at ${chovendo} of ${p.estacoes.length} city gauges`) : T('Os 3 bairros com mais chance, segundo o Eco', 'The 3 neighbourhoods with the highest odds, per Eco')),
+    a.append(el('div', { class: 'pe' }, el('span', {}, chovendo ? T(`Chovendo agora em ${chovendo} de ${p.estacoes.length} pontos da cidade`, `Raining now at ${chovendo} of ${p.estacoes.length} city gauges`) : T('Os 3 bairros com mais chance, segundo o Eco', 'The 3 neighbourhoods with the highest chance, per Eco')),
       el('span', { class: 'ir' }, T('Ver o seu bairro →', 'See your neighbourhood →'))));
     card.append(a, el('div', { class: 'pe', style: 'justify-content:flex-end' }, compartilhar(T(`🌧️ Vai chover no Rio nas próximas 3 horas? ${est[0].nome} está com ${est[0].prob_3h}% de chance, segundo o Eco. Veja o seu bairro:`, `🌧️ Will it rain in Rio in the next 3 hours? ${est[0].nome} has a ${est[0].prob_3h}% chance, according to Eco. Check your neighbourhood:`), 'https://ecoforecast.ai/chuva.html?c=rio')));
     if (velho) card.style.opacity = '.6';
@@ -838,7 +846,7 @@
     L.slice(0, mostrar).forEach((x) => { const c = x.c(); if (c) f.append(c); });
     if (!L.length) f.append(el('p', { class: 'card mudo' }, filtro === 'seguindo' ? T('Quem você segue ainda não publicou nada. Siga mais pessoas, ou o @eco!', 'People you follow haven’t posted yet. Follow more people, or @eco!') : T('Nada por aqui ainda. Comece a conversa!', 'Nothing here yet. Start the conversation!')));
     if (L.length > mostrar) f.append(el('p', { style: 'margin:0;text-align:center' }, el('button', { class: 'b2', onclick: () => { mostrar += 30; desenhar(); } }, T('Ver mais', 'See more'))));
-    if (filtro === 'futebol') f.append(el('p', { style: 'margin:4px 0 0' }, el('a', { href: 'futebol.html' + (ECO.en ? '?lang=' + ECO.lang : '') }, T('Resultados, campeão e o placar do Eco no futebol →', 'Results, title odds and Eco’s football track record →'))));
+    if (filtro === 'futebol') f.append(el('p', { style: 'margin:4px 0 0' }, el('a', { href: 'futebol.html' + (ECO.en ? '?lang=' + ECO.lang : '') }, T('Resultados, campeão e o placar do Eco no futebol →', 'Results, title chances and Eco’s football track record →'))));
     $('feed').replaceWith(f);
   }
 
@@ -877,7 +885,7 @@
     const fm = new Map((fotos || []).map((p) => [p.id, p]));
     linhas.forEach((r, i) => top.append(el('div', { class: 'l' }, el('span', { class: 'pos' }, String(i + 1)), ECO_SOCIAL.linkPerfil(fm.get(r.usuario) || { apelido: r.apelido }, true, 26), el('span', { style: 'text-align:right' }, el('b', {}, Math.round(r.ac * 100) + '%'), el('div', { class: 'mudo', style: 'font-size:.72rem' }, T(`${r.a} de ${r.n}`, `${r.a} of ${r.n}`))))));
     const tn = [...s.values()].reduce((x, r) => x + (r.ne || 0), 0), te = [...s.values()].reduce((x, r) => x + r.ae, 0);
-    if (tn) top.append(el('div', { class: 'l eco' }, el('span', {}, ''), el('span', { class: 'linha' }, el('span', { class: 'marca-mini' }, 'e'), el('b', {}, 'Eco')), el('b', {}, Math.round((te / tn) * 100) + '%')));
+    if (tn) top.append(el('div', { class: 'l eco' }, el('span', {}, ''), el('span', { class: 'linha' }, el('span', { class: 'marca-mini' }, 'e'), el('b', {}, 'Eco')), el('span', { style: 'text-align:right' }, el('b', {}, Math.round((te / tn) * 100) + '%'), el('div', { class: 'mudo', style: 'font-size:.72rem' }, T(`${Math.round(te)} de ${tn}`, `${Math.round(te)} of ${tn}`)))));
   }
 
   await carregarCartoes();

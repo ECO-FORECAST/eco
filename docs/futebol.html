@@ -234,7 +234,7 @@
     ts.append(tm, pl, tv);
     c.append(ts);
 
-    const p = j.status === 'encerrado' && j.prob_pre ? j.prob_pre : j.prob;
+    const p = ECO.soma100(j.status === 'encerrado' && j.prob_pre ? j.prob_pre : j.prob);
     if (j.status === 'encerrado' && j.prob_pre) c.append(el('p', 'resultado', t('Previsão de antes do jogo:', 'Pre-match forecast:')));
     const barra = el('div', 'barra');
     [[p[0], 'var(--home)'], [p[1], 'var(--draw)'], [p[2], 'var(--away)']].forEach(([v, cor]) => {
