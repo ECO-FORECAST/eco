@@ -99,7 +99,7 @@
     caixa.style.cssText = `width:${t}px;height:${t}px;flex:0 0 ${t}px;font-size:${Math.round(t * 0.42)}px`;
     let h = 0; for (const c of ap) h = (h * 31 + c.charCodeAt(0)) >>> 0;
     const inicial = () => { caixa.textContent = ap[0].toUpperCase(); caixa.style.background = CORES[h % CORES.length]; };
-    if (ap === 'eco') { const i = document.createElement('img'); i.alt = 'Eco'; i.src = 'marca/eco-icone.svg'; caixa.style.background = 'transparent'; caixa.append(i); return caixa; }
+    if (ap === 'eco') { const i = document.createElement('img'); i.alt = 'Eco'; i.src = 'marca/eco-icone.svg?v=2'; caixa.style.background = 'transparent'; caixa.append(i); return caixa; }
     if (perfil && perfil.foto_url) {
       const i = document.createElement('img'); i.alt = ''; i.referrerPolicy = 'no-referrer'; i.loading = 'lazy';
       i.src = /googleusercontent\.com\//.test(perfil.foto_url)   // foto do Google: pede no tamanho certo
@@ -139,9 +139,64 @@
       a.mencao { text-decoration:none; } a.mencao:hover { text-decoration:underline; }
       .selo-v { display:inline-flex; align-items:center; gap:3px; margin-left:-4px; vertical-align:middle; }
       .selo-v svg { width:16px; height:16px; fill:#1d9bf0; flex:0 0 16px; }
-      .selo-oficial svg { fill:#c69214; } .selo-fundador svg { fill:#7c3aed; }`;
+      .selo-oficial svg { fill:#c69214; } .selo-fundador svg { fill:#7c3aed; }
+      .compartilhar { position:relative; display:inline-block; }
+      .bt-compartilhar { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); color:var(--ink); font:inherit; font-weight:700; font-size:.9rem; padding:8px 14px; cursor:pointer; }
+      .bt-compartilhar svg { width:17px; height:17px; fill:currentColor; } .bt-compartilhar:hover { border-color:var(--brand); color:var(--brand); }
+      .menu-compartilhar { position:absolute; z-index:30; top:calc(100% + 6px); left:0; min-width:250px; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.15); padding:6px; display:grid; }
+      .menu-compartilhar[hidden] { display:none; }
+      .menu-compartilhar a, .menu-compartilhar button { display:block; text-align:left; padding:9px 12px; border-radius:10px; color:var(--ink); text-decoration:none; font:inherit; font-size:.92rem; background:none; border:0; cursor:pointer; }
+      .menu-compartilhar a:hover, .menu-compartilhar button:hover { background:var(--bg); }`;
     document.head.appendChild(st);
   }
 
-  window.ECO_SOCIAL = { textoRico, carregarCurtidas, botaoCurtir, avatar, linkPerfil, selo };
+  // "Entrar / criar conta" leva junto a página onde a pessoa estava, para voltar a ela depois do login
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest && ev.target.closest('a[href^="comunidade.html"]');
+    if (!a || /volta=/.test(a.getAttribute('href'))) return;
+    const aqui = location.pathname.split('/').pop() || 'index.html';
+    if (aqui === 'comunidade.html') return;
+    a.setAttribute('href', 'comunidade.html?volta=' + encodeURIComponent(aqui + location.search) + (window.ECO && ECO.en ? '&lang=en' : ''));
+  }, true);
+  // Compartilhar: no celular abre o menu do próprio aparelho (WhatsApp, mensagens, Instagram, Facebook, Telegram…);
+  // no computador abre um menu com WhatsApp, Facebook, X e "Copiar link" (o Instagram não aceita link pelo computador).
+  function botaoCompartilhar(texto, url) {
+    const en = window.ECO && ECO.en, T = (pt, e) => (en ? e : pt);
+    const caixa = document.createElement('span'); caixa.className = 'compartilhar';
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'bt-compartilhar';
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1a2.9 2.9 0 0 0-2 .8l-7.1-4.2a3.3 3.3 0 0 0 0-1.4l7-4.1A3 3 0 1 0 15 5a3.3 3.3 0 0 0 .1.7l-7 4.1a3 3 0 1 0 0 4.4l7.1 4.2a2.8 2.8 0 0 0-.1.6 2.9 2.9 0 1 0 2.9-2.9z"/></svg><span>' + T('Compartilhar', 'Share') + '</span>';
+    const menu = document.createElement('div'); menu.className = 'menu-compartilhar'; menu.hidden = true;
+    const msg = texto + '\n' + url;
+    const opcoes = [
+      ['WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(msg)],
+      ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url)],
+      ['X (Twitter)', 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(texto) + '&url=' + encodeURIComponent(url)],
+      ['Telegram', 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(texto)],
+      ['Reddit', 'https://www.reddit.com/submit?url=' + encodeURIComponent(url) + '&title=' + encodeURIComponent(texto)],
+      ['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url)],
+      ['E-mail', 'mailto:?subject=' + encodeURIComponent('Eco') + '&body=' + encodeURIComponent(msg)]];
+    for (const [nome, href] of opcoes) {
+      const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = nome;
+      a.onclick = () => { menu.hidden = true; }; menu.append(a);
+    }
+    const copiar = document.createElement('button'); copiar.type = 'button'; copiar.textContent = T('Copiar link (para Instagram e outros)', 'Copy link (for Instagram and others)');
+    copiar.onclick = async () => {
+      try { await navigator.clipboard.writeText(msg); copiar.textContent = T('Link copiado ✓', 'Link copied ✓'); }
+      catch (e) { prompt(T('Copie o link:', 'Copy the link:'), url); }
+      setTimeout(() => { menu.hidden = true; copiar.textContent = T('Copiar link (para Instagram e outros)', 'Copy link (for Instagram and others)'); }, 1200);
+    };
+    menu.append(copiar);
+    b.onclick = async () => {
+      if (navigator.share && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) {   // celular: menu do aparelho, com todos os apps
+        try { await navigator.share({ text: texto, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+      }
+      menu.hidden = !menu.hidden;
+    };
+    document.addEventListener('click', (ev) => { if (!caixa.contains(ev.target)) menu.hidden = true; });
+    caixa.append(b, menu);
+    return caixa;
+  }
+  // "Entrar / criar conta" leva junto a página onde a pessoa estava (definido abaixo)
+  window.ECO_SOCIAL = { textoRico, carregarCurtidas, botaoCurtir, avatar, linkPerfil, selo, botaoCompartilhar };
 })();

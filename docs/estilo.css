@@ -28,7 +28,7 @@ a { color: var(--brand); }
              backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line); }
 .topo-site .dentro { max-width: 880px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-.logo .marca-icone { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, var(--brand), var(--rain));
+.logo .marca-icone { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, var(--brand), var(--rain));
                      display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1rem; letter-spacing: -.02em; }
 .logo b { font-size: 1.12rem; letter-spacing: -.01em; }
 .logo small { display: block; font-size: .72rem; color: var(--muted); line-height: 1.1; }
@@ -74,13 +74,13 @@ html.traduzindo body { visibility: hidden; }
                  border: 0; border-radius: 7px; padding: 6px 7px; cursor: pointer; line-height: 1; }
 .idioma button.ativo { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 @media (max-width: 440px) {
-  .logo small { display: none; }
+  .logo small { display: block; font-size: .66rem; max-width: 210px; }
   .topo-site .dentro { padding: 10px 10px; gap: 6px; }
   .topo-site .direita { gap: 6px; }
   .abas a { padding: 6px 8px; font-size: .86rem; }
   .idioma button { padding: 6px 5px; }
 }
-@media (max-width: 375px) { .logo b { display: none; } }
+@media (max-width: 375px) { .logo small { max-width: 170px; } }
 
 /* botão "Como medimos" no topo */
 .botao-metodo { display:inline-flex; align-items:center; gap:8px; margin:4px 0 2px; padding:10px 16px; border-radius:999px;
@@ -95,7 +95,7 @@ html.traduzindo body { visibility: hidden; }
 .faixa-comunidade:hover { border-color:var(--brand); }
 
 /* marca nova (dez/2026): ícone do olho com as três barras no lugar do "e" */
-.logo .marca-icone { background: url("marca/eco-icone.svg") center / cover no-repeat !important; color: transparent !important; font-size: 0 !important; }
+.logo .marca-icone { background: url("marca/eco-icone.svg?v=2") center / cover no-repeat !important; color: transparent !important; font-size: 0 !important; }
 
 /* ---------- menu: Início, Placar, Perfil (no celular, barra fixa embaixo, como no Instagram) ---------- */
 .barra-baixo { display: none; }

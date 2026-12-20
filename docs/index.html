@@ -10,19 +10,19 @@
 <meta property="og:url" content="https://ecoforecast.ai/">
 <meta property="og:title" content="Eco · A rede social global de inteligência preditiva">
 <meta property="og:description" content="Veja a chance do Eco para futebol, mercado e chuva, dê o seu palpite e compare quem acerta mais.">
-<meta property="og:image" content="https://ecoforecast.ai/marca/eco-icone.svg">
+<meta property="og:image" content="https://ecoforecast.ai/marca/eco-icone.svg?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"Organization","@id":"https://ecoforecast.ai/#org","name":"Eco","alternateName":["Eco Forecast","ecoforecast.ai"],"url":"https://ecoforecast.ai/","logo":"https://ecoforecast.ai/marca/eco-icone.svg","slogan":"Inteligência para um mundo incerto"},
+ {"@type":"Organization","@id":"https://ecoforecast.ai/#org","name":"Eco","alternateName":["Eco Forecast","ecoforecast.ai"],"url":"https://ecoforecast.ai/","logo":"https://ecoforecast.ai/marca/eco-icone.svg?v=2","slogan":"Inteligência para um mundo incerto"},
  {"@type":"WebSite","@id":"https://ecoforecast.ai/#site","name":"Eco","url":"https://ecoforecast.ai/","publisher":{"@id":"https://ecoforecast.ai/#org"},"inLanguage":["pt-BR","en"],
   "description":"A rede social global de inteligência preditiva: o Eco calcula a chance do que vai acontecer (futebol, mercado, chuva), registra cada previsão antes e confere em público. As pessoas votam e comparam quem acerta mais. Não é aposta."}
 ]}
 </script>
-<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="marca/eco-icone.svg">
-<link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="marca/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="marca/eco-icone.svg?v=2">
+<link rel="stylesheet" href="estilo.css?v=20261220">
 <script src="i18n.js"></script>
-<script src="social.js?v=20261220d"></script>
+<script src="social.js?v=20261220i"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .topo-site .dentro, .rodape .dentro { max-width: 1060px; }
@@ -115,7 +115,7 @@
 </head>
 <body>
 <header class="topo-site"><div class="dentro">
-  <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca">Inteligência para um mundo incerto</small></span></a>
+  <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca.rede">A rede social global de inteligência preditiva</small></span></a>
   <nav class="abas" aria-label="Menu"><a class="ativo" href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="buscar.html"><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav>
 </div></header>
 
@@ -613,12 +613,12 @@
       const r = s.get(x.usuario) || { usuario: x.usuario, apelido: x.apelido, n: 0, a: 0, ae: 0 };
       r.n += x.n; r.a += Number(x.acertos); if (x.acerto_eco != null) { r.ae += Number(x.acerto_eco) * x.n; r.ne = (r.ne || 0) + x.n; } s.set(x.usuario, r);
     }
-    const linhas = [...s.values()].filter((r) => r.n >= 3).map((r) => ({ ...r, ac: r.a / r.n })).sort((a, b) => b.ac - a.ac || b.n - a.n).slice(0, 5);
+    const linhas = [...s.values()].filter((r) => r.n >= 5).map((r) => ({ ...r, ac: r.a / r.n })).sort((a, b) => b.ac - a.ac || b.n - a.n).slice(0, 5);
     top.replaceChildren();
     if (!linhas.length) { top.append(el('p', { class: 'mudo', style: 'margin:0;font-size:.9rem' }, T('O pódio aparece quando os primeiros palpites tiverem resultado.', 'The podium appears once the first predictions are settled.'))); return; }
     const { data: fotos } = await sb.from('perfis').select('id,apelido,foto_url,selo').in('id', linhas.map((r) => r.usuario));
     const fm = new Map((fotos || []).map((p) => [p.id, p]));
-    linhas.forEach((r, i) => top.append(el('div', { class: 'l' }, el('span', { class: 'pos' }, String(i + 1)), ECO_SOCIAL.linkPerfil(fm.get(r.usuario) || { apelido: r.apelido }, true, 26), el('b', {}, Math.round(r.ac * 100) + '%'))));
+    linhas.forEach((r, i) => top.append(el('div', { class: 'l' }, el('span', { class: 'pos' }, String(i + 1)), ECO_SOCIAL.linkPerfil(fm.get(r.usuario) || { apelido: r.apelido }, true, 26), el('span', { style: 'text-align:right' }, el('b', {}, Math.round(r.ac * 100) + '%'), el('div', { class: 'mudo', style: 'font-size:.72rem' }, T(`${r.a} de ${r.n}`, `${r.a} of ${r.n}`))))));
     const tn = [...s.values()].reduce((x, r) => x + (r.ne || 0), 0), te = [...s.values()].reduce((x, r) => x + r.ae, 0);
     if (tn) top.append(el('div', { class: 'l eco' }, el('span', {}, ''), el('span', { class: 'linha' }, el('span', { class: 'marca-mini' }, 'e'), el('b', {}, 'Eco')), el('b', {}, Math.round((te / tn) * 100) + '%')));
   }

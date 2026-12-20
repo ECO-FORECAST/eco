@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eco · Jogo</title>
 <meta name="description" content="O jogo ao vivo no Eco: placar, gols, cartões, substituições, a chance do Eco minuto a minuto, a votação da comunidade e os comentários.">
-<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="marca/favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css?v=20261220">
 <script src="i18n.js"></script>
-<script src="social.js?v=20261220d"></script>
+<script src="social.js?v=20261220i"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .pilha > * + * { margin-top:12px; }
@@ -69,7 +69,7 @@
 </head>
 <body>
 <header class="topo-site"><div class="dentro">
-  <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca">Inteligência para um mundo incerto</small></span></a>
+  <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca.rede">A rede social global de inteligência preditiva</small></span></a>
   <nav class="abas" aria-label="Menu"><a class="ativo" href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="buscar.html"><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav>
 </div></header>
 
@@ -213,6 +213,19 @@
     if (j.status === 'encerrado' && j.resultado != null) obs += ' ' + T('Resultado: ', 'Result: ') + nm[j.resultado] + '.';
     $('eco-obs').textContent = obs;
     $('caixa-eco').hidden = false;
+    // compartilhar: a mensagem já leva a chance do Eco e o convite para votar
+    const k = p.indexOf(Math.max(...p));
+    const frase = k === 1 ? T(`o empate tem ${pct(p[k])} de chance, segundo o Eco`, `a draw has a ${pct(p[k])} chance, according to Eco`)
+      : T(`${nm[k]} tem ${pct(p[k])} de chance de vencer, segundo o Eco`, `${nm[k]} has a ${pct(p[k])} chance of winning, according to Eco`);
+    const fraseAntes = k === 1 ? T(`o Eco deu ${pct(p[k])} para o empate antes do jogo`, `Eco gave a draw ${pct(p[k])} before the match`)
+      : T(`o Eco deu ${pct(p[k])} de chance de vitória para ${nm[k]} antes do jogo`, `Eco gave ${nm[k]} a ${pct(p[k])} chance before the match`);
+    const url = 'https://ecoforecast.ai/jogo.html?id=' + j.id + (ECO.en ? '&lang=en' : '');
+    const texto = j.status === 'encerrado'
+      ? T(`⚽ ${j.mandante} × ${j.visitante}: ${fraseAntes}. Veja se ele acertou e quem da galera acertou mais:`, `⚽ ${j.mandante} vs ${j.visitante}: ${fraseAntes}. See if it got it right:`)
+      : T(`⚽ ${j.mandante} × ${j.visitante}: ${frase}. Você concorda? Vote e veja quem acerta mais, você ou o Eco:`, `⚽ ${j.mandante} vs ${j.visitante}: ${frase}. Do you agree? Vote and see who gets it right, you or Eco:`);
+    let cx = $('caixa-compartilhar');
+    if (!cx) { cx = el('div', { id: 'caixa-compartilhar', style: 'margin-top:12px' }); $('caixa-eco').append(cx); }
+    cx.replaceChildren(ECO_SOCIAL.botaoCompartilhar(texto, url));
   }
 
   // ---------- lances: gols, cartões, substituições ----------

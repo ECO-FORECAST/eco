@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eco · Pergunta</title>
 <meta name="description" content="Pergunta do Eco: a chance de cada resposta, o voto da comunidade, a fonte oficial e os comentários.">
-<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="marca/favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css?v=20261220">
 <script src="i18n.js"></script>
-<script src="social.js?v=20261220d"></script>
+<script src="social.js?v=20261220i"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .pilha > * + * { margin-top:12px; }
@@ -79,7 +79,7 @@
 </head>
 <body>
 <header class="topo-site"><div class="dentro">
-  <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca">Inteligência para um mundo incerto</small></span></a>
+  <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca.rede">A rede social global de inteligência preditiva</small></span></a>
   <nav class="abas" aria-label="Menu"><a class="ativo" href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="buscar.html"><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav>
 </div></header>
 
@@ -157,6 +157,14 @@
   $('carregando').hidden = true; $('topo').hidden = false;
   $('tema').textContent = tema ? (tema.icone ? tema.icone + ' ' : '') + (ECO.en ? tema.nome_en : tema.nome_pt) : q.tema;
   $('titulo').textContent = titulo;
+  {
+    const url = 'https://ecoforecast.ai/pergunta.html?id=' + q.id + (ECO.en ? '&lang=en' : '');
+    const opsTxt = q.opcoes.map((o) => (ECO.en ? o.en || o.pt : o.pt));
+    let texto;
+    if (q.eco_p && q.resultado == null) { const pe = q.eco_p.map(Number), k = pe.indexOf(Math.max(...pe)); texto = T(`🔮 ${titulo} O Eco diz "${opsTxt[k]}" com ${Math.round(pe[k] * 100)}% de chance. E você? Vote e veja como a galera votou:`, `🔮 ${titulo} Eco says "${opsTxt[k]}" with ${Math.round(pe[k] * 100)}% odds. What about you? Vote and see how everyone voted:`); }
+    else texto = T(`${q.tipo === 'enquete' ? '📊' : '🎯'} ${titulo} Vote e veja o que a galera acha:`, `${q.tipo === 'enquete' ? '📊' : '🎯'} ${titulo} Vote and see what everyone thinks:`);
+    $('titulo').after(el('div', { style: 'margin:4px 0 8px' }, ECO_SOCIAL.botaoCompartilhar(texto, url)));
+  }
   const daPessoa = q.tipo === 'enquete' || q.tipo === 'previsao';
   $('tema').prepend(daPessoa ? (q.tipo === 'enquete' ? T('📊 Enquete · ', '📊 Poll · ') : T('🎯 Previsão · ', '🎯 Prediction · ')) : '');
   $('titulo').before(el('div', { style: 'margin:6px 0' }, daPessoa ? ECO_SOCIAL.linkPerfil(q.perfis || { apelido: '—' }, true, 28)

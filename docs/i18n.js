@@ -23,6 +23,7 @@
   const EN = {
     // comum
     'marca': 'Intelligence for an Uncertain World',
+    'marca.rede': 'The global social network for predictive intelligence',
     'feed.boas': 'See Eco’s odds, make your call and compare who gets it right. No betting: here what counts is being right.', 'feed.entrar': 'Sign in',
     'nav.inicio': 'Home', 'nav.buscar': 'Search', 'nav.placar': 'Leaderboard', 'nav.perfil': 'Profile',
     'aba.chuva': 'Rain', 'rod.termos': 'Terms of Use', 'rod.priv': 'Privacy Policy',

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eco · Entrar</title>
 <meta name="description" content="Comunidade Eco: a rede social global de inteligência preditiva. Vote nos jogos, veja o resultado da comunidade e compare com o Eco.">
-<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="marca/favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css?v=20261220">
 <script src="i18n.js"></script>
-<script src="social.js?v=20261219c"></script>
+<script src="social.js?v=20261220i"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .com-abas { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 14px; }
@@ -63,7 +63,7 @@
 </head>
 <body>
 <header class="topo-site"><div class="dentro">
-  <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca">Inteligência para um mundo incerto</small></span></a>
+  <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca.rede">A rede social global de inteligência preditiva</small></span></a>
   <nav class="abas" aria-label="Menu"><a href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="buscar.html"><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav>
 </div></header>
 
@@ -71,7 +71,7 @@
   <section>
     <h1 id="titulo" style="margin-bottom:2px">Comunidade Eco</h1>
     <p id="lema" style="margin:0 0 8px;color:var(--brand);font-weight:700">A rede social global de inteligência preditiva</p>
-    <p class="mudo" id="sub">Vote em cada jogo duas vezes: antes do apito e ao vivo. O resultado da comunidade só aparece quando a votação fecha. Depois do jogo, veja quem acertou mais: você, o Eco ou os outros.</p>
+    <p class="mudo" id="sub">Vote nos jogos, no mercado e nas enquetes da galera. Votou, já vê como a galera votou. Depois do resultado, veja quem acertou mais: você, o Eco ou os outros.</p>
   </section>
 
   <!-- entrar -->
@@ -136,6 +136,20 @@
 </div></div></div></footer>
 
 <script>
+// guarda para onde voltar depois do login (só páginas do próprio Eco)
+(function () {
+  const v = new URLSearchParams(location.search).get('volta');
+  if (v && /^[a-z0-9_-]+\.html(\?[^\s<>"]*)?$/i.test(v)) { try { sessionStorage.setItem('eco_volta', v); } catch (e) {} }
+  let atual = null; try { atual = sessionStorage.getItem('eco_volta'); } catch (e) {}
+  if (atual && /^(jogo|pergunta)\.html/.test(atual)) document.addEventListener('DOMContentLoaded', () => {
+    const p = document.createElement('p'); p.className = 'cartao'; p.style.cssText = 'margin:0 0 12px;background:var(--brand-soft)';
+    p.textContent = ECO.t(atual.startsWith('jogo') ? 'Entre ou crie sua conta grátis. Depois você volta direto para o jogo que escolheu.' : 'Entre ou crie sua conta grátis. Depois você volta direto para a pergunta que escolheu.',
+      atual.startsWith('jogo') ? 'Sign in or create your free account. You’ll go straight back to the match you picked.' : 'Sign in or create your free account. You’ll go straight back to the question you picked.');
+    const m = document.querySelector('main .dentro') || document.querySelector('main'); if (m) m.prepend(p);
+  });
+})();
+</script>
+<script>
 (async function () {
   const SUPABASE_URL = 'https://ukkbripnrgsdegnxxqwa.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_x2Olc-rTdo1sA0lOJw1pGw_kTI1FvVU';   // chave pública: feita para ficar no site
@@ -164,14 +178,14 @@
   // textos fixos em inglês
   if (ECO.en) {
     const tx = { 'aba-com': 'Community', titulo: 'Eco Community', lema: 'The global social network for predictive intelligence',
-      sub: 'Vote on each match twice: before kick-off and live. The community result only appears when voting closes. After the match, see who did best: you, Eco or everyone else.',
+      sub: 'Vote on matches, markets and community polls. Once you vote, you see how everyone voted. After the result, see who did best: you, Eco or everyone else.',
       't-entrar': 'Sign in', 't-entrar-exp': 'Type your email. We send you a link; click it to sign in. No password.',
       'bt-email': 'Send link', 't-google': 'Continue with Google', 'bt-mostra-email': 'No Google account? Sign in with email', 't-termos': 'By signing in you agree to treat the community with respect. Eco is not betting: no money is involved.',
       't-apelido': 'Choose your nickname', 't-apelido-exp': 'This is the name others will see. 3 to 24 characters: letters, digits, dot and underscore.',
       'bt-apelido': 'Save', 't-ola': 'Hi,', 't-meu-perfil': 'My profile', 't-perguntas': 'Questions', 'bt-sair': 'Sign out', 'ab-jogos': 'Matches', 'ab-meus': 'My results',
       'ab-conversa': 'Talk', 'ab-placar': 'Leaderboard', 't-so-sigo': 'Only people I follow', 'bt-post': 'Post' };
     for (const [k, v] of Object.entries(tx)) if ($(k)) $(k).textContent = v;
-    $('t-termos').innerHTML = 'Community for adults 18+ only. By continuing you agree to the <a href="termos.html">Terms of Use</a> and the <a href="privacidade.html">Privacy Policy</a> (Portuguese for now). Eco is not betting: no money is involved.';
+    $('t-termos').innerHTML = 'Community for adults 18+ only. By continuing you agree to the <a href="termos.html">Terms of Use</a> and the <a href="privacidade.html">Privacy Policy</a> Eco is not betting: no money is involved.';
     $('t-aceite').innerHTML = 'I am 18 or older and I have read and accept the <a href="termos.html" target="_blank">Terms of Use</a> and the <a href="privacidade.html" target="_blank">Privacy Policy</a>.';
     document.title = 'Eco · Community';
   }
@@ -310,8 +324,8 @@
     const com = new Map((resumo || []).map((r) => [chave(r.evento, r.rodada), r]));
     caixa.replaceChildren(el('div', { class: 'cartao mudo' },
       el('b', {}, T('Como funciona. ', 'How it works. ')),
-      T('Cada jogo tem duas rodadas. Antes do jogo: escolha quem vence, ou empate, até 15 minutos antes do apito (cada pessoa vota uma vez, sem mudar depois); nessa hora a votação fecha e o resultado da comunidade aparece. Ao vivo: a votação reabre no apito e fecha aos 85 minutos, quando o resultado aparece. Enquanto a rodada está aberta, ninguém vê o voto dos outros.',
-        'Each match has two rounds. Pre-match: pick the winner, or a draw, until 15 minutes before kick-off (one vote per person, no changes); then voting closes and the community result is shown. Live: voting reopens at kick-off and closes at 85 minutes, when the result is shown. While a round is open, nobody sees other people’s votes.')));
+      T('Cada jogo tem duas rodadas. Antes do jogo: escolha quem vence, ou empate, até 15 minutos antes do apito (cada pessoa vota uma vez, sem mudar depois); votou, já vê como a galera votou; nessa hora a votação fecha e o resultado fica visível para todos. Ao vivo: a votação reabre no apito e fecha aos 85 minutos, quando o resultado aparece. Enquanto a rodada está aberta, ninguém vê o voto de cada pessoa: quem votou vê só o total da galera.',
+        'Each match has two rounds. Pre-match: pick the winner, or a draw, until 15 minutes before kick-off (one vote per person, no changes); once you vote you see how everyone voted; then voting closes and the result is visible to all. Live: voting reopens at kick-off and closes at 85 minutes, when the result is shown. While a round is open, nobody sees other people’s votes.')));
     if (!jogos || !jogos.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('Nenhum jogo nos próximos dias. Os próximos aparecem aqui assim que entram na agenda.', 'No matches in the coming days. New ones appear here as soon as they are scheduled.'))); return; }
     // ao vivo em cima, separado dos próximos
     const vivos = jogos.filter((j) => fase(j).startsWith('aovivo')), proximos = jogos.filter((j) => !fase(j).startsWith('aovivo'));
@@ -350,8 +364,8 @@
       }
       escolhaPendente = false; travar(); msg.className = 'ok';
       msg.textContent = T('Voto registrado: ', 'Vote recorded: ') + nm[escolha] + (rodada === 'pre'
-        ? T('. O resultado da comunidade aparece 15 minutos antes do apito.', '. The community result appears 15 minutes before kick-off.')
-        : T('. O resultado aparece aos 85 minutos.', '. The result appears at minute 85.'));
+        ? T('. Veja abaixo como a galera votou.', '. See below how everyone voted.')
+        : T('. Veja abaixo como a galera votou.', '. See below how everyone voted.'));
     };
     return el('div', {}, el('div', { class: 'escolhas' }, ...botoes), el('div', { class: 'linha entre' }, msg, bt));
   }
@@ -557,7 +571,10 @@
     }
     if (!perfil) { $('caixa-apelido').hidden = false; return; }
     meuPerfil = perfil;
-    if (!new URLSearchParams(location.search).has('ficar')) { location.replace('index.html' + (ECO.en ? '?lang=en' : '')); return; }   // o Eco agora é um feed só
+    if (!new URLSearchParams(location.search).has('ficar')) {   // o Eco é um feed só: depois de entrar, volta para onde a pessoa estava
+      let volta = null; try { volta = sessionStorage.getItem('eco_volta'); sessionStorage.removeItem('eco_volta'); } catch (e) {}
+      location.replace(volta || ('index.html' + (ECO.en ? '?lang=en' : ''))); return;
+    }
     $('meu-apelido').textContent = perfil.apelido; $('area').hidden = false;
     const [{ data: bl }, { data: sg }] = await Promise.all([
       sb.from('bloqueios').select('bloqueado').eq('usuario', eu.id),
