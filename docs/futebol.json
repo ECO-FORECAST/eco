@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T15:32:01.818143-03:00",
+ "atualizado": "2026-12-20T15:47:01.869484-03:00",
  "jogos": [
   {
    "id": 1550242,
@@ -17,29 +17,29 @@
     "escudo": "escudos/494.png"
    },
    "prob": [
-    0.0478,
-    0.2597,
-    0.6926
+    0.0002,
+    0.0104,
+    0.9894
    ],
    "escalacao_confirmada": true,
-   "minuto": 75,
+   "minuto": 90,
    "placar": [
     0,
-    1
+    2
    ],
    "prob_pre": [
     0.5268,
     0.2632,
     0.21
    ],
-   "motivo": "Subiu com o gol de Udinese aos 68'.",
-   "motivo_en": "Up after Udinese scored (68')."
+   "motivo": "Subiu com o gol de Udinese aos 77'.",
+   "motivo_en": "Up after Udinese scored (77')."
   },
   {
    "id": 1570493,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-20T17:30:00+00:00",
    "estadio": "Estadio de Mendizorroza",
    "mandante": {
@@ -51,12 +51,12 @@
     "escudo": "escudos/797.png"
    },
    "prob": [
-    0.4366,
-    0.368,
-    0.1954
+    0.3801,
+    0.4358,
+    0.1841
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 59,
    "placar": [
     0,
     0
@@ -67,15 +67,13 @@
     0.1989
    ],
    "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level.",
-   "retrato": "0 a 0, nenhuma expulsão. Com 45 minutos pela frente, o empate ganhou força.",
-   "retrato_en": "0–0, no red cards. With 45 minutes to play, the draw has gained ground."
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1570498,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-20T17:30:00+00:00",
    "estadio": "Coliseum Alfonso Pérez",
    "mandante": {
@@ -87,12 +85,12 @@
     "escudo": "escudos/539.png"
    },
    "prob": [
-    0.2801,
-    0.4001,
-    0.3197
+    0.2582,
+    0.4489,
+    0.293
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 56,
    "placar": [
     0,
     0
@@ -103,9 +101,7 @@
     0.3895
    ],
    "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level.",
-   "retrato": "0 a 0, nenhuma expulsão. Com 45 minutos pela frente, o empate ganhou força.",
-   "retrato_en": "0–0, no red cards. With 45 minutes to play, the draw has gained ground."
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1575263,
@@ -123,12 +119,12 @@
     "escudo": "escudos/163.png"
    },
    "prob": [
-    0.3954,
-    0.2987,
-    0.3058
+    0.3748,
+    0.3304,
+    0.2948
    ],
    "escalacao_confirmada": true,
-   "minuto": 2,
+   "minuto": 17,
    "placar": [
     0,
     0
@@ -168,7 +164,7 @@
    "liga": 140,
    "competicao": "La Liga",
    "status": "agendado",
-   "data": "2026-12-20T17:00:00-03:00",
+   "data": "2026-12-20T20:00:00+00:00",
    "estadio": "Estadio de Riazor",
    "mandante": {
     "nome": "Deportivo La Coruna",
