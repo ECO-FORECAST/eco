@@ -1,0 +1,56 @@
+name: Eco Chuva Mundo - previsão de hora em hora (Nova York, Paris, Tóquio)
+
+# Lê o boletim do aeroporto de cada cidade (aviationweather.gov), calcula a chance de chover nas próximas 3 horas,
+# confere as previsões antigas (placar) e publica docs/chuva_mundo.json aqui no site.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eco-chuva-mundo
+  cancel-in-progress: false
+
+jobs:
+  prever:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Buscar o motor (repositório privado)
+        uses: actions/checkout@v4
+        with:
+          repository: ECO-FORECAST/eco-motor
+          token: ${{ secrets.MOTOR_TOKEN }}
+          path: motor
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Instalar bibliotecas
+        run: pip install -q numpy
+
+      - name: Prever e publicar
+        run: |
+          for d in . motor; do
+            git -C $d config user.name "eco-robo"
+            git -C $d config user.email "eco-robo@users.noreply.github.com"
+          done
+          salvar() {   # salvar <pasta> <mensagem> <arquivos...>
+            local d=$1 msg=$2; shift 2
+            git -C $d add "$@"
+            if ! git -C $d diff --cached --quiet; then
+              git -C $d commit -q -m "$msg"
+              for t in 1 2 3; do git -C $d pull -q --rebase && git -C $d push -q && break; sleep 10; done
+            fi
+          }
+          (cd motor && python prever_chuva_mundo.py)
+          salvar motor "Eco Chuva Mundo: $(date -u +%Y-%m-%dT%H:%MZ)" docs/chuva_mundo.json historico/chuva_mundo.json
+          cp motor/docs/chuva_mundo.json docs/
+          salvar . "Eco Chuva Mundo: $(date -u +%Y-%m-%dT%H:%MZ)" docs/chuva_mundo.json

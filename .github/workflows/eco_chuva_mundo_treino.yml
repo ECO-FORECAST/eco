@@ -1,0 +1,41 @@
+name: Eco Chuva Mundo - treinar o modelo (Nova York, Paris, Tóquio)
+
+# Roda só quando alguém manda (botão "Run workflow"). Baixa o histórico público dos aeroportos (NOAA Global Hourly),
+# treina, testa em anos que o modelo não viu e grava modelos/chuva_mundo.json no repositório PRIVADO eco-motor.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  treinar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Buscar o motor (repositório privado)
+        uses: actions/checkout@v4
+        with:
+          repository: ECO-FORECAST/eco-motor
+          token: ${{ secrets.MOTOR_TOKEN }}
+          path: motor
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Instalar bibliotecas
+        run: pip install -q numpy
+
+      - name: Treinar e testar
+        run: cd motor && python treinar_chuva_mundo.py
+
+      - name: Guardar o modelo no motor
+        run: |
+          cd motor
+          git config user.name "eco-robo"
+          git config user.email "eco-robo@users.noreply.github.com"
+          git add modelos/chuva_mundo.json
+          git commit -q -m "Eco Chuva Mundo: modelo treinado $(date -u +%Y-%m-%d)" || echo "sem mudança"
+          for t in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 10; done
