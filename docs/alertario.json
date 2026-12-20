@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-20T04:05:00",
+  "atualizado_local": "2026-12-20T04:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-20T04:00:00",
-  "janela": "04:00 às 07:00 de 20/12",
+  "leitura_local": "2026-12-20T04:30:00",
+  "janela": "04:30 às 07:30 de 20/12",
   "estacoes": [
    {
     "cod": 1,
@@ -39,7 +39,7 @@
     "nome": "Tijuca",
     "lat": -22.93194,
     "lon": -43.22167,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.2,
     "chuva_24h_mm": 36.4
    },
@@ -49,8 +49,8 @@
     "lat": -22.93167,
     "lon": -43.19639,
     "prob_3h": 4,
-    "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 28.6
+    "chuva_1h_mm": 0.2,
+    "chuva_24h_mm": 28.8
    },
    {
     "cod": 6,
@@ -84,7 +84,7 @@
     "nome": "Penha",
     "lat": -22.84444,
     "lon": -43.27528,
-    "prob_3h": 4,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 2.2
    },
@@ -156,8 +156,8 @@
     "nome": "Barra/Barrinha",
     "lat": -23.00849,
     "lon": -43.29965,
-    "prob_3h": 6,
-    "chuva_1h_mm": 0.2,
+    "prob_3h": 4,
+    "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 29.4
    },
    {
@@ -228,7 +228,7 @@
     "nome": "Grota Funda",
     "lat": -23.01444,
     "lon": -43.52139,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 27.8
    },
@@ -255,7 +255,7 @@
     "nome": "Alto da Boa Vista",
     "lat": -22.96583,
     "lon": -43.27833,
-    "prob_3h": 6,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 55.8
    },
@@ -300,17 +300,17 @@
     "nome": "Tijuca/Muda",
     "lat": -22.93278,
     "lon": -43.24333,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 38.0
    }
   ],
   "placar": {
-   "n": 5451,
+   "n": 5485,
    "dias": 8,
    "desde": "13/12/2026",
-   "chuva_pct": 23.2,
-   "ganho_pct": 59.2,
+   "chuva_pct": 23.0,
+   "ganho_pct": 59.1,
    "acerto_pct": 89.6
   }
  }
