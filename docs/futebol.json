@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-20T14:17:01.234779-03:00",
+ "atualizado": "2026-12-20T14:32:01.348398-03:00",
  "jogos": [
   {
    "id": 1557517,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-20T16:30:00+00:00",
    "estadio": "Emirates Stadium",
    "mandante": {
@@ -17,29 +17,31 @@
     "escudo": "escudos/33.png"
    },
    "prob": [
-    0.9676,
-    0.0287,
-    0.0038
+    0.856,
+    0.1204,
+    0.0236
    ],
    "escalacao_confirmada": true,
    "minuto": 45,
    "placar": [
     2,
-    0
+    1
    ],
    "prob_pre": [
     0.7156,
     0.1902,
     0.0942
    ],
-   "motivo": "Subiu com o gol de Arsenal aos 32'.",
-   "motivo_en": "Up after Arsenal scored (32')."
+   "motivo": "Subiu com o gol de Manchester United aos 45'.",
+   "motivo_en": "Up after Manchester United scored (45').",
+   "retrato": "2 a 1, nenhuma expulsão. Com 45 minutos pela frente, o Arsenal chega ao 2º tempo com vantagem.",
+   "retrato_en": "2–1, no red cards. With 45 minutes to play, Arsenal go into the second half ahead."
   },
   {
    "id": 1575262,
    "liga": 78,
    "competicao": "Bundesliga",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-20T16:30:00+00:00",
    "estadio": "An der Alten Försterei",
    "mandante": {
@@ -67,7 +69,9 @@
     0.5201
    ],
    "motivo": "Subiu com o gol de 1899 Hoffenheim aos 43'.",
-   "motivo_en": "Up after 1899 Hoffenheim scored (43')."
+   "motivo_en": "Up after 1899 Hoffenheim scored (43').",
+   "retrato": "0 a 3, nenhuma expulsão. Com 45 minutos pela frente, o 1899 Hoffenheim chega ao 2º tempo com vantagem.",
+   "retrato_en": "0–3, no red cards. With 45 minutes to play, 1899 Hoffenheim go into the second half ahead."
   },
   {
    "id": 1550242,
@@ -85,12 +89,12 @@
     "escudo": "escudos/494.png"
    },
    "prob": [
-    0.4922,
-    0.2978,
-    0.21
+    0.4514,
+    0.342,
+    0.2066
    ],
    "escalacao_confirmada": true,
-   "minuto": 16,
+   "minuto": 32,
    "placar": [
     0,
     0
@@ -100,14 +104,14 @@
     0.2632,
     0.21
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1570493,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-20T17:30:00+00:00",
    "estadio": "Estadio de Mendizorroza",
    "mandante": {
@@ -119,17 +123,29 @@
     "escudo": "escudos/797.png"
    },
    "prob": [
+    0.5555,
+    0.2454,
+    0.1991
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 1,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.5576,
     0.2435,
     0.1989
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1570498,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-20T17:30:00+00:00",
    "estadio": "Coliseum Alfonso Pérez",
    "mandante": {
@@ -141,11 +157,23 @@
     "escudo": "escudos/539.png"
    },
    "prob": [
+    0.3277,
+    0.2839,
+    0.3883
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 1,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.3284,
     0.2821,
     0.3895
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1575263,
@@ -1021,7 +1049,7 @@
    "liga": 135,
    "competicao": "Italiano",
    "status": "encerrado",
-   "data": "2026-12-20T11:30:00+00:00",
+   "data": "2026-12-20T08:30:00-03:00",
    "estadio": "Stadio Artemio Franchi",
    "mandante": {
     "nome": "Fiorentina",
@@ -1054,7 +1082,7 @@
    "liga": 140,
    "competicao": "La Liga",
    "status": "encerrado",
-   "data": "2026-12-20T13:00:00+00:00",
+   "data": "2026-12-20T10:00:00-03:00",
    "estadio": "Estadio de Vallecas",
    "mandante": {
     "nome": "Rayo Vallecano",
@@ -1087,7 +1115,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-20T14:00:00+00:00",
+   "data": "2026-12-20T11:00:00-03:00",
    "estadio": "American Express Stadium",
    "mandante": {
     "nome": "Brighton",
@@ -1120,7 +1148,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-20T14:00:00+00:00",
+   "data": "2026-12-20T11:00:00-03:00",
    "estadio": "City Ground",
    "mandante": {
     "nome": "Nottingham Forest",
@@ -1153,7 +1181,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-20T14:00:00+00:00",
+   "data": "2026-12-20T11:00:00-03:00",
    "estadio": "Stadium of Light",
    "mandante": {
     "nome": "Sunderland",
@@ -1186,7 +1214,7 @@
    "liga": 135,
    "competicao": "Italiano",
    "status": "encerrado",
-   "data": "2026-12-20T14:00:00+00:00",
+   "data": "2026-12-20T11:00:00-03:00",
    "estadio": "Stadio Olimpico Grande Torino",
    "mandante": {
     "nome": "Torino",
@@ -1219,7 +1247,7 @@
    "liga": 135,
    "competicao": "Italiano",
    "status": "encerrado",
-   "data": "2026-12-20T14:00:00+00:00",
+   "data": "2026-12-20T11:00:00-03:00",
    "estadio": "Stadio Pier Luigi Penzo",
    "mandante": {
     "nome": "Venezia",
@@ -1252,7 +1280,7 @@
    "liga": 78,
    "competicao": "Bundesliga",
    "status": "encerrado",
-   "data": "2026-12-20T14:30:00+00:00",
+   "data": "2026-12-20T11:30:00-03:00",
    "estadio": "Europa-Park-Stadion",
    "mandante": {
     "nome": "SC Freiburg",
@@ -1285,7 +1313,7 @@
    "liga": 140,
    "competicao": "La Liga",
    "status": "encerrado",
-   "data": "2026-12-20T15:15:00+00:00",
+   "data": "2026-12-20T12:15:00-03:00",
    "estadio": "Municipal de Balaídos",
    "mandante": {
     "nome": "Celta Vigo",
