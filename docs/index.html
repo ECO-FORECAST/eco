@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="marca/eco-icone.svg">
 <link rel="stylesheet" href="estilo.css">
 <script src="i18n.js"></script>
-<script src="social.js?v=20261220a"></script>
+<script src="social.js?v=20261220b"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .topo-site .dentro, .rodape .dentro { max-width: 1060px; }
@@ -182,7 +182,7 @@
       const { data: { session } } = await sb.auth.getSession();
       eu = session ? session.user : null;
       if (eu) {
-        const { data } = await sb.from('perfis').select('id,apelido,nome,foto_url').eq('id', eu.id).maybeSingle(); meuPerfil = data;
+        const { data } = await sb.from('perfis').select('id,apelido,nome,foto_url,selo').eq('id', eu.id).maybeSingle(); meuPerfil = data;
         const [{ data: bl }, { data: sg }] = await Promise.all([
           sb.from('bloqueios').select('bloqueado').eq('usuario', eu.id), sb.from('seguindo').select('segue').eq('usuario', eu.id)]);
         bloqueados = new Set((bl || []).map((x) => x.bloqueado)); sigo = new Set((sg || []).map((x) => x.segue));
@@ -195,14 +195,17 @@
 
   // ---------- dados ----------
   const P = (b) => Promise.resolve(b);   // o pedido ao banco vira uma promessa comum
+  const CAMPOS_Q = 'id,chave,tipo,autor,criado,tema,titulo,titulo_en,descricao,fonte,opcoes,fecha_votos,prazo,eco_p,eco_atualizado,resultado,anulada,perfis!perguntas_autor_fkey(apelido,foto_url,selo)';
   const pegarJSON = (u) => fetch(u, { cache: 'no-store' }).then((r) => r.json()).catch(() => null);
   const [fut, chuva, pergs, temas] = await Promise.all([
     pegarJSON('futebol.json'), pegarJSON('alertario.json'),
-    sb ? P(sb.from('perguntas').select('id,chave,tema,titulo,titulo_en,descricao,opcoes,fecha_votos,prazo,eco_p,eco_atualizado,resultado,anulada').eq('anulada', false).order('prazo').limit(200)).then((r) => r.data || []) : [],
+    sb ? Promise.all([
+      P(sb.from('perguntas').select(CAMPOS_Q).eq('anulada', false).eq('tipo', 'eco').order('prazo').limit(200)).then((r) => r.data || []),
+      P(sb.from('perguntas').select(CAMPOS_Q).eq('anulada', false).neq('tipo', 'eco').order('criado', { ascending: false }).limit(200)).then((r) => r.data || [])]).then((a) => a.flat()) : [],
     sb ? P(sb.from('temas').select('*').order('ordem')).then((r) => r.data || []) : []]);
   const nomeTema = new Map(temas.map((t) => [t.id, (t.icone ? t.icone + ' ' : '') + (ECO.en ? t.nome_en : t.nome_pt)]));
   const agora = new Date();
-  const recentes = pergs.filter((q) => q.resultado == null || (agora - new Date(q.prazo)) < 10 * 86400000);
+  const recentes = pergs.filter((q) => q.resultado == null ? (q.tipo === 'eco' || (agora - new Date(q.fecha_votos)) < 30 * 86400000) : (agora - new Date(q.prazo)) < 10 * 86400000);
   const ids = recentes.map((q) => q.id);
   const meus = new Map(), resumo = new Map(), hist = new Map();
   if (sb && ids.length) {
@@ -262,7 +265,12 @@
     const meu = meus.has(q.id) ? meus.get(q.id) : null, r = resumo.get(q.id);
     const card = el('article', { class: 'card' });
     const situ = resolvida ? T('Resolvida', 'Settled') : aberta ? T('Votação até ', 'Voting until ') + data(q.fecha_votos) : T('Resultado em ', 'Result on ') + data(q.prazo);
-    card.append(el('div', { class: 'cima' }, el('span', {}, nomeTema.get(q.tema) || q.tema), el('span', {}, situ)));
+    const daPessoa = q.tipo === 'enquete' || q.tipo === 'previsao';
+    const quem = daPessoa ? ECO_SOCIAL.linkPerfil(q.perfis || { apelido: '—' }, true, 26)
+      : el('span', { class: 'linha', style: 'gap:6px' }, el('span', { class: 'marca-mini' }, 'e'), el('b', { style: 'color:var(--ink)' }, 'Eco'), ECO_SOCIAL.selo('oficial'));
+    const rotulo = q.tipo === 'enquete' ? T('📊 Enquete', '📊 Poll') : q.tipo === 'previsao' ? T('🎯 Previsão', '🎯 Prediction') : '';
+    card.append(el('div', { class: 'linha entre', style: 'margin-bottom:6px' }, quem, el('span', { class: 'mudo', style: 'font-size:.78rem' }, daPessoa ? quando(q.criado) : '')));
+    card.append(el('div', { class: 'cima' }, el('span', {}, [rotulo, nomeTema.get(q.tema) || q.tema].filter(Boolean).join(' · ')), el('span', {}, situ)));
     const link = 'pergunta.html?id=' + q.id + lang;
     card.append(el('h3', {}, el('a', { href: link }, ECO.en ? q.titulo_en || q.titulo : q.titulo)));
     let escolha = meu;
@@ -271,14 +279,15 @@
     const botoes = ops.map((nome, i) => {
       const p = q.eco_p ? Number(q.eco_p[i]) : null;
       const b = el('button', { type: 'button', class: 'op' + (resolvida && i === q.resultado ? ' certa' : '') },
-        el('i', { class: 'fundo', style: `width:${p != null ? (p * 100).toFixed(1) : 0}%` }), el('span', {}, nome), el('span', { class: 'pc' }, p != null ? pct(p) : '—'));
+        el('i', { class: 'fundo', style: `width:${p != null ? (p * 100).toFixed(1) : 0}%` }), el('span', {}, nome), el('span', { class: 'pc' }, p != null ? pct(p) : ''));
       b.onclick = () => { if (!podeVotar) { if (aberta && !podeAgir) location.href = 'comunidade.html'; return; } escolha = i; marcar(); };
       if (!podeVotar && !(aberta && !podeAgir)) b.disabled = true;
       return b;
     });
     const marcar = () => { botoes.forEach((b, i) => b.classList.toggle('sel', i === escolha)); bt.disabled = escolha == null; };
     marcar();
-    card.append(el('div', { class: 'mudo', style: 'font-size:.76rem;margin-bottom:-2px' }, T('Chance segundo o Eco', 'Eco’s odds')), ...botoes);
+    card.append(q.eco_p ? el('div', { class: 'mudo', style: 'font-size:.76rem;margin-bottom:-2px' }, T('Chance segundo o Eco', 'Eco’s odds')) : '', ...botoes);
+    if (q.tipo === 'previsao' && q.fonte) card.append(el('div', { class: 'mudo', style: 'font-size:.8rem;margin-top:6px' }, T('Como saber o resultado: ', 'How it’s settled: ') + q.fonte));
     const regra = (() => { try { return JSON.parse((q.descricao || '').split('[eco:')[1].replace(/\]\s*$/, '')); } catch (e) { return null; } })();
     if (regra && regra.atual != null) {
       const ehBtc = /^btc-/.test(q.chave || ''), v = Number(regra.atual), linha = Number(regra.cortes[0]);
@@ -302,6 +311,36 @@
     if (!(r && r.por_opcao)) pe.append(el('span', {}, r ? T(`${r.pessoas} ${r.pessoas === 1 ? 'voto' : 'votos'} · vote para ver a galera`, `${r.pessoas} ${r.pessoas === 1 ? 'vote' : 'votes'} · vote to see everyone`) : T('Seja o primeiro a votar', 'Be the first to vote')));
     pe.append(el('a', { class: 'ir', href: link, style: 'text-decoration:none' }, T('Comentários →', 'Comments →')));
     card.append(pe);
+    if (daPessoa && podeAgir) {
+      const acoes = el('div', { class: 'linha', style: 'margin-top:6px' });
+      if (q.autor === eu.id && q.tipo === 'previsao' && !aberta && !resolvida) {
+        acoes.append(el('span', { class: 'mudo', style: 'font-size:.84rem' }, T('A votação fechou. O que aconteceu?', 'Voting closed. What happened?')));
+        ops.forEach((nome, i) => acoes.append(el('button', { class: 'b2', onclick: async () => {
+          if (!confirm(T(`Marcar "${nome}" como resultado? Não dá para mudar depois.`, `Mark "${nome}" as the result? This can’t be changed.`))) return;
+          const { error } = await P(sb.rpc('marcar_resultado', { q: q.id, opcao: i }));
+          if (error) { alert(T('Não deu para marcar agora.', 'Could not mark it now.')); return; }
+          q.resultado = i; card.replaceWith(cartaoPergunta(q));
+        } }, nome)));
+      }
+      if (q.autor === eu.id && !r) acoes.append(el('button', { class: 'lnk', onclick: async () => {
+        if (!confirm(T('Apagar esta publicação?', 'Delete this post?'))) return;
+        const { error } = await P(sb.from('perguntas').delete().eq('id', q.id));
+        if (error) alert(T('Não dá para apagar depois que alguém votou.', 'You can’t delete it after someone has voted.')); else card.remove();
+      } }, T('Apagar', 'Delete')));
+      if (q.autor !== eu.id) {
+        if (resolvida && q.tipo === 'previsao') acoes.append(el('button', { class: 'lnk', onclick: async (ev) => {
+          const motivo = prompt(T('Por que o resultado marcado está errado?', 'Why is the marked result wrong?')); if (motivo === null) return;
+          await P(sb.from('contestacoes').insert({ pergunta: q.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null }));
+          ev.target.textContent = T('Contestação enviada', 'Dispute sent'); ev.target.disabled = true;
+        } }, T('Contestar resultado', 'Dispute result')));
+        acoes.append(el('button', { class: 'lnk', onclick: async (ev) => {
+          const motivo = prompt(T('Por que você está denunciando? (opcional)', 'Why are you reporting this? (optional)')); if (motivo === null) return;
+          await P(sb.from('denuncias_pergunta').insert({ pergunta: q.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null }));
+          ev.target.textContent = T('Denunciado. Obrigado.', 'Reported. Thank you.'); ev.target.disabled = true;
+        } }, T('Denunciar', 'Report')));
+      }
+      if (acoes.children.length) card.append(acoes);
+    }
     bt.onclick = async () => {
       if (escolha == null) return;
       if (!confirm(T(`Confirmar voto em "${ops[escolha]}"? Depois de votar não dá para mudar.`, `Confirm your vote for "${ops[escolha]}"? You can’t change it afterwards.`))) return;
@@ -344,9 +383,9 @@
     if (m.includes('ECO_LIMITE')) return T('Muitas publicações seguidas. Tente de novo daqui a pouco.', 'Too many posts in a row. Try again in a while.');
     return T('Algo deu errado: ', 'Something went wrong: ') + m;
   }
-  async function conversa(caixa, limite) {
+  async function conversa(caixa, limite, soSeguindo) {
     if (!sb) return;
-    if (podeAgir) {
+    if (podeAgir && filtro === 'conversa') {
       const area = el('textarea', { maxlength: '500', placeholder: T('O que você acha que vai acontecer?', 'What do you think will happen?') });
       const m = el('span', { class: 'erro-msg' });
       const bt = el('button', { class: 'b' }, T('Publicar', 'Post'));
@@ -361,9 +400,9 @@
       caixa.append(el('div', { class: 'card compor' }, el('div', { class: 'linha', style: 'margin-bottom:8px' }, ECO_SOCIAL.avatar(meuPerfil, 32), el('b', {}, '@' + meuPerfil.apelido)), area,
         el('div', { class: 'linha entre', style: 'margin-top:8px' }, m, bt)));
     }
-    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido,foto_url)').is('evento', null).is('pergunta', null).order('criado', { ascending: false }).limit(300);
+    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido,foto_url,selo)').is('evento', null).is('pergunta', null).order('criado', { ascending: false }).limit(300);
     if (error) return;
-    const vis = (data || []).filter((p) => !bloqueados.has(p.usuario));
+    const vis = (data || []).filter((p) => !bloqueados.has(p.usuario) && (!soSeguindo || sigo.has(p.usuario) || p.usuario === eu.id));
     const filhos = new Map();
     for (const p of vis) if (p.resposta) { if (!filhos.has(p.resposta)) filhos.set(p.resposta, []); filhos.get(p.resposta).push(p); }
     const raiz = vis.filter((p) => !p.resposta).slice(0, limite);
@@ -409,8 +448,93 @@
       el('p', {}, ECO_SOCIAL.textoRico(p.texto)), acoes);
   }
 
+  // ---------- criar: publicação, enquete ou previsão ----------
+  const ERROS_Q = { ECO_FILTRO: T('Tem palavras que não são permitidas no Eco.', 'It contains words that are not allowed on Eco.'),
+    ECO_LIMITE: T('Você chegou ao limite de publicações de hoje. Tente amanhã.', 'You’ve reached today’s limit. Try again tomorrow.'),
+    ECO_PRAZO: T('Escolha um prazo entre 1 hora e 1 ano.', 'Pick a deadline between 1 hour and 1 year.'),
+    ECO_OPCOES: T('Use de 2 a 6 opções, cada uma com até 60 letras.', 'Use 2 to 6 options, up to 60 characters each.') };
+  const erroQ = (e) => { const m = (e && e.message) || ''; for (const [k, v] of Object.entries(ERROS_Q)) if (m.includes(k)) return v; return T('Algo deu errado: ', 'Something went wrong: ') + m; };
+  function criar() {
+    if (!sb) return null;
+    if (!podeAgir) return el('a', { class: 'card', href: 'comunidade.html', style: 'display:flex;align-items:center;gap:12px' }, el('span', { style: 'font-size:1.6rem' }, '✍️'),
+      el('div', {}, el('b', {}, T('Crie suas enquetes e previsões', 'Create your own polls and predictions')),
+        el('div', { class: 'mudo', style: 'font-size:.88rem' }, T('Pergunte qualquer coisa e veja o que a galera acha. Crie sua conta grátis →', 'Ask anything and see what everyone thinks. Create your free account →'))));
+    const card = el('div', { class: 'card compor' });
+    let modo = 'texto';
+    const abas = el('div', { class: 'chips', style: 'position:static;padding:0 0 10px' });
+    const corpo = el('div', {});
+    const MODOS = [['texto', T('💬 Publicação', '💬 Post')], ['enquete', T('📊 Enquete', '📊 Poll')], ['previsao', T('🎯 Previsão', '🎯 Prediction')]];
+    MODOS.forEach(([k, nome]) => abas.append(el('button', { 'data-m': k, onclick: () => { modo = k; montar(); } }, nome)));
+    const inp = (attrs) => el('input', { type: 'text', style: 'width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:10px;padding:9px 11px;font:inherit;background:var(--surface);color:var(--ink)', ...attrs });
+    function montar() {
+      abas.querySelectorAll('button').forEach((b) => b.classList.toggle('ativo', b.dataset.m === modo));
+      corpo.replaceChildren();
+      const m = el('span', { class: 'erro-msg' });
+      if (modo === 'texto') {
+        const area = el('textarea', { maxlength: '500', placeholder: T('O que você acha que vai acontecer?', 'What do you think will happen?') });
+        const bt = el('button', { class: 'b' }, T('Publicar', 'Post'));
+        bt.onclick = async () => {
+          const texto = area.value.trim(); if (!texto) return;
+          bt.disabled = true; const { error } = await P(sb.from('posts').insert({ usuario: eu.id, texto })); bt.disabled = false;
+          if (error) { m.textContent = erroAmigavel(error); return; }
+          area.value = ''; filtro = 'conversa'; desenhar();
+        };
+        corpo.append(area, el('div', { class: 'linha entre', style: 'margin-top:8px' }, m, bt));
+        return;
+      }
+      const prev = modo === 'previsao';
+      const titulo = inp({ maxlength: '200', placeholder: prev ? T('Ex.: O Flamengo contrata um centroavante até 31/01?', 'E.g.: Will Real Madrid sign a striker by Jan 31?') : T('Ex.: Quem foi o melhor jogador do Brasileirão?', 'E.g.: Who was the best player of the season?') });
+      const tema = el('select', { style: 'border:1px solid var(--line-strong);border-radius:10px;padding:8px;font:inherit;background:var(--surface);color:var(--ink)' },
+        ...temas.filter((t) => t.ativo !== false).map((t) => el('option', { value: t.id }, (t.icone ? t.icone + ' ' : '') + (ECO.en ? t.nome_en : t.nome_pt))));
+      tema.value = 'outros';
+      const lista = el('div', { class: 'pilha' });
+      const addOp = (v) => { if (lista.children.length >= 6) return; lista.append(inp({ maxlength: '60', value: v || '', placeholder: T('Opção ', 'Option ') + (lista.children.length + 1) })); };
+      (prev ? [T('Sim', 'Yes'), T('Não', 'No')] : ['', '']).forEach(addOp);
+      const maisOp = el('button', { class: 'lnk', type: 'button', onclick: () => addOp('') }, T('+ adicionar opção', '+ add option'));
+      let prazoEl, fonte;
+      if (prev) {
+        const amanha = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+        prazoEl = el('input', { type: 'date', value: amanha, min: new Date(Date.now() + 86400000).toISOString().slice(0, 10), style: 'border:1px solid var(--line-strong);border-radius:10px;padding:8px;font:inherit;background:var(--surface);color:var(--ink)' });
+        fonte = inp({ maxlength: '300', placeholder: T('Como vamos saber o resultado? (ex.: site oficial do clube)', 'How will we know the result? (e.g. the club’s official site)') });
+      } else {
+        prazoEl = el('select', { style: 'border:1px solid var(--line-strong);border-radius:10px;padding:8px;font:inherit;background:var(--surface);color:var(--ink)' },
+          el('option', { value: '1' }, T('1 dia', '1 day')), el('option', { value: '3' }, T('3 dias', '3 days')), el('option', { value: '7', selected: '' }, T('7 dias', '7 days')), el('option', { value: '30' }, T('30 dias', '30 days')));
+      }
+      const bt = el('button', { class: 'b' }, prev ? T('Publicar previsão', 'Post prediction') : T('Publicar enquete', 'Post poll'));
+      bt.onclick = async () => {
+        const opcoes = [...lista.querySelectorAll('input')].map((x) => x.value.trim()).filter(Boolean).map((pt) => ({ pt }));
+        if (titulo.value.trim().length < 5) { m.textContent = T('Escreva a pergunta (pelo menos 5 letras).', 'Write the question (at least 5 characters).'); return; }
+        if (opcoes.length < 2) { m.textContent = T('Coloque pelo menos 2 opções.', 'Add at least 2 options.'); return; }
+        const fecha = prev ? new Date(prazoEl.value + 'T23:59:00') : new Date(Date.now() + Number(prazoEl.value) * 86400000);
+        bt.disabled = true;
+        const { error } = await P(sb.from('perguntas').insert({ tipo: modo, autor: eu.id, tema: tema.value, titulo: titulo.value.trim(), opcoes,
+          fecha_votos: fecha.toISOString(), prazo: fecha.toISOString(), fonte: prev ? (fonte.value.trim() || null) : null }));
+        bt.disabled = false;
+        if (error) { m.textContent = erroQ(error); return; }
+        location.href = 'index.html?f=seguindo' + lang;
+      };
+      corpo.append(titulo, el('div', { class: 'pilha', style: 'margin-top:8px' }, lista), maisOp,
+        el('div', { class: 'linha', style: 'margin-top:6px' }, el('span', { class: 'mudo', style: 'font-size:.85rem' }, T('Tema:', 'Topic:')), tema,
+          el('span', { class: 'mudo', style: 'font-size:.85rem' }, prev ? T('Votação até:', 'Voting until:') : T('Duração:', 'Duration:')), prazoEl),
+        fonte ? el('div', { style: 'margin-top:8px' }, fonte) : '',
+        el('p', { class: 'mudo', style: 'font-size:.8rem;margin:8px 0 0' }, prev
+          ? T('Previsão conta no placar: quando a votação fechar, você marca o que aconteceu (e a galera pode contestar).', 'Predictions count on the leaderboard: when voting closes, you mark what happened (and others can dispute).')
+          : T('Enquete é opinião: não tem resposta certa e não conta no placar.', 'Polls are opinions: no right answer, they don’t count on the leaderboard.')),
+        el('div', { class: 'linha entre', style: 'margin-top:8px' }, m, bt));
+    }
+    montar();
+    card.append(abas, corpo);
+    return card;
+  }
+  // "em alta": mais votos e mais recentes primeiro
+  const emAlta = (lst) => lst.slice().sort((a, b) => {
+    const nota = (q) => ((resumo.get(q.id) || {}).pessoas || 0) + 1;
+    const idade = (q) => (Date.now() - new Date(q.criado)) / 3600000 + 2;
+    return nota(b) / Math.pow(idade(b), 1.4) - nota(a) / Math.pow(idade(a), 1.4);
+  });
+
   // ---------- o feed ----------
-  const FILTROS = [['tudo', T('Tudo', 'All')], ['futebol', T('⚽ Futebol', '⚽ Football')], ['mercado', T('📈 Mercado', '📈 Markets')], ['chuva', T('🌧️ Chuva', '🌧️ Rain')], ['conversa', T('💬 Conversa', '💬 Talk')]];
+  const FILTROS = [['tudo', T('Para você', 'For you')], ['seguindo', T('Seguindo', 'Following')], ['futebol', T('⚽ Futebol', '⚽ Football')], ['mercado', T('📈 Mercado', '📈 Markets')], ['chuva', T('🌧️ Chuva', '🌧️ Rain')], ['conversa', T('💬 Conversa', '💬 Talk')]];
   let filtro = new URLSearchParams(location.search).get('f') || 'tudo';
   if (!FILTROS.some(([k]) => k === filtro)) filtro = 'tudo';
   const chips = $('chips');
@@ -422,7 +546,8 @@
   const destaque = () => proximos.filter((j) => new Date(j.data) - new Date() < 48 * 3600000)
     .sort((a, b) => (IMPORTANTE.test(b.competicao) - IMPORTANTE.test(a.competicao)) || (new Date(a.data) - new Date(b.data))).slice(0, 5)
     .sort((a, b) => new Date(a.data) - new Date(b.data));
-  const abertasDe = (tema) => recentes.filter((q) => (!tema || q.tema === tema) && q.resultado == null);
+  const abertasDe = (tema) => recentes.filter((q) => q.tipo === 'eco' && (!tema || q.tema === tema) && q.resultado == null);
+  const dasPessoas = (tema) => recentes.filter((q) => q.tipo !== 'eco' && (!tema || q.tema === tema));
 
   let desenhando = 0;
   async function desenhar() {
@@ -432,12 +557,19 @@
     const sec = (txt, vivo) => f.append(el('h2', { class: 'sec' }, vivo ? el('span', { class: 'ponto-vivo' }) : null, txt));
     const trocar = () => $('feed').replaceWith(f);
     if (filtro === 'tudo') {
+      const cr = criar(); if (cr) f.append(cr);
       if (vivos.length) { sec(T('Ao vivo agora', 'Live now'), true); vivos.forEach((j) => f.append(cartaoJogo(j))); sec(T('Em destaque', 'Featured')); }
       const mistura = [];
-      const pj = destaque(), pq = abertasDe(null).sort((a, b) => new Date(a.prazo) - new Date(b.prazo)), cc = cartaoChuva();
+      const pj = destaque(), pq = abertasDe(null).sort((a, b) => new Date(a.prazo) - new Date(b.prazo)), cc = cartaoChuva(), pp = emAlta(dasPessoas(null).filter((q) => q.resultado == null));
       if (pj.length) mistura.push(cartaoJogo(pj.shift()));
       if (cc) mistura.push(cc);
-      while (pj.length || pq.length) { if (pq.length) mistura.push(cartaoPergunta(pq.shift())); if (pj.length) mistura.push(cartaoJogo(pj.shift())); if (pj.length) mistura.push(cartaoJogo(pj.shift())); }
+      while (pj.length || pq.length || pp.length) {
+        if (pp.length) mistura.push(cartaoPergunta(pp.shift()));
+        if (pq.length) mistura.push(cartaoPergunta(pq.shift()));
+        if (pj.length) mistura.push(cartaoJogo(pj.shift()));
+        if (pp.length) mistura.push(cartaoPergunta(pp.shift()));
+        if (pj.length) mistura.push(cartaoJogo(pj.shift()));
+      }
       mistura.forEach((c) => f.append(c));
       if (!mistura.length && !vivos.length) f.append(el('p', { class: 'card mudo' }, T('Nada em destaque agora. Volte daqui a pouco.', 'Nothing featured right now. Check back soon.')));
       sec(T('💬 Conversa', '💬 Talk'));
@@ -455,17 +587,28 @@
       [...grupos.keys()].sort((a, b) => (IMPORTANTE.test(b) - IMPORTANTE.test(a)) || a.localeCompare(b))
         .forEach((c) => { sec(c === 'Italiano' && ECO.en ? 'Serie A' : c); grupos.get(c).forEach((j) => f.append(cartaoJogo(j))); });
       abertasDe('futebol').forEach((q) => f.append(cartaoPergunta(q)));
+      const pf = emAlta(dasPessoas('futebol')); if (pf.length) { sec(T('Enquetes e previsões da galera', 'Polls and predictions from the community')); pf.forEach((q) => f.append(cartaoPergunta(q))); }
       if (!vivos.length && !proximos.length) f.append(el('p', { class: 'card mudo' }, T('Nenhum jogo nos próximos dias.', 'No matches in the next few days.')));
       f.append(el('p', { style: 'margin:4px 0 0' }, el('a', { href: 'futebol.html' + (ECO.en ? '?lang=en' : '') }, T('Resultados, campeão e o placar do Eco no futebol →', 'Results, title odds and Eco’s football track record →'))));
     }
     if (filtro === 'mercado') {
-      const qs = recentes.filter((q) => q.tema === 'mercado' || q.tema === 'economia').sort((a, b) => (a.resultado != null) - (b.resultado != null) || new Date(a.prazo) - new Date(b.prazo));
+      const qs = recentes.filter((q) => q.tipo === 'eco' && (q.tema === 'mercado' || q.tema === 'economia')).sort((a, b) => (a.resultado != null) - (b.resultado != null) || new Date(a.prazo) - new Date(b.prazo));
       qs.forEach((q) => f.append(cartaoPergunta(q)));
       if (!qs.length) f.append(el('p', { class: 'card mudo' }, T('As perguntas de mercado aparecem aqui em breve.', 'Market questions will appear here soon.')));
+      const pm2 = emAlta(dasPessoas().filter((q) => q.tema === 'mercado' || q.tema === 'economia')); if (pm2.length) { sec(T('Enquetes e previsões da galera', 'Polls and predictions from the community')); pm2.forEach((q) => f.append(cartaoPergunta(q))); }
     }
     if (filtro === 'chuva') {
       const cc = cartaoChuva(); f.append(cc || el('p', { class: 'card mudo' }, T('Previsão da chuva indisponível agora.', 'Rain forecast unavailable right now.')));
       abertasDe('chuva').forEach((q) => f.append(cartaoPergunta(q)));
+    }
+    if (filtro === 'seguindo') {
+      if (!podeAgir) { f.append(el('p', { class: 'card mudo' }, T('Entre no Eco para seguir pessoas e ver aqui o que elas publicam.', 'Sign in to follow people and see their posts here.'), ' ', el('a', { href: 'comunidade.html' }, T('Criar conta grátis →', 'Create free account →')))); trocar(); return; }
+      const qs = recentes.filter((q) => q.tipo !== 'eco' && (sigo.has(q.autor) || q.autor === eu.id)).sort((a, b) => new Date(b.criado) - new Date(a.criado));
+      qs.forEach((q) => f.append(cartaoPergunta(q)));
+      sec(T('💬 Publicações de quem você segue', '💬 Posts from people you follow'));
+      const cv = el('div', { class: 'feed' }); f.append(cv); trocar();
+      await conversa(cv, 40, true);
+      return;
     }
     if (filtro === 'conversa') { trocar(); await conversa(f, 60); return; }
     trocar();
@@ -487,7 +630,7 @@
       const link = 'perfil.html?u=' + encodeURIComponent(meuPerfil.apelido);
       const num = (n, rot) => el('a', { href: link }, el('b', {}, String(n)), el('span', {}, rot));
       c.append(el('a', { href: link, style: 'display:inline-block' }, ECO_SOCIAL.avatar(meuPerfil, 64)),
-        el('div', { class: 'nome' }, meuPerfil.nome || meuPerfil.apelido), el('div', { class: 'mudo' }, '@' + meuPerfil.apelido),
+        el('div', { class: 'nome' }, meuPerfil.nome || meuPerfil.apelido, ' ', ECO_SOCIAL.selo(meuPerfil.selo) || ''), el('div', { class: 'mudo' }, '@' + meuPerfil.apelido),
         el('div', { class: 'numeros' }, num(palp + vot, T('palpites', 'predictions')), num(seguidores, T('seguidores', 'followers')), num(seguindo, T('seguindo', 'following'))));
     }
     const top = $('top');
@@ -497,16 +640,16 @@
     const s = new Map();
     for (const x of [...(fu || []).map((x) => ({ ...x, n: Number(x.jogos) })), ...(pe || []).map((x) => ({ ...x, n: Number(x.perguntas) }))]) {
       const r = s.get(x.usuario) || { usuario: x.usuario, apelido: x.apelido, n: 0, a: 0, ae: 0 };
-      r.n += x.n; r.a += Number(x.acertos); r.ae += Number(x.acerto_eco || 0) * x.n; s.set(x.usuario, r);
+      r.n += x.n; r.a += Number(x.acertos); if (x.acerto_eco != null) { r.ae += Number(x.acerto_eco) * x.n; r.ne = (r.ne || 0) + x.n; } s.set(x.usuario, r);
     }
     const linhas = [...s.values()].filter((r) => r.n >= 3).map((r) => ({ ...r, ac: r.a / r.n })).sort((a, b) => b.ac - a.ac || b.n - a.n).slice(0, 5);
     top.replaceChildren();
     if (!linhas.length) { top.append(el('p', { class: 'mudo', style: 'margin:0;font-size:.9rem' }, T('O pódio aparece quando os primeiros palpites tiverem resultado.', 'The podium appears once the first predictions are settled.'))); return; }
-    const { data: fotos } = await sb.from('perfis').select('id,apelido,foto_url').in('id', linhas.map((r) => r.usuario));
+    const { data: fotos } = await sb.from('perfis').select('id,apelido,foto_url,selo').in('id', linhas.map((r) => r.usuario));
     const fm = new Map((fotos || []).map((p) => [p.id, p]));
-    linhas.forEach((r, i) => top.append(el('div', { class: 'l' }, el('span', { class: 'pos' }, String(i + 1)), ECO_SOCIAL.linkPerfil(fm.get(r.usuario) || { apelido: r.apelido }, true, 26), el('b', {}, pct(r.ac)))));
-    const tn = [...s.values()].reduce((x, r) => x + r.n, 0), te = [...s.values()].reduce((x, r) => x + r.ae, 0);
-    if (tn) top.append(el('div', { class: 'l eco' }, el('span', {}, ''), el('span', { class: 'linha' }, el('span', { class: 'marca-mini' }, 'e'), el('b', {}, 'Eco')), el('b', {}, pct(te / tn))));
+    linhas.forEach((r, i) => top.append(el('div', { class: 'l' }, el('span', { class: 'pos' }, String(i + 1)), ECO_SOCIAL.linkPerfil(fm.get(r.usuario) || { apelido: r.apelido }, true, 26), el('b', {}, Math.round(r.ac * 100) + '%'))));
+    const tn = [...s.values()].reduce((x, r) => x + (r.ne || 0), 0), te = [...s.values()].reduce((x, r) => x + r.ae, 0);
+    if (tn) top.append(el('div', { class: 'l eco' }, el('span', {}, ''), el('span', { class: 'linha' }, el('span', { class: 'marca-mini' }, 'e'), el('b', {}, 'Eco')), el('b', {}, Math.round((te / tn) * 100) + '%')));
   }
 
   desenhar();

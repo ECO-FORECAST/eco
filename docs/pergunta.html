@@ -8,7 +8,7 @@
 <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
 <script src="i18n.js"></script>
-<script src="social.js?v=20261219c"></script>
+<script src="social.js?v=20261220b"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .pilha > * + * { margin-top:12px; }
@@ -101,7 +101,7 @@
     <p class="mudo" id="hist-leg" style="margin:4px 0 0;font-size:.8rem"></p>
   </section>
   <section class="cartao" id="caixa-fonte" hidden>
-    <b id="t-fonte">Como é conferida</b>
+    <b id="t-fonte">Como funciona</b>
     <p class="fonte-l" id="fonte" style="margin:6px 0 0"></p>
     <p class="mudo" id="metodo" style="margin:8px 0 0;font-size:.85rem"></p>
   </section>
@@ -138,7 +138,7 @@
   const data = (iso) => new Date(iso).toLocaleString(ECO.loc, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   const id = Number(new URLSearchParams(location.search).get('id'));
   if (ECO.en) {
-    for (const [k, v] of Object.entries({ voltar: '← Home', 't-hist': 'How Eco’s odds changed', 't-fonte': 'How it is settled', 't-coment': 'Comments', 'bt-coment': 'Comment', 'bt-votar': 'Vote' })) $(k).textContent = v;
+    for (const [k, v] of Object.entries({ voltar: '← Home', 't-hist': 'How Eco’s odds changed', 't-fonte': 'How it works', 't-coment': 'Comments', 'bt-coment': 'Comment', 'bt-votar': 'Vote' })) $(k).textContent = v;
   }
   $('novo-coment').placeholder = T('O que você acha?', 'What do you think?');
   if (!window.supabase || !id) { $('carregando').textContent = T('Pergunta não encontrada.', 'Question not found.'); return; }
@@ -148,7 +148,7 @@
   let meuApelido = null;
   if (eu) { const { data } = await sb.from('perfis').select('apelido').eq('id', eu.id).maybeSingle(); meuApelido = data ? data.apelido : null; }
 
-  const { data: q } = await sb.from('perguntas').select('*').eq('id', id).maybeSingle();
+  const { data: q } = await sb.from('perguntas').select('*,perfis!perguntas_autor_fkey(apelido,foto_url,selo)').eq('id', id).maybeSingle();
   if (!q) { $('carregando').textContent = T('Pergunta não encontrada.', 'Question not found.'); return; }
   const { data: tema } = await sb.from('temas').select('*').eq('id', q.tema).maybeSingle();
   const ops = q.opcoes.map((o) => (ECO.en ? o.en || o.pt : o.pt));
@@ -157,6 +157,10 @@
   $('carregando').hidden = true; $('topo').hidden = false;
   $('tema').textContent = tema ? (tema.icone ? tema.icone + ' ' : '') + (ECO.en ? tema.nome_en : tema.nome_pt) : q.tema;
   $('titulo').textContent = titulo;
+  const daPessoa = q.tipo === 'enquete' || q.tipo === 'previsao';
+  $('tema').prepend(daPessoa ? (q.tipo === 'enquete' ? T('📊 Enquete · ', '📊 Poll · ') : T('🎯 Previsão · ', '🎯 Prediction · ')) : '');
+  $('titulo').before(el('div', { style: 'margin:6px 0' }, daPessoa ? ECO_SOCIAL.linkPerfil(q.perfis || { apelido: '—' }, true, 28)
+    : el('span', { class: 'linha', style: 'gap:6px' }, el('b', {}, 'Eco'), ECO_SOCIAL.selo('oficial'))));
   const desc = ((ECO.en ? q.descricao_en || q.descricao : q.descricao) || '').replace(/\s*\[eco:.*\]\s*$/s, '');
   $('descricao').textContent = desc; $('descricao').hidden = !desc;
   const agora = new Date(), aberta = q.resultado == null && !q.anulada && agora < new Date(q.fecha_votos), resolvida = q.resultado != null;
@@ -171,7 +175,7 @@
   const botoes = ops.map((nome, i) => {
     const p = q.eco_p ? Number(q.eco_p[i]) : null;
     const b = el('button', { type: 'button', class: 'op' + (resolvida && i === q.resultado ? ' certa' : '') },
-      el('i', { class: 'fundo', style: `width:${p != null ? (p * 100).toFixed(1) : 0}%` }), el('span', {}, nome), el('span', { class: 'pc' }, p != null ? pct(p) : '—'));
+      el('i', { class: 'fundo', style: `width:${p != null ? (p * 100).toFixed(1) : 0}%` }), el('span', {}, nome), el('span', { class: 'pc' }, p != null ? pct(p) : ''));
     if (!podeVotar) b.disabled = true;
     b.onclick = () => { escolha = i; botoes.forEach((x, k) => x.classList.toggle('sel', k === escolha)); $('bt-votar').disabled = false; };
     return b;
@@ -209,7 +213,20 @@
     $('caixa-hist').hidden = false;
   }
   // fonte e método
-  $('fonte').replaceChildren(T('Fonte oficial: ', 'Official source: '), q.fonte_url ? el('a', { href: q.fonte_url, target: '_blank', rel: 'noopener' }, q.fonte) : q.fonte, '. ',
+  if (q.tipo === 'enquete') $('fonte').replaceChildren(T('Enquete de opinião: não tem resposta certa e não conta no placar. Votação até ', 'Opinion poll: no right answer, it doesn’t count on the leaderboard. Voting until ') + data(q.fecha_votos) + '.');
+  else if (q.tipo === 'previsao') {
+    $('fonte').replaceChildren(T('Quem criou marca o resultado depois que a votação fecha; a galera pode contestar. ', 'The creator marks the result after voting closes; others can dispute it. ')
+      + (q.fonte ? T('Como saber: ', 'How to check: ') + q.fonte + '. ' : '') + T('Votação até ', 'Voting until ') + data(q.fecha_votos) + '.');
+    if (eu && q.autor === eu.id && !aberta && !resolvida) {
+      const caixa = el('div', { class: 'linha', style: 'margin-top:10px' }, el('b', {}, T('O que aconteceu?', 'What happened?')));
+      ops.forEach((nome, i) => caixa.append(el('button', { class: 'b2', onclick: async () => {
+        if (!confirm(T(`Marcar "${nome}" como resultado? Não dá para mudar depois.`, `Mark "${nome}" as the result? This can’t be changed.`))) return;
+        const { error } = await sb.rpc('marcar_resultado', { q: q.id, opcao: i });
+        if (error) alert(T('Não deu para marcar agora.', 'Could not mark it now.')); else location.reload();
+      } }, nome)));
+      $('fonte').after(caixa);
+    }
+  } else $('fonte').replaceChildren(T('Fonte oficial: ', 'Official source: '), q.fonte_url ? el('a', { href: q.fonte_url, target: '_blank', rel: 'noopener' }, q.fonte) : q.fonte, '. ',
     T('Prazo: ', 'Deadline: ') + data(q.prazo) + '.');
   $('metodo').textContent = q.eco_metodo ? T('Como o Eco calcula: ', 'How Eco computes it: ') + q.eco_metodo : '';
   $('caixa-fonte').hidden = false;
@@ -222,7 +239,7 @@
     $('form-coment').hidden = !pode;
     $('entre-para').hidden = pode;
     if (!pode) $('entre-para').replaceChildren(el('a', { href: 'comunidade.html' }, eu ? T('Escolha seu apelido', 'Pick your nickname') : T('Entre no Eco', 'Sign in')), T(' para comentar.', ' to comment.'));
-    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido,foto_url)').eq('pergunta', q.id).order('criado', { ascending: true }).limit(300);
+    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido,foto_url,selo)').eq('pergunta', q.id).order('criado', { ascending: true }).limit(300);
     const caixa = $('comentarios');
     if (error) { caixa.replaceChildren(el('p', { class: 'erro-msg' }, T('Não deu para carregar os comentários.', 'Could not load comments.'))); return; }
     const filhos = new Map();

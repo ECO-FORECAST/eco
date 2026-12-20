@@ -8,7 +8,7 @@
 <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
 <script src="i18n.js"></script>
-<script src="social.js?v=20261219c"></script>
+<script src="social.js?v=20261220b"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .pilha > * + * { margin-top:12px; }
@@ -95,8 +95,13 @@
     <div class="selos" id="selos"></div>
   </section>
 
+  <section class="pilha" id="caixa-pub" hidden>
+    <h2 style="margin:8px 0 0;font-size:1.1rem" id="t-pub">Enquetes e previsões</h2>
+    <div class="pilha" id="pubs"></div>
+  </section>
+
   <section class="pilha" id="caixa-palpites" hidden>
-    <h2 style="margin:8px 0 0;font-size:1.1rem" id="t-grade">Palpites</h2>
+    <h2 style="margin:8px 0 0;font-size:1.1rem" id="t-grade">Votos nos jogos</h2>
     <div class="grade" id="grade"></div>
   </section>
 </div></main>
@@ -124,7 +129,7 @@
 
   if (ECO.en) {
     for (const [k, v] of Object.entries({ voltar: '← Home', carregando: 'Loading profile…', 't-palpites': 'predictions', 't-seguidores': 'followers',
-      't-seguindo': 'following', 't-cred': 'Track record', 't-cred-exp': 'Only votes on matches that have finished count.', 't-grade': 'Predictions',
+      't-seguindo': 'following', 't-cred': 'Track record', 't-cred-exp': 'Only votes on matches that have finished count.', 't-grade': 'Votes', 't-pub': 'Polls and predictions',
       't-ed-nome': 'Name', 'bt-cancelar': 'Cancel', 'bt-salvar': 'Save', 'l-termos': 'Terms of Use', 'l-priv': 'Privacy Policy' })) if ($(k)) $(k).textContent = v;
   }
   if (!window.supabase) { $('carregando').textContent = T('Não foi possível carregar. Recarregue a página.', 'Could not load. Reload the page.'); return; }
@@ -135,14 +140,14 @@
   // sem ?u= : abre o meu perfil
   let perfil = null;
   if (apelidoPedido) {
-    const { data } = await sb.from('perfis').select('id,apelido,nome,bio,foto_url,criado').eq('apelido', apelidoPedido).maybeSingle();
+    const { data } = await sb.from('perfis').select('id,apelido,nome,bio,foto_url,criado,selo').eq('apelido', apelidoPedido).maybeSingle();
     perfil = data;
     if (!perfil) {   // o @ pode ter sido digitado com maiúsculas diferentes
-      const { data: d2 } = await sb.from('perfis').select('id,apelido,nome,bio,foto_url,criado').ilike('apelido', apelidoPedido.replace(/[\\%_]/g, (c) => '\\' + c)).limit(1);
+      const { data: d2 } = await sb.from('perfis').select('id,apelido,nome,bio,foto_url,criado,selo').ilike('apelido', apelidoPedido.replace(/[\\%_]/g, (c) => '\\' + c)).limit(1);
       perfil = d2 && d2[0];
     }
   } else if (eu) {
-    const { data } = await sb.from('perfis').select('id,apelido,nome,bio,foto_url,criado').eq('id', eu.id).maybeSingle();
+    const { data } = await sb.from('perfis').select('id,apelido,nome,bio,foto_url,criado,selo').eq('id', eu.id).maybeSingle();
     perfil = data;
   }
   if (!perfil) {
@@ -158,6 +163,7 @@
   function mostrarTopo() {
     $('foto').replaceChildren(ECO_SOCIAL.avatar(perfil, 86));
     $('nome').textContent = perfil.nome || perfil.apelido;
+    const sl = ECO_SOCIAL.selo(perfil.selo); if (sl) $('nome').append(' ', sl);
     $('apelido').textContent = '@' + perfil.apelido;
     $('bio').hidden = !perfil.bio; $('bio').replaceChildren(perfil.bio ? ECO_SOCIAL.textoRico(perfil.bio) : '');
     $('topo').hidden = false; $('carregando').hidden = true;
@@ -250,7 +256,7 @@
     const nome = $('ed-nome').value.trim(), bio = $('ed-bio').value.trim();
     $('bt-salvar').disabled = true;
     const { data, error } = await sb.from('perfis').update({ nome: nome || null, bio: bio || null, foto_url: fotoEscolhida })
-      .eq('id', perfil.id).select('id,apelido,nome,bio,foto_url,criado').maybeSingle();
+      .eq('id', perfil.id).select('id,apelido,nome,bio,foto_url,criado,selo').maybeSingle();
     $('bt-salvar').disabled = false;
     if (error || !data) {
       const m = (error && error.message) || '';
@@ -294,6 +300,22 @@
       el('div', { style: 'margin-top:4px' }, T('Votou: ', 'Picked: '), el('b', {}, nm[c])), res));
   }
   $('caixa-palpites').hidden = false;
+
+  // enquetes e previsões que a pessoa criou (o "feed pessoal" dela)
+  {
+    const { data: pubs } = await sb.from('perguntas').select('id,tipo,tema,titulo,opcoes,fecha_votos,resultado,anulada,criado')
+      .eq('autor', perfil.id).eq('anulada', false).order('criado', { ascending: false }).limit(50);
+    const caixa = $('pubs');
+    for (const q of pubs || []) {
+      const aberta = q.resultado == null && new Date() < new Date(q.fecha_votos);
+      const situ = q.resultado != null ? T('Resultado: ', 'Result: ') + (q.opcoes[q.resultado].pt) : aberta ? T('Aberta até ', 'Open until ') + new Date(q.fecha_votos).toLocaleDateString(ECO.loc) : T('Votação encerrada', 'Voting closed');
+      caixa.append(el('a', { class: 'cartao', style: 'display:block;text-decoration:none;color:inherit;padding:12px 14px', href: 'pergunta.html?id=' + q.id + (ECO.en ? '&lang=en' : '') },
+        el('div', { class: 'mudo', style: 'font-size:.78rem' }, (q.tipo === 'previsao' ? T('🎯 Previsão', '🎯 Prediction') : T('📊 Enquete', '📊 Poll')) + ' · ' + situ),
+        el('b', {}, q.titulo)));
+    }
+    if ((pubs || []).length) $('caixa-pub').hidden = false;
+    else if (meu) { caixa.append(el('p', { class: 'mudo' }, T('Você ainda não criou enquetes nem previsões. Crie a primeira no Início!', 'You haven’t created polls or predictions yet. Create your first one on Home!'))); $('caixa-pub').hidden = false; }
+  }
 
   // credibilidade: acerto, comparação com o Eco, posição e sequência
   const { data: placar } = await sb.from('placar_usuarios').select('usuario,rodada,jogos,acertos,acerto,acerto_eco');

@@ -8,7 +8,7 @@
 <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
 <script src="i18n.js"></script>
-<script src="social.js?v=20261219c"></script>
+<script src="social.js?v=20261220b"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .pilha > * + * { margin-top:12px; }
@@ -341,7 +341,7 @@
     $('form-coment').hidden = !pode;
     $('entre-para').hidden = pode;
     if (!pode) $('entre-para').replaceChildren(el('a', { href: 'comunidade.html' }, eu ? T('Escolha seu apelido', 'Pick your nickname') : T('Entre no Eco', 'Sign in')), T(' para comentar.', ' to comment.'));
-    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido,foto_url)').eq('evento', j.id).order('criado', { ascending: true }).limit(300);
+    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido,foto_url,selo)').eq('evento', j.id).order('criado', { ascending: true }).limit(300);
     const caixa = $('comentarios');
     if (error) { caixa.replaceChildren(el('p', { class: 'erro-msg' }, T('Não deu para carregar os comentários.', 'Could not load comments.'))); return; }
     const filhos = new Map();

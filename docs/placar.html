@@ -8,7 +8,7 @@
 <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
 <script src="i18n.js"></script>
-<script src="social.js?v=20261220a"></script>
+<script src="social.js?v=20261220b"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .chips { display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 14px; }
@@ -74,17 +74,17 @@
     tudo: { nome: T('Tudo', 'All'), linhas: [] },
     futebol: { nome: T('⚽ Futebol', '⚽ Football'), linhas: [] },
     aovivo: { nome: T('⚽ Ao vivo', '⚽ Live'), linhas: [] },
-    perguntas: { nome: T('📈 Mercado', '📈 Markets'), linhas: [] },
+    perguntas: { nome: T('🎯 Previsões', '🎯 Predictions'), linhas: [] },
   };
   const soma = new Map();
   const add = (chave, x, n, a, ae) => {
     const m = recortes[chave].linhas; let r = m.find((y) => y.usuario === x.usuario);
-    if (!r) { r = { usuario: x.usuario, apelido: x.apelido, n: 0, a: 0, ae: 0 }; m.push(r); }
-    r.n += n; r.a += a; r.ae += ae * n;
+    if (!r) { r = { usuario: x.usuario, apelido: x.apelido, n: 0, a: 0, ae: 0, ne: 0 }; m.push(r); }
+    r.n += n; r.a += a; if (ae != null) { r.ae += ae * n; r.ne += n; }   // previsões criadas pelas pessoas não têm chance do Eco
   };
-  for (const x of fut.data || []) { const n = Number(x.jogos), a = Number(x.acertos), ae = Number(x.acerto_eco || 0);
+  for (const x of fut.data || []) { const n = Number(x.jogos), a = Number(x.acertos), ae = x.acerto_eco == null ? null : Number(x.acerto_eco);
     add(x.rodada === 'pre' ? 'futebol' : 'aovivo', x, n, a, ae); add('tudo', x, n, a, ae); }
-  for (const x of per.data || []) { const n = Number(x.perguntas), a = Number(x.acertos), ae = Number(x.acerto_eco || 0);
+  for (const x of per.data || []) { const n = Number(x.perguntas), a = Number(x.acertos), ae = x.acerto_eco == null ? null : Number(x.acerto_eco);
     add('perguntas', x, n, a, ae); add('tudo', x, n, a, ae); }
 
   let atual = 'tudo';
@@ -94,17 +94,17 @@
   // fotos de quem aparece
   const ids = [...new Set(Object.values(recortes).flatMap((r) => r.linhas.map((x) => x.usuario)))];
   const fotos = new Map();
-  if (ids.length) { const { data } = await sb.from('perfis').select('id,apelido,foto_url').in('id', ids.slice(0, 500)); (data || []).forEach((p) => fotos.set(p.id, p)); }
+  if (ids.length) { const { data } = await sb.from('perfis').select('id,apelido,foto_url,selo').in('id', ids.slice(0, 500)); (data || []).forEach((p) => fotos.set(p.id, p)); }
 
   function desenhar() {
     chips.querySelectorAll('button').forEach((b) => b.classList.toggle('ativo', b.dataset.k === atual));
     const caixa = $('caixa'); caixa.replaceChildren();
-    const linhas = recortes[atual].linhas.map((r) => ({ ...r, acerto: r.n ? r.a / r.n : 0, eco: r.n ? r.ae / r.n : 0 }))
+    const linhas = recortes[atual].linhas.map((r) => ({ ...r, acerto: r.n ? r.a / r.n : 0, eco: r.ne ? r.ae / r.ne : null }))
       .sort((a, b) => b.acerto - a.acerto || b.n - a.n);
     if (!linhas.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('O placar começa quando as primeiras perguntas com votos tiverem resultado.', 'The leaderboard starts when the first questions with votes have a result.'))); return; }
-    const tn = linhas.reduce((s, r) => s + r.n, 0), te = linhas.reduce((s, r) => s + r.ae, 0), ta = linhas.reduce((s, r) => s + r.a, 0);
+    const tn = linhas.reduce((s, r) => s + r.n, 0), ne = linhas.reduce((s, r) => s + r.ne, 0), te = linhas.reduce((s, r) => s + r.ae, 0), ta = linhas.reduce((s, r) => s + r.a, 0);
     caixa.append(el('div', { class: 'eco-linha' }, el('span', { class: 'ic' }, 'e'),
-      el('div', {}, el('div', {}, el('b', {}, pct(te / tn)), ' ', el('span', { class: 'mudo' }, T('de acerto do Eco', 'Eco accuracy'))),
+      el('div', {}, el('div', {}, el('b', {}, ne ? pct(te / ne) : '—'), ' ', el('span', { class: 'mudo' }, T('de acerto do Eco', 'Eco accuracy'))),
         el('div', { class: 'mudo', style: 'font-size:.85rem' }, T(`nas mesmas perguntas, a comunidade acertou ${pct(ta / tn)}`, `on the same questions, the community got ${pct(ta / tn)}`)))));
     const lista = el('div', { class: 'cartao lista', style: 'padding:0' });
     linhas.slice(0, 100).forEach((r, i) => {
@@ -113,7 +113,7 @@
       lista.append(el('div', { class: 'linha-p' + (r.usuario === euId ? ' eu' : '') },
         el('span', { class: 'pos ' + classe }, String(i + 1)),
         el('div', { class: 'quem' }, ECO_SOCIAL.linkPerfil(pf, true, 34)),
-        el('span', { class: 'det' }, `${r.a}/${r.n} · Eco ${pct(r.eco)}`),
+        el('span', { class: 'det' }, `${r.a}/${r.n}` + (r.eco != null ? ` · Eco ${pct(r.eco)}` : '')),
         el('span', { class: 'pct' }, pct(r.acerto))));
     });
     caixa.append(lista);

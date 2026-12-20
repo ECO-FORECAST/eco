@@ -114,7 +114,19 @@
     const a = document.createElement('a'); a.className = 'link-perfil'; a.href = 'perfil.html?u=' + encodeURIComponent(ap);
     if (comFoto) a.append(avatar(perfil, tamanho || 28));
     const n = document.createElement('span'); n.className = 'autor'; n.textContent = '@' + ap; a.append(n);
+    const s = selo(perfil && perfil.selo); if (s) a.append(s);
     return a;
+  }
+  // selo: oficial (o Eco), fundador, verificado. Só o Eco dá selo (no banco); o site só mostra.
+  function selo(tipo) {
+    if (!tipo) return null;
+    const en = window.ECO && ECO.en;
+    const nome = { oficial: en ? 'Official account' : 'Conta oficial', fundador: en ? 'Founder' : 'Fundador', verificado: en ? 'Verified' : 'Verificado' }[tipo];
+    if (!nome) return null;
+    const s = document.createElement('span'); s.className = 'selo selo-' + tipo; s.title = nome; s.setAttribute('aria-label', nome);
+    s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.6 2 3.2-.4 1.2 3 3 1.2-.4 3.2 2 2.6-2 2.6.4 3.2-3 1.2-1.2 3-3.2-.4-2.6 2-2.6-2-3.2.4-1.2-3-3-1.2.4-3.2-2-2.6 2-2.6-.4-3.2 3-1.2 1.2-3 3.2.4z"/><path d="M10.3 15.6l-3.2-3.2 1.4-1.4 1.8 1.8 5.2-5.2 1.4 1.4z" fill="#fff"/></svg>'
+      + (tipo === 'fundador' ? '<small>' + nome + '</small>' : '');
+    return s;
   }
   if (!document.getElementById('eco-avatar-css')) {
     const st = document.createElement('style'); st.id = 'eco-avatar-css';
@@ -123,9 +135,13 @@
       .avatar img { width:100%; height:100%; object-fit:cover; display:block; }
       .link-perfil { display:inline-flex; align-items:center; gap:8px; color:inherit; text-decoration:none; }
       .link-perfil:hover .autor { text-decoration:underline; }
-      a.mencao { text-decoration:none; } a.mencao:hover { text-decoration:underline; }`;
+      a.mencao { text-decoration:none; } a.mencao:hover { text-decoration:underline; }
+      .selo { display:inline-flex; align-items:center; gap:3px; margin-left:-4px; }
+      .selo svg { width:16px; height:16px; fill:#1d9bf0; flex:0 0 16px; }
+      .selo-oficial svg { fill:#c69214; } .selo-fundador svg { fill:#7c3aed; }
+      .selo small { font-size:.68rem; font-weight:700; color:#7c3aed; background:#7c3aed14; border-radius:999px; padding:1px 6px; }`;
     document.head.appendChild(st);
   }
 
-  window.ECO_SOCIAL = { textoRico, carregarCurtidas, botaoCurtir, avatar, linkPerfil };
+  window.ECO_SOCIAL = { textoRico, carregarCurtidas, botaoCurtir, avatar, linkPerfil, selo };
 })();
