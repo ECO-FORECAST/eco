@@ -99,6 +99,7 @@
     caixa.style.cssText = `width:${t}px;height:${t}px;flex:0 0 ${t}px;font-size:${Math.round(t * 0.42)}px`;
     let h = 0; for (const c of ap) h = (h * 31 + c.charCodeAt(0)) >>> 0;
     const inicial = () => { caixa.textContent = ap[0].toUpperCase(); caixa.style.background = CORES[h % CORES.length]; };
+    if (ap === 'eco') { const i = document.createElement('img'); i.alt = 'Eco'; i.src = 'marca/eco-icone.svg'; caixa.style.background = 'transparent'; caixa.append(i); return caixa; }
     if (perfil && perfil.foto_url) {
       const i = document.createElement('img'); i.alt = ''; i.referrerPolicy = 'no-referrer'; i.loading = 'lazy';
       i.src = /googleusercontent\.com\//.test(perfil.foto_url)   // foto do Google: pede no tamanho certo
@@ -123,7 +124,7 @@
     const en = window.ECO && ECO.en;
     const nome = { oficial: en ? 'Official account' : 'Conta oficial', fundador: en ? 'Founder' : 'Fundador', verificado: en ? 'Verified' : 'Verificado' }[tipo];
     if (!nome) return null;
-    const s = document.createElement('span'); s.className = 'selo selo-' + tipo; s.title = nome; s.setAttribute('aria-label', nome);
+    const s = document.createElement('span'); s.className = 'selo-v selo-' + tipo; s.title = nome; s.setAttribute('aria-label', nome);
     s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.6 2 3.2-.4 1.2 3 3 1.2-.4 3.2 2 2.6-2 2.6.4 3.2-3 1.2-1.2 3-3.2-.4-2.6 2-2.6-2-3.2.4-1.2-3-3-1.2.4-3.2-2-2.6 2-2.6-.4-3.2 3-1.2 1.2-3 3.2.4z"/><path d="M10.3 15.6l-3.2-3.2 1.4-1.4 1.8 1.8 5.2-5.2 1.4 1.4z" fill="#fff"/></svg>'
 ;
     return s;
@@ -136,10 +137,9 @@
       .link-perfil { display:inline-flex; align-items:center; gap:8px; color:inherit; text-decoration:none; }
       .link-perfil:hover .autor { text-decoration:underline; }
       a.mencao { text-decoration:none; } a.mencao:hover { text-decoration:underline; }
-      .selo { display:inline-flex; align-items:center; gap:3px; margin-left:-4px; }
-      .selo svg { width:16px; height:16px; fill:#1d9bf0; flex:0 0 16px; }
-      .selo-oficial svg { fill:#c69214; } .selo-fundador svg { fill:#7c3aed; }
-      .selo small { font-size:.68rem; font-weight:700; color:#7c3aed; background:#7c3aed14; border-radius:999px; padding:1px 6px; }`;
+      .selo-v { display:inline-flex; align-items:center; gap:3px; margin-left:-4px; vertical-align:middle; }
+      .selo-v svg { width:16px; height:16px; fill:#1d9bf0; flex:0 0 16px; }
+      .selo-oficial svg { fill:#c69214; } .selo-fundador svg { fill:#7c3aed; }`;
     document.head.appendChild(st);
   }
 

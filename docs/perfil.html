@@ -8,7 +8,7 @@
 <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
 <script src="i18n.js"></script>
-<script src="social.js?v=20261220c"></script>
+<script src="social.js?v=20261220d"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .pilha > * + * { margin-top:12px; }
@@ -327,6 +327,18 @@
   let seq = 0; for (const p of fechados) { if (escolha(p) === p.eventos.resultado) seq++; else break; }
   const cred = $('cred');
   const quadro = (num, txt) => el('div', {}, el('b', {}, num), el('span', {}, txt));
+  if (perfil.apelido === 'eco') {   // o @eco mostra o acerto do próprio Eco, medido antes e conferido em público
+    $('t-cred-exp').textContent = T('Acertos do Eco medidos em dados que o modelo não tinha visto, e as perguntas que já tiveram resultado.', 'Eco’s accuracy measured on data the model had never seen, plus questions already settled.');
+    const { data: res } = await sb.from('perguntas').select('eco_p,resultado').eq('tipo', 'eco').not('resultado', 'is', null).limit(1000);
+    const ok = (res || []).filter((q) => q.eco_p && q.eco_p.map(Number).indexOf(Math.max(...q.eco_p.map(Number))) === q.resultado).length;
+    cred.append(quadro('52%', T('de acerto no futebol antes do apito (teste em 2.515 jogos)', 'right in football before kick-off (test on 2,515 matches)')));
+    cred.append(quadro('62%', T('de acerto no intervalo', 'right at half-time')));
+    cred.append(quadro('42%', T('menos erro que a média histórica na chuva do Rio', 'less error than the historical average for rain in Rio')));
+    cred.append(quadro((res || []).length ? ok + '/' + res.length : '—', T('perguntas de mercado acertadas (as primeiras vencem em 31/12)', 'market questions right (the first ones settle on Dec 31)')));
+    $('selos').append(el('a', { href: 'metodo.html' + (ECO.en ? '?lang=en' : '') }, T('Como medimos nossos acertos →', 'How we measure our accuracy →')));
+    $('caixa-cred').hidden = false; $('caixa-palpites').hidden = true;
+    return;
+  }
   if (pre) {
     cred.append(quadro(pct(pre.acerto), T(`de acerto antes do jogo (${pre.acertos} de ${pre.jogos})`, `right before kick-off (${pre.acertos} of ${pre.jogos})`)));
     cred.append(quadro(pct(pre.acerto_eco), T('do Eco nos mesmos jogos', 'Eco on the same matches')));
