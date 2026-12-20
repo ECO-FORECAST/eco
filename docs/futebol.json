@@ -1,45 +1,11 @@
 {
- "atualizado": "2026-12-20T11:47:01.943401-03:00",
+ "atualizado": "2026-12-20T12:02:01.670280-03:00",
  "jogos": [
-  {
-   "id": 1570500,
-   "liga": 140,
-   "competicao": "La Liga",
-   "status": "ao_vivo",
-   "data": "2026-12-20T13:00:00+00:00",
-   "estadio": "Estadio de Vallecas",
-   "mandante": {
-    "nome": "Rayo Vallecano",
-    "escudo": "escudos/728.png"
-   },
-   "visitante": {
-    "nome": "Malaga",
-    "escudo": "escudos/535.png"
-   },
-   "prob": [
-    0.9343,
-    0.0629,
-    0.0028
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 87,
-   "placar": [
-    3,
-    2
-   ],
-   "prob_pre": [
-    0.6864,
-    0.2126,
-    0.101
-   ],
-   "motivo": "Subiu com o gol de Malaga aos 82'.",
-   "motivo_en": "Up after Malaga scored (82')."
-  },
   {
    "id": 1557520,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-20T14:00:00+00:00",
    "estadio": "American Express Stadium",
    "mandante": {
@@ -67,13 +33,15 @@
     0.0433
    ],
    "motivo": "Subiu com o gol de Brighton aos 36'.",
-   "motivo_en": "Up after Brighton scored (36')."
+   "motivo_en": "Up after Brighton scored (36').",
+   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Brighton chega ao 2º tempo com vantagem.",
+   "retrato_en": "1–0, no red cards. With 45 minutes to play, Brighton go into the second half ahead."
   },
   {
    "id": 1557525,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-20T14:00:00+00:00",
    "estadio": "City Ground",
    "mandante": {
@@ -101,13 +69,15 @@
     0.2553
    ],
    "motivo": "Subiu com o gol de Nottingham Forest aos 42'.",
-   "motivo_en": "Up after Nottingham Forest scored (42')."
+   "motivo_en": "Up after Nottingham Forest scored (42').",
+   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Nottingham Forest chega ao 2º tempo com vantagem.",
+   "retrato_en": "1–0, no red cards. With 45 minutes to play, Nottingham Forest go into the second half ahead."
   },
   {
    "id": 1557526,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-20T14:00:00+00:00",
    "estadio": "Stadium of Light",
    "mandante": {
@@ -119,29 +89,31 @@
     "escudo": "escudos/52.png"
    },
    "prob": [
-    0.111,
-    0.2799,
-    0.6091
+    0.0288,
+    0.125,
+    0.8462
    ],
    "escalacao_confirmada": true,
    "minuto": 45,
    "placar": [
     0,
-    1
+    2
    ],
    "prob_pre": [
     0.4062,
     0.2834,
     0.3104
    ],
-   "motivo": "Subiu porque o tempo passa e o Crystal Palace segue na frente.",
-   "motivo_en": "Up: time is passing and Crystal Palace are still ahead."
+   "motivo": "Subiu com o gol de Crystal Palace aos 45'.",
+   "motivo_en": "Up after Crystal Palace scored (45').",
+   "retrato": "0 a 2, nenhuma expulsão. Com 45 minutos pela frente, o Crystal Palace chega ao 2º tempo com vantagem.",
+   "retrato_en": "0–2, no red cards. With 45 minutes to play, Crystal Palace go into the second half ahead."
   },
   {
    "id": 1550245,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-20T14:00:00+00:00",
    "estadio": "Stadio Olimpico Grande Torino",
    "mandante": {
@@ -169,13 +141,15 @@
     0.2463
    ],
    "motivo": "Subiu com o gol de Torino aos 31'.",
-   "motivo_en": "Up after Torino scored (31')."
+   "motivo_en": "Up after Torino scored (31').",
+   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Torino chega ao 2º tempo com vantagem.",
+   "retrato_en": "1–0, no red cards. With 45 minutes to play, Torino go into the second half ahead."
   },
   {
    "id": 1550246,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-20T14:00:00+00:00",
    "estadio": "Stadio Pier Luigi Penzo",
    "mandante": {
@@ -203,7 +177,9 @@
     0.227
    ],
    "motivo": "Caiu com o gol de Monza aos 28'.",
-   "motivo_en": "Down after Monza scored (28')."
+   "motivo_en": "Down after Monza scored (28').",
+   "retrato": "1 a 1, nenhuma expulsão. Com 45 minutos pela frente, o empate ganhou força.",
+   "retrato_en": "1–1, no red cards. With 45 minutes to play, the draw has gained ground."
   },
   {
    "id": 1575260,
@@ -221,12 +197,12 @@
     "escudo": "escudos/172.png"
    },
    "prob": [
-    0.7207,
-    0.1927,
-    0.0866
+    0.7262,
+    0.1998,
+    0.074
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     1,
     0
@@ -1250,18 +1226,51 @@
    ],
    "lacrada": true,
    "resultado": 2
+  },
+  {
+   "id": 1570500,
+   "liga": 140,
+   "competicao": "La Liga",
+   "status": "encerrado",
+   "data": "2026-12-20T13:00:00+00:00",
+   "estadio": "Estadio de Vallecas",
+   "mandante": {
+    "nome": "Rayo Vallecano",
+    "escudo": "escudos/728.png"
+   },
+   "visitante": {
+    "nome": "Malaga",
+    "escudo": "escudos/535.png"
+   },
+   "prob": [
+    0.6864,
+    0.2126,
+    0.101
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    3,
+    2
+   ],
+   "prob_pre": [
+    0.6953,
+    0.2084,
+    0.0964
+   ],
+   "lacrada": true,
+   "resultado": 0
   }
  ],
  "placar_eco": {
-  "jogos": 21,
-  "acerto": 0.619,
-  "rps": 0.1762,
+  "jogos": 22,
+  "acerto": 0.636,
+  "rps": 0.1705,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
    "alta": {
-    "jogos": 6,
-    "acerto": 0.833
+    "jogos": 7,
+    "acerto": 0.857
    },
    "media": {
     "jogos": 10,
@@ -1273,8 +1282,8 @@
    }
   },
   "t15": {
-   "jogos": 21,
-   "acerto": 0.619
+   "jogos": 22,
+   "acerto": 0.636
   }
  },
  "modelo": {
