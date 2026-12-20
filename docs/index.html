@@ -201,7 +201,7 @@
   if (ECO.en) {
     const tx = { 't-top': 'Top forecasters', 't-ver-placar': 'See the full leaderboard →', 't-rec': 'How Eco performs',
       't-hist': 'Eco’s hits and misses →', 't-rec1': 'accuracy in football before kick-off, on seasons the model had never seen', 't-rec2': 'less error than the historical average for rain in Rio (2022–2024 test)' };
-    for (const [k, v] of Object.entries(tx)) $(k).textContent = v;
+    for (const [k, v] of Object.entries(tx)) $(k).textContent = ECO.tr(v);
   }
 
   const sb = window.supabase ? window.supabase.createClient('https://ukkbripnrgsdegnxxqwa.supabase.co', 'sb_publishable_x2Olc-rTdo1sA0lOJw1pGw_kTI1FvVU') : null;

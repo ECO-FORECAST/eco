@@ -75,7 +75,7 @@
     return e;
   };
   const pct = (v) => Math.round(Number(v) * 100) + '%';
-  if (ECO.en) { $('t-tit').textContent = 'Leaderboard'; $('t-sub').textContent = 'Who gets it right more often: people or Eco? Only votes on questions that already have a result count.'; document.title = 'Eco · Leaderboard'; }
+  if (ECO.en) { $('t-tit').textContent = ECO.tr('Leaderboard'); $('t-sub').textContent = ECO.tr('Who gets it right more often: people or Eco? Only votes on questions that already have a result count.'); document.title = ECO.tr('Eco · Leaderboard'); }
   if (!window.supabase) { $('caixa').replaceChildren(el('p', { class: 'mudo' }, T('Não foi possível carregar. Recarregue a página.', 'Could not load. Reload the page.'))); return; }
   const sb = window.supabase.createClient('https://ukkbripnrgsdegnxxqwa.supabase.co', 'sb_publishable_x2Olc-rTdo1sA0lOJw1pGw_kTI1FvVU');
   let euId = null;

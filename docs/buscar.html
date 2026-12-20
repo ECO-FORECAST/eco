@@ -70,7 +70,7 @@
     return e;
   };
   const lang = ECO.en ? '&lang=' + ECO.lang : '';
-  if (ECO.en) { $('q').placeholder = 'Search people, teams, questions…'; $('dica').textContent = 'Type the name of a friend, a team or a topic.'; }
+  if (ECO.en) { $('q').placeholder = ECO.tr('Search people, teams, questions…'); $('dica').textContent = ECO.tr('Type the name of a friend, a team or a topic.'); }
   const sb = window.supabase ? window.supabase.createClient('https://ukkbripnrgsdegnxxqwa.supabase.co', 'sb_publishable_x2Olc-rTdo1sA0lOJw1pGw_kTI1FvVU') : null;
   let eu = null, sigo = new Set();
   if (sb) try {
