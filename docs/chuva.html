@@ -12,6 +12,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="marca/favicon.svg?v=2" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" hreflang="pt-BR" href="https://ecoforecast.ai/chuva.html?lang=pt">
+<link rel="alternate" hreflang="en" href="https://ecoforecast.ai/chuva.html?lang=en">
+<link rel="alternate" hreflang="es" href="https://ecoforecast.ai/chuva.html?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://ecoforecast.ai/chuva.html">
 <meta name="theme-color" content="#1E7BEF">
 <link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js?v=20261220b"></script>
+<script src="i18n.js?v=20261220n"></script>
 <style>
   .busca { margin: 0 0 12px; }
   .busca label { display:block; font-size:.85rem; font-weight:600; margin-bottom:6px; }
@@ -245,7 +249,7 @@
       return;
     }
     box.append(el('p', null, t(`Desde ${p.desde}: ${p.n.toLocaleString('pt-BR')} previsões conferidas. O Eco acertou o "chove ou não chove" em ${num(p.acerto_pct)}% das vezes e errou ${num(p.ganho_pct)}% menos que a média histórica.`,
-        `Since ${p.desde}: ${p.n.toLocaleString('en-GB')} forecasts checked. Eco got "rain or no rain" right ${num(p.acerto_pct)}% of the time, with ${num(p.ganho_pct)}% less error than the historical average.`)));
+        `Since ${p.desde}: ${p.n.toLocaleString(ECO.loc)} forecasts checked. Eco got "rain or no rain" right ${num(p.acerto_pct)}% of the time, with ${num(p.ganho_pct)}% less error than the historical average.`)));
   }
 
     // 'Ver todos' começa com o texto do idioma certo
@@ -300,7 +304,7 @@
       $('m-dados').replaceChildren(); $('m-boletim').textContent = ''; $('m-teste').replaceChildren(); $('m-placar').replaceChildren();
       return;
     }
-    const nome = ECO.en ? c.nome_en : c.nome_pt;
+    const nome = ECO.en ? ECO.tr(c.nome_en) : c.nome_pt;
     $('m-sub').textContent = t(`Previsão estatística feita a cada hora com o boletim oficial do aeroporto ${c.aeroporto} (${c.icao}) e 12 anos de histórico.`,
       `Statistical forecast made every hour from the official weather report of ${c.aeroporto} airport (${c.icao}) and 12 years of history.`);
     const idadeMin = (Date.now() - new Date(c.atualizado).getTime()) / 60000;
@@ -322,7 +326,7 @@
     if (te) {
       const anos = MUNDO.anos_teste || '2023-2025';
       box.append(el('p', null, t(`O Eco aprendeu com 2014–2022 e foi testado em ${anos.replace('-', '–')}, anos que ele não tinha visto: ${te.n.toLocaleString('pt-BR')} previsões de 3 horas conferidas.`,
-        `Eco learned from 2014–2022 and was tested on ${anos.replace('-', '–')}, years it had never seen: ${te.n.toLocaleString('en-GB')} three-hour forecasts checked.`)));
+        `Eco learned from 2014–2022 and was tested on ${anos.replace('-', '–')}, years it had never seen: ${te.n.toLocaleString(ECO.loc)} three-hour forecasts checked.`)));
       const tb = el('table', 'teste-tab');
       const linha = (a, b) => { const tr = el('tr'); tr.append(el('td', null, a), el('td', null, b)); tb.append(tr); };
       linha(t('Acerto do Eco ("chove ou não chove")', 'Eco accuracy ("rain or no rain")'), num(te.acerto * 100) + '%');

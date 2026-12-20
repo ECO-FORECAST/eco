@@ -11,6 +11,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="marca/favicon.svg?v=2" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" hreflang="pt-BR" href="https://ecoforecast.ai/perfil.html?lang=pt">
+<link rel="alternate" hreflang="en" href="https://ecoforecast.ai/perfil.html?lang=en">
+<link rel="alternate" hreflang="es" href="https://ecoforecast.ai/perfil.html?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://ecoforecast.ai/perfil.html">
 <meta name="theme-color" content="#1E7BEF">
 <link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,8 +22,8 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js"></script>
-<script src="social.js?v=20261220l"></script>
+<script src="i18n.js?v=20261220n"></script>
+<script src="social.js?v=20261220n"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .pilha > * + * { margin-top:12px; }
@@ -149,7 +153,7 @@
   if (ECO.en) {
     for (const [k, v] of Object.entries({ voltar: '← Home', carregando: 'Loading profile…', 't-palpites': 'predictions', 't-seguidores': 'followers',
       't-seguindo': 'following', 't-cred': 'Track record', 't-cred-exp': 'Only votes on matches that have finished count.', 't-grade': 'Votes', 't-pub': 'Questions',
-      't-ed-nome': 'Name', 'bt-cancelar': 'Cancel', 'bt-salvar': 'Save', 'l-termos': 'Terms of Use', 'l-priv': 'Privacy Policy' })) if ($(k)) $(k).textContent = v;
+      't-ed-nome': 'Name', 'bt-cancelar': 'Cancel', 'bt-salvar': 'Save', 'l-termos': 'Terms of Use', 'l-priv': 'Privacy Policy' })) if ($(k)) $(k).textContent = ECO.tr(v);
   }
   if (!window.supabase) { $('carregando').textContent = T('Não foi possível carregar. Recarregue a página.', 'Could not load. Reload the page.'); return; }
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -176,7 +180,7 @@
   }
   const meu = !!(eu && eu.id === perfil.id);
   document.title = 'Eco · @' + perfil.apelido;
-  if (!apelidoPedido) history.replaceState(null, '', 'perfil.html?u=' + encodeURIComponent(perfil.apelido) + (ECO.en ? '&lang=en' : ''));
+  if (!apelidoPedido) history.replaceState(null, '', 'perfil.html?u=' + encodeURIComponent(perfil.apelido) + (ECO.en ? '&lang=' + ECO.lang : ''));
 
   // ---------- cabeçalho ----------
   function mostrarTopo() {
@@ -218,7 +222,7 @@
     itens.replaceChildren();
     ids.forEach((id) => {
       const x = porId.get(id); if (!x) return;
-      const a = el('a', { class: 'seg-item', href: 'perfil.html?u=' + encodeURIComponent(x.apelido) + (ECO.en ? '&lang=en' : '') });
+      const a = el('a', { class: 'seg-item', href: 'perfil.html?u=' + encodeURIComponent(x.apelido) + (ECO.en ? '&lang=' + ECO.lang : '') });
       const nome = el('div', {}, el('b', {}, x.nome || x.apelido));
       const sl = ECO_SOCIAL.selo(x.selo); if (sl) nome.firstChild.append(' ', sl);
       nome.append(el('div', { class: 'mudo', style: 'font-size:.85rem' }, '@' + x.apelido));
@@ -254,7 +258,7 @@
         den.textContent = !error || String(error.message).includes('duplicate') ? T('Denunciado. Obrigado.', 'Reported. Thank you.') : T('Não deu para denunciar.', 'Could not report.');
         den.disabled = true;
       };
-      caixa.append(den);
+      if (!ECO_SOCIAL.protegido(perfil)) caixa.append(den);
     } else caixa.append(el('a', { class: 'b', href: 'comunidade.html', style: 'text-align:center;text-decoration:none' }, T('Entre no Eco para seguir', 'Sign in to follow')));
   }
   mostrarAcoes();
@@ -343,7 +347,7 @@
       : el('span', { class: 'res espera' }, T('Aguardando', 'Pending'));
     const esc = el('div', { class: 'esc' });
     for (const src of [e.escudo_m, e.escudo_v]) if (src) { const i = el('img', { alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }); i.src = src; i.onerror = () => i.remove(); esc.append(i); }
-    grade.append(el('a', { class: 'palpite', href: 'jogo.html?id=' + e.id + (ECO.en ? '&lang=en' : '') },
+    grade.append(el('a', { class: 'palpite', href: 'jogo.html?id=' + e.id + (ECO.en ? '&lang=' + ECO.lang : '') },
       esc.children.length ? esc : null,
       el('div', { class: 'jg' }, e.mandante + ' × ' + e.visitante + (e.placar && fechado ? ' (' + e.placar.replace('-', '×') + ')' : '')),
       el('div', { class: 'mudo', style: 'font-size:.8rem;margin-top:2px' }, (p.rodada === 'pre' ? T('Antes do jogo', 'Pre-match') : T('Ao vivo', 'Live') + (p.minuto != null ? ' · ' + p.minuto + '’' : ''))),
@@ -359,7 +363,7 @@
     for (const q of pubs || []) {
       const aberta = q.resultado == null && new Date() < new Date(q.fecha_votos);
       const situ = q.resultado != null ? T('Resultado: ', 'Result: ') + (q.opcoes[q.resultado].pt) : aberta ? T('Aberta até ', 'Open until ') + new Date(q.fecha_votos).toLocaleDateString(ECO.loc) : T('Votação encerrada', 'Voting closed');
-      caixa.append(el('a', { class: 'cartao', style: 'display:block;text-decoration:none;color:inherit;padding:12px 14px', href: 'pergunta.html?id=' + q.id + (ECO.en ? '&lang=en' : '') },
+      caixa.append(el('a', { class: 'cartao', style: 'display:block;text-decoration:none;color:inherit;padding:12px 14px', href: 'pergunta.html?id=' + q.id + (ECO.en ? '&lang=' + ECO.lang : '') },
         el('div', { class: 'mudo', style: 'font-size:.78rem' }, (q.tipo === 'previsao' ? T('🎯 Previsão', '🎯 Prediction') : q.tipo === 'enquete' ? T('📊 Enquete', '📊 Poll') : T('🔮 Pergunta do Eco', '🔮 Eco question')) + ' · ' + situ),
         el('b', {}, q.titulo)));
     }
@@ -390,7 +394,7 @@
     }
     for (const q of qs || []) {
       if (!q.eco_p) continue;
-      const pe = q.eco_p.map(Number), k = pe.indexOf(Math.max(...pe)), ops = q.opcoes.map((o) => (ECO.en ? o.en || o.pt : o.pt));
+      const pe = q.eco_p.map(Number), k = pe.indexOf(Math.max(...pe)), ops = q.opcoes.map((o) => (ECO.en ? ECO.tr(o.en || o.pt) : o.pt));
       itens.push({ area: 'mercado', t: new Date(q.resolvida_em || q.prazo), ok: k === q.resultado, href: 'pergunta.html?id=' + q.id,
         titulo: ECO.en ? q.titulo_en || q.titulo : q.titulo, detalhe: T('Eco: ', 'Eco: ') + ops[k] + ' ' + Math.round(pe[k] * 100) + '% · ' + T('Resultado: ', 'Result: ') + ops[q.resultado] });
     }
@@ -411,7 +415,7 @@
     const desenhar = () => {
       chips.querySelectorAll('button').forEach((b) => { const on = b.dataset.a === area; b.style.background = on ? 'var(--ink)' : 'var(--surface)'; b.style.color = on ? 'var(--surface)' : 'var(--ink)'; });
       const l = itens.filter((x) => area === 'tudo' || x.area === area);
-      lista.replaceChildren(...l.slice(0, n).map((x) => el('a', { href: x.href + (ECO.en ? '&lang=en' : ''), style: 'display:flex;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);color:inherit;text-decoration:none' },
+      lista.replaceChildren(...l.slice(0, n).map((x) => el('a', { href: x.href + (ECO.en ? '&lang=' + ECO.lang : ''), style: 'display:flex;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);color:inherit;text-decoration:none' },
         el('span', { style: `flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:${x.ok ? '#1a7f37' : '#c0262d'}` }, x.ok ? '✓' : '✗'),
         el('div', { style: 'min-width:0;flex:1' }, el('b', { style: 'display:block' }, x.titulo), el('span', { class: 'mudo', style: 'font-size:.8rem' }, x.detalhe)),
         el('span', { class: 'mudo', style: 'font-size:.78rem;white-space:nowrap' }, x.t.toLocaleDateString(ECO.loc, { day: '2-digit', month: '2-digit' })))));
@@ -434,7 +438,7 @@
     cred.append(quadro('62%', T('de acerto no intervalo', 'right at half-time')));
     cred.append(quadro('42%', T('menos erro que a média histórica na chuva do Rio', 'less error than the historical average for rain in Rio')));
     cred.append(quadro((res || []).length ? ok + '/' + res.length : '—', T('perguntas de mercado acertadas (as primeiras vencem em 31/12)', 'market questions right (the first ones settle on Dec 31)')));
-    $('selos').append(el('a', { href: 'metodo.html' + (ECO.en ? '?lang=en' : '') }, T('Como medimos nossos acertos →', 'How we measure our accuracy →')));
+    $('selos').append(el('a', { href: 'metodo.html' + (ECO.en ? '?lang=' + ECO.lang : '') }, T('Como medimos nossos acertos →', 'How we measure our accuracy →')));
     $('caixa-cred').hidden = false; $('caixa-palpites').hidden = true;
     await historicoEco();
     return;

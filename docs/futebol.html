@@ -12,6 +12,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="marca/favicon.svg?v=2" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" hreflang="pt-BR" href="https://ecoforecast.ai/futebol.html?lang=pt">
+<link rel="alternate" hreflang="en" href="https://ecoforecast.ai/futebol.html?lang=en">
+<link rel="alternate" hreflang="es" href="https://ecoforecast.ai/futebol.html?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://ecoforecast.ai/futebol.html">
 <meta name="theme-color" content="#1E7BEF">
 <link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js"></script>
+<script src="i18n.js?v=20261220n"></script>
 <style>
   .ponto { width:9px; height:9px; border-radius:50%; background:var(--live); display:inline-block; animation:pisca 1.6s infinite; }
   @keyframes pisca { 50% { opacity:.25; } }
@@ -260,7 +264,7 @@
     if (j.status === 'encerrado' && j.prob_pre) {
       const r = j.placar[0] > j.placar[1] ? 0 : j.placar[0] === j.placar[1] ? 1 : 2;
       const fav = j.prob_pre.indexOf(Math.max(...j.prob_pre));
-      const txt = ECO.en ? [j.mandante.nome + ' win', 'a draw', j.visitante.nome + ' win'] : ['vitória do ' + j.mandante.nome, 'empate', 'vitória do ' + j.visitante.nome];
+      const txt = ECO.en ? [ECO.tr(j.mandante.nome + ' win'), ECO.tr('a draw'), ECO.tr(j.visitante.nome + ' win')] : ['vitória do ' + j.mandante.nome, 'empate', 'vitória do ' + j.visitante.nome];
       const e = el('p', 'resultado');
       e.append(t('Antes do jogo o Eco deu ', 'Before kick-off Eco gave '), el('b', null, pct(j.prob_pre[r])), t(` para o que aconteceu (${txt[r]}). `, ` to what happened (${txt[r]}). `),
                fav === r ? t('Era o resultado mais provável.', 'It was the most likely result.') : t('Não era o mais provável.', "It wasn't the most likely result."));
@@ -269,7 +273,7 @@
     if (j.status !== 'adiado') {   // página do jogo: lances, chance ao vivo, votação e comentários da comunidade
       const vivo = j.status === 'ao_vivo' || j.status === 'intervalo';
       const a = el('a', 'ir-jogo', vivo ? t('Lances, votação e comentários ao vivo →', 'Live events, vote and comments →') : t('Votação e comentários →', 'Vote and comments →'));
-      a.href = 'jogo.html?id=' + j.id + (ECO.en ? '&lang=en' : '');
+      a.href = 'jogo.html?id=' + j.id + (ECO.en ? '&lang=' + ECO.lang : '');
       c.append(a);
     }
     return c;
@@ -280,7 +284,7 @@
     if (!pe || !pe.jogos) { box.append(el('p', 'vazio-msg', t('O placar começa com a 1ª rodada. Cada previsão fica registrada antes do apito e é conferida com o resultado.',
       'The scoreboard starts with the first matches. Every forecast is logged before kick-off and checked against the result.'))); faixas(box, null); return; }
     box.append(el('p', null, t(`${pe.jogos} jogos conferidos. O Eco acertou o resultado mais provável em ${Math.round(pe.acerto * 100)}% das vezes.`,
-      `${pe.jogos.toLocaleString('en-GB')} matches checked. Eco called the most likely result ${Math.round(pe.acerto * 100)}% of the time.`)));
+      `${pe.jogos.toLocaleString(ECO.loc)} matches checked. Eco called the most likely result ${Math.round(pe.acerto * 100)}% of the time.`)));
     if (pe.acerto_casas != null) box.append(el('p', 'vazio-msg', t(`Para comparar, as cotações médias das casas de apostas acertaram ${Math.round(pe.acerto_casas * 100)}% nos mesmos jogos.`,
       `For comparison, average bookmaker odds called ${Math.round(pe.acerto_casas * 100)}% of the same matches.`)));
     faixas(box, pe.faixas);

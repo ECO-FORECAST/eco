@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<script>(function(){var q=new URLSearchParams(location.search),t=q.get("tema"),f=t?(t==="economia"?"mercado":t):"mercado";location.replace("index.html?f="+f+(q.get("lang")==="en"?"&lang=en":""));})();</script>
+<script>(function(){var q=new URLSearchParams(location.search),t=q.get("tema"),f=t?(t==="economia"?"mercado":t):"mercado";location.replace("index.html?f="+f+(q.get("lang")?"&lang="+q.get("lang"):""));})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eco · Perguntas</title>
@@ -19,8 +19,8 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js"></script>
-<script src="social.js?v=20261219c"></script>
+<script src="i18n.js?v=20261220n"></script>
+<script src="social.js?v=20261220n"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .temas { display:flex; gap:6px; flex-wrap:wrap; margin:14px 0 6px; }
@@ -112,7 +112,7 @@
     if (eu) { const { data } = await sb.from('votos').select('pergunta,opcao').eq('usuario', eu.id).in('pergunta', ids); (data || []).forEach((v) => meus.set(v.pergunta, v.opcao)); }
     const { data: rs } = await sb.from('perguntas_resumo').select('*').in('pergunta', ids); (rs || []).forEach((r) => resumo.set(r.pergunta, r));
   }
-  const nomeTema = new Map((temas || []).map((t) => [t.id, (t.icone ? t.icone + ' ' : '') + (ECO.en ? t.nome_en : t.nome_pt)]));
+  const nomeTema = new Map((temas || []).map((t) => [t.id, (t.icone ? t.icone + ' ' : '') + (ECO.en ? ECO.tr(t.nome_en) : t.nome_pt)]));
   const presentes = [...new Set((pergs || []).map((q) => q.tema))];
   let filtro = new URLSearchParams(location.search).get('tema') || 'todos';
   if (filtro !== 'todos' && !presentes.includes(filtro)) filtro = 'todos';
@@ -125,12 +125,12 @@
 
   function cartao(q) {
     const agora = new Date(), aberta = q.resultado == null && agora < new Date(q.fecha_votos), resolvida = q.resultado != null;
-    const ops = q.opcoes.map((o) => (ECO.en ? o.en || o.pt : o.pt));
+    const ops = q.opcoes.map((o) => (ECO.en ? ECO.tr(o.en || o.pt) : o.pt));
     const meu = meus.has(q.id) ? meus.get(q.id) : null, r = resumo.get(q.id);
     const card = el('article', { class: 'perg' });
     const situ = resolvida ? T('Resolvida', 'Settled') : aberta ? T('Votação até ', 'Voting until ') + data(q.fecha_votos) : T('Votação fechada · resultado em ', 'Voting closed · result on ') + data(q.prazo);
     card.append(el('div', { class: 'cima' }, el('span', {}, nomeTema.get(q.tema) || q.tema), el('span', {}, situ)));
-    card.append(el('h3', {}, el('a', { href: 'pergunta.html?id=' + q.id + (ECO.en ? '&lang=en' : '') }, ECO.en ? q.titulo_en || q.titulo : q.titulo)));
+    card.append(el('h3', {}, el('a', { href: 'pergunta.html?id=' + q.id + (ECO.en ? '&lang=' + ECO.lang : '') }, ECO.en ? q.titulo_en || q.titulo : q.titulo)));
     let escolha = meu;
     const msg = el('span', {});
     const bt = el('button', { class: 'b' }, T('Votar', 'Vote'));
@@ -151,7 +151,7 @@
     if (meu != null) rod.append(el('span', { class: 'ok' }, T('Seu voto: ', 'Your vote: ') + ops[meu] + (resolvida ? (meu === q.resultado ? T(' · acertou!', ' · right!') : T(' · errou', ' · wrong')) : '')));
     else if (podeVotar) { rod.append(msg, bt); }
     if (r) rod.append(el('span', {}, T(`Comunidade (${r.pessoas}): `, `Community (${r.pessoas}): `) + r.por_opcao.map((n, i) => ops[i] + ' ' + Math.round((n / r.pessoas) * 100) + '%').join(' · ')));
-    rod.append(el('a', { href: 'pergunta.html?id=' + q.id + (ECO.en ? '&lang=en' : '') }, T('Detalhes e comentários →', 'Details and comments →')));
+    rod.append(el('a', { href: 'pergunta.html?id=' + q.id + (ECO.en ? '&lang=' + ECO.lang : '') }, T('Detalhes e comentários →', 'Details and comments →')));
     card.append(rod);
     bt.onclick = async () => {
       if (escolha == null) return;

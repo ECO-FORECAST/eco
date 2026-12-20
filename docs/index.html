@@ -23,6 +23,10 @@
 </script>
 <link rel="icon" href="marca/favicon.svg?v=2" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" hreflang="pt-BR" href="https://ecoforecast.ai/?lang=pt">
+<link rel="alternate" hreflang="en" href="https://ecoforecast.ai/?lang=en">
+<link rel="alternate" hreflang="es" href="https://ecoforecast.ai/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://ecoforecast.ai/">
 <meta name="theme-color" content="#1E7BEF">
 <link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -31,8 +35,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="marca/eco-icone.svg?v=2">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js"></script>
-<script src="social.js?v=20261220l"></script>
+<script src="i18n.js?v=20261220n"></script>
+<script src="social.js?v=20261220n"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .topo-site .dentro, .rodape .dentro { max-width: 1060px; }
@@ -188,7 +192,7 @@
   };
   const pct = (v) => { const p = Number(v); return p < 0.01 ? '<1%' : p > 0.99 ? '>99%' : Math.round(p * 100) + '%'; };
   const data = (iso) => new Date(iso).toLocaleString(ECO.loc, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-  const lang = ECO.en ? '&lang=en' : '';
+  const lang = ECO.en ? '&lang=' + ECO.lang : '';
   const quando = (iso) => {
     const s = (Date.now() - new Date(iso)) / 1000;
     if (s < 60) return T('agora', 'now'); if (s < 3600) return Math.floor(s / 60) + ' min'; if (s < 86400) return Math.floor(s / 3600) + ' h';
@@ -228,7 +232,7 @@
       P(sb.from('perguntas').select(CAMPOS_Q).eq('anulada', false).eq('tipo', 'eco').order('prazo').limit(200)).then((r) => r.data || []),
       P(sb.from('perguntas').select(CAMPOS_Q).eq('anulada', false).neq('tipo', 'eco').order('criado', { ascending: false }).limit(200)).then((r) => r.data || [])]).then((a) => a.flat()) : [],
     sb ? P(sb.from('temas').select('*').order('ordem')).then((r) => r.data || []) : [], pegarJSON('chuva_mundo.json')]);
-  const nomeTema = new Map(temas.map((t) => [t.id, (t.icone ? t.icone + ' ' : '') + (ECO.en ? t.nome_en : t.nome_pt)]));
+  const nomeTema = new Map(temas.map((t) => [t.id, (t.icone ? t.icone + ' ' : '') + (ECO.en ? ECO.tr(t.nome_en) : t.nome_pt)]));
   const agora = new Date();
   const recentes = pergs.filter((q) => q.resultado == null ? (q.tipo === 'eco' || (agora - new Date(q.fecha_votos)) < 30 * 86400000) : (agora - new Date(q.prazo)) < 10 * 86400000);
   const ids = recentes.map((q) => q.id);
@@ -432,12 +436,12 @@
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('class', 'graf');
     svg.innerHTML = `<line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="var(--line-strong)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>`
       + `<polyline fill="none" stroke="var(--brand)" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ')}"/>`;
-    const ops = q.opcoes.map((o) => (ECO.en ? o.en || o.pt : o.pt));
+    const ops = q.opcoes.map((o) => (ECO.en ? ECO.tr(o.en || o.pt) : o.pt));
     return el('div', {}, svg, el('div', { class: 'mudo', style: 'font-size:.74rem' }, T(`Chance de "${ops[k]}" desde ${data(h[0].momento)}`, `Odds of "${ops[k]}" since ${data(h[0].momento)}`)));
   }
   function cartaoPergunta(q) {
     const aberta = q.resultado == null && new Date() < new Date(q.fecha_votos), resolvida = q.resultado != null;
-    const ops = q.opcoes.map((o) => (ECO.en ? o.en || o.pt : o.pt));
+    const ops = q.opcoes.map((o) => (ECO.en ? ECO.tr(o.en || o.pt) : o.pt));
     const meu = meus.has(q.id) ? meus.get(q.id) : null, r = resumo.get(q.id);
     const card = el('article', { class: 'card' });
     const situ = resolvida ? T('Resolvida', 'Settled') : aberta ? T('Votação até ', 'Voting until ') + data(q.fecha_votos) : T('Resultado em ', 'Result on ') + data(q.prazo);
@@ -516,7 +520,7 @@
           await P(sb.from('contestacoes').insert({ pergunta: q.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null }));
           ev.target.textContent = T('Contestação enviada', 'Dispute sent'); ev.target.disabled = true;
         } }, T('Contestar resultado', 'Dispute result')));
-        acoes.append(el('button', { class: 'lnk', onclick: async (ev) => {
+        if (!ECO_SOCIAL.protegido(q.perfis)) acoes.append(el('button', { class: 'lnk', onclick: async (ev) => {
           const motivo = prompt(T('Por que você está denunciando? (opcional)', 'Why are you reporting this? (optional)')); if (motivo === null) return;
           await P(sb.from('denuncias_pergunta').insert({ pergunta: q.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null }));
           ev.target.textContent = T('Denunciado. Obrigado.', 'Reported. Thank you.'); ev.target.disabled = true;
@@ -543,16 +547,16 @@
     const cs = (mundo && mundo.cidades || []).filter((c) => c.prob_3h != null && (Date.now() - new Date(c.atualizado).getTime()) / 60000 < 150);
     if (!cs.length) return null;
     const ord = [...cs].sort((a, b) => (b.chovendo - a.chovendo) || b.prob_3h - a.prob_3h);
-    const nome = (c) => ECO.en ? c.nome_en : c.nome_pt;
+    const nome = (c) => ECO.en ? ECO.tr(c.nome_en) : c.nome_pt;
     const card = el('div', { class: 'card' });
-    const a = el('a', { class: 'link-card', href: 'chuva.html?c=' + ord[0].id + (ECO.en ? '&lang=en' : '') });
+    const a = el('a', { class: 'link-card', href: 'chuva.html?c=' + ord[0].id + (ECO.en ? '&lang=' + ECO.lang : '') });
     a.append(el('div', { class: 'cima' }, el('span', {}, '🌍 ' + T('Chuva no mundo', 'Rain around the world')), el('span', {}, T('boletins dos aeroportos', 'airport reports'))));
     a.append(el('h3', {}, T('Vai chover nas próximas 3 horas?', 'Will it rain in the next 3 hours?')));
     const lista = el('div', { class: 'bairros' });
     ord.forEach((c) => lista.append(el('div', { class: 'bairro' }, el('div', { class: 'tr' }, el('i', { style: `width:${c.prob_3h}%` }), el('span', {}, nome(c) + (c.chovendo ? T(' · chovendo agora', ' · raining now') : ''))), el('b', {}, c.prob_3h + '%'))));
     a.append(lista);
     a.append(el('div', { class: 'pe' }, el('span', {}, T('Nova York, Paris e Tóquio, segundo o Eco', 'New York, Paris and Tokyo, per Eco')), el('span', { class: 'ir' }, T('Ver a previsão →', 'See the forecast →'))));
-    card.append(a, el('div', { class: 'pe', style: 'justify-content:flex-end' }, compartilhar(T(`🌍 Vai chover em ${nome(ord[0])} nas próximas 3 horas? ${ord[0].prob_3h}% de chance, segundo o Eco:`, `🌍 Will it rain in ${nome(ord[0])} in the next 3 hours? ${ord[0].prob_3h}% chance, according to Eco:`), 'https://ecoforecast.ai/chuva.html?c=' + ord[0].id + (ECO.en ? '&lang=en' : ''))));
+    card.append(a, el('div', { class: 'pe', style: 'justify-content:flex-end' }, compartilhar(T(`🌍 Vai chover em ${nome(ord[0])} nas próximas 3 horas? ${ord[0].prob_3h}% de chance, segundo o Eco:`, `🌍 Will it rain in ${nome(ord[0])} in the next 3 hours? ${ord[0].prob_3h}% chance, according to Eco:`), 'https://ecoforecast.ai/chuva.html?c=' + ord[0].id + (ECO.en ? '&lang=' + ECO.lang : ''))));
     return card;
   }
 
@@ -565,7 +569,7 @@
     const velho = (Date.now() - new Date(p.leitura_local + '-03:00').getTime()) / 60000 > 75;
     const chovendo = p.estacoes.filter((e) => e.chuva_1h_mm > 0).length;
     const card = el('div', { class: 'card' });
-    const a = el('a', { class: 'link-card', href: 'chuva.html?c=rio' + (ECO.en ? '&lang=en' : '') });
+    const a = el('a', { class: 'link-card', href: 'chuva.html?c=rio' + (ECO.en ? '&lang=' + ECO.lang : '') });
     a.append(el('div', { class: 'cima' }, el('span', {}, '🌧️ ' + T('Chuva no Rio', 'Rain in Rio')), el('span', {}, velho ? T('previsão desatualizada', 'forecast out of date') : T('atualizada às ', 'updated at ') + p.leitura_local.slice(11, 16))));
     a.append(el('h3', {}, T('Vai chover no Rio nas próximas 3 horas?', 'Will it rain in Rio in the next 3 hours?')));
     const lista = el('div', { class: 'bairros' });
@@ -573,7 +577,7 @@
     a.append(lista);
     a.append(el('div', { class: 'pe' }, el('span', {}, chovendo ? T(`Chovendo agora em ${chovendo} de ${p.estacoes.length} pontos da cidade`, `Raining now at ${chovendo} of ${p.estacoes.length} city gauges`) : T('Os 3 bairros com mais chance, segundo o Eco', 'The 3 neighbourhoods with the highest odds, per Eco')),
       el('span', { class: 'ir' }, T('Ver o seu bairro →', 'See your neighbourhood →'))));
-    card.append(a, el('div', { class: 'pe', style: 'justify-content:flex-end' }, compartilhar(T(`🌧️ Vai chover no Rio nas próximas 3 horas? ${est[0].nome} está com ${est[0].prob_3h}% de chance, segundo o Eco. Veja o seu bairro:`, `🌧️ Will it rain in Rio in the next 3 hours? ${est[0].nome} has a ${est[0].prob_3h}% chance, according to Eco. Check your neighbourhood:`), 'https://ecoforecast.ai/chuva.html' + (ECO.en ? '?lang=en' : ''))));
+    card.append(a, el('div', { class: 'pe', style: 'justify-content:flex-end' }, compartilhar(T(`🌧️ Vai chover no Rio nas próximas 3 horas? ${est[0].nome} está com ${est[0].prob_3h}% de chance, segundo o Eco. Veja o seu bairro:`, `🌧️ Will it rain in Rio in the next 3 hours? ${est[0].nome} has a ${est[0].prob_3h}% chance, according to Eco. Check your neighbourhood:`), 'https://ecoforecast.ai/chuva.html' + (ECO.en ? '?lang=' + ECO.lang : ''))));
     if (velho) card.style.opacity = '.6';
     return card;
   }
@@ -666,12 +670,12 @@
         else { await sb.from('seguindo').insert({ usuario: eu.id, segue: p.usuario }); sigo.add(p.usuario); }
         desenhar(); lado();
       } }, sigo.has(p.usuario) ? T('Seguindo', 'Following') : T('Seguir', 'Follow')));
-      acoes.append(el('button', { class: 'lnk', onclick: async (ev) => {
+      if (!ECO_SOCIAL.protegido(p.perfis)) acoes.append(el('button', { class: 'lnk', onclick: async (ev) => {
         const motivo = prompt(T('Por que você está denunciando? (opcional)', 'Why are you reporting this? (optional)')); if (motivo === null) return;
         const { error } = await sb.from('denuncias').insert({ post: p.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null });
         ev.target.textContent = error && !String(error.message).includes('duplicate') ? erroAmigavel(error) : T('Denunciado. Obrigado.', 'Reported. Thank you.'); ev.target.disabled = true;
       } }, T('Denunciar', 'Report')));
-      acoes.append(el('button', { class: 'lnk', onclick: async () => {
+      if (!(p.perfis && p.perfis.selo === 'oficial')) acoes.append(el('button', { class: 'lnk', onclick: async () => {
         if (!confirm(T(`Bloquear ${nome}? Você não verá mais as publicações dessa pessoa.`, `Block ${nome}? You will no longer see their posts.`))) return;
         await sb.from('bloqueios').insert({ usuario: eu.id, bloqueado: p.usuario }); bloqueados.add(p.usuario); recarregar();
       } }, T('Bloquear', 'Block')));
@@ -722,7 +726,7 @@
       const prev = modo === 'previsao';
       const titulo = inp({ maxlength: '200', placeholder: prev ? T('Ex.: O Flamengo contrata um centroavante até 31/01?', 'E.g.: Will Real Madrid sign a striker by Jan 31?') : T('Ex.: Quem foi o melhor jogador do Brasileirão?', 'E.g.: Who was the best player of the season?') });
       const tema = el('select', { style: 'border:1px solid var(--line-strong);border-radius:10px;padding:8px;font:inherit;background:var(--surface);color:var(--ink)' },
-        ...temas.filter((t) => t.ativo !== false).map((t) => el('option', { value: t.id }, (t.icone ? t.icone + ' ' : '') + (ECO.en ? t.nome_en : t.nome_pt))));
+        ...temas.filter((t) => t.ativo !== false).map((t) => el('option', { value: t.id }, (t.icone ? t.icone + ' ' : '') + (ECO.en ? ECO.tr(t.nome_en) : t.nome_pt))));
       tema.value = 'outros';
       const lista = el('div', { class: 'pilha' });
       const addOp = (v) => { if (lista.children.length >= 6) return; lista.append(inp({ maxlength: '60', value: v || '', placeholder: T('Opção ', 'Option ') + (lista.children.length + 1) })); };
@@ -748,7 +752,7 @@
           fecha_votos: fecha.toISOString(), prazo: fecha.toISOString(), fonte: prev ? (fonte.value.trim() || null) : null }));
         bt.disabled = false;
         if (error) { m.textContent = erroQ(error); return; }
-        location.href = 'index.html' + (ECO.en ? '?lang=en' : '');
+        location.href = 'index.html' + (ECO.en ? '?lang=' + ECO.lang : '');
       };
       corpo.append(titulo, el('div', { class: 'pilha', style: 'margin-top:8px' }, lista), maisOp,
         el('div', { class: 'linha', style: 'margin-top:6px' }, el('span', { class: 'mudo', style: 'font-size:.85rem' }, T('Tema:', 'Topic:')), tema,
@@ -775,7 +779,7 @@
   let filtro = new URLSearchParams(location.search).get('f') || 'tudo';
   if (!FILTROS.some(([k]) => k === filtro)) filtro = 'tudo';
   const chips = $('chips');
-  FILTROS.forEach(([k, nome]) => chips.append(el('button', { 'data-k': k, onclick: () => { filtro = k; mostrar = 30; history.replaceState(null, '', k === 'tudo' ? location.pathname + (ECO.en ? '?lang=en' : '') : '?f=' + k + lang); desenhar(); window.scrollTo({ top: 0 }); } }, nome)));
+  FILTROS.forEach(([k, nome]) => chips.append(el('button', { 'data-k': k, onclick: () => { filtro = k; mostrar = 30; history.replaceState(null, '', k === 'tudo' ? location.pathname + (ECO.en ? '?lang=' + ECO.lang : '') : '?f=' + k + lang); desenhar(); window.scrollTo({ top: 0 }); } }, nome)));
 
   const IMPORTANTE = /bras|liberta|copa do brasil|sul-?americ|champions|carioca|paulista/i;
   const vivos = jogos.filter(aoVivo);
@@ -834,7 +838,7 @@
     L.slice(0, mostrar).forEach((x) => { const c = x.c(); if (c) f.append(c); });
     if (!L.length) f.append(el('p', { class: 'card mudo' }, filtro === 'seguindo' ? T('Quem você segue ainda não publicou nada. Siga mais pessoas, ou o @eco!', 'People you follow haven’t posted yet. Follow more people, or @eco!') : T('Nada por aqui ainda. Comece a conversa!', 'Nothing here yet. Start the conversation!')));
     if (L.length > mostrar) f.append(el('p', { style: 'margin:0;text-align:center' }, el('button', { class: 'b2', onclick: () => { mostrar += 30; desenhar(); } }, T('Ver mais', 'See more'))));
-    if (filtro === 'futebol') f.append(el('p', { style: 'margin:4px 0 0' }, el('a', { href: 'futebol.html' + (ECO.en ? '?lang=en' : '') }, T('Resultados, campeão e o placar do Eco no futebol →', 'Results, title odds and Eco’s football track record →'))));
+    if (filtro === 'futebol') f.append(el('p', { style: 'margin:4px 0 0' }, el('a', { href: 'futebol.html' + (ECO.en ? '?lang=' + ECO.lang : '') }, T('Resultados, campeão e o placar do Eco no futebol →', 'Results, title odds and Eco’s football track record →'))));
     $('feed').replaceWith(f);
   }
 

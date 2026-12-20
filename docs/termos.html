@@ -11,6 +11,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="marca/favicon.svg?v=2" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" hreflang="pt-BR" href="https://ecoforecast.ai/termos.html?lang=pt">
+<link rel="alternate" hreflang="en" href="https://ecoforecast.ai/termos.html?lang=en">
+<link rel="alternate" hreflang="es" href="https://ecoforecast.ai/termos.html?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://ecoforecast.ai/termos.html">
 <meta name="theme-color" content="#1E7BEF">
 <link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,7 +22,7 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js"></script>
+<script src="i18n.js?v=20261220n"></script>
 <style>
   .doc { max-width: 760px; }
   .doc h1 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 0 0 4px; }
@@ -27,10 +31,10 @@
   .doc p, .doc li { line-height: 1.6; }
   .doc ul { padding-left: 20px; }
   .doc .aviso-en { background: var(--brand-soft); border-radius: 10px; padding: 10px 14px; font-size: .9rem; }
-  html[lang="en"] .doc-pt { display: none; }
-  html:not([lang="en"]) .doc-en { display: none; }
+  html:not([lang^="pt"]) .doc-pt { display: none; }
+  html[lang^="pt"] .doc-en { display: none; }
 </style>
-<script>document.addEventListener("DOMContentLoaded",function(){if(document.documentElement.lang==="en")document.title="Eco · Terms of Use";});</script>
+<script>document.addEventListener("DOMContentLoaded",function(){if(!/^pt/.test(document.documentElement.lang))document.title="Eco · Terms of Use";});</script>
 </head>
 <body>
 <header class="topo-site"><div class="dentro">
@@ -84,7 +88,7 @@
 </ul>
 <p>Propaganda política paga não é permitida.</p>
 <h2>8. Denúncias e moderação</h2>
-<p>Qualquer pessoa pode denunciar uma publicação pelo botão "Denunciar" e bloquear perfis pelo botão "Bloquear". Um filtro automático recusa publicações com palavras proibidas. Uma publicação, enquete ou previsão que recebe três denúncias de pessoas diferentes fica oculta até ser revisada. Os selos (conta oficial, fundador e verificado) são concedidos apenas pelo Eco.</p>
+<p>Qualquer pessoa pode denunciar uma publicação pelo botão "Denunciar" e bloquear perfis pelo botão "Bloquear". Um filtro automático recusa publicações com palavras proibidas. Uma publicação, enquete ou previsão que recebe três denúncias de pessoas diferentes fica oculta até ser revisada. Os selos (conta oficial, fundador e verificado) são concedidos apenas pelo Eco. As contas oficial e do fundador não recebem denúncias pelo botão; reclamações sobre elas podem ser enviadas para contato@ecoforecast.ai.</p>
 <p>O Eco remove ou torna indisponível, com rapidez, qualquer publicação, enquete ou previsão quando receber ordem judicial ou determinação de autoridade competente, e pode fazê-lo também quando o conteúdo violar estas regras.</p>
 <p>Em caso de violação, o Eco pode remover conteúdo, limitar funções, suspender ou encerrar a conta, de forma proporcional à gravidade. Se você discordar de uma medida, escreva para o e-mail de contato, e uma pessoa vai revisar o caso.</p>
 <h2>9. Gratuidade</h2>
@@ -146,7 +150,7 @@
 </ul>
 <p>Paid political advertising is not allowed.</p>
 <h2>8. Reports and moderation</h2>
-<p>Anyone can report a post with the "Report" button and block profiles with the "Block" button. An automatic filter rejects posts containing prohibited words. A post, poll or prediction that receives three reports from different people is hidden until it is reviewed. Badges (official account, founder and verified) are granted only by Eco.</p>
+<p>Anyone can report a post with the "Report" button and block profiles with the "Block" button. An automatic filter rejects posts containing prohibited words. A post, poll or prediction that receives three reports from different people is hidden until it is reviewed. Badges (official account, founder and verified) are granted only by Eco. The official and founder accounts cannot be reported with the button; complaints about them can be sent to contato@ecoforecast.ai.</p>
 <p>Eco promptly removes or makes unavailable any post, poll or prediction when it receives a court order or a decision from a competent authority, and may also do so when the content violates these rules.</p>
 <p>In case of a violation, Eco may remove content, limit features, or suspend or close the account, in proportion to the seriousness of the violation. If you disagree with a measure, write to the contact email and a person will review the case.</p>
 <h2>9. Free of charge</h2>

@@ -1,23 +1,54 @@
-/* Eco - idioma do site (português / inglês).
-   Ordem de escolha: ?lang= no endereço > escolha guardada no aparelho > idioma do navegador (pt* = português, resto = inglês).
-   O texto fixo das páginas fica em português no HTML; quem lê em inglês recebe a troca pelos textos abaixo (data-i18n). */
+/* Eco - idioma do site. Português é a base (texto do HTML); inglês fica aqui (EN); espanhol, francês, alemão,
+   italiano e japonês ficam em lang/<código>.js, traduzidos a partir do inglês.
+   Ordem de escolha: ?lang= no endereço > escolha guardada no aparelho > idioma do celular/navegador (o que não tivermos vira inglês). */
 (function () {
   const ler = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const gravar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const IDIOMAS = [['pt', 'Português'], ['en', 'English'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['it', 'Italiano'], ['ja', '日本語']];
+  const VALIDO = (c) => IDIOMAS.some((x) => x[0] === c);
+  const LOCAL = { pt: 'pt-BR', en: 'en-GB', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', it: 'it-IT', ja: 'ja-JP' };
+  const PRONTOS = ['pt', 'en', 'es'];   // idiomas com tradução publicada; os outros caem em inglês até ficarem prontos
   const daUrl = new URLSearchParams(location.search).get('lang');
-  let lang = daUrl === 'pt' || daUrl === 'en' ? daUrl : null;
+  let lang = VALIDO(daUrl) ? daUrl : null;
   if (lang) gravar('eco_lang', lang);
   else {
     const guardado = ler('eco_lang');
-    lang = guardado === 'pt' || guardado === 'en' ? guardado
-      : /^pt/i.test((navigator.languages && navigator.languages[0]) || navigator.language || 'pt') ? 'pt' : 'en';
+    if (VALIDO(guardado)) lang = guardado;
+    else {
+      const prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'pt']).map((x) => String(x).slice(0, 2).toLowerCase());
+      lang = prefs.find((c) => VALIDO(c) && PRONTOS.includes(c)) || 'en';
+    }
   }
-  const en = lang === 'en';
+  if (!PRONTOS.includes(lang)) lang = 'en';
+  const en = lang !== 'pt';                 // "en" = qualquer idioma que não seja português (usa os textos em inglês como base)
   const raiz = document.documentElement;
-  raiz.lang = en ? 'en' : 'pt-BR';
+  raiz.lang = LOCAL[lang] ? (lang === 'pt' ? 'pt-BR' : lang) : 'en';
   if (en) {
     raiz.classList.add('traduzindo');   // esconde a página só até trocar os textos (evita piscar em português)
     setTimeout(() => raiz.classList.remove('traduzindo'), 1500);
+  }
+  if (lang !== 'pt' && lang !== 'en') document.write('<script src="/lang/' + lang + '.js?v=20261220a"><\/script>');
+
+  // tradução a partir do inglês: frase exata, ou modelo com partes variáveis (nomes, números)
+  let MODELOS = null;
+  const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function traduzir(s) {
+    const D = window.ECO_DIC;
+    if (!D || s == null) return s;
+    const ex = D.e[s];
+    if (ex != null) return ex;
+    if (!MODELOS) MODELOS = (D.m || []).map(([orig, trad]) => {
+      const vars = []; const partes = orig.split(/\$\{(.+?)\}/);
+      let re = '^';
+      partes.forEach((p, i) => { if (i % 2) { vars.push(p); re += '([\\s\\S]*?)'; } else re += esc(p); });
+      return { re: new RegExp(re + '$'), vars, trad, peso: partes.filter((_, i) => !(i % 2)).join('').length };
+    }).sort((a, b) => b.peso - a.peso);   // modelos mais específicos primeiro
+    for (const m of MODELOS) {
+      const r = m.re.exec(s);
+      if (!r) continue;
+      return m.trad.replace(/\$\{(.+?)\}/g, (_, v) => { const k = m.vars.indexOf(v); const val = k >= 0 ? r[k + 1] : ''; return D.e[val] != null ? D.e[val] : val; });
+    }
+    return s;
   }
 
   const EN = {
@@ -94,35 +125,28 @@
 
   function aplicar() {
     if (en) {
-      document.querySelectorAll('[data-i18n]').forEach((e) => { const v = EN[e.dataset.i18n]; if (v != null) e.innerHTML = v; });
-      document.querySelectorAll('[data-i18n-ph]').forEach((e) => { const v = EN[e.dataset.i18nPh]; if (v != null) e.placeholder = v; });
-      document.querySelectorAll('[data-i18n-aria]').forEach((e) => { const v = EN[e.dataset.i18nAria]; if (v != null) e.setAttribute('aria-label', v); });
+      const V = (k) => (EN[k] == null ? null : traduzir(EN[k]));
+      document.querySelectorAll('[data-i18n]').forEach((e) => { const v = V(e.dataset.i18n); if (v != null) e.innerHTML = v; });
+      document.querySelectorAll('[data-i18n-ph]').forEach((e) => { const v = V(e.dataset.i18nPh); if (v != null) e.placeholder = v; });
+      document.querySelectorAll('[data-i18n-aria]').forEach((e) => { const v = V(e.dataset.i18nAria); if (v != null) e.setAttribute('aria-label', v); });
       const t = document.querySelector('meta[name="eco-titulo"]');
-      if (t && EN[t.content]) document.title = EN[t.content];
+      if (t && V(t.content)) document.title = V(t.content);
       const d = document.querySelector('meta[name="description"]');
-      if (d && d.dataset.i18n && EN[d.dataset.i18n]) d.content = EN[d.dataset.i18n];
+      if (d && d.dataset.i18n && V(d.dataset.i18n)) d.content = V(d.dataset.i18n);
     }
-    // botão PT | EN no topo
-    const topo = document.querySelector('.topo-site .dentro');
-    if (topo && !topo.querySelector('.idioma')) {
-      const box = document.createElement('div'); box.className = 'idioma'; box.setAttribute('role', 'group');
-      box.setAttribute('aria-label', en ? 'Language' : 'Idioma');
-      [['pt', 'PT', 'Português'], ['en', 'EN', 'English']].forEach(([cod, rot, nome]) => {
-        const b = document.createElement('button'); b.type = 'button'; b.textContent = rot; b.title = nome; b.lang = cod;
-        if (cod === lang) { b.className = 'ativo'; b.setAttribute('aria-pressed', 'true'); } else b.setAttribute('aria-pressed', 'false');
-        b.onclick = () => {
-          if (cod === lang) return;
-          gravar('eco_lang', cod);
-          const u = new URL(location.href); u.searchParams.set('lang', cod); location.replace(u.toString());
-        };
-        box.append(b);
-      });
-      const direita = document.createElement('div'); direita.className = 'direita';
-      const abas = topo.querySelector('.abas');
-      if (abas) { abas.replaceWith(direita); direita.append(abas, box); } else topo.append(box);
-      // os links Chuva/Futebol levam o idioma junto
-      topo.querySelectorAll('a[href$=".html"]').forEach((a) => { const u = new URL(a.href); u.searchParams.set('lang', lang); a.href = u.toString(); });
+    // idioma: sem botões no topo; um seletor discreto no rodapé (o idioma do celular já vem escolhido)
+    const rod = document.querySelector('footer.rodape .dentro');
+    if (rod && !rod.querySelector('.idioma-sel')) {
+      const lab = document.createElement('label'); lab.className = 'idioma-sel';
+      lab.style.cssText = 'display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:.85rem;color:var(--muted)';
+      const sel = document.createElement('select'); sel.setAttribute('aria-label', 'Idioma / Language');
+      sel.style.cssText = 'font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 8px';
+      IDIOMAS.filter(([c]) => PRONTOS.includes(c)).forEach(([c, nome]) => { const o = document.createElement('option'); o.value = c; o.textContent = nome; if (c === lang) o.selected = true; sel.append(o); });
+      sel.onchange = () => { gravar('eco_lang', sel.value); const u = new URL(location.href); u.searchParams.set('lang', sel.value); location.replace(u.toString()); };
+      lab.append('🌐', sel); rod.append(lab);
     }
+    // os links internos levam o idioma junto
+    if (en) document.querySelectorAll('.topo-site a[href$=".html"], .barra-baixo a[href$=".html"]').forEach((a) => { const u = new URL(a.href); u.searchParams.set('lang', lang); a.href = u.toString(); });
     raiz.classList.remove('traduzindo');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aplicar); else aplicar();
@@ -130,10 +154,11 @@
   const ORD_EN = (n) => { const r = n % 100; return n + (r >= 11 && r <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); };
   window.ECO = {
     lang, en,
-    t: (pt, ing) => (en ? ing : pt),
-    loc: en ? 'en-GB' : 'pt-BR',
-    ord: (n) => (en ? ORD_EN(n) : n + 'º'),
-    dec: (v, casas) => (v == null ? '—' : Number(v).toLocaleString(en ? 'en-GB' : 'pt-BR', { maximumFractionDigits: casas ?? 1 })),
+    t: (pt, ing) => (lang === 'pt' ? pt : lang === 'en' ? ing : traduzir(ing)),
+    tr: traduzir,
+    loc: LOCAL[lang],
+    ord: (n) => ({ pt: n + 'º', en: ORD_EN(n), es: n + '.º', it: n + 'º', fr: n === 1 ? '1er' : n + 'e', de: n + '.', ja: n + '位' }[lang]),
+    dec: (v, casas) => (v == null ? '—' : Number(v).toLocaleString(LOCAL[lang], { maximumFractionDigits: casas ?? 1 })),
   };
 })();
 
@@ -146,7 +171,7 @@
   const naHome = /\/(index\.html)?$/.test(location.pathname);
   let pedido = null;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pedido = e; mostrar(); });
-  const T = (pt, en) => (window.ECO && ECO.en ? en : pt);
+  const T = (pt, en) => (window.ECO ? ECO.t(pt, en) : pt);
   const dispensou = () => { try { return Date.now() - Number(localStorage.getItem('eco_app_nao') || 0) < 14 * 86400000; } catch (e) { return false; } };
   function mostrar() {
     if (instalado || !celular || !naHome || dispensou() || document.getElementById('eco-app')) return;

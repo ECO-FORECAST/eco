@@ -11,6 +11,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="marca/favicon.svg?v=2" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" hreflang="pt-BR" href="https://ecoforecast.ai/jogo.html?lang=pt">
+<link rel="alternate" hreflang="en" href="https://ecoforecast.ai/jogo.html?lang=en">
+<link rel="alternate" hreflang="es" href="https://ecoforecast.ai/jogo.html?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://ecoforecast.ai/jogo.html">
 <meta name="theme-color" content="#1E7BEF">
 <link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,8 +22,8 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js"></script>
-<script src="social.js?v=20261220l"></script>
+<script src="i18n.js?v=20261220n"></script>
+<script src="social.js?v=20261220n"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .pilha > * + * { margin-top:12px; }
@@ -147,8 +151,8 @@
 
   if (ECO.en) {
     for (const [k, v] of Object.entries({ voltar: '← Home', carregando: 'Loading the match…', 't-eco': 'Chance according to Eco', 't-lances': 'Match events',
-      't-coment': 'Comments', 'bt-coment': 'Comment', 'aba-com': 'Community', 'l-termos': 'Terms of Use', 'l-priv': 'Privacy Policy' })) if ($(k)) $(k).textContent = v;
-    document.title = 'Eco · Match';
+      't-coment': 'Comments', 'bt-coment': 'Comment', 'aba-com': 'Community', 'l-termos': 'Terms of Use', 'l-priv': 'Privacy Policy' })) if ($(k)) $(k).textContent = ECO.tr(v);
+    document.title = ECO.tr('Eco · Match');
   }
   $('novo-coment').placeholder = T('O que você está achando do jogo?', 'What do you think of the match?');
 
@@ -230,7 +234,7 @@
       : T(`${nm[k]} tem ${pct(p[k])} de chance de vencer, segundo o Eco`, `${nm[k]} has a ${pct(p[k])} chance of winning, according to Eco`);
     const fraseAntes = k === 1 ? T(`o Eco deu ${pct(p[k])} para o empate antes do jogo`, `Eco gave a draw ${pct(p[k])} before the match`)
       : T(`o Eco deu ${pct(p[k])} de chance de vitória para ${nm[k]} antes do jogo`, `Eco gave ${nm[k]} a ${pct(p[k])} chance before the match`);
-    const url = 'https://ecoforecast.ai/jogo.html?id=' + j.id + (ECO.en ? '&lang=en' : '');
+    const url = 'https://ecoforecast.ai/jogo.html?id=' + j.id + (ECO.en ? '&lang=' + ECO.lang : '');
     const texto = j.status === 'encerrado'
       ? T(`⚽ ${j.mandante} × ${j.visitante}: ${fraseAntes}. Veja se ele acertou e quem da galera acertou mais:`, `⚽ ${j.mandante} vs ${j.visitante}: ${fraseAntes}. See if it got it right:`)
       : T(`⚽ ${j.mandante} × ${j.visitante}: ${frase}. Você concorda? Vote e veja quem acerta mais, você ou o Eco:`, `⚽ ${j.mandante} vs ${j.visitante}: ${frase}. Do you agree? Vote and see who gets it right, you or Eco:`);
@@ -284,7 +288,7 @@
         case 'var': {
           const VAR = { 'goal cancelled': 'Gol anulado', 'goal disallowed': 'Gol anulado', 'goal confirmed': 'Gol confirmado', 'penalty confirmed': 'Pênalti confirmado',
             'penalty cancelled': 'Pênalti anulado', 'card upgrade': 'Cartão trocado por vermelho', 'card reviewed': 'Cartão revisado' };
-          const d = l.detalhe ? (ECO.en ? l.detalhe : (VAR[l.detalhe.toLowerCase()] || l.detalhe)) : null;
+          const d = l.detalhe ? (ECO.en ? ECO.tr(l.detalhe) : (VAR[l.detalhe.toLowerCase()] || l.detalhe)) : null;
           txt = [T('Revisão do VAR', 'VAR review') + (l.jogador ? ' · ' + l.jogador : ''), d ? el('small', {}, d) : null]; break;
         }
         default: txt = [l.detalhe || ''];
@@ -404,7 +408,7 @@
       if (!confirm(T('Apagar este comentário?', 'Delete this comment?'))) return;
       await sb.from('posts').delete().eq('id', p.id); mostrarComentarios();
     } }, T('Apagar', 'Delete')));
-    else if (eu && meuApelido) acoes.append(el('button', { class: 'lnk', onclick: async (ev) => {
+    else if (eu && meuApelido && !ECO_SOCIAL.protegido(p.perfis)) acoes.append(el('button', { class: 'lnk', onclick: async (ev) => {
       const motivo = prompt(T('Por que você está denunciando? (opcional)', 'Why are you reporting this? (optional)'));
       if (motivo === null) return;
       const { error } = await sb.from('denuncias').insert({ post: p.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null });

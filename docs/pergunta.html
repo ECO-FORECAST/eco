@@ -11,6 +11,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="marca/favicon.svg?v=2" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" hreflang="pt-BR" href="https://ecoforecast.ai/pergunta.html?lang=pt">
+<link rel="alternate" hreflang="en" href="https://ecoforecast.ai/pergunta.html?lang=en">
+<link rel="alternate" hreflang="es" href="https://ecoforecast.ai/pergunta.html?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://ecoforecast.ai/pergunta.html">
 <meta name="theme-color" content="#1E7BEF">
 <link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,8 +22,8 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js"></script>
-<script src="social.js?v=20261220l"></script>
+<script src="i18n.js?v=20261220n"></script>
+<script src="social.js?v=20261220n"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .pilha > * + * { margin-top:12px; }
@@ -149,7 +153,7 @@
   const data = (iso) => new Date(iso).toLocaleString(ECO.loc, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   const id = Number(new URLSearchParams(location.search).get('id'));
   if (ECO.en) {
-    for (const [k, v] of Object.entries({ voltar: '← Home', 't-hist': 'How Eco’s odds changed', 't-fonte': 'How it works', 't-coment': 'Comments', 'bt-coment': 'Comment', 'bt-votar': 'Vote' })) $(k).textContent = v;
+    for (const [k, v] of Object.entries({ voltar: '← Home', 't-hist': 'How Eco’s odds changed', 't-fonte': 'How it works', 't-coment': 'Comments', 'bt-coment': 'Comment', 'bt-votar': 'Vote' })) $(k).textContent = ECO.tr(v);
   }
   $('novo-coment').placeholder = T('O que você acha?', 'What do you think?');
   if (!window.supabase || !id) { $('carregando').textContent = T('Pergunta não encontrada.', 'Question not found.'); return; }
@@ -162,15 +166,15 @@
   const { data: q } = await sb.from('perguntas').select('*,perfis!perguntas_autor_fkey(apelido,foto_url,selo)').eq('id', id).maybeSingle();
   if (!q) { $('carregando').textContent = T('Pergunta não encontrada.', 'Question not found.'); return; }
   const { data: tema } = await sb.from('temas').select('*').eq('id', q.tema).maybeSingle();
-  const ops = q.opcoes.map((o) => (ECO.en ? o.en || o.pt : o.pt));
+  const ops = q.opcoes.map((o) => (ECO.en ? ECO.tr(o.en || o.pt) : o.pt));
   const titulo = ECO.en ? q.titulo_en || q.titulo : q.titulo;
   document.title = 'Eco · ' + titulo;
   $('carregando').hidden = true; $('topo').hidden = false;
   $('tema').textContent = tema ? (tema.icone ? tema.icone + ' ' : '') + (ECO.en ? tema.nome_en : tema.nome_pt) : q.tema;
   $('titulo').textContent = titulo;
   {
-    const url = 'https://ecoforecast.ai/pergunta.html?id=' + q.id + (ECO.en ? '&lang=en' : '');
-    const opsTxt = q.opcoes.map((o) => (ECO.en ? o.en || o.pt : o.pt));
+    const url = 'https://ecoforecast.ai/pergunta.html?id=' + q.id + (ECO.en ? '&lang=' + ECO.lang : '');
+    const opsTxt = q.opcoes.map((o) => (ECO.en ? ECO.tr(o.en || o.pt) : o.pt));
     let texto;
     if (q.eco_p && q.resultado == null) { const pe = q.eco_p.map(Number), k = pe.indexOf(Math.max(...pe)); texto = T(`🔮 ${titulo} O Eco diz "${opsTxt[k]}" com ${Math.round(pe[k] * 100)}% de chance. E você? Vote e veja como a galera votou:`, `🔮 ${titulo} Eco says "${opsTxt[k]}" with ${Math.round(pe[k] * 100)}% odds. What about you? Vote and see how everyone voted:`); }
     else texto = T(`${q.tipo === 'enquete' ? '📊' : '🎯'} ${titulo} Vote e veja o que a galera acha:`, `${q.tipo === 'enquete' ? '📊' : '🎯'} ${titulo} Vote and see what everyone thinks:`);
@@ -297,7 +301,7 @@
       if (!confirm(T('Apagar este comentário?', 'Delete this comment?'))) return;
       await sb.from('posts').delete().eq('id', p.id); mostrarComentarios();
     } }, T('Apagar', 'Delete')));
-    else if (eu && meuApelido) acoes.append(el('button', { class: 'lnk', onclick: async (ev) => {
+    else if (eu && meuApelido && !ECO_SOCIAL.protegido(p.perfis)) acoes.append(el('button', { class: 'lnk', onclick: async (ev) => {
       const motivo = prompt(T('Por que você está denunciando? (opcional)', 'Why are you reporting this? (optional)'));
       if (motivo === null) return;
       const { error } = await sb.from('denuncias').insert({ post: p.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null });

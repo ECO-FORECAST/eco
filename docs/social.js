@@ -124,7 +124,7 @@
   function selo(tipo) {
     if (!tipo) return null;
     const en = window.ECO && ECO.en;
-    const nome = { oficial: en ? 'Official account' : 'Conta oficial', fundador: en ? 'Founder' : 'Fundador', verificado: en ? 'Verified' : 'Verificado' }[tipo];
+    const nome = { oficial: en ? ECO.tr('Official account') : 'Conta oficial', fundador: en ? ECO.tr('Founder') : 'Fundador', verificado: en ? ECO.tr('Verified') : 'Verificado' }[tipo];
     if (!nome) return null;
     const s = document.createElement('span'); s.className = 'selo-v selo-' + tipo; s.title = nome; s.setAttribute('aria-label', nome);
     s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.6 2 3.2-.4 1.2 3 3 1.2-.4 3.2 2 2.6-2 2.6.4 3.2-3 1.2-1.2 3-3.2-.4-2.6 2-2.6-2-3.2.4-1.2-3-3-1.2.4-3.2-2-2.6 2-2.6-.4-3.2 3-1.2 1.2-3 3.2.4z"/><path d="M10.3 15.6l-3.2-3.2 1.4-1.4 1.8 1.8 5.2-5.2 1.4 1.4z" fill="#fff"/></svg>'
@@ -160,7 +160,7 @@
     if (!a || /volta=/.test(a.getAttribute('href'))) return;
     const aqui = location.pathname.split('/').pop() || 'index.html';
     if (aqui === 'comunidade.html') return;
-    a.setAttribute('href', 'comunidade.html?volta=' + encodeURIComponent(aqui + location.search) + (window.ECO && ECO.en ? '&lang=en' : ''));
+    a.setAttribute('href', 'comunidade.html?volta=' + encodeURIComponent(aqui + location.search) + (window.ECO && ECO.en ? '&lang=' + ECO.lang : ''));
   }, true);
   // Compartilhar: no celular abre o menu do próprio aparelho (WhatsApp, mensagens, Instagram, Facebook, Telegram…);
   // no computador abre um menu com WhatsApp, Facebook, X e "Copiar link" (o Instagram não aceita link pelo computador).
@@ -177,7 +177,7 @@
   };
   const icone = (nome) => { const i = ICONES[nome]; return i ? `<svg viewBox="${i[0]}" aria-hidden="true" style="width:18px;height:18px;fill:${i[1]};flex:0 0 18px"><path d="${i[2]}"/></svg>` : ''; };
   function botaoCompartilhar(texto, url, extra) {   // extra = { rotulo, acao }: ex. "No meu perfil"
-    const en = window.ECO && ECO.en, T = (pt, e) => (en ? e : pt);
+    const en = window.ECO && ECO.en, T = (pt, e) => (window.ECO ? ECO.t(pt, e) : pt);
     const caixa = document.createElement('span'); caixa.className = 'compartilhar';
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'bt-compartilhar';
@@ -229,5 +229,6 @@
     return caixa;
   }
   // "Entrar / criar conta" leva junto a página onde a pessoa estava (definido abaixo)
-  window.ECO_SOCIAL = { textoRico, carregarCurtidas, botaoCurtir, avatar, linkPerfil, selo, botaoCompartilhar };
+  const protegido = (pf) => !!(pf && (pf.selo === 'oficial' || pf.selo === 'fundador'));   // @eco e fundador não podem ser denunciados
+  window.ECO_SOCIAL = { protegido, textoRico, carregarCurtidas, botaoCurtir, avatar, linkPerfil, selo, botaoCompartilhar };
 })();

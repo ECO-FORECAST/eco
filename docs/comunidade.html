@@ -11,6 +11,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="marca/favicon.svg?v=2" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" hreflang="pt-BR" href="https://ecoforecast.ai/comunidade.html?lang=pt">
+<link rel="alternate" hreflang="en" href="https://ecoforecast.ai/comunidade.html?lang=en">
+<link rel="alternate" hreflang="es" href="https://ecoforecast.ai/comunidade.html?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://ecoforecast.ai/comunidade.html">
 <meta name="theme-color" content="#1E7BEF">
 <link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,8 +22,8 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js"></script>
-<script src="social.js?v=20261220l"></script>
+<script src="i18n.js?v=20261220n"></script>
+<script src="social.js?v=20261220n"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .com-abas { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 14px; }
@@ -195,10 +199,10 @@
       't-apelido': 'Choose your nickname', 't-apelido-exp': 'This is the name others will see. 3 to 24 characters: letters, digits, dot and underscore.',
       'bt-apelido': 'Save', 't-ola': 'Hi,', 't-meu-perfil': 'My profile', 't-perguntas': 'Questions', 'bt-sair': 'Sign out', 'ab-jogos': 'Matches', 'ab-meus': 'My results',
       'ab-conversa': 'Talk', 'ab-placar': 'Leaderboard', 't-so-sigo': 'Only people I follow', 'bt-post': 'Post' };
-    for (const [k, v] of Object.entries(tx)) if ($(k)) $(k).textContent = v;
-    $('t-termos').innerHTML = 'Community for adults 18+ only. By continuing you agree to the <a href="termos.html">Terms of Use</a> and the <a href="privacidade.html">Privacy Policy</a> Eco is not betting: no money is involved.';
-    $('t-aceite').innerHTML = 'I am 18 or older and I have read and accept the <a href="termos.html" target="_blank">Terms of Use</a> and the <a href="privacidade.html" target="_blank">Privacy Policy</a>.';
-    document.title = 'Eco · Community';
+    for (const [k, v] of Object.entries(tx)) if ($(k)) $(k).textContent = ECO.tr(v);
+    $('t-termos').innerHTML = ECO.tr('Community for adults 18+ only. By continuing you agree to the <a href="termos.html">Terms of Use</a> and the <a href="privacidade.html">Privacy Policy</a> Eco is not betting: no money is involved.');
+    $('t-aceite').innerHTML = ECO.tr('I am 18 or older and I have read and accept the <a href="termos.html" target="_blank">Terms of Use</a> and the <a href="privacidade.html" target="_blank">Privacy Policy</a>.');
+    document.title = ECO.tr('Eco · Community');
   }
   $('novo-post').placeholder = T('O que você acha dos jogos de hoje?', 'What do you think about today’s matches?');
 
@@ -211,13 +215,13 @@
     const email = $('email').value.trim();
     if (!email.includes('@')) { $('msg-entrar').textContent = T('Digite um e-mail válido.', 'Enter a valid email.'); return; }
     $('bt-email').disabled = true;
-    const volta = location.origin + location.pathname + (ECO.en ? '?lang=en' : '');
+    const volta = location.origin + location.pathname + (ECO.en ? '?lang=' + ECO.lang : '');
     const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: volta } });
     $('bt-email').disabled = false;
     $('msg-entrar').textContent = error ? erroAmigavel(error) : T('Pronto! Abra seu e-mail e clique no link (veja também o spam).', 'Done! Open your email and click the link (check spam too).');
   };
   $('bt-google').onclick = async () => {
-    const volta = location.origin + location.pathname + (ECO.en ? '?lang=en' : '');
+    const volta = location.origin + location.pathname + (ECO.en ? '?lang=' + ECO.lang : '');
     const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: volta } });
     if (error) $('msg-entrar').textContent = erroAmigavel(error);
   };
@@ -271,7 +275,7 @@
         });
         const w = $('caixa-entrar').clientWidth; const largura = w ? Math.min(360, Math.max(240, w - 40)) : 320;
         google.accounts.id.renderButton($('gis-botao'), { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with',
-          logo_alignment: 'center', width: largura, locale: ECO.en ? 'en' : 'pt-BR' });
+          logo_alignment: 'center', width: largura, locale: ECO.en ? ECO.lang : 'pt-BR' });
         $('gis-botao').hidden = false;
         $('bt-google').hidden = true;
       } catch (e) { /* fica o botão antigo */ }
@@ -410,7 +414,7 @@
       }
       if (f === 'aovivo_fechada') card.append(mostraRodada('aovivo', T('Ao vivo (fechada aos 85’)', 'Live (closed at 85’)')));
     }
-    card.append(el('p', { style: 'margin:12px 0 0' }, el('a', { href: 'jogo.html?id=' + j.id + (ECO.en ? '&lang=en' : '') },
+    card.append(el('p', { style: 'margin:12px 0 0' }, el('a', { href: 'jogo.html?id=' + j.id + (ECO.en ? '&lang=' + ECO.lang : '') },
       ao ? T('Acompanhar ao vivo: lances e comentários →', 'Follow live: match events and comments →') : T('Página do jogo e comentários →', 'Match page and comments →'))));
     return card;
   }
@@ -470,7 +474,7 @@
 
   async function mostrarFeed() {
     const feed = $('feed'); feed.replaceChildren(el('p', { class: 'mudo' }, '…'));
-    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido,foto_url)').is('evento', null).order('criado', { ascending: false }).limit(200);   // comentários de jogo ficam na página do jogo
+    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido,foto_url,selo)').is('evento', null).order('criado', { ascending: false }).limit(200);   // comentários de jogo ficam na página do jogo
     if (error) { feed.replaceChildren(el('p', { class: 'erro-msg' }, erroAmigavel(error))); return; }
     const visiveis = (data || []).filter((p) => !bloqueados.has(p.usuario));
     const filhos = new Map();
@@ -520,14 +524,14 @@
         else { await sb.from('seguindo').insert({ usuario: eu.id, segue: p.usuario }); sigo.add(p.usuario); }
         mostrarFeed();
       } }, sigo.has(p.usuario) ? T('Deixar de seguir ', 'Unfollow ') + nome : T('Seguir ', 'Follow ') + nome));
-      acoes.append(el('button', { class: 'lnk', onclick: async (ev) => {
+      if (!ECO_SOCIAL.protegido(p.perfis)) acoes.append(el('button', { class: 'lnk', onclick: async (ev) => {
         const motivo = prompt(T('Por que você está denunciando? (opcional)', 'Why are you reporting this? (optional)'));
         if (motivo === null) return;
         const { error } = await sb.from('denuncias').insert({ post: p.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null });
         ev.target.textContent = error && !String(error.message).includes('duplicate') ? erroAmigavel(error) : T('Denunciado. Obrigado.', 'Reported. Thank you.');
         ev.target.disabled = true;
       } }, T('Denunciar', 'Report')));
-      acoes.append(el('button', { class: 'lnk', onclick: async () => {
+      if (!(p.perfis && p.perfis.selo === 'oficial')) acoes.append(el('button', { class: 'lnk', onclick: async () => {
         if (!confirm(T(`Bloquear ${nome}? Você não verá mais as publicações dessa pessoa.`, `Block ${nome}? You will no longer see their posts.`))) return;
         await sb.from('bloqueios').insert({ usuario: eu.id, bloqueado: p.usuario }); bloqueados.add(p.usuario); mostrarFeed();
       } }, T('Bloquear', 'Block')));
@@ -584,7 +588,7 @@
     meuPerfil = perfil;
     if (!new URLSearchParams(location.search).has('ficar')) {   // o Eco é um feed só: depois de entrar, volta para onde a pessoa estava
       let volta = null; try { volta = sessionStorage.getItem('eco_volta'); sessionStorage.removeItem('eco_volta'); } catch (e) {}
-      location.replace(volta || ('index.html' + (ECO.en ? '?lang=en' : ''))); return;
+      location.replace(volta || ('index.html' + (ECO.en ? '?lang=' + ECO.lang : ''))); return;
     }
     $('meu-apelido').textContent = perfil.apelido; $('area').hidden = false;
     const [{ data: bl }, { data: sg }] = await Promise.all([
