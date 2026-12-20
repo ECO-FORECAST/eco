@@ -1,40 +1,6 @@
 {
- "atualizado": "2026-12-20T10:17:01.966040-03:00",
+ "atualizado": "2026-12-20T10:32:01.446914-03:00",
  "jogos": [
-  {
-   "id": 1550240,
-   "liga": 135,
-   "competicao": "Italiano",
-   "status": "ao_vivo",
-   "data": "2026-12-20T11:30:00+00:00",
-   "estadio": "Stadio Artemio Franchi",
-   "mandante": {
-    "nome": "Fiorentina",
-    "escudo": "escudos/502.png"
-   },
-   "visitante": {
-    "nome": "Bologna",
-    "escudo": "escudos/500.png"
-   },
-   "prob": [
-    0.0159,
-    0.1706,
-    0.8135
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 84,
-   "placar": [
-    1,
-    2
-   ],
-   "prob_pre": [
-    0.4584,
-    0.2676,
-    0.274
-   ],
-   "motivo": "Subiu com o gol de Bologna aos 66'.",
-   "motivo_en": "Up after Bologna scored (66')."
-  },
   {
    "id": 1570500,
    "liga": 140,
@@ -51,14 +17,14 @@
     "escudo": "escudos/535.png"
    },
    "prob": [
-    0.3895,
-    0.3066,
-    0.3038
+    0.5904,
+    0.2955,
+    0.1142
    ],
    "escalacao_confirmada": true,
-   "minuto": 15,
+   "minuto": 30,
    "placar": [
-    0,
+    1,
     1
    ],
    "prob_pre": [
@@ -66,8 +32,8 @@
     0.2126,
     0.101
    ],
-   "motivo": "Caiu com o gol de Malaga aos 3'.",
-   "motivo_en": "Down after Malaga scored (3')."
+   "motivo": "Caiu com o gol de Rayo Vallecano aos 23'.",
+   "motivo_en": "Down after Rayo Vallecano scored (23')."
   },
   {
    "id": 1557520,
@@ -1157,12 +1123,45 @@
    ],
    "lacrada": true,
    "resultado": 0
+  },
+  {
+   "id": 1550240,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "encerrado",
+   "data": "2026-12-20T11:30:00+00:00",
+   "estadio": "Stadio Artemio Franchi",
+   "mandante": {
+    "nome": "Fiorentina",
+    "escudo": "escudos/502.png"
+   },
+   "visitante": {
+    "nome": "Bologna",
+    "escudo": "escudos/500.png"
+   },
+   "prob": [
+    0.4584,
+    0.2676,
+    0.274
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    1,
+    3
+   ],
+   "prob_pre": [
+    0.4382,
+    0.2715,
+    0.2903
+   ],
+   "lacrada": true,
+   "resultado": 2
   }
  ],
  "placar_eco": {
-  "jogos": 20,
-  "acerto": 0.65,
-  "rps": 0.1676,
+  "jogos": 21,
+  "acerto": 0.619,
+  "rps": 0.1762,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
@@ -1175,13 +1174,13 @@
     "acerto": 0.6
    },
    "baixa": {
-    "jogos": 4,
-    "acerto": 0.5
+    "jogos": 5,
+    "acerto": 0.4
    }
   },
   "t15": {
-   "jogos": 20,
-   "acerto": 0.65
+   "jogos": 21,
+   "acerto": 0.619
   }
  },
  "modelo": {
