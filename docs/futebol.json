@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T11:32:00.990748-03:00",
+ "atualizado": "2026-12-20T11:47:01.943401-03:00",
  "jogos": [
   {
    "id": 1570500,
@@ -17,23 +17,23 @@
     "escudo": "escudos/535.png"
    },
    "prob": [
-    0.9849,
-    0.0142,
-    0.0009
+    0.9343,
+    0.0629,
+    0.0028
    ],
    "escalacao_confirmada": true,
-   "minuto": 72,
+   "minuto": 87,
    "placar": [
     3,
-    1
+    2
    ],
    "prob_pre": [
     0.6864,
     0.2126,
     0.101
    ],
-   "motivo": "Subiu com o gol de Rayo Vallecano aos 52'.",
-   "motivo_en": "Up after Rayo Vallecano scored (52')."
+   "motivo": "Subiu com o gol de Malaga aos 82'.",
+   "motivo_en": "Up after Malaga scored (82')."
   },
   {
    "id": 1557520,
@@ -51,14 +51,14 @@
     "escudo": "escudos/57.png"
    },
    "prob": [
-    0.6981,
-    0.2432,
-    0.0587
+    0.9176,
+    0.0738,
+    0.0086
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
-    0,
+    1,
     0
    ],
    "prob_pre": [
@@ -66,8 +66,8 @@
     0.1492,
     0.0433
    ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
+   "motivo": "Subiu com o gol de Brighton aos 36'.",
+   "motivo_en": "Up after Brighton scored (36')."
   },
   {
    "id": 1557525,
@@ -85,14 +85,14 @@
     "escudo": "escudos/45.png"
    },
    "prob": [
-    0.4097,
-    0.3476,
-    0.2427
+    0.7231,
+    0.2087,
+    0.0682
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
-    0,
+    1,
     0
    ],
    "prob_pre": [
@@ -100,8 +100,8 @@
     0.2726,
     0.2553
    ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
+   "motivo": "Subiu com o gol de Nottingham Forest aos 42'.",
+   "motivo_en": "Up after Nottingham Forest scored (42')."
   },
   {
    "id": 1557526,
@@ -119,12 +119,12 @@
     "escudo": "escudos/52.png"
    },
    "prob": [
-    0.1411,
-    0.2766,
-    0.5822
+    0.111,
+    0.2799,
+    0.6091
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     0,
     1
@@ -134,8 +134,8 @@
     0.2834,
     0.3104
    ],
-   "motivo": "Subiu com o gol de Crystal Palace aos 18'.",
-   "motivo_en": "Up after Crystal Palace scored (18')."
+   "motivo": "Subiu porque o tempo passa e o Crystal Palace segue na frente.",
+   "motivo_en": "Up: time is passing and Crystal Palace are still ahead."
   },
   {
    "id": 1550245,
@@ -153,14 +153,14 @@
     "escudo": "escudos/490.png"
    },
    "prob": [
-    0.424,
-    0.3395,
-    0.2366
+    0.731,
+    0.2038,
+    0.0651
    ],
    "escalacao_confirmada": true,
-   "minuto": 30,
+   "minuto": 45,
    "placar": [
-    0,
+    1,
     0
    ],
    "prob_pre": [
@@ -168,8 +168,8 @@
     0.2697,
     0.2463
    ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
+   "motivo": "Subiu com o gol de Torino aos 31'.",
+   "motivo_en": "Up after Torino scored (31')."
   },
   {
    "id": 1550246,
@@ -187,12 +187,12 @@
     "escudo": "escudos/1579.png"
    },
    "prob": [
-    0.4242,
-    0.3574,
-    0.2184
+    0.3842,
+    0.4072,
+    0.2086
    ],
    "escalacao_confirmada": true,
-   "minuto": 31,
+   "minuto": 45,
    "placar": [
     1,
     1
@@ -221,14 +221,14 @@
     "escudo": "escudos/172.png"
    },
    "prob": [
-    0.4809,
-    0.2807,
-    0.2385
+    0.7207,
+    0.1927,
+    0.0866
    ],
    "escalacao_confirmada": true,
-   "minuto": 2,
+   "minuto": 17,
    "placar": [
-    0,
+    1,
     0
    ],
    "prob_pre": [
@@ -236,8 +236,8 @@
     0.2769,
     0.2387
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu com o gol de SC Freiburg aos 16'.",
+   "motivo_en": "Up after SC Freiburg scored (16')."
   },
   {
    "id": 1570496,
@@ -255,11 +255,11 @@
     "escudo": "escudos/530.png"
    },
    "prob": [
-    0.2467,
-    0.2801,
-    0.4732
+    0.2618,
+    0.2811,
+    0.4571
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1557517,
