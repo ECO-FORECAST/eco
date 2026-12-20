@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T02:02:01.355709-03:00",
+ "atualizado": "2026-12-20T02:17:00.870491-03:00",
  "jogos": [
   {
    "id": 1550240,
@@ -403,7 +403,7 @@
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2026-12-21T17:00:00-03:00",
-   "estadio": null,
+   "estadio": "San Mamés Stadium",
    "mandante": {
     "nome": "Athletic Club",
     "escudo": "escudos/531.png"
