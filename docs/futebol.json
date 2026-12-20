@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-20T10:47:01.764791-03:00",
+ "atualizado": "2026-12-20T11:02:01.129296-03:00",
  "jogos": [
   {
    "id": 1570500,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-20T13:00:00+00:00",
    "estadio": "Estadio de Vallecas",
    "mandante": {
@@ -33,13 +33,15 @@
     0.101
    ],
    "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
+   "motivo_en": "Down: time is passing and it is still level.",
+   "retrato": "1 a 1, nenhuma expulsão. Com 45 minutos pela frente, o empate ganhou força.",
+   "retrato_en": "1–1, no red cards. With 45 minutes to play, the draw has gained ground."
   },
   {
    "id": 1557520,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-20T14:00:00+00:00",
    "estadio": "American Express Stadium",
    "mandante": {
@@ -51,17 +53,29 @@
     "escudo": "escudos/57.png"
    },
    "prob": [
+    0.8048,
+    0.1514,
+    0.0438
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 1,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.8075,
     0.1492,
     0.0433
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557525,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-20T14:00:00+00:00",
    "estadio": "City Ground",
    "mandante": {
@@ -73,17 +87,29 @@
     "escudo": "escudos/45.png"
    },
    "prob": [
+    0.4688,
+    0.2763,
+    0.2549
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.4721,
     0.2726,
     0.2553
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557526,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-20T14:00:00+00:00",
    "estadio": "Stadium of Light",
    "mandante": {
@@ -95,11 +121,57 @@
     "escudo": "escudos/52.png"
    },
    "prob": [
+    0.4038,
+    0.287,
+    0.3092
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.4062,
     0.2834,
     0.3104
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
+  },
+  {
+   "id": 1550246,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "ao_vivo",
+   "data": "2026-12-20T14:00:00+00:00",
+   "estadio": "Stadio Pier Luigi Penzo",
+   "mandante": {
+    "nome": "Venezia",
+    "escudo": "escudos/517.png"
+   },
+   "visitante": {
+    "nome": "Monza",
+    "escudo": "escudos/1579.png"
+   },
+   "prob": [
+    0.4896,
+    0.2835,
+    0.2269
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 1,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
+    0.4915,
+    0.2816,
+    0.227
+   ],
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1550245,
@@ -120,28 +192,6 @@
     0.484,
     0.2697,
     0.2463
-   ],
-   "escalacao_confirmada": true
-  },
-  {
-   "id": 1550246,
-   "liga": 135,
-   "competicao": "Italiano",
-   "status": "agendado",
-   "data": "2026-12-20T14:00:00+00:00",
-   "estadio": "Stadio Pier Luigi Penzo",
-   "mandante": {
-    "nome": "Venezia",
-    "escudo": "escudos/517.png"
-   },
-   "visitante": {
-    "nome": "Monza",
-    "escudo": "escudos/1579.png"
-   },
-   "prob": [
-    0.4915,
-    0.2816,
-    0.227
    ],
    "escalacao_confirmada": true
   },
@@ -172,7 +222,7 @@
    "liga": 140,
    "competicao": "La Liga",
    "status": "agendado",
-   "data": "2026-12-20T12:15:00-03:00",
+   "data": "2026-12-20T15:15:00+00:00",
    "estadio": "Municipal de Balaídos",
    "mandante": {
     "nome": "Celta Vigo",
@@ -560,6 +610,28 @@
     0.2569,
     0.2893,
     0.4538
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557528,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-27T11:00:00-03:00",
+   "estadio": "Coventry Building Society Arena",
+   "mandante": {
+    "nome": "Coventry",
+    "escudo": "escudos/1346.png"
+   },
+   "visitante": {
+    "nome": "Chelsea",
+    "escudo": "escudos/49.png"
+   },
+   "prob": [
+    0.2215,
+    0.26,
+    0.5186
    ],
    "escalacao_confirmada": false
   },
