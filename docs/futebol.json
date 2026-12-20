@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T16:47:01.376512-03:00",
+ "atualizado": "2026-12-20T17:02:01.398068-03:00",
  "jogos": [
   {
    "id": 1575263,
@@ -17,12 +17,12 @@
     "escudo": "escudos/163.png"
    },
    "prob": [
-    0.283,
-    0.4804,
-    0.2365
+    0.2231,
+    0.5835,
+    0.1934
    ],
    "escalacao_confirmada": true,
-   "minuto": 59,
+   "minuto": 74,
    "placar": [
     1,
     1
@@ -32,8 +32,8 @@
     0.295,
     0.3071
    ],
-   "motivo": "Caiu com o gol de Borussia Mönchengladbach aos 50'.",
-   "motivo_en": "Down after Borussia Mönchengladbach scored (50')."
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1550239,
@@ -51,29 +51,29 @@
     "escudo": "escudos/492.png"
    },
    "prob": [
-    0.3717,
-    0.2858,
-    0.3425
+    0.1524,
+    0.2531,
+    0.5945
    ],
    "escalacao_confirmada": true,
-   "minuto": 2,
+   "minuto": 17,
    "placar": [
     0,
-    0
+    1
    ],
    "prob_pre": [
     0.3737,
     0.2821,
     0.3442
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu com o gol de Napoli aos 15'.",
+   "motivo_en": "Up after Napoli scored (15')."
   },
   {
    "id": 1570497,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-20T20:00:00+00:00",
    "estadio": "Estadio de Riazor",
    "mandante": {
@@ -85,11 +85,23 @@
     "escudo": "escudos/541.png"
    },
    "prob": [
+    0.0697,
+    0.1879,
+    0.7424
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.0686,
     0.1832,
     0.7482
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557521,
