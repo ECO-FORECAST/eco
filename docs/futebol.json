@@ -1,40 +1,6 @@
 {
- "atualizado": "2026-12-20T18:32:01.087940-03:00",
+ "atualizado": "2026-12-20T18:47:01.619052-03:00",
  "jogos": [
-  {
-   "id": 1550239,
-   "liga": 135,
-   "competicao": "Italiano",
-   "status": "ao_vivo",
-   "data": "2026-12-20T19:45:00+00:00",
-   "estadio": "New Balance Arena",
-   "mandante": {
-    "nome": "Atalanta",
-    "escudo": "escudos/499.png"
-   },
-   "visitante": {
-    "nome": "Napoli",
-    "escudo": "escudos/492.png"
-   },
-   "prob": [
-    0.135,
-    0.7263,
-    0.1387
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 87,
-   "placar": [
-    2,
-    2
-   ],
-   "prob_pre": [
-    0.3737,
-    0.2821,
-    0.3442
-   ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
-  },
   {
    "id": 1570497,
    "liga": 140,
@@ -51,23 +17,23 @@
     "escudo": "escudos/541.png"
    },
    "prob": [
-    0.0002,
-    0.0095,
-    0.9903
+    0.0,
+    0.0001,
+    0.9999
    ],
    "escalacao_confirmada": true,
-   "minuto": 74,
+   "minuto": 89,
    "placar": [
     0,
-    2
+    3
    ],
    "prob_pre": [
     0.0686,
     0.1832,
     0.7482
    ],
-   "motivo": "Subiu com o gol de Real Madrid aos 65'.",
-   "motivo_en": "Up after Real Madrid scored (65')."
+   "motivo": "Subiu com o gol de Real Madrid aos 78'.",
+   "motivo_en": "Up after Real Madrid scored (78')."
   },
   {
    "id": 1557521,
@@ -1388,12 +1354,45 @@
    ],
    "lacrada": true,
    "resultado": 0
+  },
+  {
+   "id": 1550239,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "encerrado",
+   "data": "2026-12-20T19:45:00+00:00",
+   "estadio": "New Balance Arena",
+   "mandante": {
+    "nome": "Atalanta",
+    "escudo": "escudos/499.png"
+   },
+   "visitante": {
+    "nome": "Napoli",
+    "escudo": "escudos/492.png"
+   },
+   "prob": [
+    0.3737,
+    0.2821,
+    0.3442
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    2,
+    2
+   ],
+   "prob_pre": [
+    0.3562,
+    0.2844,
+    0.3594
+   ],
+   "lacrada": true,
+   "resultado": 1
   }
  ],
  "placar_eco": {
-  "jogos": 35,
-  "acerto": 0.657,
-  "rps": 0.1781,
+  "jogos": 36,
+  "acerto": 0.639,
+  "rps": 0.1768,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
@@ -1406,13 +1405,13 @@
     "acerto": 0.632
    },
    "baixa": {
-    "jogos": 7,
-    "acerto": 0.429
+    "jogos": 8,
+    "acerto": 0.375
    }
   },
   "t15": {
-   "jogos": 35,
-   "acerto": 0.657
+   "jogos": 36,
+   "acerto": 0.639
   }
  },
  "modelo": {
