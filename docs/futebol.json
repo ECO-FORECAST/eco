@@ -1,176 +1,6 @@
 {
- "atualizado": "2026-12-20T12:47:01.723681-03:00",
+ "atualizado": "2026-12-20T13:02:01.520156-03:00",
  "jogos": [
-  {
-   "id": 1557520,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-20T14:00:00+00:00",
-   "estadio": "American Express Stadium",
-   "mandante": {
-    "nome": "Brighton",
-    "escudo": "escudos/51.png"
-   },
-   "visitante": {
-    "nome": "Ipswich",
-    "escudo": "escudos/57.png"
-   },
-   "prob": [
-    0.9999,
-    0.0,
-    0.0
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 88,
-   "placar": [
-    4,
-    0
-   ],
-   "prob_pre": [
-    0.8075,
-    0.1492,
-    0.0433
-   ],
-   "motivo": "Subiu com o gol de Brighton aos 82'.",
-   "motivo_en": "Up after Brighton scored (82')."
-  },
-  {
-   "id": 1557525,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-20T14:00:00+00:00",
-   "estadio": "City Ground",
-   "mandante": {
-    "nome": "Nottingham Forest",
-    "escudo": "escudos/65.png"
-   },
-   "visitante": {
-    "nome": "Everton",
-    "escudo": "escudos/45.png"
-   },
-   "prob": [
-    0.856,
-    0.1313,
-    0.0128
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 83,
-   "placar": [
-    2,
-    1
-   ],
-   "prob_pre": [
-    0.4721,
-    0.2726,
-    0.2553
-   ],
-   "motivo": "Subiu com o gol de Everton aos 75'.",
-   "motivo_en": "Up after Everton scored (75')."
-  },
-  {
-   "id": 1557526,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-20T14:00:00+00:00",
-   "estadio": "Stadium of Light",
-   "mandante": {
-    "nome": "Sunderland",
-    "escudo": "escudos/746.png"
-   },
-   "visitante": {
-    "nome": "Crystal Palace",
-    "escudo": "escudos/52.png"
-   },
-   "prob": [
-    0.0087,
-    0.1403,
-    0.8509
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 87,
-   "placar": [
-    1,
-    2
-   ],
-   "prob_pre": [
-    0.4062,
-    0.2834,
-    0.3104
-   ],
-   "motivo": "Subiu porque o tempo passa e o Crystal Palace segue na frente.",
-   "motivo_en": "Up: time is passing and Crystal Palace are still ahead."
-  },
-  {
-   "id": 1550245,
-   "liga": 135,
-   "competicao": "Italiano",
-   "status": "ao_vivo",
-   "data": "2026-12-20T14:00:00+00:00",
-   "estadio": "Stadio Olimpico Grande Torino",
-   "mandante": {
-    "nome": "Torino",
-    "escudo": "escudos/503.png"
-   },
-   "visitante": {
-    "nome": "Cagliari",
-    "escudo": "escudos/490.png"
-   },
-   "prob": [
-    0.8927,
-    0.1004,
-    0.0069
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 87,
-   "placar": [
-    1,
-    0
-   ],
-   "prob_pre": [
-    0.484,
-    0.2697,
-    0.2463
-   ],
-   "motivo": "Subiu porque o tempo passa e o Torino segue na frente.",
-   "motivo_en": "Up: time is passing and Torino are still ahead."
-  },
-  {
-   "id": 1550246,
-   "liga": 135,
-   "competicao": "Italiano",
-   "status": "ao_vivo",
-   "data": "2026-12-20T14:00:00+00:00",
-   "estadio": "Stadio Pier Luigi Penzo",
-   "mandante": {
-    "nome": "Venezia",
-    "escudo": "escudos/517.png"
-   },
-   "visitante": {
-    "nome": "Monza",
-    "escudo": "escudos/1579.png"
-   },
-   "prob": [
-    0.0079,
-    0.1365,
-    0.8556
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 88,
-   "placar": [
-    1,
-    2
-   ],
-   "prob_pre": [
-    0.4915,
-    0.2816,
-    0.227
-   ],
-   "motivo": "Subiu porque o tempo passa e o Monza segue na frente.",
-   "motivo_en": "Up: time is passing and Monza are still ahead."
-  },
   {
    "id": 1575260,
    "liga": 78,
@@ -187,12 +17,12 @@
     "escudo": "escudos/172.png"
    },
    "prob": [
-    0.341,
-    0.4544,
-    0.2046
+    0.272,
+    0.5534,
+    0.1746
    ],
    "escalacao_confirmada": true,
-   "minuto": 57,
+   "minuto": 72,
    "placar": [
     1,
     1
@@ -202,8 +32,8 @@
     0.2769,
     0.2387
    ],
-   "motivo": "Caiu com o gol de VfB Stuttgart aos 48'.",
-   "motivo_en": "Down after VfB Stuttgart scored (48')."
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1570496,
@@ -221,12 +51,12 @@
     "escudo": "escudos/530.png"
    },
    "prob": [
-    0.2466,
-    0.3579,
-    0.3955
+    0.2338,
+    0.4034,
+    0.3627
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     0,
     0
@@ -497,9 +327,9 @@
     "escudo": "escudos/51.png"
    },
    "prob": [
-    0.1983,
-    0.2524,
-    0.5493
+    0.1696,
+    0.2402,
+    0.5902
    ],
    "escalacao_confirmada": false
   },
@@ -519,9 +349,9 @@
     "escudo": "escudos/746.png"
    },
    "prob": [
-    0.4916,
-    0.2725,
-    0.2359
+    0.4579,
+    0.2775,
+    0.2646
    ],
    "escalacao_confirmada": false
   },
@@ -563,9 +393,9 @@
     "escudo": "escudos/55.png"
    },
    "prob": [
-    0.1825,
-    0.2609,
-    0.5566
+    0.1445,
+    0.2373,
+    0.6181
    ],
    "escalacao_confirmada": false
   },
@@ -1261,22 +1091,187 @@
    ],
    "lacrada": true,
    "resultado": 0
+  },
+  {
+   "id": 1557520,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-20T14:00:00+00:00",
+   "estadio": "American Express Stadium",
+   "mandante": {
+    "nome": "Brighton",
+    "escudo": "escudos/51.png"
+   },
+   "visitante": {
+    "nome": "Ipswich",
+    "escudo": "escudos/57.png"
+   },
+   "prob": [
+    0.8075,
+    0.1492,
+    0.0433
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    4,
+    0
+   ],
+   "prob_pre": [
+    0.8123,
+    0.146,
+    0.0417
+   ],
+   "lacrada": true,
+   "resultado": 0
+  },
+  {
+   "id": 1557525,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-20T14:00:00+00:00",
+   "estadio": "City Ground",
+   "mandante": {
+    "nome": "Nottingham Forest",
+    "escudo": "escudos/65.png"
+   },
+   "visitante": {
+    "nome": "Everton",
+    "escudo": "escudos/45.png"
+   },
+   "prob": [
+    0.4721,
+    0.2726,
+    0.2553
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    2,
+    1
+   ],
+   "prob_pre": [
+    0.4849,
+    0.2684,
+    0.2467
+   ],
+   "lacrada": true,
+   "resultado": 0
+  },
+  {
+   "id": 1557526,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-20T14:00:00+00:00",
+   "estadio": "Stadium of Light",
+   "mandante": {
+    "nome": "Sunderland",
+    "escudo": "escudos/746.png"
+   },
+   "visitante": {
+    "nome": "Crystal Palace",
+    "escudo": "escudos/52.png"
+   },
+   "prob": [
+    0.4062,
+    0.2834,
+    0.3104
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    2,
+    2
+   ],
+   "prob_pre": [
+    0.4528,
+    0.2734,
+    0.2738
+   ],
+   "lacrada": true,
+   "resultado": 1
+  },
+  {
+   "id": 1550245,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "encerrado",
+   "data": "2026-12-20T14:00:00+00:00",
+   "estadio": "Stadio Olimpico Grande Torino",
+   "mandante": {
+    "nome": "Torino",
+    "escudo": "escudos/503.png"
+   },
+   "visitante": {
+    "nome": "Cagliari",
+    "escudo": "escudos/490.png"
+   },
+   "prob": [
+    0.484,
+    0.2697,
+    0.2463
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    1,
+    0
+   ],
+   "prob_pre": [
+    0.4915,
+    0.2688,
+    0.2396
+   ],
+   "lacrada": true,
+   "resultado": 0
+  },
+  {
+   "id": 1550246,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "encerrado",
+   "data": "2026-12-20T14:00:00+00:00",
+   "estadio": "Stadio Pier Luigi Penzo",
+   "mandante": {
+    "nome": "Venezia",
+    "escudo": "escudos/517.png"
+   },
+   "visitante": {
+    "nome": "Monza",
+    "escudo": "escudos/1579.png"
+   },
+   "prob": [
+    0.4915,
+    0.2816,
+    0.227
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    1,
+    2
+   ],
+   "prob_pre": [
+    0.5251,
+    0.2698,
+    0.2051
+   ],
+   "lacrada": true,
+   "resultado": 2
   }
  ],
  "placar_eco": {
-  "jogos": 22,
-  "acerto": 0.636,
-  "rps": 0.1705,
+  "jogos": 27,
+  "acerto": 0.63,
+  "rps": 0.1735,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
    "alta": {
-    "jogos": 7,
-    "acerto": 0.857
+    "jogos": 8,
+    "acerto": 0.875
    },
    "media": {
-    "jogos": 10,
-    "acerto": 0.6
+    "jogos": 14,
+    "acerto": 0.571
    },
    "baixa": {
     "jogos": 5,
@@ -1284,8 +1279,8 @@
    }
   },
   "t15": {
-   "jogos": 22,
-   "acerto": 0.636
+   "jogos": 27,
+   "acerto": 0.63
   }
  },
  "modelo": {
