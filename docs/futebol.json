@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T09:47:01.450978-03:00",
+ "atualizado": "2026-12-20T10:02:01.065209-03:00",
  "jogos": [
   {
    "id": 1550240,
@@ -17,23 +17,23 @@
     "escudo": "escudos/500.png"
    },
    "prob": [
-    0.34,
-    0.426,
-    0.2339
+    0.0493,
+    0.2295,
+    0.7212
    ],
    "escalacao_confirmada": true,
-   "minuto": 54,
+   "minuto": 69,
    "placar": [
     1,
-    1
+    2
    ],
    "prob_pre": [
     0.4584,
     0.2676,
     0.274
    ],
-   "motivo": "Caiu com o gol de Bologna aos 51'.",
-   "motivo_en": "Down after Bologna scored (51')."
+   "motivo": "Subiu com o gol de Bologna aos 66'.",
+   "motivo_en": "Up after Bologna scored (66')."
   },
   {
    "id": 1570500,
