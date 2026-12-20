@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T18:02:01.371885-03:00",
+ "atualizado": "2026-12-20T18:17:01.127783-03:00",
  "jogos": [
   {
    "id": 1550239,
@@ -17,14 +17,14 @@
     "escudo": "escudos/492.png"
    },
    "prob": [
-    0.0724,
-    0.2606,
-    0.667
+    0.2273,
+    0.5524,
+    0.2203
    ],
    "escalacao_confirmada": true,
-   "minuto": 57,
+   "minuto": 72,
    "placar": [
-    1,
+    2,
     2
    ],
    "prob_pre": [
@@ -32,14 +32,14 @@
     0.2821,
     0.3442
    ],
-   "motivo": "Subiu com o gol de Napoli aos 45'.",
-   "motivo_en": "Up after Napoli scored (45')."
+   "motivo": "Caiu com o gol de Atalanta aos 65'.",
+   "motivo_en": "Down after Atalanta scored (65')."
   },
   {
    "id": 1570497,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-20T20:00:00+00:00",
    "estadio": "Estadio de Riazor",
    "mandante": {
@@ -51,12 +51,12 @@
     "escudo": "escudos/541.png"
    },
    "prob": [
-    0.012,
-    0.1035,
-    0.8844
+    0.0092,
+    0.1056,
+    0.8852
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 59,
    "placar": [
     0,
     1
@@ -67,9 +67,7 @@
     0.7482
    ],
    "motivo": "Subiu porque o tempo passa e o Real Madrid segue na frente.",
-   "motivo_en": "Up: time is passing and Real Madrid are still ahead.",
-   "retrato": "0 a 1, nenhuma expulsão. Com 45 minutos pela frente, o Real Madrid chega ao 2º tempo com vantagem.",
-   "retrato_en": "0–1, no red cards. With 45 minutes to play, Real Madrid go into the second half ahead."
+   "motivo_en": "Up: time is passing and Real Madrid are still ahead."
   },
   {
    "id": 1557521,
