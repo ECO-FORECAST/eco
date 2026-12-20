@@ -66,7 +66,7 @@
   const CORACAO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6s-7.6-4.6-9.6-9.3C1 7.9 3 4.6 6.4 4.4c2.1-.1 3.7 1 4.6 2.6.9-1.6 2.5-2.7 4.6-2.6 3.4.2 5.4 3.5 4 6.9-2 4.7-9.6 9.3-9.6 9.3z"/></svg>';
 
   // botão do coração com a contagem; sem login, só mostra a contagem
-  function botaoCurtir(sb, postId, info, euId) {
+  function botaoCurtir(sb, postId, info, euId, alvo) {   // alvo = { tipo: 'evento'|'pergunta' }: curte um cartão em vez de uma publicação
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'curtir';
     const pinta = () => {
@@ -76,15 +76,17 @@
       b.setAttribute('aria-pressed', info.minha ? 'true' : 'false');
     };
     pinta();
-    if (!euId) { b.disabled = true; b.title = T('Entre para curtir', 'Sign in to like'); return b; }
+    if (!euId) { b.title = T('Entre para curtir', 'Sign in to like'); b.onclick = () => { location.href = 'comunidade.html'; }; return b; }
     b.onclick = async () => {
       b.disabled = true;
       const antes = { ...info };
       info.minha = !info.minha; info.n += info.minha ? 1 : -1; pinta();   // muda na hora; desfaz se o banco recusar
       if (info.minha) { b.classList.remove('pulou'); void b.offsetWidth; b.classList.add('pulou'); }
-      const { error } = antes.minha
-        ? await sb.from('curtidas').delete().eq('post', postId).eq('usuario', euId)
-        : await sb.from('curtidas').insert({ post: postId, usuario: euId });
+      const { error } = alvo
+        ? (antes.minha ? await sb.from('curtidas_alvo').delete().eq('tipo', alvo.tipo).eq('alvo', postId).eq('usuario', euId)
+                       : await sb.from('curtidas_alvo').insert({ tipo: alvo.tipo, alvo: postId, usuario: euId }))
+        : (antes.minha ? await sb.from('curtidas').delete().eq('post', postId).eq('usuario', euId)
+                       : await sb.from('curtidas').insert({ post: postId, usuario: euId }));
       if (error && !/duplicate/i.test(error.message || '')) { Object.assign(info, antes); pinta(); }
       b.disabled = false;
     };

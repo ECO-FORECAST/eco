@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="marca/eco-icone.svg?v=2">
 <link rel="stylesheet" href="estilo.css?v=20261220">
 <script src="i18n.js"></script>
-<script src="social.js?v=20261220k"></script>
+<script src="social.js?v=20261220l"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .topo-site .dentro, .rodape .dentro { max-width: 1060px; }
@@ -116,6 +116,15 @@
   .rec div b { display:block; font-size:1.25rem; color:var(--brand); }
   .rec div span { font-size:.82rem; color:var(--muted); }
   .rodape { margin-top:30px; }
+  .voto-jogo { border-top:1px solid var(--line); margin-top:12px; padding-top:10px; }
+  .escolhas-jogo { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; }
+  .escolhas-jogo .op { margin-top:0; justify-content:center; text-align:center; padding:9px 6px; font-weight:600; font-size:.9rem; }
+  .escolhas-jogo .op span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .barra-social { border-top:1px solid var(--line); margin-top:10px; padding-top:6px; }
+  .bt-coment { display:inline-flex; align-items:center; gap:6px; font-size:.88rem; }
+  .bt-coment svg { width:22px; height:22px; }
+  .coments { display:grid; gap:10px; padding:8px 0 2px; }
+  .coment p { white-space:pre-wrap; word-wrap:break-word; font-size:.93rem; }
 </style>
 </head>
 <body>
@@ -223,10 +232,68 @@
 
   // ---------- cartão de jogo ----------
   const jogos = (fut && fut.jogos) || [];
-  const votosJogo = new Map();
+  const votosJogo = new Map(), resumoJogo = new Map(), meusPalp = new Map();   // chave "123:pre" / "123:aovivo"
   if (sb && jogos.length) {
-    const { data } = await P(sb.from('comunidade_resumo').select('evento,rodada,pessoas').in('evento', jogos.map((j) => j.id)));
-    (data || []).forEach((r) => votosJogo.set(r.evento, (votosJogo.get(r.evento) || 0) + Number(r.pessoas)));
+    const ids = jogos.map((j) => j.id);
+    const [{ data }, mp] = await Promise.all([
+      P(sb.from('comunidade_resumo').select('evento,rodada,pessoas,casa,empate,fora').in('evento', ids)),
+      eu ? P(sb.from('palpites').select('evento,rodada,p_casa,p_empate,p_fora').eq('usuario', eu.id).in('evento', ids)) : { data: [] }]);
+    (data || []).forEach((r) => { votosJogo.set(r.evento, (votosJogo.get(r.evento) || 0) + Number(r.pessoas)); resumoJogo.set(r.evento + ':' + r.rodada, r); });
+    (mp.data || []).forEach((v) => meusPalp.set(v.evento + ':' + v.rodada, [v.p_casa, v.p_empate, v.p_fora].map(Number).indexOf(100)));
+  }
+  // rodada aberta agora (mesmas regras do banco: antes do jogo até 15 min antes do apito; ao vivo até os 85 min)
+  const MIN = 60000;
+  const rodadaDe = (j) => {
+    if (j.status === 'encerrado') return { fase: 'fim' };
+    const ini = new Date(j.data).getTime(), ag = Date.now();
+    if (ag < ini - 15 * MIN) return { fase: 'aberta', r: 'pre' };
+    if (ag < ini) return { fase: 'espera' };
+    const m = j.status === 'intervalo' ? 45 : (j.minuto || Math.floor((ag - ini) / MIN));
+    if (ag < ini + 120 * MIN && m < 85) return { fase: 'aberta', r: 'aovivo' };
+    return { fase: 'fechada' };
+  };
+  function votoJogo(j) {   // votar ali mesmo no feed; votou, aparece como a galera votou
+    const nm = [j.mandante.nome, T('Empate', 'Draw'), j.visitante.nome];
+    const st = rodadaDe(j), caixa = el('div', { class: 'voto-jogo' });
+    const galera = (r) => {
+      const c = resumoJogo.get(j.id + ':' + r);
+      if (!c) return el('div', { class: 'mudo', style: 'font-size:.84rem;margin-top:6px' }, meusPalp.has(j.id + ':' + r) ? T('Você foi o primeiro a votar! Os votos da galera vão aparecendo aqui.', 'You were the first to vote! Everyone’s votes will show up here.') : T('Ninguém votou ainda. Seja o primeiro!', 'No votes yet. Be the first!'));
+      if (c.casa == null) return el('div', { class: 'mudo', style: 'font-size:.84rem;margin-top:6px' }, T(`${c.pessoas} ${c.pessoas === 1 ? 'voto' : 'votos'} · vote para ver como a galera votou`, `${c.pessoas} ${c.pessoas === 1 ? 'vote' : 'votes'} · vote to see how everyone voted`));
+      const v = [c.casa, c.empate, c.fora].map(Number), barra = el('div', { class: 'barra', style: 'margin-top:6px' });
+      [['#e0a66b', v[0]], ['#d9c9b0', v[1]], ['#b98a5e', v[2]]].forEach(([cor, x]) => barra.append(el('i', { style: `width:${x}%;background:${cor}` })));
+      return el('div', { style: 'margin-top:8px' }, el('div', { style: 'font-size:.84rem;font-weight:700' }, T(`A galera (${c.pessoas} ${c.pessoas === 1 ? 'voto' : 'votos'})`, `Everyone (${c.pessoas} ${c.pessoas === 1 ? 'vote' : 'votes'})`)), barra,
+        el('div', { class: 'nums' }, ...nm.map((n, i) => el('div', {}, el('b', {}, Math.round(v[i]) + '%'), el('br'), n))));
+    };
+    if (st.fase !== 'aberta') {
+      const r = resumoJogo.has(j.id + ':aovivo') ? 'aovivo' : 'pre';
+      if (resumoJogo.has(j.id + ':' + r)) caixa.append(galera(r));
+      if (st.fase === 'espera') caixa.prepend(el('div', { class: 'mudo', style: 'font-size:.84rem' }, T('Votação antes do jogo encerrada. A votação ao vivo abre no apito.', 'Pre-match voting closed. Live voting opens at kick-off.')));
+      return caixa.children.length ? caixa : null;
+    }
+    const r = st.r, meu = meusPalp.get(j.id + ':' + r);
+    caixa.append(el('div', { style: 'font-weight:700;font-size:.92rem;margin-bottom:6px' }, r === 'pre' ? T('Quem vence? Dê o seu palpite', 'Who wins? Make your call') : T('Ao vivo: quem vence? (até os 85’)', 'Live: who wins? (until 85’)')));
+    const linha = el('div', { class: 'escolhas-jogo' });
+    nm.forEach((n, i) => {
+      const b = el('button', { type: 'button', class: 'op' + (meu === i ? ' sel' : '') }, el('span', {}, n));
+      if (meu != null) b.disabled = true;
+      b.onclick = async () => {
+        if (!podeAgir) { location.href = 'comunidade.html'; return; }
+        if (!confirm(T(`Confirmar voto em ${n}? Depois de votar não dá para mudar.`, `Confirm your vote for ${n}? You can’t change it afterwards.`))) return;
+        linha.querySelectorAll('button').forEach((x) => (x.disabled = true));
+        const v = [0, 0, 0]; v[i] = 100;
+        const { error } = await P(sb.from('palpites').insert({ usuario: eu.id, evento: j.id, rodada: r, p_casa: v[0], p_empate: v[1], p_fora: v[2] }));
+        if (error && !/duplicate/i.test(error.message || '')) { alert(T('Não deu para votar: a rodada pode ter fechado.', 'Could not vote: the round may have closed.')); linha.querySelectorAll('button').forEach((x) => (x.disabled = false)); return; }
+        meusPalp.set(j.id + ':' + r, i);
+        const { data: nr } = await P(sb.from('comunidade_resumo').select('evento,rodada,pessoas,casa,empate,fora').eq('evento', j.id).eq('rodada', r).maybeSingle());
+        if (nr) { resumoJogo.set(j.id + ':' + r, nr); votosJogo.set(j.id, (votosJogo.get(j.id) || 0) + 1); }
+        caixa.replaceWith(votoJogo(j));
+      };
+      linha.append(b);
+    });
+    caixa.append(linha);
+    if (meu != null) caixa.append(el('div', { class: 'ok', style: 'font-size:.84rem;margin-top:6px' }, T('Seu voto: ', 'Your vote: ') + nm[meu]));
+    caixa.append(galera(r));
+    return caixa;
   }
   const nVotos = (n) => n ? T(`${n} ${n === 1 ? 'voto' : 'votos'}`, `${n} ${n === 1 ? 'vote' : 'votes'}`) : T('Seja o primeiro a votar', 'Be the first to vote');
   const aoVivo = (j) => j.status === 'ao_vivo' || j.status === 'intervalo';
@@ -248,13 +315,17 @@
     [[p[0], 'var(--home)'], [p[1], 'var(--draw)'], [p[2], 'var(--away)']].forEach(([v, cor]) => barra.append(el('i', { style: `width:${v * 100}%;background:${cor}` })));
     const nums = el('div', { class: 'nums' });
     [[p[0], j.mandante.nome], [p[1], T('Empate', 'Draw')], [p[2], j.visitante.nome]].forEach(([v, rot]) => nums.append(el('div', {}, el('b', {}, pct(v)), el('br'), rot)));
-    a.append(barra, nums);
+    a.append(el('div', { class: 'mudo', style: 'font-size:.76rem;margin-bottom:4px' }, T('Chance segundo o Eco', 'Eco’s odds')), barra, nums);
     const k = p.indexOf(Math.max(...p));
     const frase = k === 1 ? T(`o empate tem ${pct(p[k])} de chance, segundo o Eco`, `a draw has a ${pct(p[k])} chance, according to Eco`) : T(`${k === 0 ? j.mandante.nome : j.visitante.nome} tem ${pct(p[k])} de chance de vencer, segundo o Eco`, `${k === 0 ? j.mandante.nome : j.visitante.nome} has a ${pct(p[k])} chance of winning, according to Eco`);
     const texto = T(`⚽ ${j.mandante.nome} × ${j.visitante.nome}: ${frase}. Você concorda? Vote e veja quem acerta mais, você ou o Eco:`, `⚽ ${j.mandante.nome} vs ${j.visitante.nome}: ${frase}. Do you agree? Vote and see who gets it right, you or Eco:`);
-    card.append(a, el('div', { class: 'pe' }, el('span', {}, T('Chance segundo o Eco', 'Eco’s odds') + ' · ' + nVotos(votosJogo.get(j.id))),
+    const vj = votoJogo(j);
+    card.append(a);
+    if (vj) card.append(vj);
+    card.append(el('div', { class: 'pe' }, el('span', {}, vj ? '' : nVotos(votosJogo.get(j.id))),
       el('span', { class: 'linha' }, compartilhar(texto, 'https://ecoforecast.ai/jogo.html?id=' + j.id + lang, 'evento', j.id),
-        el('a', { class: 'ir', href: 'jogo.html?id=' + j.id + lang, style: 'text-decoration:none' }, vivo ? T('Votar ao vivo →', 'Vote live →') : T('Votar e comentar →', 'Vote and comment →')))));
+        el('a', { class: 'ir', href: 'jogo.html?id=' + j.id + lang, style: 'text-decoration:none' }, T('Lances e estatísticas →', 'Plays and stats →')))));
+    card.append(barraSocial('evento', j.id));
     return card;
   }
   // botão Compartilhar dos cartões: "No meu perfil" (repost) + WhatsApp, Instagram, Facebook…
@@ -273,6 +344,70 @@
     const { error } = await P(sb.from('posts').insert(linha));
     if (error) { alert(/duplicate|unico/i.test(error.message || '') ? T('Você já compartilhou isso no seu perfil.', 'You already shared this to your profile.') : erroAmigavel(error)); return; }
     filtro = 'tudo'; mostrar = 30; await recarregar(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ---------- coração e comentários direto nos cartões (jogos e perguntas) ----------
+  const COMENT = new Map(), CURT = new Map();   // chave "evento:123" / "pergunta:45"
+  async function carregarCartoes() {
+    if (!sb) return;
+    const ev = jogos.map((j) => j.id), qs = pergs.map((q) => q.id);
+    const campos = 'id,usuario,evento,pergunta,resposta,texto,criado,perfis!posts_usuario_fkey(apelido,foto_url,selo)';
+    const [c1, c2, l1] = await Promise.all([
+      ev.length ? P(sb.from('posts').select(campos).in('evento', ev).order('criado').limit(3000)) : { data: [] },
+      qs.length ? P(sb.from('posts').select(campos).in('pergunta', qs).order('criado').limit(3000)) : { data: [] },
+      P(sb.from('curtidas_alvo').select('tipo,alvo,usuario').limit(20000))]);
+    COMENT.clear(); CURT.clear();
+    for (const c of [...(c1.data || []), ...(c2.data || [])]) {
+      if (bloqueados.has(c.usuario)) continue;
+      const k = c.evento ? 'evento:' + c.evento : 'pergunta:' + c.pergunta;
+      if (!COMENT.has(k)) COMENT.set(k, []); COMENT.get(k).push(c);
+    }
+    for (const l of l1.data || []) {
+      const k = l.tipo + ':' + l.alvo, m = CURT.get(k) || { n: 0, minha: false };
+      m.n++; if (eu && l.usuario === eu.id) m.minha = true; CURT.set(k, m);
+    }
+  }
+  function barraSocial(tipo, id) {
+    const k = tipo + ':' + id;
+    if (!CURT.has(k)) CURT.set(k, { n: 0, minha: false });
+    const caixa = el('div', { class: 'barra-social' });
+    const area = el('div', { class: 'coments', hidden: '' });
+    const lista = () => COMENT.get(k) || [];
+    const btC = el('button', { class: 'lnk bt-coment', type: 'button' });
+    const pintaC = () => { const n = lista().length; btC.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4.3 21l3.9-1.7c1.2.4 2.5.6 3.8.6 5.5 0 10-3.9 10-8.7S17.5 3 12 3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>' + '<span>' + (n ? n + ' ' : '') + T(n === 1 ? 'comentário' : 'comentários', n === 1 ? 'comment' : 'comments') + '</span>'; };
+    pintaC();
+    const montar = () => {
+      area.replaceChildren();
+      const ls = lista();
+      const raiz = ls.filter((c) => !c.resposta), filhos = (pid) => (pid == null ? [] : ls.filter((c) => c.resposta != null && c.resposta === pid));
+      for (const c of raiz.slice(-20)) {
+        const bloco = el('div', { class: 'coment' }, el('div', { class: 'linha entre' }, ECO_SOCIAL.linkPerfil(c.perfis, true, 24), el('span', { class: 'mudo', style: 'font-size:.75rem' }, quando(c.criado))),
+          el('p', { style: 'margin:4px 0 0 32px' }, ECO_SOCIAL.textoRico(c.texto)));
+        for (const r of filhos(c.id)) bloco.append(el('div', { style: 'margin:6px 0 0 32px' }, el('div', { class: 'linha' }, ECO_SOCIAL.linkPerfil(r.perfis, true, 20)), el('p', { style: 'margin:2px 0 0 28px' }, ECO_SOCIAL.textoRico(r.texto))));
+        area.append(bloco);
+      }
+      if (raiz.length > 20) area.append(el('p', { class: 'mudo', style: 'font-size:.8rem;margin:0' }, T('Mostrando os 20 mais recentes.', 'Showing the 20 most recent.')));
+      if (podeAgir) {
+        const inp = el('textarea', { maxlength: '200', placeholder: T('Escreva um comentário…', 'Write a comment…'), style: 'width:100%;box-sizing:border-box;min-height:40px;border:1px solid var(--line-strong);border-radius:10px;padding:8px;font:inherit;background:var(--surface);color:var(--ink)' });
+        const m = el('span', { class: 'erro-msg' });
+        const bt = el('button', { class: 'b2', type: 'button' }, T('Comentar', 'Comment'));
+        bt.onclick = async () => {
+          const texto = inp.value.trim(); if (!texto) return;
+          bt.disabled = true;
+          const linha = { usuario: eu.id, texto }; linha[tipo] = id;
+          const { error } = await P(sb.from('posts').insert(linha)); const data = null;
+          bt.disabled = false;
+          if (error) { m.textContent = erroAmigavel(error); return; }
+          if (!COMENT.has(k)) COMENT.set(k, []);
+          COMENT.get(k).push({ ...linha, id: 'novo-' + Date.now(), resposta: null, criado: new Date().toISOString(), perfis: meuPerfil }); inp.value = '';
+          pintaC(); montar();
+        };
+        area.append(el('div', { class: 'pilha', style: 'margin-top:8px' }, inp, el('div', { class: 'linha entre' }, m, bt)));
+      } else area.append(el('a', { href: 'comunidade.html', style: 'font-size:.88rem' }, T('Crie sua conta grátis para comentar', 'Create your free account to comment')));
+    };
+    btC.onclick = () => { area.hidden = !area.hidden; if (!area.hidden) montar(); };
+    caixa.append(el('div', { class: 'linha' }, ECO_SOCIAL.botaoCurtir(sb, id, CURT.get(k), podeAgir ? eu.id : null, { tipo }), btC), area);
+    return caixa;
   }
 
   // ---------- cartão de pergunta (vota ali mesmo) ----------
@@ -345,9 +480,9 @@
       const texto = pe2 && !resolvida ? T(`🔮 ${tit} O Eco diz "${ops[k]}" com ${Math.round(pe2[k] * 100)}% de chance. E você? Vote e veja como a galera votou:`, `🔮 ${tit} Eco says "${ops[k]}" with ${Math.round(pe2[k] * 100)}% odds. What about you? Vote and see how everyone voted:`)
         : T(`${q.tipo === 'enquete' ? '📊' : '🎯'} ${tit} Vote e veja o que a galera acha:`, `${q.tipo === 'enquete' ? '📊' : '🎯'} ${tit} Vote and see what everyone thinks:`);
       pe.append(el('span', { class: 'linha' }, compartilhar(texto, 'https://ecoforecast.ai/pergunta.html?id=' + q.id + lang, 'pergunta', q.id),
-        el('a', { class: 'ir', href: link, style: 'text-decoration:none' }, T('Comentários →', 'Comments →'))));
+        el('a', { class: 'ir', href: link, style: 'text-decoration:none' }, T('Abrir →', 'Open →'))));
     }
-    card.append(pe);
+    card.append(pe, barraSocial('pergunta', q.id));
     if (daPessoa && podeAgir) {
       const acoes = el('div', { class: 'linha', style: 'margin-top:6px' });
       if (q.autor === eu.id && q.tipo === 'previsao' && !aberta && !resolvida) {
@@ -709,6 +844,7 @@
     if (tn) top.append(el('div', { class: 'l eco' }, el('span', {}, ''), el('span', { class: 'linha' }, el('span', { class: 'marca-mini' }, 'e'), el('b', {}, 'Eco')), el('b', {}, Math.round((te / tn) * 100) + '%')));
   }
 
+  await carregarCartoes();
   desenhar();
   lado();
   // ao vivo, o placar mexe: recarrega os jogos a cada minuto (espera se alguém estiver escrevendo)
