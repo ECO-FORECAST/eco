@@ -173,7 +173,7 @@
   $('tema').textContent = tema ? (tema.icone ? tema.icone + ' ' : '') + (ECO.en ? tema.nome_en : tema.nome_pt) : q.tema;
   $('titulo').textContent = titulo;
   {
-    const url = 'https://ecoforecast.ai/pergunta.html?id=' + q.id + (ECO.en ? '&lang=' + ECO.lang : '');
+    const url = 'https://ecoforecast.ai/pergunta.html?id=' + q.id;
     const opsTxt = q.opcoes.map((o) => (ECO.en ? ECO.tr(o.en || o.pt) : o.pt));
     let texto;
     if (q.eco_p && q.resultado == null) { const pe = q.eco_p.map(Number), k = pe.indexOf(Math.max(...pe)); texto = T(`🔮 ${titulo} O Eco diz "${opsTxt[k]}" com ${Math.round(pe[k] * 100)}% de chance. E você? Vote e veja como a galera votou:`, `🔮 ${titulo} Eco says "${opsTxt[k]}" with ${Math.round(pe[k] * 100)}% odds. What about you? Vote and see how everyone voted:`); }

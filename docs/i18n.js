@@ -9,16 +9,13 @@
   const LOCAL = { pt: 'pt-BR', en: 'en-GB', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', it: 'it-IT', ja: 'ja-JP' };
   const PRONTOS = ['pt', 'en', 'es'];   // idiomas com tradução publicada; os outros caem em inglês até ficarem prontos
   const daUrl = new URLSearchParams(location.search).get('lang');
-  let lang = VALIDO(daUrl) ? daUrl : null;
-  if (lang) gravar('eco_lang', lang);
-  else {
-    const guardado = ler('eco_lang');
-    if (VALIDO(guardado)) lang = guardado;
-    else {
-      const prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'pt']).map((x) => String(x).slice(0, 2).toLowerCase());
-      lang = prefs.find((c) => VALIDO(c) && PRONTOS.includes(c)) || 'en';
-    }
-  }
+  const prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'pt']).map((x) => String(x).slice(0, 2).toLowerCase());
+  const doAparelho = prefs.find((c) => VALIDO(c) && PRONTOS.includes(c)) || 'en';
+  // ?lang= vale só para esta visita: um link recebido de outra pessoa não troca o idioma de quem abre.
+  // Só o seletor do rodapé guarda a escolha. Abrir ?lang= no idioma do próprio aparelho apaga uma escolha antiga.
+  if (VALIDO(daUrl) && daUrl === doAparelho) { try { localStorage.removeItem('eco_lang'); } catch (e) {} }
+  const guardado = ler('eco_lang');
+  let lang = VALIDO(daUrl) ? daUrl : VALIDO(guardado) ? guardado : doAparelho;
   if (!PRONTOS.includes(lang)) lang = 'en';
   const en = lang !== 'pt';                 // "en" = qualquer idioma que não seja português (usa os textos em inglês como base)
   const raiz = document.documentElement;
@@ -142,7 +139,7 @@
       const sel = document.createElement('select'); sel.setAttribute('aria-label', 'Idioma / Language');
       sel.style.cssText = 'font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 8px';
       IDIOMAS.filter(([c]) => PRONTOS.includes(c)).forEach(([c, nome]) => { const o = document.createElement('option'); o.value = c; o.textContent = nome; if (c === lang) o.selected = true; sel.append(o); });
-      sel.onchange = () => { gravar('eco_lang', sel.value); const u = new URL(location.href); u.searchParams.set('lang', sel.value); location.replace(u.toString()); };
+      sel.onchange = () => { if (sel.value === doAparelho) { try { localStorage.removeItem('eco_lang'); } catch (e) {} } else gravar('eco_lang', sel.value); const u = new URL(location.href); u.searchParams.set('lang', sel.value); location.replace(u.toString()); };
       lab.append('🌐', sel); rod.append(lab);
     }
     // os links internos levam o idioma junto

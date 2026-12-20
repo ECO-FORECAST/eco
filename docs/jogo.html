@@ -234,7 +234,7 @@
       : T(`${nm[k]} tem ${pct(p[k])} de chance de vencer, segundo o Eco`, `${nm[k]} has a ${pct(p[k])} chance of winning, according to Eco`);
     const fraseAntes = k === 1 ? T(`o Eco deu ${pct(p[k])} para o empate antes do jogo`, `Eco gave a draw ${pct(p[k])} before the match`)
       : T(`o Eco deu ${pct(p[k])} de chance de vitória para ${nm[k]} antes do jogo`, `Eco gave ${nm[k]} a ${pct(p[k])} chance before the match`);
-    const url = 'https://ecoforecast.ai/jogo.html?id=' + j.id + (ECO.en ? '&lang=' + ECO.lang : '');
+    const url = 'https://ecoforecast.ai/jogo.html?id=' + j.id;
     const texto = j.status === 'encerrado'
       ? T(`⚽ ${j.mandante} × ${j.visitante}: ${fraseAntes}. Veja se ele acertou e quem da galera acertou mais:`, `⚽ ${j.mandante} vs ${j.visitante}: ${fraseAntes}. See if it got it right:`)
       : T(`⚽ ${j.mandante} × ${j.visitante}: ${frase}. Você concorda? Vote e veja quem acerta mais, você ou o Eco:`, `⚽ ${j.mandante} vs ${j.visitante}: ${frase}. Do you agree? Vote and see who gets it right, you or Eco:`);

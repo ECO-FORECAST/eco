@@ -338,7 +338,7 @@
     card.append(a);
     if (vj) card.append(vj);
     card.append(el('div', { class: 'pe' }, el('span', {}, vj ? '' : nVotos(votosJogo.get(j.id))),
-      el('span', { class: 'linha' }, compartilhar(texto, 'https://ecoforecast.ai/jogo.html?id=' + j.id + lang, 'evento', j.id),
+      el('span', { class: 'linha' }, compartilhar(texto, 'https://ecoforecast.ai/jogo.html?id=' + j.id, 'evento', j.id),
         el('a', { class: 'ir', href: 'jogo.html?id=' + j.id + lang, style: 'text-decoration:none' }, T('Lances e estatísticas →', 'Plays and stats →')))));
     card.append(barraSocial('evento', j.id));
     return card;
@@ -494,7 +494,7 @@
       const tit = ECO.en ? q.titulo_en || q.titulo : q.titulo;
       const texto = pe2 && !resolvida ? T(`🔮 ${tit} O Eco diz "${ops[k]}" com ${Math.round(pe2[k] * 100)}% de chance. E você? Vote e veja como a galera votou:`, `🔮 ${tit} Eco says "${ops[k]}" with ${Math.round(pe2[k] * 100)}% odds. What about you? Vote and see how everyone voted:`)
         : T(`${q.tipo === 'enquete' ? '📊' : '🎯'} ${tit} Vote e veja o que a galera acha:`, `${q.tipo === 'enquete' ? '📊' : '🎯'} ${tit} Vote and see what everyone thinks:`);
-      pe.append(el('span', { class: 'linha' }, compartilhar(texto, 'https://ecoforecast.ai/pergunta.html?id=' + q.id + lang, 'pergunta', q.id),
+      pe.append(el('span', { class: 'linha' }, compartilhar(texto, 'https://ecoforecast.ai/pergunta.html?id=' + q.id, 'pergunta', q.id),
         el('a', { class: 'ir', href: link, style: 'text-decoration:none' }, T('Abrir →', 'Open →'))));
     }
     card.append(pe, barraSocial('pergunta', q.id));
@@ -556,7 +556,7 @@
     ord.forEach((c) => lista.append(el('div', { class: 'bairro' }, el('div', { class: 'tr' }, el('i', { style: `width:${c.prob_3h}%` }), el('span', {}, nome(c) + (c.chovendo ? T(' · chovendo agora', ' · raining now') : ''))), el('b', {}, c.prob_3h + '%'))));
     a.append(lista);
     a.append(el('div', { class: 'pe' }, el('span', {}, T('Nova York, Paris e Tóquio, segundo o Eco', 'New York, Paris and Tokyo, per Eco')), el('span', { class: 'ir' }, T('Ver a previsão →', 'See the forecast →'))));
-    card.append(a, el('div', { class: 'pe', style: 'justify-content:flex-end' }, compartilhar(T(`🌍 Vai chover em ${nome(ord[0])} nas próximas 3 horas? ${ord[0].prob_3h}% de chance, segundo o Eco:`, `🌍 Will it rain in ${nome(ord[0])} in the next 3 hours? ${ord[0].prob_3h}% chance, according to Eco:`), 'https://ecoforecast.ai/chuva.html?c=' + ord[0].id + (ECO.en ? '&lang=' + ECO.lang : ''))));
+    card.append(a, el('div', { class: 'pe', style: 'justify-content:flex-end' }, compartilhar(T(`🌍 Vai chover em ${nome(ord[0])} nas próximas 3 horas? ${ord[0].prob_3h}% de chance, segundo o Eco:`, `🌍 Will it rain in ${nome(ord[0])} in the next 3 hours? ${ord[0].prob_3h}% chance, according to Eco:`), 'https://ecoforecast.ai/chuva.html?c=' + ord[0].id)));
     return card;
   }
 
@@ -577,7 +577,7 @@
     a.append(lista);
     a.append(el('div', { class: 'pe' }, el('span', {}, chovendo ? T(`Chovendo agora em ${chovendo} de ${p.estacoes.length} pontos da cidade`, `Raining now at ${chovendo} of ${p.estacoes.length} city gauges`) : T('Os 3 bairros com mais chance, segundo o Eco', 'The 3 neighbourhoods with the highest odds, per Eco')),
       el('span', { class: 'ir' }, T('Ver o seu bairro →', 'See your neighbourhood →'))));
-    card.append(a, el('div', { class: 'pe', style: 'justify-content:flex-end' }, compartilhar(T(`🌧️ Vai chover no Rio nas próximas 3 horas? ${est[0].nome} está com ${est[0].prob_3h}% de chance, segundo o Eco. Veja o seu bairro:`, `🌧️ Will it rain in Rio in the next 3 hours? ${est[0].nome} has a ${est[0].prob_3h}% chance, according to Eco. Check your neighbourhood:`), 'https://ecoforecast.ai/chuva.html' + (ECO.en ? '?lang=' + ECO.lang : ''))));
+    card.append(a, el('div', { class: 'pe', style: 'justify-content:flex-end' }, compartilhar(T(`🌧️ Vai chover no Rio nas próximas 3 horas? ${est[0].nome} está com ${est[0].prob_3h}% de chance, segundo o Eco. Veja o seu bairro:`, `🌧️ Will it rain in Rio in the next 3 hours? ${est[0].nome} has a ${est[0].prob_3h}% chance, according to Eco. Check your neighbourhood:`), 'https://ecoforecast.ai/chuva.html?c=rio')));
     if (velho) card.style.opacity = '.6';
     return card;
   }
@@ -683,7 +683,7 @@
     if (!p.resposta && !p.compart_post && !p.compart_pergunta && !p.compart_evento && p.texto) {   // compartilhar uma publicação
       const autor = (p.perfis && p.perfis.apelido) || '';
       acoes.append(compartilhar(T(`💬 @${autor} no Eco: "${p.texto.slice(0, 140)}${p.texto.length > 140 ? '…' : ''}"`, `💬 @${autor} on Eco: "${p.texto.slice(0, 140)}${p.texto.length > 140 ? '…' : ''}"`),
-        'https://ecoforecast.ai/perfil.html?u=' + encodeURIComponent(autor) + lang, 'post', p.id));
+        'https://ecoforecast.ai/perfil.html?u=' + encodeURIComponent(autor), 'post', p.id));
     }
     return el('div', {}, el('div', { class: 'linha entre' }, ECO_SOCIAL.linkPerfil(p.perfis, true, 32), el('span', { class: 'mudo', style: 'font-size:.8rem' }, quando(p.criado))),
       p.texto ? el('p', {}, ECO_SOCIAL.textoRico(p.texto)) : null, conteudo || null, acoes);
