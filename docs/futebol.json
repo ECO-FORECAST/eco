@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T18:17:01.127783-03:00",
+ "atualizado": "2026-12-20T18:32:01.087940-03:00",
  "jogos": [
   {
    "id": 1550239,
@@ -17,12 +17,12 @@
     "escudo": "escudos/492.png"
    },
    "prob": [
-    0.2273,
-    0.5524,
-    0.2203
+    0.135,
+    0.7263,
+    0.1387
    ],
    "escalacao_confirmada": true,
-   "minuto": 72,
+   "minuto": 87,
    "placar": [
     2,
     2
@@ -32,8 +32,8 @@
     0.2821,
     0.3442
    ],
-   "motivo": "Caiu com o gol de Atalanta aos 65'.",
-   "motivo_en": "Down after Atalanta scored (65')."
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1570497,
@@ -51,23 +51,23 @@
     "escudo": "escudos/541.png"
    },
    "prob": [
-    0.0092,
-    0.1056,
-    0.8852
+    0.0002,
+    0.0095,
+    0.9903
    ],
    "escalacao_confirmada": true,
-   "minuto": 59,
+   "minuto": 74,
    "placar": [
     0,
-    1
+    2
    ],
    "prob_pre": [
     0.0686,
     0.1832,
     0.7482
    ],
-   "motivo": "Subiu porque o tempo passa e o Real Madrid segue na frente.",
-   "motivo_en": "Up: time is passing and Real Madrid are still ahead."
+   "motivo": "Subiu com o gol de Real Madrid aos 65'.",
+   "motivo_en": "Up after Real Madrid scored (65')."
   },
   {
    "id": 1557521,
