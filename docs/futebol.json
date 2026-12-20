@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T04:32:01.592011-03:00",
+ "atualizado": "2026-12-20T04:47:01.475364-03:00",
  "jogos": [
   {
    "id": 1550240,
@@ -572,39 +572,6 @@
     0.4538
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1550243,
-   "liga": 135,
-   "competicao": "Italiano",
-   "status": "encerrado",
-   "data": "2026-12-18T16:45:00-03:00",
-   "estadio": "Stadio Via del Mare",
-   "mandante": {
-    "nome": "Lecce",
-    "escudo": "escudos/867.png"
-   },
-   "visitante": {
-    "nome": "Inter",
-    "escudo": "escudos/505.png"
-   },
-   "prob": [
-    0.0712,
-    0.2003,
-    0.7285
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    1,
-    5
-   ],
-   "prob_pre": [
-    0.0681,
-    0.197,
-    0.7349
-   ],
-   "lacrada": true,
-   "resultado": 2
   },
   {
    "id": 1557519,
