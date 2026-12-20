@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-20T08:05:00",
+  "atualizado_local": "2026-12-20T08:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-20T08:00:00",
-  "janela": "08:00 às 11:00 de 20/12",
+  "leitura_local": "2026-12-20T08:30:00",
+  "janela": "08:30 às 11:30 de 20/12",
   "estacoes": [
    {
     "cod": 1,
@@ -39,8 +39,8 @@
     "nome": "Tijuca",
     "lat": -22.93194,
     "lon": -43.22167,
-    "prob_3h": null,
-    "chuva_1h_mm": null,
+    "prob_3h": 2,
+    "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 36.4
    },
    {
@@ -57,7 +57,7 @@
     "nome": "Copacabana",
     "lat": -22.98639,
     "lon": -43.18944,
-    "prob_3h": 2,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 21.8
    },
@@ -102,7 +102,7 @@
     "nome": "Irajá",
     "lat": -22.82694,
     "lon": -43.33694,
-    "prob_3h": 2,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 45.0
    },
@@ -120,7 +120,7 @@
     "nome": "Piedade",
     "lat": -22.89182,
     "lon": -43.31005,
-    "prob_3h": 2,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 36.0
    },
@@ -306,12 +306,12 @@
    }
   ],
   "placar": {
-   "n": 5707,
+   "n": 5739,
    "dias": 8,
    "desde": "13/12/2026",
-   "chuva_pct": 22.1,
+   "chuva_pct": 22.0,
    "ganho_pct": 59.1,
-   "acerto_pct": 90.0
+   "acerto_pct": 90.1
   }
  }
 }
