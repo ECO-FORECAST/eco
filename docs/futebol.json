@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-20T17:32:01.429211-03:00",
+ "atualizado": "2026-12-20T17:47:01.091692-03:00",
  "jogos": [
   {
    "id": 1550239,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-20T19:45:00+00:00",
    "estadio": "New Balance Arena",
    "mandante": {
@@ -17,29 +17,31 @@
     "escudo": "escudos/492.png"
    },
    "prob": [
-    0.3091,
-    0.4006,
-    0.2903
+    0.0988,
+    0.2662,
+    0.635
    ],
    "escalacao_confirmada": true,
    "minuto": 45,
    "placar": [
     1,
-    1
+    2
    ],
    "prob_pre": [
     0.3737,
     0.2821,
     0.3442
    ],
-   "motivo": "Caiu com o gol de Atalanta aos 40'.",
-   "motivo_en": "Down after Atalanta scored (40')."
+   "motivo": "Subiu com o gol de Napoli aos 45'.",
+   "motivo_en": "Up after Napoli scored (45').",
+   "retrato": "1 a 2, nenhuma expulsão. Com 45 minutos pela frente, o Napoli chega ao 2º tempo com vantagem.",
+   "retrato_en": "1–2, no red cards. With 45 minutes to play, Napoli go into the second half ahead."
   },
   {
    "id": 1570497,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-20T20:00:00+00:00",
    "estadio": "Estadio de Riazor",
    "mandante": {
@@ -51,12 +53,12 @@
     "escudo": "escudos/541.png"
    },
    "prob": [
-    0.0137,
-    0.0967,
-    0.8895
+    0.012,
+    0.1035,
+    0.8844
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     0,
     1
@@ -66,8 +68,10 @@
     0.1832,
     0.7482
    ],
-   "motivo": "Subiu com o gol de Real Madrid aos 20'.",
-   "motivo_en": "Up after Real Madrid scored (20')."
+   "motivo": "Subiu porque o tempo passa e o Real Madrid segue na frente.",
+   "motivo_en": "Up: time is passing and Real Madrid are still ahead.",
+   "retrato": "0 a 1, nenhuma expulsão. Com 45 minutos pela frente, o Real Madrid chega ao 2º tempo com vantagem.",
+   "retrato_en": "0–1, no red cards. With 45 minutes to play, Real Madrid go into the second half ahead."
   },
   {
    "id": 1557521,
