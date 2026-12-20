@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T14:47:01.604706-03:00",
+ "atualizado": "2026-12-20T15:02:01.275095-03:00",
  "jogos": [
   {
    "id": 1557517,
@@ -17,12 +17,12 @@
     "escudo": "escudos/33.png"
    },
    "prob": [
-    0.8582,
-    0.1225,
-    0.0194
+    0.876,
+    0.112,
+    0.012
    ],
    "escalacao_confirmada": true,
-   "minuto": 57,
+   "minuto": 72,
    "placar": [
     3,
     2
@@ -51,23 +51,23 @@
     "escudo": "escudos/167.png"
    },
    "prob": [
-    0.0005,
-    0.0088,
-    0.9908
+    0.0,
+    0.0004,
+    0.9996
    ],
    "escalacao_confirmada": true,
-   "minuto": 58,
+   "minuto": 73,
    "placar": [
     0,
-    3
+    4
    ],
    "prob_pre": [
     0.2113,
     0.2686,
     0.5201
    ],
-   "motivo": "Subiu com o gol de 1899 Hoffenheim aos 43'.",
-   "motivo_en": "Up after 1899 Hoffenheim scored (43')."
+   "motivo": "Subiu com o gol de 1899 Hoffenheim aos 64'.",
+   "motivo_en": "Up after 1899 Hoffenheim scored (64')."
   },
   {
    "id": 1550242,
@@ -121,12 +121,12 @@
     "escudo": "escudos/797.png"
    },
    "prob": [
-    0.5214,
-    0.2776,
-    0.2009
+    0.4815,
+    0.3183,
+    0.2002
    ],
    "escalacao_confirmada": true,
-   "minuto": 16,
+   "minuto": 31,
    "placar": [
     0,
     0
@@ -136,8 +136,8 @@
     0.2435,
     0.1989
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Caiu com o gol de Alaves aos 26'.",
+   "motivo_en": "Down after Alaves scored (26')."
   },
   {
    "id": 1570498,
@@ -155,12 +155,12 @@
     "escudo": "escudos/539.png"
    },
    "prob": [
-    0.317,
-    0.3122,
-    0.3708
+    0.3017,
+    0.3501,
+    0.3483
    ],
    "escalacao_confirmada": true,
-   "minuto": 15,
+   "minuto": 30,
    "placar": [
     0,
     0
@@ -170,8 +170,8 @@
     0.2821,
     0.3895
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1575263,
