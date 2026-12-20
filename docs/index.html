@@ -212,12 +212,12 @@
   const P = (b) => Promise.resolve(b);   // o pedido ao banco vira uma promessa comum
   const CAMPOS_Q = 'id,chave,tipo,autor,criado,resolvida_em,tema,titulo,titulo_en,descricao,fonte,opcoes,fecha_votos,prazo,eco_p,eco_atualizado,resultado,anulada,perfis!perguntas_autor_fkey(apelido,foto_url,selo)';
   const pegarJSON = (u) => fetch(u, { cache: 'no-store' }).then((r) => r.json()).catch(() => null);
-  const [fut, chuva, pergs, temas] = await Promise.all([
+  const [fut, chuva, pergs, temas, mundo] = await Promise.all([
     pegarJSON('futebol.json'), pegarJSON('alertario.json'),
     sb ? Promise.all([
       P(sb.from('perguntas').select(CAMPOS_Q).eq('anulada', false).eq('tipo', 'eco').order('prazo').limit(200)).then((r) => r.data || []),
       P(sb.from('perguntas').select(CAMPOS_Q).eq('anulada', false).neq('tipo', 'eco').order('criado', { ascending: false }).limit(200)).then((r) => r.data || [])]).then((a) => a.flat()) : [],
-    sb ? P(sb.from('temas').select('*').order('ordem')).then((r) => r.data || []) : []]);
+    sb ? P(sb.from('temas').select('*').order('ordem')).then((r) => r.data || []) : [], pegarJSON('chuva_mundo.json')]);
   const nomeTema = new Map(temas.map((t) => [t.id, (t.icone ? t.icone + ' ' : '') + (ECO.en ? t.nome_en : t.nome_pt)]));
   const agora = new Date();
   const recentes = pergs.filter((q) => q.resultado == null ? (q.tipo === 'eco' || (agora - new Date(q.fecha_votos)) < 30 * 86400000) : (agora - new Date(q.prazo)) < 10 * 86400000);
@@ -528,6 +528,24 @@
     return card;
   }
 
+  // ---------- chuva em Nova York, Paris e Tóquio ----------
+  function cartaoMundo() {
+    const cs = (mundo && mundo.cidades || []).filter((c) => c.prob_3h != null && (Date.now() - new Date(c.atualizado).getTime()) / 60000 < 150);
+    if (!cs.length) return null;
+    const ord = [...cs].sort((a, b) => (b.chovendo - a.chovendo) || b.prob_3h - a.prob_3h);
+    const nome = (c) => ECO.en ? c.nome_en : c.nome_pt;
+    const card = el('div', { class: 'card' });
+    const a = el('a', { class: 'link-card', href: 'chuva.html?c=' + ord[0].id + (ECO.en ? '&lang=en' : '') });
+    a.append(el('div', { class: 'cima' }, el('span', {}, '🌍 ' + T('Chuva no mundo', 'Rain around the world')), el('span', {}, T('boletins dos aeroportos', 'airport reports'))));
+    a.append(el('h3', {}, T('Vai chover nas próximas 3 horas?', 'Will it rain in the next 3 hours?')));
+    const lista = el('div', { class: 'bairros' });
+    ord.forEach((c) => lista.append(el('div', { class: 'bairro' }, el('div', { class: 'tr' }, el('i', { style: `width:${c.prob_3h}%` }), el('span', {}, nome(c) + (c.chovendo ? T(' · chovendo agora', ' · raining now') : ''))), el('b', {}, c.prob_3h + '%'))));
+    a.append(lista);
+    a.append(el('div', { class: 'pe' }, el('span', {}, T('Nova York, Paris e Tóquio, segundo o Eco', 'New York, Paris and Tokyo, per Eco')), el('span', { class: 'ir' }, T('Ver a previsão →', 'See the forecast →'))));
+    card.append(a, el('div', { class: 'pe', style: 'justify-content:flex-end' }, compartilhar(T(`🌍 Vai chover em ${nome(ord[0])} nas próximas 3 horas? ${ord[0].prob_3h}% de chance, segundo o Eco:`, `🌍 Will it rain in ${nome(ord[0])} in the next 3 hours? ${ord[0].prob_3h}% chance, according to Eco:`), 'https://ecoforecast.ai/chuva.html?c=' + ord[0].id + (ECO.en ? '&lang=en' : ''))));
+    return card;
+  }
+
   // ---------- cartão da chuva ----------
   function cartaoChuva() {
     const p = chuva && chuva.previsao;
@@ -537,7 +555,7 @@
     const velho = (Date.now() - new Date(p.leitura_local + '-03:00').getTime()) / 60000 > 75;
     const chovendo = p.estacoes.filter((e) => e.chuva_1h_mm > 0).length;
     const card = el('div', { class: 'card' });
-    const a = el('a', { class: 'link-card', href: 'chuva.html' + (ECO.en ? '?lang=en' : '') });
+    const a = el('a', { class: 'link-card', href: 'chuva.html?c=rio' + (ECO.en ? '&lang=en' : '') });
     a.append(el('div', { class: 'cima' }, el('span', {}, '🌧️ ' + T('Chuva no Rio', 'Rain in Rio')), el('span', {}, velho ? T('previsão desatualizada', 'forecast out of date') : T('atualizada às ', 'updated at ') + p.leitura_local.slice(11, 16))));
     a.append(el('h3', {}, T('Vai chover no Rio nas próximas 3 horas?', 'Will it rain in Rio in the next 3 hours?')));
     const lista = el('div', { class: 'bairros' });
@@ -783,6 +801,9 @@
       const pc = chuva && chuva.previsao, est = pc && pc.estacoes ? pc.estacoes : [];
       const forte = est.some((e) => e.prob_3h >= 30) || est.filter((e) => e.chuva_1h_mm > 0).length >= 3;
       if (pc && (f === 'chuva' || forte)) { const cc = cartaoChuva(); if (cc) L.push({ t: new Date(pc.leitura_local + '-03:00').getTime(), c: () => cc }); }
+      const ms = mundo && mundo.cidades ? mundo.cidades : [];
+      const forteM = ms.some((c) => c.chovendo || c.prob_3h >= 50);
+      if (ms.length && (f === 'chuva' || forteM)) { const cm = cartaoMundo(); if (cm) L.push({ t: Math.min(new Date(mundo.atualizado).getTime(), Date.now()), c: () => cm }); }
     }
     return L.sort((a, b) => b.t - a.t);
   }

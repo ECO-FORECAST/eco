@@ -57,6 +57,7 @@
     'chuva.titulo': 'Eco · Will it rain in Rio?',
     'chuva.descricao': 'Eco: will it rain in your Rio de Janeiro neighbourhood in the next 3 hours? Forecast updated every 30 minutes.',
     'chuva.sobre': 'Rain · Rio de Janeiro',
+    'cid.ny': 'New York', 'cid.tq': 'Tokyo',
     'chuva.h1': 'Will it rain in your neighbourhood in the next 3 hours?',
     'chuva.sub': "A statistical forecast made every 30 minutes from Alerta Rio's 33 rain gauges and 14 years of records.",
     'chuva.k1': 'rain gauges across the city, read every 30 minutes',
