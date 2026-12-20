@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-20T05:05:00",
+  "atualizado_local": "2026-12-20T05:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-20T05:00:00",
-  "janela": "05:00 às 08:00 de 20/12",
+  "leitura_local": "2026-12-20T05:30:00",
+  "janela": "05:30 às 08:30 de 20/12",
   "estacoes": [
    {
     "cod": 1,
@@ -49,7 +49,7 @@
     "lat": -22.93167,
     "lon": -43.19639,
     "prob_3h": 4,
-    "chuva_1h_mm": 0.2,
+    "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 28.8
    },
    {
@@ -84,7 +84,7 @@
     "nome": "Penha",
     "lat": -22.84444,
     "lon": -43.27528,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 2.2
    },
@@ -306,12 +306,12 @@
    }
   ],
   "placar": {
-   "n": 5516,
+   "n": 5547,
    "dias": 8,
    "desde": "13/12/2026",
-   "chuva_pct": 22.9,
+   "chuva_pct": 22.8,
    "ganho_pct": 59.1,
-   "acerto_pct": 89.7
+   "acerto_pct": 89.8
   }
  }
 }
