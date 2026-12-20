@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-20T10:35:00",
+  "atualizado_local": "2026-12-20T11:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-20T10:30:00",
-  "janela": "10:30 às 13:30 de 20/12",
+  "leitura_local": "2026-12-20T11:00:00",
+  "janela": "11:00 às 14:00 de 20/12",
   "estacoes": [
    {
     "cod": 1,
@@ -21,7 +21,7 @@
     "nome": "Urca",
     "lat": -22.95583,
     "lon": -43.16667,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 24.6
    },
@@ -41,7 +41,7 @@
     "lon": -43.22167,
     "prob_3h": null,
     "chuva_1h_mm": null,
-    "chuva_24h_mm": 36.4
+    "chuva_24h_mm": null
    },
    {
     "cod": 5,
@@ -75,7 +75,7 @@
     "nome": "Ilha do Governador",
     "lat": -22.81806,
     "lon": -43.21028,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 39.6
    },
@@ -84,7 +84,7 @@
     "nome": "Penha",
     "lat": -22.84444,
     "lon": -43.27528,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 2.2
    },
@@ -93,7 +93,7 @@
     "nome": "Madureira",
     "lat": -22.87333,
     "lon": -43.33889,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 49.4
    },
@@ -120,7 +120,7 @@
     "nome": "Piedade",
     "lat": -22.89182,
     "lon": -43.31005,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 36.0
    },
@@ -138,7 +138,7 @@
     "nome": "Saúde",
     "lat": -22.89606,
     "lon": -43.18786,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 17.0
    },
@@ -165,7 +165,7 @@
     "nome": "Cidade de Deus",
     "lat": -22.94556,
     "lon": -43.36278,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 26.8
    },
@@ -255,7 +255,7 @@
     "nome": "Alto da Boa Vista",
     "lat": -22.96583,
     "lon": -43.27833,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 55.8
    },
@@ -282,7 +282,7 @@
     "nome": "Laranjeiras",
     "lat": -22.94056,
     "lon": -43.1875,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 26.6
    },
@@ -291,7 +291,7 @@
     "nome": "São Cristóvão",
     "lat": -22.89667,
     "lon": -43.22167,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 22.6
    },
@@ -306,12 +306,12 @@
    }
   ],
   "placar": {
-   "n": 5867,
+   "n": 5899,
    "dias": 8,
    "desde": "13/12/2026",
-   "chuva_pct": 21.5,
+   "chuva_pct": 21.4,
    "ganho_pct": 59.1,
-   "acerto_pct": 90.3
+   "acerto_pct": 90.4
   }
  }
 }
