@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T12:17:02.048330-03:00",
+ "atualizado": "2026-12-20T12:32:01.476603-03:00",
  "jogos": [
   {
    "id": 1557520,
@@ -17,14 +17,14 @@
     "escudo": "escudos/57.png"
    },
    "prob": [
-    0.9167,
-    0.0762,
-    0.0072
+    0.9996,
+    0.0004,
+    0.0
    ],
    "escalacao_confirmada": true,
-   "minuto": 58,
+   "minuto": 73,
    "placar": [
-    1,
+    3,
     0
    ],
    "prob_pre": [
@@ -32,8 +32,8 @@
     0.1492,
     0.0433
    ],
-   "motivo": "Subiu porque o tempo passa e o Brighton segue na frente.",
-   "motivo_en": "Up: time is passing and Brighton are still ahead."
+   "motivo": "Subiu com o gol de Brighton aos 68'.",
+   "motivo_en": "Up after Brighton scored (68')."
   },
   {
    "id": 1557525,
@@ -51,14 +51,14 @@
     "escudo": "escudos/45.png"
    },
    "prob": [
-    0.7355,
-    0.2067,
-    0.0578
+    0.951,
+    0.0435,
+    0.0055
    ],
    "escalacao_confirmada": true,
-   "minuto": 53,
+   "minuto": 68,
    "placar": [
-    1,
+    2,
     0
    ],
    "prob_pre": [
@@ -66,8 +66,8 @@
     0.2726,
     0.2553
    ],
-   "motivo": "Subiu com o gol de Nottingham Forest aos 42'.",
-   "motivo_en": "Up after Nottingham Forest scored (42')."
+   "motivo": "Subiu com o gol de Nottingham Forest aos 60'.",
+   "motivo_en": "Up after Nottingham Forest scored (60')."
   },
   {
    "id": 1557526,
@@ -85,12 +85,12 @@
     "escudo": "escudos/52.png"
    },
    "prob": [
-    0.0811,
-    0.2739,
-    0.645
+    0.0425,
+    0.241,
+    0.7165
    ],
    "escalacao_confirmada": true,
-   "minuto": 57,
+   "minuto": 72,
    "placar": [
     1,
     2
@@ -119,12 +119,12 @@
     "escudo": "escudos/490.png"
    },
    "prob": [
-    0.7505,
-    0.1995,
-    0.05
+    0.7968,
+    0.1747,
+    0.0284
    ],
    "escalacao_confirmada": true,
-   "minuto": 57,
+   "minuto": 72,
    "placar": [
     1,
     0
@@ -153,29 +153,29 @@
     "escudo": "escudos/1579.png"
    },
    "prob": [
-    0.3378,
-    0.4686,
-    0.1936
+    0.0464,
+    0.2556,
+    0.6981
    ],
    "escalacao_confirmada": true,
-   "minuto": 58,
+   "minuto": 73,
    "placar": [
     1,
-    1
+    2
    ],
    "prob_pre": [
     0.4915,
     0.2816,
     0.227
    ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
+   "motivo": "Subiu com o gol de Monza aos 63'.",
+   "motivo_en": "Up after Monza scored (63')."
   },
   {
    "id": 1575260,
    "liga": 78,
    "competicao": "Bundesliga",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-20T14:30:00+00:00",
    "estadio": "Europa-Park-Stadion",
    "mandante": {
@@ -203,7 +203,9 @@
     0.2387
    ],
    "motivo": "Subiu porque o tempo passa e o SC Freiburg segue na frente.",
-   "motivo_en": "Up: time is passing and SC Freiburg are still ahead."
+   "motivo_en": "Up: time is passing and SC Freiburg are still ahead.",
+   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o SC Freiburg chega ao 2º tempo com vantagem.",
+   "retrato_en": "1–0, no red cards. With 45 minutes to play, SC Freiburg go into the second half ahead."
   },
   {
    "id": 1570496,
@@ -221,12 +223,12 @@
     "escudo": "escudos/530.png"
    },
    "prob": [
-    0.2613,
-    0.2849,
-    0.4538
+    0.2559,
+    0.3172,
+    0.427
    ],
    "escalacao_confirmada": true,
-   "minuto": 2,
+   "minuto": 17,
    "placar": [
     0,
     0
