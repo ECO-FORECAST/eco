@@ -145,7 +145,7 @@
       .bt-compartilhar svg { width:17px; height:17px; fill:currentColor; } .bt-compartilhar:hover { border-color:var(--brand); color:var(--brand); }
       .menu-compartilhar { position:absolute; z-index:30; top:calc(100% + 6px); left:0; min-width:250px; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.15); padding:6px; display:grid; }
       .menu-compartilhar[hidden] { display:none; }
-      .menu-compartilhar a, .menu-compartilhar button { display:block; text-align:left; padding:9px 12px; border-radius:10px; color:var(--ink); text-decoration:none; font:inherit; font-size:.92rem; background:none; border:0; cursor:pointer; }
+      .menu-compartilhar a, .menu-compartilhar button { display:flex; align-items:center; gap:10px; text-align:left; padding:9px 12px; border-radius:10px; color:var(--ink); text-decoration:none; font:inherit; font-size:.92rem; background:none; border:0; cursor:pointer; }
       .menu-compartilhar a:hover, .menu-compartilhar button:hover { background:var(--bg); }
       .menu-compartilhar .no-eco { font-weight:700; color:var(--brand); border-bottom:1px solid var(--line); border-radius:10px 10px 0 0; }
       .bt-compartilhar.mini { padding:5px 10px; font-size:.82rem; }`;
@@ -162,6 +162,18 @@
   }, true);
   // Compartilhar: no celular abre o menu do próprio aparelho (WhatsApp, mensagens, Instagram, Facebook, Telegram…);
   // no computador abre um menu com WhatsApp, Facebook, X e "Copiar link" (o Instagram não aceita link pelo computador).
+  const ICONES = {
+    'WhatsApp': ['0 0 24 24', '#25D366', 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413'],
+    'Facebook': ['0 0 24 24', '#1877F2', 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a9 9 0 0 1 1.141.195v3.325a9 9 0 0 0-.653-.036 27 27 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.7 1.7 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647'],
+    'X (Twitter)': ['0 0 24 24', '#000000', 'M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z'],
+    'Telegram': ['0 0 24 24', '#26A5E4', 'M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663 5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635'],
+    'Reddit': ['0 0 24 24', '#FF4500', 'M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286A.72.72 0 0 0 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0m4.388 3.199a1.999 1.999 0 1 1-1.947 2.46v.002a2.37 2.37 0 0 0-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363a2.802 2.802 0 1 1 2.908 4.753c-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87a2.8 2.8 0 0 1 1.189-5.34c.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01a3.23 3.23 0 0 1 2.88-3.207 2 2 0 0 1 1.959-1.595m-8.085 8.376c-.784 0-1.459.78-1.506 1.797s.64 1.429 1.426 1.429 1.371-.369 1.418-1.385-.553-1.841-1.338-1.841m7.406 0c-.786 0-1.385.824-1.338 1.841s.634 1.385 1.418 1.385c.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797m-3.703 4.013c-.974 0-1.907.048-2.77.135a.222.222 0 0 0-.183.305 3.2 3.2 0 0 0 2.953 1.964 3.2 3.2 0 0 0 2.953-1.964.222.222 0 0 0-.184-.305 28 28 0 0 0-2.769-.135'],
+    'LinkedIn': ['0 0 448 512', '#0A66C2', 'M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z'],
+    'E-mail': ['0 0 24 24', '#5f6b7a', 'M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2zm-2 0-8 5-8-5zm0 12H4V8l8 5 8-5z'],
+    'link': ['0 0 24 24', '#5f6b7a', 'M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.98 2.98 0 0 0 0-4.24 2.98 2.98 0 0 0-4.24 0l-3.53 3.53a2.98 2.98 0 0 0 0 4.24m2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.98 2.98 0 0 0 0 4.24 2.98 2.98 0 0 0 4.24 0l3.53-3.53a2.98 2.98 0 0 0 0-4.24.973.973 0 0 1 0-1.42'],
+    'Instagram': ['0 0 24 24', '#E4405F', 'M7.03.084c-1.277.06-2.149.264-2.91.563a5.9 5.9 0 0 0-2.124 1.388 5.9 5.9 0 0 0-1.38 2.127C.321 4.926.12 5.8.064 7.076s-.069 1.688-.063 4.947.021 3.667.083 4.947c.061 1.277.264 2.149.563 2.911.308.789.72 1.457 1.388 2.123a5.9 5.9 0 0 0 2.129 1.38c.763.295 1.636.496 2.913.552 1.278.056 1.689.069 4.947.063s3.668-.021 4.947-.082c1.28-.06 2.147-.265 2.91-.563a5.9 5.9 0 0 0 2.123-1.388 5.9 5.9 0 0 0 1.38-2.129c.295-.763.496-1.636.551-2.912.056-1.28.07-1.69.063-4.948-.006-3.258-.02-3.667-.081-4.947-.06-1.28-.264-2.148-.564-2.911a5.9 5.9 0 0 0-1.387-2.123 5.86 5.86 0 0 0-2.128-1.38C19.074.322 18.202.12 16.924.066 15.647.009 15.236-.006 11.977 0S8.31.021 7.03.084m.14 21.693c-1.17-.05-1.805-.245-2.228-.408a3.7 3.7 0 0 1-1.382-.895 3.7 3.7 0 0 1-.9-1.378c-.165-.423-.363-1.058-.417-2.228-.06-1.264-.072-1.644-.08-4.848-.006-3.204.006-3.583.061-4.848.05-1.169.246-1.805.408-2.228.216-.561.477-.96.895-1.382a3.7 3.7 0 0 1 1.379-.9c.423-.165 1.057-.361 2.227-.417 1.265-.06 1.644-.072 4.848-.08 3.203-.006 3.583.006 4.85.062 1.168.05 1.804.244 2.227.408.56.216.96.475 1.382.895s.681.817.9 1.378c.165.422.362 1.056.417 2.227.06 1.265.074 1.645.08 4.848.005 3.203-.006 3.583-.061 4.848-.051 1.17-.245 1.805-.408 2.23-.216.56-.477.96-.896 1.38a3.7 3.7 0 0 1-1.378.9c-.422.165-1.058.362-2.226.418-1.266.06-1.645.072-4.85.079s-3.582-.006-4.848-.06m9.783-16.192a1.44 1.44 0 1 0 1.437-1.442 1.44 1.44 0 0 0-1.437 1.442M5.839 12.012a6.161 6.161 0 1 0 12.323-.024 6.162 6.162 0 0 0-12.323.024M8 12.008A4 4 0 1 1 12.008 16 4 4 0 0 1 8 12.008'],
+  };
+  const icone = (nome) => { const i = ICONES[nome]; return i ? `<svg viewBox="${i[0]}" aria-hidden="true" style="width:18px;height:18px;fill:${i[1]};flex:0 0 18px"><path d="${i[2]}"/></svg>` : ''; };
   function botaoCompartilhar(texto, url, extra) {   // extra = { rotulo, acao }: ex. "No meu perfil"
     const en = window.ECO && ECO.en, T = (pt, e) => (en ? e : pt);
     const caixa = document.createElement('span'); caixa.className = 'compartilhar';
@@ -179,7 +191,7 @@
       ['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url)],
       ['E-mail', 'mailto:?subject=' + encodeURIComponent('Eco') + '&body=' + encodeURIComponent(msg)]];
     for (const [nome, href] of opcoes) {
-      const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = nome;
+      const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = icone(nome) + '<span>' + nome + '</span>';
       a.onclick = () => { menu.hidden = true; }; menu.append(a);
     }
     const celular = !!(navigator.share && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent));
@@ -189,16 +201,18 @@
       menu.prepend(x);
       if (celular) {   // no celular, os apps do aparelho (WhatsApp, Instagram…) vêm num item só
         [...menu.querySelectorAll('a')].forEach((a) => a.remove());
-        const apps = document.createElement('button'); apps.type = 'button'; apps.textContent = T('WhatsApp, Instagram e outros apps…', 'WhatsApp, Instagram and other apps…');
+        const apps = document.createElement('button'); apps.type = 'button'; apps.innerHTML = icone('WhatsApp') + icone('Instagram') + '<span>' + T('WhatsApp, Instagram e outros apps…', 'WhatsApp, Instagram and other apps…') + '</span>';
         apps.onclick = async (ev) => { ev.stopPropagation(); menu.hidden = true; try { await navigator.share({ text: texto, url }); } catch (e) {} };
         x.after(apps);
       }
     }
-    const copiar = document.createElement('button'); copiar.type = 'button'; copiar.textContent = T('Copiar link (para Instagram e outros)', 'Copy link (for Instagram and others)');
+    const copiar = document.createElement('button'); copiar.type = 'button';
+    const rotCopiar = (txt) => { copiar.innerHTML = icone('Instagram') + icone('link') + '<span>' + txt + '</span>'; };
+    rotCopiar(T('Copiar link (para Instagram e outros)', 'Copy link (for Instagram and others)'));
     copiar.onclick = async () => {
-      try { await navigator.clipboard.writeText(msg); copiar.textContent = T('Link copiado ✓', 'Link copied ✓'); }
+      try { await navigator.clipboard.writeText(msg); rotCopiar(T('Link copiado ✓', 'Link copied ✓')); }
       catch (e) { prompt(T('Copie o link:', 'Copy the link:'), url); }
-      setTimeout(() => { menu.hidden = true; copiar.textContent = T('Copiar link (para Instagram e outros)', 'Copy link (for Instagram and others)'); }, 1200);
+      setTimeout(() => { menu.hidden = true; rotCopiar(T('Copiar link (para Instagram e outros)', 'Copy link (for Instagram and others)')); }, 1200);
     };
     menu.append(copiar);
     b.onclick = async (ev) => {
