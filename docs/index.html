@@ -271,14 +271,15 @@
       return caixa.children.length ? caixa : null;
     }
     const r = st.r, meu = meusPalp.get(j.id + ':' + r);
-    caixa.append(el('div', { style: 'font-weight:700;font-size:.92rem;margin-bottom:6px' }, r === 'pre' ? T('Quem vence? Dê o seu palpite', 'Who wins? Make your call') : T('Ao vivo: quem vence? (até os 85’)', 'Live: who wins? (until 85’)')));
+    caixa.append(el('div', { style: 'font-weight:700;font-size:.92rem;margin-bottom:6px' }, r === 'pre' ? T('🗳️ Vote: quem vence?', '🗳️ Vote: who wins?') : T('🗳️ Vote ao vivo: quem vence? (até os 85’)', '🗳️ Live vote: who wins? (until 85’)')));
     const linha = el('div', { class: 'escolhas-jogo' });
     nm.forEach((n, i) => {
-      const b = el('button', { type: 'button', class: 'op' + (meu === i ? ' sel' : '') }, el('span', {}, n));
+      const rot = i === 1 ? T('Empate', 'Draw') : T(`${n} vence`, `${n} wins`);
+      const b = el('button', { type: 'button', class: 'op' + (meu === i ? ' sel' : '') }, el('span', {}, rot));
       if (meu != null) b.disabled = true;
       b.onclick = async () => {
         if (!podeAgir) { location.href = 'comunidade.html'; return; }
-        if (!confirm(T(`Confirmar voto em ${n}? Depois de votar não dá para mudar.`, `Confirm your vote for ${n}? You can’t change it afterwards.`))) return;
+        if (!confirm(T(`Confirmar voto: ${rot}? Depois de votar não dá para mudar.`, `Confirm your vote: ${rot}? You can’t change it afterwards.`))) return;
         linha.querySelectorAll('button').forEach((x) => (x.disabled = true));
         const v = [0, 0, 0]; v[i] = 100;
         const { error } = await P(sb.from('palpites').insert({ usuario: eu.id, evento: j.id, rodada: r, p_casa: v[0], p_empate: v[1], p_fora: v[2] }));
