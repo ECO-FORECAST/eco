@@ -8,7 +8,7 @@
 <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
 <script src="i18n.js"></script>
-<script src="social.js?v=20261220b"></script>
+<script src="social.js?v=20261220c"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .pilha > * + * { margin-top:12px; }
@@ -96,7 +96,7 @@
   </section>
 
   <section class="pilha" id="caixa-pub" hidden>
-    <h2 style="margin:8px 0 0;font-size:1.1rem" id="t-pub">Enquetes e previsões</h2>
+    <h2 style="margin:8px 0 0;font-size:1.1rem" id="t-pub">Perguntas</h2>
     <div class="pilha" id="pubs"></div>
   </section>
 
@@ -129,7 +129,7 @@
 
   if (ECO.en) {
     for (const [k, v] of Object.entries({ voltar: '← Home', carregando: 'Loading profile…', 't-palpites': 'predictions', 't-seguidores': 'followers',
-      't-seguindo': 'following', 't-cred': 'Track record', 't-cred-exp': 'Only votes on matches that have finished count.', 't-grade': 'Votes', 't-pub': 'Polls and predictions',
+      't-seguindo': 'following', 't-cred': 'Track record', 't-cred-exp': 'Only votes on matches that have finished count.', 't-grade': 'Votes', 't-pub': 'Questions',
       't-ed-nome': 'Name', 'bt-cancelar': 'Cancel', 'bt-salvar': 'Save', 'l-termos': 'Terms of Use', 'l-priv': 'Privacy Policy' })) if ($(k)) $(k).textContent = v;
   }
   if (!window.supabase) { $('carregando').textContent = T('Não foi possível carregar. Recarregue a página.', 'Could not load. Reload the page.'); return; }
@@ -310,7 +310,7 @@
       const aberta = q.resultado == null && new Date() < new Date(q.fecha_votos);
       const situ = q.resultado != null ? T('Resultado: ', 'Result: ') + (q.opcoes[q.resultado].pt) : aberta ? T('Aberta até ', 'Open until ') + new Date(q.fecha_votos).toLocaleDateString(ECO.loc) : T('Votação encerrada', 'Voting closed');
       caixa.append(el('a', { class: 'cartao', style: 'display:block;text-decoration:none;color:inherit;padding:12px 14px', href: 'pergunta.html?id=' + q.id + (ECO.en ? '&lang=en' : '') },
-        el('div', { class: 'mudo', style: 'font-size:.78rem' }, (q.tipo === 'previsao' ? T('🎯 Previsão', '🎯 Prediction') : T('📊 Enquete', '📊 Poll')) + ' · ' + situ),
+        el('div', { class: 'mudo', style: 'font-size:.78rem' }, (q.tipo === 'previsao' ? T('🎯 Previsão', '🎯 Prediction') : q.tipo === 'enquete' ? T('📊 Enquete', '📊 Poll') : T('🔮 Pergunta do Eco', '🔮 Eco question')) + ' · ' + situ),
         el('b', {}, q.titulo)));
     }
     if ((pubs || []).length) $('caixa-pub').hidden = false;

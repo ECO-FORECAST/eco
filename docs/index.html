@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="marca/eco-icone.svg">
 <link rel="stylesheet" href="estilo.css">
 <script src="i18n.js"></script>
-<script src="social.js?v=20261220b"></script>
+<script src="social.js?v=20261220c"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .topo-site .dentro, .rodape .dentro { max-width: 1060px; }
@@ -267,7 +267,7 @@
     const situ = resolvida ? T('Resolvida', 'Settled') : aberta ? T('Votação até ', 'Voting until ') + data(q.fecha_votos) : T('Resultado em ', 'Result on ') + data(q.prazo);
     const daPessoa = q.tipo === 'enquete' || q.tipo === 'previsao';
     const quem = daPessoa ? ECO_SOCIAL.linkPerfil(q.perfis || { apelido: '—' }, true, 26)
-      : el('span', { class: 'linha', style: 'gap:6px' }, el('span', { class: 'marca-mini' }, 'e'), el('b', { style: 'color:var(--ink)' }, 'Eco'), ECO_SOCIAL.selo('oficial'));
+      : el('a', { class: 'linha', href: 'perfil.html?u=eco' + lang, style: 'gap:6px;text-decoration:none' }, el('span', { class: 'marca-mini' }, 'e'), el('b', { style: 'color:var(--ink)' }, '@eco'), ECO_SOCIAL.selo('oficial'));
     const rotulo = q.tipo === 'enquete' ? T('📊 Enquete', '📊 Poll') : q.tipo === 'previsao' ? T('🎯 Previsão', '🎯 Prediction') : '';
     card.append(el('div', { class: 'linha entre', style: 'margin-bottom:6px' }, quem, el('span', { class: 'mudo', style: 'font-size:.78rem' }, daPessoa ? quando(q.criado) : '')));
     card.append(el('div', { class: 'cima' }, el('span', {}, [rotulo, nomeTema.get(q.tema) || q.tema].filter(Boolean).join(' · ')), el('span', {}, situ)));
@@ -603,7 +603,7 @@
     }
     if (filtro === 'seguindo') {
       if (!podeAgir) { f.append(el('p', { class: 'card mudo' }, T('Entre no Eco para seguir pessoas e ver aqui o que elas publicam.', 'Sign in to follow people and see their posts here.'), ' ', el('a', { href: 'comunidade.html' }, T('Criar conta grátis →', 'Create free account →')))); trocar(); return; }
-      const qs = recentes.filter((q) => q.tipo !== 'eco' && (sigo.has(q.autor) || q.autor === eu.id)).sort((a, b) => new Date(b.criado) - new Date(a.criado));
+      const qs = recentes.filter((q) => (sigo.has(q.autor) || q.autor === eu.id) && (q.tipo !== 'eco' || q.resultado == null)).sort((a, b) => new Date(b.criado) - new Date(a.criado));
       qs.forEach((q) => f.append(cartaoPergunta(q)));
       sec(T('💬 Publicações de quem você segue', '💬 Posts from people you follow'));
       const cv = el('div', { class: 'feed' }); f.append(cv); trocar();

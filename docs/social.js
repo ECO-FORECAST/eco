@@ -125,7 +125,7 @@
     if (!nome) return null;
     const s = document.createElement('span'); s.className = 'selo selo-' + tipo; s.title = nome; s.setAttribute('aria-label', nome);
     s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.6 2 3.2-.4 1.2 3 3 1.2-.4 3.2 2 2.6-2 2.6.4 3.2-3 1.2-1.2 3-3.2-.4-2.6 2-2.6-2-3.2.4-1.2-3-3-1.2.4-3.2-2-2.6 2-2.6-.4-3.2 3-1.2 1.2-3 3.2.4z"/><path d="M10.3 15.6l-3.2-3.2 1.4-1.4 1.8 1.8 5.2-5.2 1.4 1.4z" fill="#fff"/></svg>'
-      + (tipo === 'fundador' ? '<small>' + nome + '</small>' : '');
+;
     return s;
   }
   if (!document.getElementById('eco-avatar-css')) {
