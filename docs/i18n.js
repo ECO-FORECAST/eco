@@ -158,7 +158,7 @@
     const tx = document.createElement('div'); tx.style.cssText = 'flex:1;font-size:.88rem;line-height:1.35';
     const b = document.createElement('b'); b.textContent = T('Tenha o Eco como aplicativo', 'Get Eco as an app');
     const s = document.createElement('div'); s.style.color = 'var(--muted,#667)';
-    s.textContent = ios ? T('No Safari, toque em Compartilhar (o quadrado com a seta ⬆) e depois em "Adicionar à Tela de Início".', 'In Safari, tap Share (the square with the ⬆ arrow), then "Add to Home Screen".')
+    s.textContent = ios ? T('No Safari, toque em Compartilhar ⬆ (se não aparecer, ele fica no menu ≡ da barra de baixo) e depois em "Adicionar à Tela de Início".', 'In Safari, tap Share ⬆ (if you can’t see it, it’s in the ≡ menu on the bottom bar), then "Add to Home Screen".')
                         : T('Grátis, sem loja: fica na tela do seu celular.', 'Free, no app store: it sits on your home screen.');
     tx.append(b, s);
     box.append(ic, tx);
