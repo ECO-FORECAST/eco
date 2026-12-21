@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21T17:02:45.091852-03:00",
+ "atualizado": "2026-12-21T17:17:01.955812-03:00",
  "jogos": [
   {
    "id": 1557521,
@@ -17,29 +17,29 @@
     "escudo": "escudos/66.png"
    },
    "prob": [
-    0.3927,
-    0.2899,
-    0.3174
+    0.1635,
+    0.2636,
+    0.5729
    ],
    "escalacao_confirmada": true,
-   "minuto": 2,
+   "minuto": 17,
    "placar": [
     0,
-    0
+    1
    ],
    "prob_pre": [
     0.3951,
     0.2862,
     0.3187
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu com o gol de Aston Villa aos 9'.",
+   "motivo_en": "Up after Aston Villa scored (9')."
   },
   {
    "id": 1570494,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-21T20:00:00+00:00",
    "estadio": "San Mamés Stadium",
    "mandante": {
@@ -51,11 +51,23 @@
     "escudo": "escudos/543.png"
    },
    "prob": [
+    0.2512,
+    0.2809,
+    0.4679
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 15,
+   "placar": [
+    0,
+    1
+   ],
+   "prob_pre": [
     0.5039,
     0.2584,
     0.2376
    ],
-   "escalacao_confirmada": true
+   "motivo": "Subiu com o gol de Real Betis aos 10'.",
+   "motivo_en": "Up after Real Betis scored (10')."
   },
   {
    "id": 1557527,
