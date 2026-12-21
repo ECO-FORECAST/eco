@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21T04:47:01.341611-03:00",
+ "atualizado": "2026-12-21T05:02:01.379676-03:00",
  "jogos": [
   {
    "id": 1557521,
@@ -264,39 +264,6 @@
     0.6122
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1570495,
-   "liga": 140,
-   "competicao": "La Liga",
-   "status": "encerrado",
-   "data": "2026-12-19T17:00:00-03:00",
-   "estadio": "Spotify Camp Nou",
-   "mandante": {
-    "nome": "Barcelona",
-    "escudo": "escudos/529.png"
-   },
-   "visitante": {
-    "nome": "Real Sociedad",
-    "escudo": "escudos/548.png"
-   },
-   "prob": [
-    0.8816,
-    0.0983,
-    0.0201
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    3,
-    0
-   ],
-   "prob_pre": [
-    0.8786,
-    0.1005,
-    0.0209
-   ],
-   "lacrada": true,
-   "resultado": 0
   },
   {
    "id": 1550240,
