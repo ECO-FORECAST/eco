@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T22:47:01.490066-03:00",
+ "atualizado": "2026-12-20T23:02:01.560296-03:00",
  "jogos": [
   {
    "id": 1557521,
@@ -264,39 +264,6 @@
     0.6122
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1550244,
-   "liga": 135,
-   "competicao": "Italiano",
-   "status": "encerrado",
-   "data": "2026-12-19T11:00:00-03:00",
-   "estadio": "Mapei Stadium – Città del Tricolore",
-   "mandante": {
-    "nome": "Sassuolo",
-    "escudo": "escudos/488.png"
-   },
-   "visitante": {
-    "nome": "Parma",
-    "escudo": "escudos/523.png"
-   },
-   "prob": [
-    0.4852,
-    0.2689,
-    0.2459
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    4,
-    1
-   ],
-   "prob_pre": [
-    0.5094,
-    0.2627,
-    0.228
-   ],
-   "lacrada": true,
-   "resultado": 0
   },
   {
    "id": 1575265,
