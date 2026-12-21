@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21T01:47:01.629376-03:00",
+ "atualizado": "2026-12-21T02:02:01.060052-03:00",
  "jogos": [
   {
    "id": 1557521,
@@ -264,39 +264,6 @@
     0.6122
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1550237,
-   "liga": 135,
-   "competicao": "Italiano",
-   "status": "encerrado",
-   "data": "2026-12-19T14:00:00-03:00",
-   "estadio": "San Siro/Giuseppe Meazza",
-   "mandante": {
-    "nome": "AC Milan",
-    "escudo": "escudos/489.png"
-   },
-   "visitante": {
-    "nome": "Como",
-    "escudo": "escudos/895.png"
-   },
-   "prob": [
-    0.4307,
-    0.2897,
-    0.2797
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    1,
-    1
-   ],
-   "prob_pre": [
-    0.455,
-    0.2828,
-    0.2622
-   ],
-   "lacrada": true,
-   "resultado": 1
   },
   {
    "id": 1557523,
