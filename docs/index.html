@@ -39,7 +39,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="marca/eco-icone.svg?v=2">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js?v=20261220p"></script>
+<script src="i18n.js?v=20261221q"></script>
 <script src="social.js?v=20261220p"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -333,6 +333,17 @@
     const tm = el('div', { class: 't' }, escudo(j.mandante), el('span', {}, j.mandante.nome));
     const tv = el('div', { class: 't fora' }, el('span', {}, j.visitante.nome), escudo(j.visitante));
     a.append(el('div', { class: 'times' }, tm, el('div', { class: 'placar' }, j.placar ? j.placar[0] + '–' + j.placar[1] : '×'), tv));
+    if (!j.prob) {   // campeonato sem previsão do Eco (ex.: J1 League): placar, votação e comentários
+      a.append(el('div', { class: 'mudo', style: 'font-size:.8rem;margin-bottom:4px' }, T('O Eco ainda não dá porcentagem para este campeonato. Vote em quem vence!', 'Eco doesn’t give a forecast for this league yet. Vote for who wins!')));
+      const vj0 = votoJogo(j);
+      card.append(a);
+      if (vj0) card.append(vj0);
+      card.append(el('div', { class: 'pe' }, el('span', {}, vj0 ? '' : nVotos(votosJogo.get(j.id))),
+        el('span', { class: 'linha' }, compartilhar(T(`⚽ ${j.mandante.nome} × ${j.visitante.nome}: quem vence? Vote no Eco:`, `⚽ ${j.mandante.nome} vs ${j.visitante.nome}: who wins? Vote on Eco:`), 'https://ecoforecast.ai/jogo.html?id=' + j.id, 'evento', j.id),
+          el('a', { class: 'ir', href: 'jogo.html?id=' + j.id + lang, style: 'text-decoration:none' }, T('Lances e estatísticas →', 'Plays and stats →')))));
+      card.append(barraSocial('evento', j.id));
+      return card;
+    }
     const p = ECO.soma100(j.prob || [0, 0, 0]);
     const barra = el('div', { class: 'barra' });
     [[p[0], 'var(--home)'], [p[1], 'var(--draw)'], [p[2], 'var(--away)']].forEach(([v, cor]) => barra.append(el('i', { style: `width:${v * 100}%;background:${cor}` })));

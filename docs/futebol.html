@@ -27,7 +27,7 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js?v=20261220p"></script>
+<script src="i18n.js?v=20261221q"></script>
 <style>
   .ponto { width:9px; height:9px; border-radius:50%; background:var(--live); display:inline-block; animation:pisca 1.6s infinite; }
   @keyframes pisca { 50% { opacity:.25; } }
@@ -201,7 +201,7 @@
   const hora = (iso) => new Date(iso).toLocaleString(ECO.loc, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   // nomes das competições em inglês (o resto já é nome próprio)
   const NOME_EN = { 'Italiano': 'Serie A', 'Brasil': 'Brazil', 'Europa': 'Europe', 'Todos': 'All' };
-  const nomeComp = (c) => ECO.en ? (NOME_EN[c] || c) : c;
+  const nomeComp = (c) => ECO.en ? ECO.tr(NOME_EN[c] || c) : c;
 
   function escudo(t) {
     if (t.escudo) {
@@ -238,6 +238,13 @@
     ts.append(tm, pl, tv);
     c.append(ts);
 
+    if (!j.prob && !j.prob_pre) {   // campeonato sem previsão do Eco (ex.: J1 League): só jogo, placar e votação
+      c.append(el('p', 'resultado', t('O Eco ainda não dá porcentagem para este campeonato. Vote em quem vence!', 'Eco doesn’t give a forecast for this league yet. Vote for who wins!')));
+      const a = el('a', 'ir-jogo', t('Votação e comentários →', 'Vote and comments →'));
+      a.href = 'jogo.html?id=' + j.id + (ECO.en ? '&lang=' + ECO.lang : '');
+      c.append(a);
+      return c;
+    }
     const p = ECO.soma100(j.status === 'encerrado' && j.prob_pre ? j.prob_pre : j.prob);
     if (j.status === 'encerrado' && j.prob_pre) c.append(el('p', 'resultado', t('Previsão de antes do jogo:', 'Pre-match forecast:')));
     const barra = el('div', 'barra');
@@ -313,7 +320,7 @@
 
   const BRASIL = ['Brasileirão', 'Copa do Brasil', 'Paulista', 'Carioca', 'Mineiro', 'Gaúcho', 'Paranaense', 'Catarinense', 'Baiano', 'Pernambucano', 'Cearense', 'Goiano'];
   const EUROPA = ['Premier League', 'La Liga', 'Italiano', 'Bundesliga', 'Ligue 1', 'Champions League'];
-  const ORDEM = ['Brasileirão', 'Copa do Brasil', 'Premier League', 'La Liga', 'Italiano', 'Bundesliga', 'Ligue 1', 'Champions League'];
+  const ORDEM = ['Brasileirão', 'Copa do Brasil', 'Premier League', 'La Liga', 'Italiano', 'Bundesliga', 'Ligue 1', 'Champions League', 'J1 League'];
   let TODOS = [];
   let filtro = (() => { try { return localStorage.getItem('eco_filtro') || 'Todos'; } catch (e) { return 'Todos'; } })();
   const passa = (j) => filtro === 'Todos' || (filtro === 'Brasil' && BRASIL.includes(j.competicao)) ||
