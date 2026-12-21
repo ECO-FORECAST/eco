@@ -1,0 +1,43 @@
+name: Eco Futebol - testar o campeonato japonês (J1 League)
+
+# Roda só quando alguém manda (botão "Run workflow"). Baixa as temporadas passadas da J1 pela API-Football,
+# testa a previsão de antes do jogo em temporadas que ficaram de fora e grava o resultado no motor (modelos/j1_teste.json).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Buscar o motor (repositório privado)
+        uses: actions/checkout@v4
+        with:
+          repository: ECO-FORECAST/eco-motor
+          token: ${{ secrets.MOTOR_TOKEN }}
+          path: motor
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Instalar bibliotecas
+        run: pip install -q numpy
+
+      - name: Testar a J1 League
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: cd motor && python testar_j1.py
+
+      - name: Guardar o resultado no motor
+        run: |
+          cd motor
+          git config user.name "eco-robo"
+          git config user.email "eco-robo@users.noreply.github.com"
+          git add modelos/j1_teste.json historico/j1_jogos.json
+          git commit -q -m "Eco Futebol: teste da J1 League $(date -u +%Y-%m-%d)" || echo "sem mudança"
+          for t in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 10; done
