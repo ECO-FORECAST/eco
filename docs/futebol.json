@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T21:47:01.209123-03:00",
+ "atualizado": "2026-12-20T22:02:01.343936-03:00",
  "jogos": [
   {
    "id": 1557521,
@@ -264,39 +264,6 @@
     0.6122
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1570501,
-   "liga": 140,
-   "competicao": "La Liga",
-   "status": "encerrado",
-   "data": "2026-12-19T10:00:00-03:00",
-   "estadio": "Estadio Ramón Sánchez-Pizjuán",
-   "mandante": {
-    "nome": "Sevilla",
-    "escudo": "escudos/536.png"
-   },
-   "visitante": {
-    "nome": "Racing Santander",
-    "escudo": "escudos/4665.png"
-   },
-   "prob": [
-    0.5204,
-    0.2579,
-    0.2217
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    4,
-    0
-   ],
-   "prob_pre": [
-    0.5243,
-    0.2563,
-    0.2194
-   ],
-   "lacrada": true,
-   "resultado": 0
   },
   {
    "id": 1550244,
