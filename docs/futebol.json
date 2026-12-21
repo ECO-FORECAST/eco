@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21T18:32:00.919093-03:00",
+ "atualizado": "2026-12-21T18:47:01.472987-03:00",
  "jogos": [
   {
    "id": 1557521,
@@ -17,12 +17,12 @@
     "escudo": "escudos/66.png"
    },
    "prob": [
-    0.0221,
-    0.1272,
-    0.8507
+    0.0012,
+    0.0279,
+    0.9709
    ],
    "escalacao_confirmada": true,
-   "minuto": 74,
+   "minuto": 89,
    "placar": [
     0,
     2
@@ -32,8 +32,8 @@
     0.2862,
     0.3187
    ],
-   "motivo": "Subiu com a expulsão de um jogador de Aston Villa aos 55'.",
-   "motivo_en": "Up after Aston Villa had a player sent off (55')."
+   "motivo": "Subiu porque o tempo passa e o Aston Villa segue na frente.",
+   "motivo_en": "Up: time is passing and Aston Villa are still ahead."
   },
   {
    "id": 1570494,
@@ -51,12 +51,12 @@
     "escudo": "escudos/543.png"
    },
    "prob": [
-    0.6402,
-    0.2692,
-    0.0907
+    0.7665,
+    0.2011,
+    0.0324
    ],
    "escalacao_confirmada": true,
-   "minuto": 69,
+   "minuto": 84,
    "placar": [
     2,
     1
