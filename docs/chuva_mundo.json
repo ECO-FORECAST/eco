@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21T20:55+00:00",
+ "atualizado": "2026-12-21T21:52+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 16,
+    "n": 17,
     "acerto": 1.0,
-    "brier": 0.0057
+    "brier": 0.0054
    }
   },
   {
@@ -40,9 +40,9 @@
    "prob_3h": 93,
    "chovendo": true,
    "temp": 7,
-   "hora_local": "21:30",
-   "boletim": "METAR LFPG 212030Z 18014KT 8000 -RA BKN007 07/06 Q1001 TEMPO 4000 RA",
-   "atualizado": "2026-12-21T20:30+00:00",
+   "hora_local": "22:30",
+   "boletim": "METAR LFPG 212130Z 18014KT 8000 -RA BKN007 07/06 Q1000 TEMPO 4000 RA BKN004",
+   "atualizado": "2026-12-21T21:30+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 18,
-    "acerto": 0.667,
-    "brier": 0.248
+    "n": 19,
+    "acerto": 0.632,
+    "brier": 0.2665
    }
   },
   {
@@ -65,12 +65,12 @@
    "nome_en": "Tokyo",
    "aeroporto": "Haneda",
    "icao": "RJTT",
-   "prob_3h": 4,
+   "prob_3h": 5,
    "chovendo": false,
    "temp": 3,
-   "hora_local": "05:30",
-   "boletim": "METAR RJTT 212030Z 33006KT 9999 FEW010 03/01 Q1028 NOSIG",
-   "atualizado": "2026-12-21T20:30+00:00",
+   "hora_local": "06:30",
+   "boletim": "METAR RJTT 212130Z 32010KT 9999 FEW030 03/01 Q1029 NOSIG",
+   "atualizado": "2026-12-21T21:30+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 18,
-    "acerto": 0.778,
-    "brier": 0.1334
+    "n": 19,
+    "acerto": 0.789,
+    "brier": 0.1265
    }
   }
  ]
