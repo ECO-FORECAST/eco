@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T23:47:01.265468-03:00",
+ "atualizado": "2026-12-21T00:02:01.377886-03:00",
  "jogos": [
   {
    "id": 1557521,
@@ -264,105 +264,6 @@
     0.6122
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1557518,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "encerrado",
-   "data": "2026-12-19T12:00:00-03:00",
-   "estadio": "Vitality Stadium",
-   "mandante": {
-    "nome": "Bournemouth",
-    "escudo": "escudos/35.png"
-   },
-   "visitante": {
-    "nome": "Coventry",
-    "escudo": "escudos/1346.png"
-   },
-   "prob": [
-    0.7202,
-    0.1936,
-    0.0862
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    1,
-    1
-   ],
-   "prob_pre": [
-    0.7077,
-    0.2004,
-    0.0919
-   ],
-   "lacrada": true,
-   "resultado": 1
-  },
-  {
-   "id": 1557524,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "encerrado",
-   "data": "2026-12-19T12:00:00-03:00",
-   "estadio": "Etihad Stadium",
-   "mandante": {
-    "nome": "Manchester City",
-    "escudo": "escudos/50.png"
-   },
-   "visitante": {
-    "nome": "Hull City",
-    "escudo": "escudos/64.png"
-   },
-   "prob": [
-    0.6811,
-    0.2,
-    0.1189
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    2,
-    1
-   ],
-   "prob_pre": [
-    0.6638,
-    0.2079,
-    0.1282
-   ],
-   "lacrada": true,
-   "resultado": 0
-  },
-  {
-   "id": 1557522,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "encerrado",
-   "data": "2026-12-19T12:00:00-03:00",
-   "estadio": "Elland Road",
-   "mandante": {
-    "nome": "Leeds",
-    "escudo": "escudos/63.png"
-   },
-   "visitante": {
-    "nome": "Fulham",
-    "escudo": "escudos/36.png"
-   },
-   "prob": [
-    0.5061,
-    0.2702,
-    0.2237
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    3,
-    0
-   ],
-   "prob_pre": [
-    0.517,
-    0.2666,
-    0.2164
-   ],
-   "lacrada": true,
-   "resultado": 0
   },
   {
    "id": 1570502,
