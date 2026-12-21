@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21T18:17:01.410023-03:00",
+ "atualizado": "2026-12-21T18:32:00.919093-03:00",
  "jogos": [
   {
    "id": 1557521,
@@ -17,12 +17,12 @@
     "escudo": "escudos/66.png"
    },
    "prob": [
-    0.0634,
-    0.193,
-    0.7436
+    0.0221,
+    0.1272,
+    0.8507
    ],
    "escalacao_confirmada": true,
-   "minuto": 59,
+   "minuto": 74,
    "placar": [
     0,
     2
@@ -51,14 +51,14 @@
     "escudo": "escudos/543.png"
    },
    "prob": [
-    0.2782,
-    0.3767,
-    0.3451
+    0.6402,
+    0.2692,
+    0.0907
    ],
    "escalacao_confirmada": true,
-   "minuto": 54,
+   "minuto": 69,
    "placar": [
-    1,
+    2,
     1
    ],
    "prob_pre": [
@@ -66,8 +66,8 @@
     0.2584,
     0.2376
    ],
-   "motivo": "Subiu com o gol de Athletic Club aos 49'.",
-   "motivo_en": "Up after Athletic Club scored (49')."
+   "motivo": "Subiu com o gol de Athletic Club aos 66'.",
+   "motivo_en": "Up after Athletic Club scored (66')."
   },
   {
    "id": 1557527,
