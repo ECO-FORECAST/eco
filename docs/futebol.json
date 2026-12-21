@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21T00:02:01.377886-03:00",
+ "atualizado": "2026-12-21T00:17:01.150777-03:00",
  "jogos": [
   {
    "id": 1557521,
@@ -264,39 +264,6 @@
     0.6122
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1570502,
-   "liga": 140,
-   "competicao": "La Liga",
-   "status": "encerrado",
-   "data": "2026-12-19T12:15:00-03:00",
-   "estadio": "Estadio de Mestalla",
-   "mandante": {
-    "nome": "Valencia",
-    "escudo": "escudos/532.png"
-   },
-   "visitante": {
-    "nome": "Espanyol",
-    "escudo": "escudos/540.png"
-   },
-   "prob": [
-    0.4213,
-    0.2691,
-    0.3097
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    0,
-    2
-   ],
-   "prob_pre": [
-    0.424,
-    0.2681,
-    0.3079
-   ],
-   "lacrada": true,
-   "resultado": 2
   },
   {
    "id": 1550237,
