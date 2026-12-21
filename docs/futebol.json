@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T21:17:00.891352-03:00",
+ "atualizado": "2026-12-20T21:32:00.960460-03:00",
  "jogos": [
   {
    "id": 1557521,
@@ -264,39 +264,6 @@
     0.6122
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1557519,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "encerrado",
-   "data": "2026-12-19T09:30:00-03:00",
-   "estadio": "Gtech Community Stadium",
-   "mandante": {
-    "nome": "Brentford",
-    "escudo": "escudos/55.png"
-   },
-   "visitante": {
-    "nome": "Newcastle",
-    "escudo": "escudos/34.png"
-   },
-   "prob": [
-    0.4994,
-    0.2768,
-    0.2238
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    1,
-    4
-   ],
-   "prob_pre": [
-    0.5183,
-    0.271,
-    0.2107
-   ],
-   "lacrada": true,
-   "resultado": 2
   },
   {
    "id": 1570501,
