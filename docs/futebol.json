@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-21T17:47:01.689160-03:00",
+ "atualizado": "2026-12-21T18:02:02.112823-03:00",
  "jogos": [
   {
    "id": 1557521,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-21T20:00:00+00:00",
    "estadio": "Stamford Bridge",
    "mandante": {
@@ -33,13 +33,15 @@
     0.3187
    ],
    "motivo": "Subiu com o gol de Aston Villa aos 37'.",
-   "motivo_en": "Up after Aston Villa scored (37')."
+   "motivo_en": "Up after Aston Villa scored (37').",
+   "retrato": "0 a 2, nenhuma expulsão. Com 45 minutos pela frente, o Aston Villa chega ao 2º tempo com vantagem.",
+   "retrato_en": "0–2, no red cards. With 45 minutes to play, Aston Villa go into the second half ahead."
   },
   {
    "id": 1570494,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-21T20:00:00+00:00",
    "estadio": "San Mamés Stadium",
    "mandante": {
@@ -67,7 +69,9 @@
     0.2376
    ],
    "motivo": "Subiu com a expulsão de um jogador de Athletic Club aos 44'.",
-   "motivo_en": "Up after Athletic Club had a player sent off (44')."
+   "motivo_en": "Up after Athletic Club had a player sent off (44').",
+   "retrato": "0 a 1, 1 expulsão. Com 45 minutos pela frente, o Real Betis chega ao 2º tempo com vantagem.",
+   "retrato_en": "0–1, 1 red card. With 45 minutes to play, Real Betis go into the second half ahead."
   },
   {
    "id": 1557527,
