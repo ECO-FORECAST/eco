@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-21T16:35:00",
+  "atualizado_local": "2026-12-21T17:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-21T16:30:00",
-  "janela": "16:30 às 19:30 de 21/12",
+  "leitura_local": "2026-12-21T17:00:00",
+  "janela": "17:00 às 20:00 de 21/12",
   "estacoes": [
    {
     "cod": 1,
@@ -30,7 +30,7 @@
     "nome": "Rocinha",
     "lat": -22.98583,
     "lon": -43.245,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 15.6
    },
@@ -39,7 +39,7 @@
     "nome": "Tijuca",
     "lat": -22.93194,
     "lon": -43.22167,
-    "prob_3h": 6,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 12.0
    },
@@ -48,7 +48,7 @@
     "nome": "Santa Teresa",
     "lat": -22.93167,
     "lon": -43.19639,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 8.0
    },
@@ -102,8 +102,8 @@
     "nome": "Irajá",
     "lat": -22.82694,
     "lon": -43.33694,
-    "prob_3h": null,
-    "chuva_1h_mm": null,
+    "prob_3h": 5,
+    "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 2.4
    },
    {
@@ -246,7 +246,7 @@
     "nome": "Sepetiba",
     "lat": -22.96889,
     "lon": -43.71167,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.6
    },
@@ -255,7 +255,7 @@
     "nome": "Alto da Boa Vista",
     "lat": -22.96583,
     "lon": -43.27833,
-    "prob_3h": 9,
+    "prob_3h": 8,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 13.8
    },
@@ -300,18 +300,18 @@
     "nome": "Tijuca/Muda",
     "lat": -22.93278,
     "lon": -43.24333,
-    "prob_3h": 8,
+    "prob_3h": 6,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 25.0
    }
   ],
   "placar": {
-   "n": 7008,
+   "n": 7041,
    "dias": 9,
    "desde": "13/12/2026",
-   "chuva_pct": 21.6,
+   "chuva_pct": 21.5,
    "ganho_pct": 50.8,
-   "acerto_pct": 88.8
+   "acerto_pct": 88.9
   }
  }
 }
