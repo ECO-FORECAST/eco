@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-21T18:02:02.112823-03:00",
+ "atualizado": "2026-12-21T18:17:01.410023-03:00",
  "jogos": [
   {
    "id": 1557521,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-21T20:00:00+00:00",
    "estadio": "Stamford Bridge",
    "mandante": {
@@ -17,12 +17,12 @@
     "escudo": "escudos/66.png"
    },
    "prob": [
-    0.0263,
-    0.1194,
-    0.8543
+    0.0634,
+    0.193,
+    0.7436
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 59,
    "placar": [
     0,
     2
@@ -32,16 +32,14 @@
     0.2862,
     0.3187
    ],
-   "motivo": "Subiu com o gol de Aston Villa aos 37'.",
-   "motivo_en": "Up after Aston Villa scored (37').",
-   "retrato": "0 a 2, nenhuma expulsão. Com 45 minutos pela frente, o Aston Villa chega ao 2º tempo com vantagem.",
-   "retrato_en": "0–2, no red cards. With 45 minutes to play, Aston Villa go into the second half ahead."
+   "motivo": "Subiu com a expulsão de um jogador de Aston Villa aos 55'.",
+   "motivo_en": "Up after Aston Villa had a player sent off (55')."
   },
   {
    "id": 1570494,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-21T20:00:00+00:00",
    "estadio": "San Mamés Stadium",
    "mandante": {
@@ -53,14 +51,14 @@
     "escudo": "escudos/543.png"
    },
    "prob": [
-    0.1143,
-    0.2497,
-    0.636
+    0.2782,
+    0.3767,
+    0.3451
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 54,
    "placar": [
-    0,
+    1,
     1
    ],
    "prob_pre": [
@@ -68,10 +66,8 @@
     0.2584,
     0.2376
    ],
-   "motivo": "Subiu com a expulsão de um jogador de Athletic Club aos 44'.",
-   "motivo_en": "Up after Athletic Club had a player sent off (44').",
-   "retrato": "0 a 1, 1 expulsão. Com 45 minutos pela frente, o Real Betis chega ao 2º tempo com vantagem.",
-   "retrato_en": "0–1, 1 red card. With 45 minutes to play, Real Betis go into the second half ahead."
+   "motivo": "Subiu com o gol de Athletic Club aos 49'.",
+   "motivo_en": "Up after Athletic Club scored (49')."
   },
   {
    "id": 1557527,
