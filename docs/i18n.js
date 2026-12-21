@@ -7,7 +7,7 @@
   const IDIOMAS = [['pt', 'Português'], ['en', 'English'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['it', 'Italiano'], ['ja', '日本語']];
   const VALIDO = (c) => IDIOMAS.some((x) => x[0] === c);
   const LOCAL = { pt: 'pt-BR', en: 'en-GB', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', it: 'it-IT', ja: 'ja-JP' };
-  const PRONTOS = ['pt', 'en', 'es'];   // idiomas com tradução publicada; os outros caem em inglês até ficarem prontos
+  const PRONTOS = ['pt', 'en', 'es', 'fr', 'de', 'it', 'ja'];   // idiomas com tradução publicada
   const daUrl = new URLSearchParams(location.search).get('lang');
   const prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'pt']).map((x) => String(x).slice(0, 2).toLowerCase());
   const doAparelho = prefs.find((c) => VALIDO(c) && PRONTOS.includes(c)) || 'en';
@@ -24,7 +24,7 @@
     raiz.classList.add('traduzindo');   // esconde a página só até trocar os textos (evita piscar em português)
     setTimeout(() => raiz.classList.remove('traduzindo'), 1500);
   }
-  if (lang !== 'pt' && lang !== 'en') document.write('<script src="/lang/' + lang + '.js?v=20261220b"><\/script>');
+  if (lang !== 'pt' && lang !== 'en') document.write('<script src="/lang/' + lang + '.js?v=20261221b"><\/script>');
 
   // tradução a partir do inglês: frase exata, ou modelo com partes variáveis (nomes, números)
   let MODELOS = null;

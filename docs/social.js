@@ -124,7 +124,7 @@
   function selo(tipo) {
     if (!tipo) return null;
     const en = window.ECO && ECO.en;
-    const nome = { oficial: en ? ECO.tr('Official account') : 'Conta oficial', fundador: en ? ECO.tr('Founder') : 'Fundador', verificado: en ? ECO.tr('Verified') : 'Verificado' }[tipo];
+    const nome = { oficial: en ? ECO.tr('Official account') : 'Conta oficial', fundador: en ? ECO.tr('Eco team') : 'Equipe do Eco', verificado: en ? ECO.tr('Verified') : 'Verificado' }[tipo];
     if (!nome) return null;
     const s = document.createElement('span'); s.className = 'selo-v selo-' + tipo; s.title = nome; s.setAttribute('aria-label', nome);
     s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.6 2 3.2-.4 1.2 3 3 1.2-.4 3.2 2 2.6-2 2.6.4 3.2-3 1.2-1.2 3-3.2-.4-2.6 2-2.6-2-3.2.4-1.2-3-3-1.2.4-3.2-2-2.6 2-2.6-.4-3.2 3-1.2 1.2-3 3.2.4z"/><path d="M10.3 15.6l-3.2-3.2 1.4-1.4 1.8 1.8 5.2-5.2 1.4 1.4z" fill="#fff"/></svg>'
