@@ -1,40 +1,6 @@
 {
- "atualizado": "2026-12-21T18:47:01.472987-03:00",
+ "atualizado": "2026-12-21T19:02:01.300957-03:00",
  "jogos": [
-  {
-   "id": 1557521,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-21T20:00:00+00:00",
-   "estadio": "Stamford Bridge",
-   "mandante": {
-    "nome": "Chelsea",
-    "escudo": "escudos/49.png"
-   },
-   "visitante": {
-    "nome": "Aston Villa",
-    "escudo": "escudos/66.png"
-   },
-   "prob": [
-    0.0012,
-    0.0279,
-    0.9709
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 89,
-   "placar": [
-    0,
-    2
-   ],
-   "prob_pre": [
-    0.3951,
-    0.2862,
-    0.3187
-   ],
-   "motivo": "Subiu porque o tempo passa e o Aston Villa segue na frente.",
-   "motivo_en": "Up: time is passing and Aston Villa are still ahead."
-  },
   {
    "id": 1570494,
    "liga": 140,
@@ -51,12 +17,12 @@
     "escudo": "escudos/543.png"
    },
    "prob": [
-    0.7665,
-    0.2011,
-    0.0324
+    0.8617,
+    0.1275,
+    0.0108
    ],
    "escalacao_confirmada": true,
-   "minuto": 84,
+   "minuto": 90,
    "placar": [
     2,
     1
@@ -66,8 +32,8 @@
     0.2584,
     0.2376
    ],
-   "motivo": "Subiu com o gol de Athletic Club aos 66'.",
-   "motivo_en": "Up after Athletic Club scored (66')."
+   "motivo": "Subiu porque o tempo passa e o Athletic Club segue na frente.",
+   "motivo_en": "Up: time is passing and Athletic Club are still ahead."
   },
   {
    "id": 1557527,
@@ -85,9 +51,9 @@
     "escudo": "escudos/63.png"
    },
    "prob": [
-    0.4081,
-    0.2794,
-    0.3124
+    0.3965,
+    0.2768,
+    0.3267
    ],
    "escalacao_confirmada": false
   },
@@ -239,9 +205,9 @@
     "escudo": "escudos/49.png"
    },
    "prob": [
-    0.2215,
-    0.26,
-    0.5186
+    0.2499,
+    0.2715,
+    0.4786
    ],
    "escalacao_confirmada": false
   },
@@ -849,12 +815,45 @@
    ],
    "lacrada": true,
    "resultado": 2
+  },
+  {
+   "id": 1557521,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-21T20:00:00+00:00",
+   "estadio": "Stamford Bridge",
+   "mandante": {
+    "nome": "Chelsea",
+    "escudo": "escudos/49.png"
+   },
+   "visitante": {
+    "nome": "Aston Villa",
+    "escudo": "escudos/66.png"
+   },
+   "prob": [
+    0.3951,
+    0.2862,
+    0.3187
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    0,
+    2
+   ],
+   "prob_pre": [
+    0.4132,
+    0.282,
+    0.3048
+   ],
+   "lacrada": true,
+   "resultado": 2
   }
  ],
  "placar_eco": {
-  "jogos": 37,
-  "acerto": 0.649,
-  "rps": 0.1728,
+  "jogos": 38,
+  "acerto": 0.632,
+  "rps": 0.1769,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
@@ -867,13 +866,13 @@
     "acerto": 0.632
    },
    "baixa": {
-    "jogos": 8,
-    "acerto": 0.375
+    "jogos": 9,
+    "acerto": 0.333
    }
   },
   "t15": {
-   "jogos": 37,
-   "acerto": 0.649
+   "jogos": 38,
+   "acerto": 0.632
   }
  },
  "modelo": {
