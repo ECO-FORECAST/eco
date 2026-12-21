@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-21T14:05:00",
+  "atualizado_local": "2026-12-21T14:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-21T14:00:00",
-  "janela": "14:00 às 17:00 de 21/12",
+  "leitura_local": "2026-12-21T14:30:00",
+  "janela": "14:30 às 17:30 de 21/12",
   "estacoes": [
    {
     "cod": 1,
@@ -30,7 +30,7 @@
     "nome": "Rocinha",
     "lat": -22.98583,
     "lon": -43.245,
-    "prob_3h": 4,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 15.6
    },
@@ -39,7 +39,7 @@
     "nome": "Tijuca",
     "lat": -22.93194,
     "lon": -43.22167,
-    "prob_3h": 5,
+    "prob_3h": 6,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 12.0
    },
@@ -165,8 +165,8 @@
     "nome": "Cidade de Deus",
     "lat": -22.94556,
     "lon": -43.36278,
-    "prob_3h": 4,
-    "chuva_1h_mm": 0.0,
+    "prob_3h": null,
+    "chuva_1h_mm": null,
     "chuva_24h_mm": 7.6
    },
    {
@@ -246,7 +246,7 @@
     "nome": "Sepetiba",
     "lat": -22.96889,
     "lon": -43.71167,
-    "prob_3h": 4,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.6
    },
@@ -255,7 +255,7 @@
     "nome": "Alto da Boa Vista",
     "lat": -22.96583,
     "lon": -43.27833,
-    "prob_3h": 8,
+    "prob_3h": 9,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 13.8
    },
@@ -306,10 +306,10 @@
    }
   ],
   "placar": {
-   "n": 6849,
+   "n": 6883,
    "dias": 9,
    "desde": "13/12/2026",
-   "chuva_pct": 22.1,
+   "chuva_pct": 22.0,
    "ganho_pct": 50.8,
    "acerto_pct": 88.6
   }
