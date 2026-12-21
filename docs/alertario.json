@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-21T18:35:00",
+  "atualizado_local": "2026-12-21T19:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-21T18:30:00",
-  "janela": "18:30 às 21:30 de 21/12",
+  "leitura_local": "2026-12-21T19:00:00",
+  "janela": "19:00 às 22:00 de 21/12",
   "estacoes": [
    {
     "cod": 1,
@@ -39,9 +39,9 @@
     "nome": "Tijuca",
     "lat": -22.93194,
     "lon": -43.22167,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 12.0
+    "chuva_24h_mm": null
    },
    {
     "cod": 5,
@@ -75,7 +75,7 @@
     "nome": "Ilha do Governador",
     "lat": -22.81806,
     "lon": -43.21028,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 4.8
    },
@@ -102,7 +102,7 @@
     "nome": "Irajá",
     "lat": -22.82694,
     "lon": -43.33694,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 2.4
    },
@@ -111,9 +111,9 @@
     "nome": "Bangu",
     "lat": -22.88028,
     "lon": -43.46583,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 2.8
+    "chuva_24h_mm": 2.6
    },
    {
     "cod": 13,
@@ -122,7 +122,7 @@
     "lon": -43.31005,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 3.6
+    "chuva_24h_mm": 2.8
    },
    {
     "cod": 14,
@@ -131,7 +131,7 @@
     "lon": -43.36472,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 12.8
+    "chuva_24h_mm": 12.4
    },
    {
     "cod": 15,
@@ -192,7 +192,7 @@
     "nome": "Grajaú/Jacarepaguá",
     "lat": -22.92556,
     "lon": -43.31583,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 15.8
    },
@@ -201,7 +201,7 @@
     "nome": "Santa Cruz",
     "lat": -22.90944,
     "lon": -43.68444,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.4
    },
@@ -219,9 +219,9 @@
     "nome": "Anchieta",
     "lat": -22.82694,
     "lon": -43.40333,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 3.4
+    "chuva_24h_mm": 3.2
    },
    {
     "cod": 25,
@@ -237,7 +237,7 @@
     "nome": "Campo Grande",
     "lat": -22.90361,
     "lon": -43.56194,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 1.0
    },
@@ -248,14 +248,14 @@
     "lon": -43.71167,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.6
+    "chuva_24h_mm": 0.4
    },
    {
     "cod": 28,
     "nome": "Alto da Boa Vista",
     "lat": -22.96583,
     "lon": -43.27833,
-    "prob_3h": 6,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 13.8
    },
@@ -264,7 +264,7 @@
     "nome": "Av. Brasil/Mendanha",
     "lat": -22.85694,
     "lon": -43.54111,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 1.2
    },
@@ -300,16 +300,16 @@
     "nome": "Tijuca/Muda",
     "lat": -22.93278,
     "lon": -43.24333,
-    "prob_3h": 6,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 25.0
    }
   ],
   "placar": {
-   "n": 7172,
+   "n": 7205,
    "dias": 9,
    "desde": "13/12/2026",
-   "chuva_pct": 21.1,
+   "chuva_pct": 21.0,
    "ganho_pct": 50.8,
    "acerto_pct": 89.1
   }
