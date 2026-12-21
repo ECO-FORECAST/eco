@@ -26,8 +26,8 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js?v=20261221q"></script>
-<script src="social.js?v=20261220p"></script>
+<script src="i18n.js?v=20261221t"></script>
+<script src="social.js?v=20261221t"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .pilha > * + * { margin-top:12px; }
@@ -170,25 +170,37 @@
   const { data: q } = await sb.from('perguntas').select('*,perfis!perguntas_autor_fkey(apelido,foto_url,selo)').eq('id', id).maybeSingle();
   if (!q) { $('carregando').textContent = T('Pergunta não encontrada.', 'Question not found.'); return; }
   const { data: tema } = await sb.from('temas').select('*').eq('id', q.tema).maybeSingle();
-  const ops = q.opcoes.map((o) => (ECO.en ? ECO.tr(o.en || o.pt) : o.pt));
+  const aval = q.tipo === 'avaliacao';
+  const ops = aval ? [1, 2, 3, 4, 5].map((n) => '★'.repeat(n)) : q.opcoes.map((o) => (ECO.en ? ECO.tr(o.en || o.pt) : o.pt));
   const titulo = ECO.en ? q.titulo_en || q.titulo : q.titulo;
   document.title = 'Eco · ' + titulo;
   $('carregando').hidden = true; $('topo').hidden = false;
   $('tema').textContent = tema ? (tema.icone ? tema.icone + ' ' : '') + (ECO.en ? tema.nome_en : tema.nome_pt) : q.tema;
   $('titulo').textContent = titulo;
+  if (q.foto_url) $('titulo').after(ECO_SOCIAL.fotoPub(q.foto_url));
   {
     const url = 'https://ecoforecast.ai/pergunta.html?id=' + q.id;
     const opsTxt = q.opcoes.map((o) => (ECO.en ? ECO.tr(o.en || o.pt) : o.pt));
     let texto;
     if (q.eco_p && q.resultado == null) { const pe = q.eco_p.map(Number), k = pe.indexOf(Math.max(...pe)); texto = T(`🔮 ${titulo} O Eco diz "${opsTxt[k]}" com ${Math.round(pe[k] * 100)}% de chance. E você? Vote e veja como a galera votou:`, `🔮 ${titulo} Eco says "${opsTxt[k]}" with ${Math.round(pe[k] * 100)}% chance. What about you? Vote and see how everyone voted:`); }
+    else if (aval) texto = T(`⭐ ${titulo} Dê sua nota de 1 a 5 estrelas:`, `⭐ ${titulo} Rate it from 1 to 5 stars:`);
     else texto = T(`${q.tipo === 'enquete' ? '📊' : '🎯'} ${titulo} Vote e veja o que a galera acha:`, `${q.tipo === 'enquete' ? '📊' : '🎯'} ${titulo} Vote and see what everyone thinks:`);
     $('titulo').after(el('div', { style: 'margin:4px 0 8px' }, ECO_SOCIAL.botaoCompartilhar(texto, url)));
   }
-  const daPessoa = q.tipo === 'enquete' || q.tipo === 'previsao';
-  $('tema').prepend(daPessoa ? (q.tipo === 'enquete' ? T('📊 Enquete · ', '📊 Poll · ') : T('🎯 Previsão · ', '🎯 Prediction · ')) : '');
+  const daPessoa = q.tipo === 'enquete' || q.tipo === 'previsao' || aval;
+  $('tema').prepend(daPessoa ? (q.tipo === 'enquete' ? T('📊 Enquete · ', '📊 Poll · ') : aval ? T('⭐ Avaliação · ', '⭐ Rating · ') : T('🎯 Previsão · ', '🎯 Prediction · ')) : '');
   $('titulo').before(el('div', { style: 'margin:6px 0' }, daPessoa ? ECO_SOCIAL.linkPerfil(q.perfis || { apelido: '—' }, true, 28)
     : el('span', { class: 'linha', style: 'gap:6px' }, el('b', {}, 'Eco'), ECO_SOCIAL.selo('oficial'))));
-  const desc = ((ECO.en ? q.descricao_en || q.descricao : q.descricao) || '').replace(/\s*\[eco:.*\]\s*$/s, '');
+  if (daPessoa && eu && meuApelido && q.autor !== eu.id && !ECO_SOCIAL.protegido(q.perfis)) {   // denunciar fica no "⋯"
+    const bm = ECO_SOCIAL.menuMais([[T('Denunciar', 'Report'), async () => {
+      const motivo = prompt(T('Por que você está denunciando? (opcional)', 'Why are you reporting this? (optional)')); if (motivo === null) return;
+      await sb.from('denuncias_pergunta').insert({ pergunta: q.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null });
+      alert(T('Denunciado. Obrigado.', 'Reported. Thank you.'));
+    }]]);
+    const linhaAutor = $('titulo').previousElementSibling; linhaAutor.style.display = 'flex'; linhaAutor.style.justifyContent = 'space-between'; linhaAutor.style.alignItems = 'center'; linhaAutor.append(bm);
+  }
+  const mq = ECO_SOCIAL.mercado(q);   // pergunta do robô: regra, fonte e método no idioma de quem lê
+  const desc = mq ? mq.regra : ((ECO.en ? q.descricao_en || q.descricao : q.descricao) || '').replace(/\s*\[eco:.*\]\s*$/s, '');
   $('descricao').textContent = desc; $('descricao').hidden = !desc;
   const agora = new Date(), aberta = q.resultado == null && !q.anulada && agora < new Date(q.fecha_votos), resolvida = q.resultado != null;
   $('situacao').textContent = q.anulada ? T('Anulada', 'Voided') : resolvida ? T('Resolvida em ', 'Settled on ') + data(q.resolvida_em || q.prazo)
@@ -199,7 +211,12 @@
   if (eu) { const { data } = await sb.from('votos').select('opcao').eq('usuario', eu.id).eq('pergunta', q.id).maybeSingle(); meu = data ? data.opcao : null; }
   const podeVotar = aberta && eu && meuApelido && meu == null;
   let escolha = meu;
-  const botoes = ops.map((nome, i) => {
+  const botoes = aval ? [0, 1, 2, 3, 4].map((i) => {   // avaliação: 5 estrelas lado a lado
+    const b = el('button', { type: 'button', class: 'estrela', 'aria-label': (i + 1) + ' ★' }, '★');
+    if (!podeVotar) b.disabled = true;
+    b.onclick = () => { escolha = i; botoes.forEach((x, k) => x.classList.toggle('sel', k <= escolha)); $('bt-votar').disabled = false; };
+    return b;
+  }) : ops.map((nome, i) => {
     const p = q.eco_p ? ECO.soma100(q.eco_p)[i] : null;
     const b = el('button', { type: 'button', class: 'op' + (resolvida && i === q.resultado ? ' certa' : '') },
       el('i', { class: 'fundo', style: `width:${p != null ? (p * 100).toFixed(1) : 0}%` }), el('span', {}, nome), el('span', { class: 'pc' }, p != null ? pct(p) : ''));
@@ -207,9 +224,10 @@
     b.onclick = () => { escolha = i; botoes.forEach((x, k) => x.classList.toggle('sel', k === escolha)); $('bt-votar').disabled = false; };
     return b;
   });
-  botoes.forEach((b, i) => b.classList.toggle('sel', i === meu));
-  $('opcoes').replaceChildren(...botoes);
-  $('legenda').textContent = T('Porcentagens: chance segundo o Eco', 'Percentages: Eco’s forecast') + (q.eco_atualizado ? T(', atualizada em ', ', updated ') + data(q.eco_atualizado) : '') + '.';
+  botoes.forEach((b, i) => b.classList.toggle('sel', aval ? meu != null && i <= meu : i === meu));
+  $('opcoes').replaceChildren(aval ? el('div', { class: 'estrelas' }, ...botoes) : '', ...(aval ? [] : botoes));
+  if (aval) $('legenda').textContent = T('Dê sua nota de 1 a 5 estrelas. Quem vota vê a média na hora.', 'Give it 1 to 5 stars. Voters see the average right away.');
+  else $('legenda').textContent = T('Porcentagens: chance segundo o Eco', 'Percentages: Eco’s forecast') + (q.eco_atualizado ? T(', atualizada em ', ', updated ') + data(q.eco_atualizado) : '') + '.';
   if (meu != null) { $('msg-voto').className = 'ok'; $('msg-voto').textContent = T('Seu voto: ', 'Your vote: ') + ops[meu] + (resolvida ? (meu === q.resultado ? T(' · acertou!', ' · right!') : T(' · errou', ' · wrong')) : ''); }
   else if (podeVotar) { $('bt-votar').hidden = false; $('bt-votar').disabled = true; }
   else if (aberta) $('msg-voto').replaceChildren(el('a', { href: 'comunidade.html' }, T('Crie sua conta grátis', 'Create your free account')), T(' para votar e ver como a galera votou.', ' to vote and see how everyone voted.'));
@@ -222,7 +240,8 @@
     location.reload();
   };
   const { data: r } = await sb.from('perguntas_resumo').select('*').eq('pergunta', q.id).maybeSingle();
-  $('comunidade').textContent = r && r.por_opcao ? T(`A galera (${r.pessoas} ${r.pessoas === 1 ? 'voto' : 'votos'}): `, `Everyone (${r.pessoas}): `) + r.por_opcao.map((n, i) => ops[i] + ' ' + Math.round((n / r.pessoas) * 100) + '%').join(' · ')
+  if (aval && r && r.por_opcao) $('comunidade').replaceChildren(ECO_SOCIAL.blocoMedia(r.por_opcao));
+  else $('comunidade').textContent = r && r.por_opcao ? T(`A galera (${r.pessoas} ${r.pessoas === 1 ? 'voto' : 'votos'}): `, `Everyone (${r.pessoas}): `) + r.por_opcao.map((n, i) => ops[i] + ' ' + Math.round((n / r.pessoas) * 100) + '%').join(' · ')
     : r ? T(`${r.pessoas} ${r.pessoas === 1 ? 'pessoa votou' : 'pessoas votaram'} · vote para ver como a galera votou.`, `${r.pessoas} ${r.pessoas === 1 ? 'person has' : 'people have'} voted · vote to see how everyone voted.`)
     : aberta ? T('Ninguém votou ainda. Seja o primeiro!', 'No votes yet. Be the first!') : '';
 
@@ -240,7 +259,8 @@
     $('caixa-hist').hidden = false;
   }
   // fonte e método
-  if (q.tipo === 'enquete') $('fonte').replaceChildren(T('Enquete de opinião: não tem resposta certa e não conta no placar. Votação até ', 'Opinion poll: no right answer, it doesn’t count on the leaderboard. Voting until ') + data(q.fecha_votos) + '.');
+  if (aval) $('fonte').replaceChildren(T('Avaliação de opinião: cada pessoa dá de 1 a 5 estrelas, não tem resposta certa e não conta no placar. Votação até ', 'Opinion rating: each person gives 1 to 5 stars; there’s no right answer and it doesn’t count on the leaderboard. Voting until ') + data(q.fecha_votos) + '.');
+  else if (q.tipo === 'enquete') $('fonte').replaceChildren(T('Enquete de opinião: não tem resposta certa e não conta no placar. Votação até ', 'Opinion poll: no right answer, it doesn’t count on the leaderboard. Voting until ') + data(q.fecha_votos) + '.');
   else if (q.tipo === 'previsao') {
     $('fonte').replaceChildren(T('Quem criou marca o resultado depois que a votação fecha; a galera pode contestar. ', 'The creator marks the result after voting closes; others can dispute it. ')
       + (q.fonte ? T('Como saber: ', 'How to check: ') + q.fonte + '. ' : '') + T('Votação até ', 'Voting until ') + data(q.fecha_votos) + '.');
@@ -253,9 +273,9 @@
       } }, nome)));
       $('fonte').after(caixa);
     }
-  } else $('fonte').replaceChildren(T('Fonte oficial: ', 'Official source: '), q.fonte_url ? el('a', { href: q.fonte_url, target: '_blank', rel: 'noopener' }, q.fonte) : q.fonte, '. ',
+  } else $('fonte').replaceChildren(T('Fonte oficial: ', 'Official source: '), q.fonte_url ? el('a', { href: q.fonte_url, target: '_blank', rel: 'noopener' }, mq ? mq.fonte : q.fonte) : (mq ? mq.fonte : q.fonte), '. ',
     T('Prazo: ', 'Deadline: ') + data(q.prazo) + '.');
-  $('metodo').textContent = q.eco_metodo ? T('Como o Eco calcula: ', 'How Eco computes it: ') + q.eco_metodo : '';
+  $('metodo').textContent = q.eco_metodo ? T('Como o Eco calcula: ', 'How Eco computes it: ') + (mq ? mq.metodo : q.eco_metodo) : '';
   $('caixa-fonte').hidden = false;
 
   // ---------- comentários da pergunta ----------
@@ -301,17 +321,18 @@
     const acoes = el('div', { class: 'linha' });
     acoes.append(ECO_SOCIAL.botaoCurtir(sb, p.id, curtidas.get(p.id) || { n: 0, minha: false }, eu && meuApelido ? eu.id : null));
     if (responder) acoes.append(el('button', { class: 'lnk', onclick: responder }, T('Responder', 'Reply')));
-    if (eu && p.usuario === eu.id) acoes.append(el('button', { class: 'lnk', onclick: async () => {
+    const mais = [];   // Apagar e Denunciar ficam no "⋯", discretos
+    if (eu && p.usuario === eu.id) mais.push([T('Apagar', 'Delete'), async () => {
       if (!confirm(T('Apagar este comentário?', 'Delete this comment?'))) return;
       await sb.from('posts').delete().eq('id', p.id); mostrarComentarios();
-    } }, T('Apagar', 'Delete')));
-    else if (eu && meuApelido && !ECO_SOCIAL.protegido(p.perfis)) acoes.append(el('button', { class: 'lnk', onclick: async (ev) => {
+    }]);
+    else if (eu && meuApelido && !ECO_SOCIAL.protegido(p.perfis)) mais.push([T('Denunciar', 'Report'), async () => {
       const motivo = prompt(T('Por que você está denunciando? (opcional)', 'Why are you reporting this? (optional)'));
       if (motivo === null) return;
       const { error } = await sb.from('denuncias').insert({ post: p.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null });
-      ev.target.textContent = error && !String(error.message).includes('duplicate') ? T('Não deu para denunciar.', 'Could not report.') : T('Denunciado. Obrigado.', 'Reported. Thank you.');
-    } }, T('Denunciar', 'Report')));
-    return el('div', {}, el('div', { class: 'linha' }, ECO_SOCIAL.linkPerfil(p.perfis, true, 28), el('span', { class: 'mudo' }, quando(p.criado))),
+      alert(error && !String(error.message).includes('duplicate') ? T('Não deu para denunciar.', 'Could not report.') : T('Denunciado. Obrigado.', 'Reported. Thank you.'));
+    }]);
+    return el('div', {}, el('div', { class: 'linha entre' }, el('span', { class: 'linha' }, ECO_SOCIAL.linkPerfil(p.perfis, true, 28), el('span', { class: 'mudo' }, quando(p.criado))), ECO_SOCIAL.menuMais(mais)),
       el('p', {}, ECO_SOCIAL.textoRico(p.texto)), acoes);
   }
   const erroTexto = (e) => {

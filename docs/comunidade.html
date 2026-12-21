@@ -26,8 +26,8 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js?v=20261221q"></script>
-<script src="social.js?v=20261220p"></script>
+<script src="i18n.js?v=20261221t"></script>
+<script src="social.js?v=20261221t"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .com-abas { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 14px; }
@@ -478,7 +478,7 @@
 
   async function mostrarFeed() {
     const feed = $('feed'); feed.replaceChildren(el('p', { class: 'mudo' }, '…'));
-    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido,foto_url,selo)').is('evento', null).order('criado', { ascending: false }).limit(200);   // comentários de jogo ficam na página do jogo
+    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,foto_url,perfis!posts_usuario_fkey(apelido,foto_url,selo)').is('evento', null).order('criado', { ascending: false }).limit(200);   // comentários de jogo ficam na página do jogo
     if (error) { feed.replaceChildren(el('p', { class: 'erro-msg' }, erroAmigavel(error))); return; }
     const visiveis = (data || []).filter((p) => !bloqueados.has(p.usuario));
     const filhos = new Map();
@@ -518,31 +518,31 @@
     const acoes = el('div', { class: 'linha' });
     acoes.append(ECO_SOCIAL.botaoCurtir(sb, p.id, curtidas.get(p.id) || { n: 0, minha: false }, eu.id));
     if (abrirResposta) acoes.append(el('button', { class: 'lnk', onclick: abrirResposta }, T('Responder', 'Reply')));
-    if (meu) acoes.append(el('button', { class: 'lnk', onclick: async () => {
+    const mais = [];   // Apagar, Denunciar e Bloquear ficam no "⋯", discretos
+    if (meu) mais.push([T('Apagar', 'Delete'), async () => {
       if (!confirm(T('Apagar esta publicação?', 'Delete this post?'))) return;
       await sb.from('posts').delete().eq('id', p.id); mostrarFeed();
-    } }, T('Apagar', 'Delete')));
+    }]);
     else {
       acoes.append(el('button', { class: 'lnk', onclick: async () => {
         if (sigo.has(p.usuario)) { await sb.from('seguindo').delete().eq('usuario', eu.id).eq('segue', p.usuario); sigo.delete(p.usuario); }
         else { await sb.from('seguindo').insert({ usuario: eu.id, segue: p.usuario }); sigo.add(p.usuario); }
         mostrarFeed();
       } }, sigo.has(p.usuario) ? T('Deixar de seguir ', 'Unfollow ') + nome : T('Seguir ', 'Follow ') + nome));
-      if (!ECO_SOCIAL.protegido(p.perfis)) acoes.append(el('button', { class: 'lnk', onclick: async (ev) => {
+      if (!ECO_SOCIAL.protegido(p.perfis)) mais.push([T('Denunciar', 'Report'), async () => {
         const motivo = prompt(T('Por que você está denunciando? (opcional)', 'Why are you reporting this? (optional)'));
         if (motivo === null) return;
         const { error } = await sb.from('denuncias').insert({ post: p.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null });
-        ev.target.textContent = error && !String(error.message).includes('duplicate') ? erroAmigavel(error) : T('Denunciado. Obrigado.', 'Reported. Thank you.');
-        ev.target.disabled = true;
-      } }, T('Denunciar', 'Report')));
-      if (!(p.perfis && p.perfis.selo === 'oficial')) acoes.append(el('button', { class: 'lnk', onclick: async () => {
+        alert(error && !String(error.message).includes('duplicate') ? erroAmigavel(error) : T('Denunciado. Obrigado.', 'Reported. Thank you.'));
+      }]);
+      if (!(p.perfis && p.perfis.selo === 'oficial')) mais.push([T('Bloquear', 'Block'), async () => {
         if (!confirm(T(`Bloquear ${nome}? Você não verá mais as publicações dessa pessoa.`, `Block ${nome}? You will no longer see their posts.`))) return;
         await sb.from('bloqueios').insert({ usuario: eu.id, bloqueado: p.usuario }); bloqueados.add(p.usuario); mostrarFeed();
-      } }, T('Bloquear', 'Block')));
+      }]);
     }
     return el('div', {},
-      el('div', { class: 'linha entre' }, ECO_SOCIAL.linkPerfil(p.perfis, true, 28), el('span', { class: 'mudo' }, quando(p.criado))),
-      el('p', {}, ECO_SOCIAL.textoRico(p.texto)), acoes);
+      el('div', { class: 'linha entre' }, ECO_SOCIAL.linkPerfil(p.perfis, true, 28), el('span', { class: 'linha', style: 'gap:2px' }, el('span', { class: 'mudo' }, quando(p.criado)), ECO_SOCIAL.menuMais(mais))),
+      p.texto ? el('p', {}, ECO_SOCIAL.textoRico(p.texto)) : null, ECO_SOCIAL.fotoPub(p.foto_url), acoes);
   }
 
   // ---------- placar ----------

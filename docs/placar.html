@@ -26,8 +26,8 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js?v=20261221q"></script>
-<script src="social.js?v=20261220p"></script>
+<script src="i18n.js?v=20261221t"></script>
+<script src="social.js?v=20261221t"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .chips { display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 14px; }
@@ -121,7 +121,7 @@
     const linhas = recortes[atual].linhas.map((r) => ({ ...r, acerto: r.n ? r.a / r.n : 0, eco: r.ne ? r.ae / r.ne : null }))
       .sort((a, b) => b.acerto - a.acerto || b.n - a.n);
     if (!linhas.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('O placar começa quando as primeiras perguntas com votos tiverem resultado.', 'The leaderboard starts when the first questions with votes have a result.'))); return; }
-    const tn = linhas.reduce((s, r) => s + r.n, 0), ne = linhas.reduce((s, r) => s + r.ne, 0), te = linhas.reduce((s, r) => s + r.ae, 0), ta = linhas.reduce((s, r) => s + r.a, 0);
+    const tn = linhas.reduce((s, r) => s + r.n, 0), ne = linhas.reduce((s, r) => s + r.ne, 0), te = Math.round(linhas.reduce((s, r) => s + r.ae, 0)), ta = linhas.reduce((s, r) => s + r.a, 0);
     caixa.append(el('div', { class: 'eco-linha' }, el('span', { class: 'ic' }, 'e'),
       el('div', {}, el('div', {}, el('b', {}, ne ? pct(te / ne) : '—'), ' ', el('span', { class: 'mudo' }, T('de acerto do Eco', 'Eco accuracy') + (ne ? ` (${te} ${T('de', 'of')} ${ne})` : ''))),
         el('div', { class: 'mudo', style: 'font-size:.85rem' }, T(`nas mesmas perguntas, a comunidade acertou ${pct(ta / tn)} (${ta} de ${tn})`, `on the same questions, the community got ${pct(ta / tn)} (${ta} of ${tn})`)),
@@ -139,7 +139,10 @@
     caixa.append(lista);
     caixa.append(el('p', { class: 'mudo', style: 'font-size:.82rem;margin-top:10px' }, T(
       '“Eco” ao lado de cada pessoa: quanto o Eco acertou nas mesmas perguntas que ela votou. Antes do jogo vale a previsão lacrada 15 minutos antes do apito; ao vivo, a do momento do voto.',
-      '“Eco” next to each person: how often Eco was right on the same questions they voted on. Pre-match uses the forecast sealed 15 minutes before kick-off; live, the one from the moment of the vote.')));
+      '“Eco” next to each person: how often Eco was right on the same questions they voted on. Pre-match uses the forecast sealed 15 minutes before kick-off; live, the one from the moment of the vote.'),
+      ' ', T('São 15 minutos porque é quando a votação fecha: o Eco e a pessoa sabem as mesmas coisas na hora do palpite. É uma comparação diferente do placar oficial do Eco, que confere a previsão lacrada 60 minutos antes do apito.',
+        'It’s 15 minutes because that’s when voting closes, so Eco and the person know the same things when they make the call. This is a different comparison from Eco’s official scoreboard, which checks the forecast sealed 60 minutes before kick-off.'), ' ',
+      el('a', { href: 'metodo.html' + (ECO.en ? '?lang=' + ECO.lang : '') }, T('Como medimos →', 'How we measure →'))));
   }
   desenhar();
 })();

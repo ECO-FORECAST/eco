@@ -26,8 +26,8 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js?v=20261221q"></script>
-<script src="social.js?v=20261220p"></script>
+<script src="i18n.js?v=20261221t"></script>
+<script src="social.js?v=20261221t"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .pilha > * + * { margin-top:12px; }
@@ -412,17 +412,18 @@
     const acoes = el('div', { class: 'linha' });
     acoes.append(ECO_SOCIAL.botaoCurtir(sb, p.id, curtidas.get(p.id) || { n: 0, minha: false }, eu && meuApelido ? eu.id : null));
     if (responder) acoes.append(el('button', { class: 'lnk', onclick: responder }, T('Responder', 'Reply')));
-    if (eu && p.usuario === eu.id) acoes.append(el('button', { class: 'lnk', onclick: async () => {
+    const mais = [];   // Apagar e Denunciar ficam no "⋯", discretos
+    if (eu && p.usuario === eu.id) mais.push([T('Apagar', 'Delete'), async () => {
       if (!confirm(T('Apagar este comentário?', 'Delete this comment?'))) return;
       await sb.from('posts').delete().eq('id', p.id); mostrarComentarios();
-    } }, T('Apagar', 'Delete')));
-    else if (eu && meuApelido && !ECO_SOCIAL.protegido(p.perfis)) acoes.append(el('button', { class: 'lnk', onclick: async (ev) => {
+    }]);
+    else if (eu && meuApelido && !ECO_SOCIAL.protegido(p.perfis)) mais.push([T('Denunciar', 'Report'), async () => {
       const motivo = prompt(T('Por que você está denunciando? (opcional)', 'Why are you reporting this? (optional)'));
       if (motivo === null) return;
       const { error } = await sb.from('denuncias').insert({ post: p.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null });
-      ev.target.textContent = error && !String(error.message).includes('duplicate') ? T('Não deu para denunciar.', 'Could not report.') : T('Denunciado. Obrigado.', 'Reported. Thank you.');
-    } }, T('Denunciar', 'Report')));
-    return el('div', {}, el('div', { class: 'linha' }, ECO_SOCIAL.linkPerfil(p.perfis, true, 28), el('span', { class: 'mudo' }, quando(p.criado))),
+      alert(error && !String(error.message).includes('duplicate') ? T('Não deu para denunciar.', 'Could not report.') : T('Denunciado. Obrigado.', 'Reported. Thank you.'));
+    }]);
+    return el('div', {}, el('div', { class: 'linha entre' }, el('span', { class: 'linha' }, ECO_SOCIAL.linkPerfil(p.perfis, true, 28), el('span', { class: 'mudo' }, quando(p.criado))), ECO_SOCIAL.menuMais(mais)),
       el('p', {}, ECO_SOCIAL.textoRico(p.texto)), acoes);
   }
   const erroTexto = (e) => {

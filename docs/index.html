@@ -39,8 +39,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="marca/eco-icone.svg?v=2">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js?v=20261221q"></script>
-<script src="social.js?v=20261220p"></script>
+<script src="i18n.js?v=20261221t"></script>
+<script src="social.js?v=20261221t"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .topo-site .dentro, .rodape .dentro { max-width: 1060px; }
@@ -214,14 +214,26 @@
 
   const sb = window.supabase ? window.supabase.createClient('https://ukkbripnrgsdegnxxqwa.supabase.co', 'sb_publishable_x2Olc-rTdo1sA0lOJw1pGw_kTI1FvVU') : null;
   let eu = null, meuPerfil = null, bloqueados = new Set(), sigo = new Set();
+  // ---------- dados ----------
+  // Tudo o que não depende de quem está logado já começa a vir agora, junto com a sessão (antes era um pedido depois do outro).
+  const P = (b) => Promise.resolve(b);   // o pedido ao banco vira uma promessa comum
+  const CAMPOS_Q = 'id,chave,tipo,autor,criado,resolvida_em,tema,titulo,titulo_en,descricao,fonte,opcoes,fecha_votos,prazo,eco_p,eco_atualizado,resultado,anulada,foto_url,perfis!perguntas_autor_fkey(apelido,foto_url,selo)';
+  const pegarJSON = (u) => fetch(u, { cache: 'no-store' }).then((r) => r.json()).catch(() => null);
+  const dadosP = Promise.all([
+    pegarJSON('futebol.json'), pegarJSON('alertario.json'),
+    sb ? Promise.all([
+      P(sb.from('perguntas').select(CAMPOS_Q).eq('anulada', false).eq('tipo', 'eco').order('prazo').limit(200)).then((r) => r.data || []),
+      P(sb.from('perguntas').select(CAMPOS_Q).eq('anulada', false).neq('tipo', 'eco').order('criado', { ascending: false }).limit(200)).then((r) => r.data || [])]).then((a) => a.flat()) : [],
+    sb ? P(sb.from('temas').select('*').order('ordem')).then((r) => r.data || []) : [], pegarJSON('chuva_mundo.json')]);
   if (sb) {
     try {
       const { data: { session } } = await sb.auth.getSession();
       eu = session ? session.user : null;
       if (eu) {
-        const { data } = await sb.from('perfis').select('id,apelido,nome,foto_url,selo').eq('id', eu.id).maybeSingle(); meuPerfil = data;
-        const [{ data: bl }, { data: sg }] = await Promise.all([
+        const [{ data }, { data: bl }, { data: sg }] = await Promise.all([
+          sb.from('perfis').select('id,apelido,nome,foto_url,selo').eq('id', eu.id).maybeSingle(),
           sb.from('bloqueios').select('bloqueado').eq('usuario', eu.id), sb.from('seguindo').select('segue').eq('usuario', eu.id)]);
+        meuPerfil = data;
         bloqueados = new Set((bl || []).map((x) => x.bloqueado)); sigo = new Set((sg || []).map((x) => x.segue));
       }
     } catch (e) {}
@@ -230,16 +242,8 @@
   $('boas').hidden = podeAgir;
   if (eu && !meuPerfil) $('bt-entrar').textContent = T('Escolher meu apelido', 'Choose my nickname');
 
-  // ---------- dados ----------
-  const P = (b) => Promise.resolve(b);   // o pedido ao banco vira uma promessa comum
-  const CAMPOS_Q = 'id,chave,tipo,autor,criado,resolvida_em,tema,titulo,titulo_en,descricao,fonte,opcoes,fecha_votos,prazo,eco_p,eco_atualizado,resultado,anulada,perfis!perguntas_autor_fkey(apelido,foto_url,selo)';
-  const pegarJSON = (u) => fetch(u, { cache: 'no-store' }).then((r) => r.json()).catch(() => null);
-  const [fut, chuva, pergs, temas, mundo] = await Promise.all([
-    pegarJSON('futebol.json'), pegarJSON('alertario.json'),
-    sb ? Promise.all([
-      P(sb.from('perguntas').select(CAMPOS_Q).eq('anulada', false).eq('tipo', 'eco').order('prazo').limit(200)).then((r) => r.data || []),
-      P(sb.from('perguntas').select(CAMPOS_Q).eq('anulada', false).neq('tipo', 'eco').order('criado', { ascending: false }).limit(200)).then((r) => r.data || [])]).then((a) => a.flat()) : [],
-    sb ? P(sb.from('temas').select('*').order('ordem')).then((r) => r.data || []) : [], pegarJSON('chuva_mundo.json')]);
+  const [fut, chuva, pergs, temas, mundo] = await dadosP;
+  const espera = [];   // pedidos que correm ao mesmo tempo; o feed é desenhado quando todos chegam
   const nomeTema = new Map(temas.map((t) => [t.id, (t.icone ? t.icone + ' ' : '') + (ECO.en ? ECO.tr(t.nome_en) : t.nome_pt)]));
   const agora = new Date();
   const recentes = pergs.filter((q) => q.resultado == null ? (q.tipo === 'eco' || (agora - new Date(q.fecha_votos)) < 30 * 86400000) : (agora - new Date(q.prazo)) < 10 * 86400000);
@@ -249,7 +253,7 @@
     const tarefas = [P(sb.from('perguntas_resumo').select('*').in('pergunta', ids)).then(({ data }) => (data || []).forEach((r) => resumo.set(r.pergunta, r))),
       P(sb.from('perguntas_eco').select('pergunta,momento,p').in('pergunta', ids).order('momento').limit(3000)).then(({ data }) => (data || []).forEach((h) => { if (!hist.has(h.pergunta)) hist.set(h.pergunta, []); hist.get(h.pergunta).push(h); }))];
     if (eu) tarefas.push(P(sb.from('votos').select('pergunta,opcao').eq('usuario', eu.id).in('pergunta', ids)).then(({ data }) => (data || []).forEach((v) => meus.set(v.pergunta, v.opcao))));
-    await Promise.all(tarefas);
+    espera.push(Promise.all(tarefas));
   }
 
   // ---------- cartão de jogo ----------
@@ -257,11 +261,12 @@
   const votosJogo = new Map(), resumoJogo = new Map(), meusPalp = new Map();   // chave "123:pre" / "123:aovivo"
   if (sb && jogos.length) {
     const ids = jogos.map((j) => j.id);
-    const [{ data }, mp] = await Promise.all([
+    espera.push(Promise.all([
       P(sb.from('comunidade_resumo').select('evento,rodada,pessoas,casa,empate,fora').in('evento', ids)),
-      eu ? P(sb.from('palpites').select('evento,rodada,p_casa,p_empate,p_fora').eq('usuario', eu.id).in('evento', ids)) : { data: [] }]);
-    (data || []).forEach((r) => { votosJogo.set(r.evento, (votosJogo.get(r.evento) || 0) + Number(r.pessoas)); resumoJogo.set(r.evento + ':' + r.rodada, r); });
-    (mp.data || []).forEach((v) => meusPalp.set(v.evento + ':' + v.rodada, [v.p_casa, v.p_empate, v.p_fora].map(Number).indexOf(100)));
+      eu ? P(sb.from('palpites').select('evento,rodada,p_casa,p_empate,p_fora').eq('usuario', eu.id).in('evento', ids)) : { data: [] }]).then(([{ data }, mp]) => {
+      (data || []).forEach((r) => { votosJogo.set(r.evento, (votosJogo.get(r.evento) || 0) + Number(r.pessoas)); resumoJogo.set(r.evento + ':' + r.rodada, r); });
+      (mp.data || []).forEach((v) => meusPalp.set(v.evento + ':' + v.rodada, [v.p_casa, v.p_empate, v.p_fora].map(Number).indexOf(100)));
+    }));
   }
   // rodada aberta agora (mesmas regras do banco: antes do jogo até 15 min antes do apito; ao vivo até os 85 min)
   const MIN = 60000;
@@ -386,6 +391,18 @@
 
   // ---------- coração e comentários direto nos cartões (jogos e perguntas) ----------
   const COMENT = new Map(), CURT = new Map();   // chave "evento:123" / "pergunta:45"
+  // corações só dos cartões que vão aparecer (antes vinham os de todo o Eco, e isso só crescia)
+  async function curtidasDe(tipo, ids) {
+    if (!ids.length) return [];
+    const { data } = await P(sb.from('curtidas_alvo').select('tipo,alvo,usuario').eq('tipo', tipo).in('alvo', ids).limit(20000));
+    return data || [];
+  }
+  function somarCurtidas(lista) {
+    for (const l of lista) {
+      const k = l.tipo + ':' + l.alvo, m = CURT.get(k) || { n: 0, minha: false };
+      m.n++; if (eu && l.usuario === eu.id) m.minha = true; CURT.set(k, m);
+    }
+  }
   async function carregarCartoes() {
     if (!sb) return;
     const ev = jogos.map((j) => j.id), qs = pergs.map((q) => q.id);
@@ -393,17 +410,14 @@
     const [c1, c2, l1] = await Promise.all([
       ev.length ? P(sb.from('posts').select(campos).in('evento', ev).order('criado').limit(3000)) : { data: [] },
       qs.length ? P(sb.from('posts').select(campos).in('pergunta', qs).order('criado').limit(3000)) : { data: [] },
-      P(sb.from('curtidas_alvo').select('tipo,alvo,usuario').limit(20000))]);
+      Promise.all([curtidasDe('evento', ev), curtidasDe('pergunta', qs)]).then(([a, b]) => ({ data: [...a, ...b] }))]);
     COMENT.clear(); CURT.clear();
     for (const c of [...(c1.data || []), ...(c2.data || [])]) {
       if (bloqueados.has(c.usuario)) continue;
       const k = c.evento ? 'evento:' + c.evento : 'pergunta:' + c.pergunta;
       if (!COMENT.has(k)) COMENT.set(k, []); COMENT.get(k).push(c);
     }
-    for (const l of l1.data || []) {
-      const k = l.tipo + ':' + l.alvo, m = CURT.get(k) || { n: 0, minha: false };
-      m.n++; if (eu && l.usuario === eu.id) m.minha = true; CURT.set(k, m);
-    }
+    somarCurtidas(l1.data || []);
   }
   function barraSocial(tipo, id) {
     const k = tipo + ':' + id;
@@ -464,22 +478,29 @@
   }
   function cartaoPergunta(q) {
     const aberta = q.resultado == null && new Date() < new Date(q.fecha_votos), resolvida = q.resultado != null;
-    const ops = q.opcoes.map((o) => (ECO.en ? ECO.tr(o.en || o.pt) : o.pt));
+    const ops = q.tipo === 'avaliacao' ? [1, 2, 3, 4, 5].map((n) => '★'.repeat(n)) : q.opcoes.map((o) => (ECO.en ? ECO.tr(o.en || o.pt) : o.pt));
     const meu = meus.has(q.id) ? meus.get(q.id) : null, r = resumo.get(q.id);
     const card = el('article', { class: 'card' });
     const situ = resolvida ? T('Resolvida', 'Settled') : aberta ? T('Votação até ', 'Voting until ') + data(q.fecha_votos) : T('Resultado em ', 'Result on ') + data(q.prazo);
-    const daPessoa = q.tipo === 'enquete' || q.tipo === 'previsao';
+    const daPessoa = q.tipo === 'enquete' || q.tipo === 'previsao' || q.tipo === 'avaliacao', aval = q.tipo === 'avaliacao';
     const quem = daPessoa ? ECO_SOCIAL.linkPerfil(q.perfis || { apelido: '—' }, true, 26)
       : el('a', { class: 'linha', href: 'perfil.html?u=eco' + lang, style: 'gap:6px;text-decoration:none' }, el('span', { class: 'marca-mini' }, 'e'), el('b', { style: 'color:var(--ink)' }, '@eco'), ECO_SOCIAL.selo('oficial'));
-    const rotulo = q.tipo === 'enquete' ? T('📊 Enquete', '📊 Poll') : q.tipo === 'previsao' ? T('🎯 Previsão', '🎯 Prediction') : '';
-    card.append(el('div', { class: 'linha entre', style: 'margin-bottom:6px' }, quem, el('span', { class: 'mudo', style: 'font-size:.78rem' }, daPessoa ? quando(q.criado) : '')));
+    const rotulo = q.tipo === 'enquete' ? T('📊 Enquete', '📊 Poll') : q.tipo === 'previsao' ? T('🎯 Previsão', '🎯 Prediction') : aval ? T('⭐ Avaliação', '⭐ Rating') : '';
+    const maisQ = el('span', { class: 'linha', style: 'gap:2px' }, el('span', { class: 'mudo', style: 'font-size:.78rem' }, daPessoa ? quando(q.criado) : ''));
+    card.append(el('div', { class: 'linha entre', style: 'margin-bottom:6px' }, quem, maisQ));
     card.append(el('div', { class: 'cima' }, el('span', {}, [rotulo, nomeTema.get(q.tema) || q.tema].filter(Boolean).join(' · ')), el('span', {}, situ)));
     const link = 'pergunta.html?id=' + q.id + lang;
     card.append(el('h3', {}, el('a', { href: link }, ECO.en ? q.titulo_en || q.titulo : q.titulo)));
+    if (q.foto_url) card.append(ECO_SOCIAL.fotoPub(q.foto_url));
     let escolha = meu;
     const podeVotar = aberta && podeAgir && meu == null;
     const msg = el('span', {}), bt = el('button', { class: 'b' }, T('Votar', 'Vote'));
-    const botoes = ops.map((nome, i) => {
+    const botoes = aval ? [0, 1, 2, 3, 4].map((i) => {   // avaliação: 5 estrelas lado a lado
+      const b = el('button', { type: 'button', class: 'estrela', 'aria-label': (i + 1) + ' ★' }, '★');
+      b.onclick = () => { if (!podeVotar) { if (aberta && !podeAgir) location.href = 'comunidade.html'; return; } escolha = i; marcar(); };
+      if (!podeVotar && !(aberta && !podeAgir)) b.disabled = true;
+      return b;
+    }) : ops.map((nome, i) => {
       const p = q.eco_p ? ECO.soma100(q.eco_p)[i] : null;
       const b = el('button', { type: 'button', class: 'op' + (resolvida && i === q.resultado ? ' certa' : '') },
         el('i', { class: 'fundo', style: `width:${p != null ? (p * 100).toFixed(1) : 0}%` }), el('span', {}, nome), el('span', { class: 'pc' }, p != null ? pct(p) : ''));
@@ -487,9 +508,10 @@
       if (!podeVotar && !(aberta && !podeAgir)) b.disabled = true;
       return b;
     });
-    const marcar = () => { botoes.forEach((b, i) => b.classList.toggle('sel', i === escolha)); bt.disabled = escolha == null; };
+    const marcar = () => { botoes.forEach((b, i) => b.classList.toggle('sel', aval ? escolha != null && i <= escolha : i === escolha)); bt.disabled = escolha == null; };
     marcar();
-    card.append(q.eco_p ? el('div', { class: 'mudo', style: 'font-size:.76rem;margin-bottom:-2px' }, T('Chance segundo o Eco', 'Eco’s forecast')) : '', ...botoes);
+    if (aval) card.append(el('div', { class: 'estrelas' }, ...botoes));
+    else card.append(q.eco_p ? el('div', { class: 'mudo', style: 'font-size:.76rem;margin-bottom:-2px' }, T('Chance segundo o Eco', 'Eco’s forecast')) : '', ...botoes);
     if (q.tipo === 'previsao' && q.fonte) card.append(el('div', { class: 'mudo', style: 'font-size:.8rem;margin-top:6px' }, T('Como saber o resultado: ', 'How it’s settled: ') + q.fonte));
     const regra = (() => { try { return JSON.parse((q.descricao || '').split('[eco:')[1].replace(/\]\s*$/, '')); } catch (e) { return null; } })();
     if (regra && regra.atual != null) {
@@ -502,7 +524,8 @@
     }
     const g = grafico(q); if (g) card.append(g);
     // vota pra ver: votou (ou fechou), aparece como a galera votou; antes, só quantas pessoas votaram
-    if (r && r.por_opcao) {
+    if (aval && r && r.por_opcao) card.append(ECO_SOCIAL.blocoMedia(r.por_opcao));
+    else if (r && r.por_opcao) {
       const tot = r.pessoas || 1, gal = el('div', { style: 'margin-top:10px' }, el('b', { style: 'font-size:.88rem' }, T(`A galera (${r.pessoas} ${r.pessoas === 1 ? 'voto' : 'votos'})`, `Everyone (${r.pessoas} ${r.pessoas === 1 ? 'vote' : 'votes'})`)));
       r.por_opcao.forEach((n, i) => gal.append(el('div', { class: 'bairro', style: 'margin-top:4px' }, el('div', { class: 'tr' }, el('i', { style: `width:${(n / tot) * 100}%;background:color-mix(in srgb, var(--away) 30%, transparent)` }), el('span', {}, ops[i])), el('b', {}, Math.round((n / tot) * 100) + '%'))));
       card.append(gal);
@@ -516,6 +539,7 @@
       const pe2 = q.eco_p ? q.eco_p.map(Number) : null, k = pe2 ? pe2.indexOf(Math.max(...pe2)) : -1;
       const tit = ECO.en ? q.titulo_en || q.titulo : q.titulo;
       const texto = pe2 && !resolvida ? T(`🔮 ${tit} O Eco diz "${ops[k]}" com ${Math.round(pe2[k] * 100)}% de chance. E você? Vote e veja como a galera votou:`, `🔮 ${tit} Eco says "${ops[k]}" with ${Math.round(pe2[k] * 100)}% chance. What about you? Vote and see how everyone voted:`)
+        : aval ? T(`⭐ ${tit} Dê sua nota de 1 a 5 estrelas:`, `⭐ ${tit} Rate it from 1 to 5 stars:`)
         : T(`${q.tipo === 'enquete' ? '📊' : '🎯'} ${tit} Vote e veja o que a galera acha:`, `${q.tipo === 'enquete' ? '📊' : '🎯'} ${tit} Vote and see what everyone thinks:`);
       pe.append(el('span', { class: 'linha' }, compartilhar(texto, 'https://ecoforecast.ai/pergunta.html?id=' + q.id, 'pergunta', q.id),
         el('a', { class: 'ir', href: link, style: 'text-decoration:none' }, T('Abrir →', 'Open →'))));
@@ -532,23 +556,25 @@
           q.resultado = i; card.replaceWith(cartaoPergunta(q));
         } }, nome)));
       }
-      if (q.autor === eu.id && !r) acoes.append(el('button', { class: 'lnk', onclick: async () => {
+      const mq = [];
+      if (q.autor === eu.id && !r) mq.push([T('Apagar', 'Delete'), async () => {
         if (!confirm(T('Apagar esta publicação?', 'Delete this post?'))) return;
         const { error } = await P(sb.from('perguntas').delete().eq('id', q.id));
         if (error) alert(T('Não dá para apagar depois que alguém votou.', 'You can’t delete it after someone has voted.')); else card.remove();
-      } }, T('Apagar', 'Delete')));
+      }]);
       if (q.autor !== eu.id) {
         if (resolvida && q.tipo === 'previsao') acoes.append(el('button', { class: 'lnk', onclick: async (ev) => {
           const motivo = prompt(T('Por que o resultado marcado está errado?', 'Why is the marked result wrong?')); if (motivo === null) return;
           await P(sb.from('contestacoes').insert({ pergunta: q.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null }));
           ev.target.textContent = T('Contestação enviada', 'Dispute sent'); ev.target.disabled = true;
         } }, T('Contestar resultado', 'Dispute result')));
-        if (!ECO_SOCIAL.protegido(q.perfis)) acoes.append(el('button', { class: 'lnk', onclick: async (ev) => {
+        if (!ECO_SOCIAL.protegido(q.perfis)) mq.push([T('Denunciar', 'Report'), async () => {
           const motivo = prompt(T('Por que você está denunciando? (opcional)', 'Why are you reporting this? (optional)')); if (motivo === null) return;
           await P(sb.from('denuncias_pergunta').insert({ pergunta: q.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null }));
-          ev.target.textContent = T('Denunciado. Obrigado.', 'Reported. Thank you.'); ev.target.disabled = true;
-        } }, T('Denunciar', 'Report')));
+          alert(T('Denunciado. Obrigado.', 'Reported. Thank you.'));
+        }]);
       }
+      const bm = ECO_SOCIAL.menuMais(mq); if (bm) maisQ.append(bm);
       if (acoes.children.length) card.append(acoes);
     }
     bt.onclick = async () => {
@@ -614,10 +640,10 @@
     return T('Algo deu errado: ', 'Something went wrong: ') + m;
   }
   // publicações livres: carregadas uma vez, desenhadas como cartões no meio da linha do tempo
-  let POSTS = null, FILHOS = new Map(), EXTRA_EV = new Map(), TODOS_POSTS = new Map();
+  let POSTS = null, FILHOS = new Map(), EXTRA_EV = new Map(), TODOS_POSTS = new Map(), QS_EXTRA = [];
   async function carregarPosts() {
     if (POSTS || !sb) return;
-    const { data } = await P(sb.from('posts').select('id,usuario,resposta,texto,criado,compart_pergunta,compart_evento,compart_post,perfis!posts_usuario_fkey(apelido,foto_url,selo)').is('evento', null).is('pergunta', null).order('criado', { ascending: false }).limit(300));
+    const { data } = await P(sb.from('posts').select('id,usuario,resposta,texto,criado,compart_pergunta,compart_evento,compart_post,foto_url,perfis!posts_usuario_fkey(apelido,foto_url,selo)').is('evento', null).is('pergunta', null).order('criado', { ascending: false }).limit(300));
     const vis = (data || []).filter((p) => !bloqueados.has(p.usuario));
     FILHOS = new Map();
     for (const p of vis) if (p.resposta) { if (!FILHOS.has(p.resposta)) FILHOS.set(p.resposta, []); FILHOS.get(p.resposta).push(p); }
@@ -629,8 +655,9 @@
     const [rq, re, rp] = await Promise.all([
       faltaQ.length ? P(sb.from('perguntas').select(CAMPOS_Q).in('id', faltaQ)) : { data: [] },
       faltaE.length ? P(sb.from('eventos').select('id,competicao,mandante,visitante,inicio,status,placar,resultado,eco_p,escudo_m,escudo_v').in('id', faltaE)) : { data: [] },
-      faltaP.length ? P(sb.from('posts').select('id,usuario,texto,criado,perfis!posts_usuario_fkey(apelido,foto_url,selo)').in('id', faltaP)) : { data: [] }]);
+      faltaP.length ? P(sb.from('posts').select('id,usuario,texto,criado,foto_url,perfis!posts_usuario_fkey(apelido,foto_url,selo)').in('id', faltaP)) : { data: [] }]);
     (rq.data || []).forEach((q) => pergs.push(q));
+    QS_EXTRA = (rq.data || []).map((q) => q.id);
     EXTRA_EV = new Map((re.data || []).map((e) => [e.id, e]));
     TODOS_POSTS = new Map([...vis, ...(rp.data || [])].map((p) => [p.id, p]));
     curtidas = await ECO_SOCIAL.carregarCurtidas(sb, vis.map((p) => p.id), eu && eu.id);
@@ -675,7 +702,7 @@
     } else if (p.compart_post) {
       const o = TODOS_POSTS.get(p.compart_post);
       caixa.append(o ? el('div', { style: 'padding:10px 14px' }, el('div', { class: 'linha entre' }, ECO_SOCIAL.linkPerfil(o.perfis, true, 28), el('span', { class: 'mudo', style: 'font-size:.8rem' }, quando(o.criado))),
-        el('p', { style: 'margin:8px 0 0;white-space:pre-wrap' }, ECO_SOCIAL.textoRico(o.texto || '')))
+        o.texto ? el('p', { style: 'margin:8px 0 0;white-space:pre-wrap' }, ECO_SOCIAL.textoRico(o.texto)) : null, ECO_SOCIAL.fotoPub(o.foto_url))
         : el('p', { class: 'mudo', style: 'padding:10px 14px;margin:0' }, T('Esta publicação foi apagada.', 'This post was deleted.')));
     }
     return caixa;
@@ -686,30 +713,33 @@
     const meu = eu && p.usuario === eu.id, nome = (p.perfis && p.perfis.apelido) || '—';
     const acoes = el('div', { class: 'linha' }, ECO_SOCIAL.botaoCurtir(sb, p.id, curtidas.get(p.id) || { n: 0, minha: false }, podeAgir ? eu.id : null));
     if (responder) acoes.append(el('button', { class: 'lnk', onclick: responder }, T('Responder', 'Reply')));
-    if (meu) acoes.append(el('button', { class: 'lnk', onclick: async () => { if (!confirm(T('Apagar esta publicação?', 'Delete this post?'))) return; await sb.from('posts').delete().eq('id', p.id); recarregar(); } }, T('Apagar', 'Delete')));
+    const mais = [];   // Apagar, Denunciar e Bloquear ficam no "⋯", discretos
+    if (meu) mais.push([T('Apagar', 'Delete'), async () => { if (!confirm(T('Apagar esta publicação?', 'Delete this post?'))) return; await sb.from('posts').delete().eq('id', p.id); recarregar(); }]);
     else if (podeAgir) {
       acoes.append(el('button', { class: 'lnk', onclick: async () => {
         if (sigo.has(p.usuario)) { await sb.from('seguindo').delete().eq('usuario', eu.id).eq('segue', p.usuario); sigo.delete(p.usuario); }
         else { await sb.from('seguindo').insert({ usuario: eu.id, segue: p.usuario }); sigo.add(p.usuario); }
         desenhar(); lado();
       } }, sigo.has(p.usuario) ? T('Seguindo', 'Following') : T('Seguir', 'Follow')));
-      if (!ECO_SOCIAL.protegido(p.perfis)) acoes.append(el('button', { class: 'lnk', onclick: async (ev) => {
+      if (!ECO_SOCIAL.protegido(p.perfis)) mais.push([T('Denunciar', 'Report'), async () => {
         const motivo = prompt(T('Por que você está denunciando? (opcional)', 'Why are you reporting this? (optional)')); if (motivo === null) return;
         const { error } = await sb.from('denuncias').insert({ post: p.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null });
-        ev.target.textContent = error && !String(error.message).includes('duplicate') ? erroAmigavel(error) : T('Denunciado. Obrigado.', 'Reported. Thank you.'); ev.target.disabled = true;
-      } }, T('Denunciar', 'Report')));
-      if (!(p.perfis && p.perfis.selo === 'oficial')) acoes.append(el('button', { class: 'lnk', onclick: async () => {
+        alert(error && !String(error.message).includes('duplicate') ? erroAmigavel(error) : T('Denunciado. Obrigado.', 'Reported. Thank you.'));
+      }]);
+      if (!(p.perfis && p.perfis.selo === 'oficial')) mais.push([T('Bloquear', 'Block'), async () => {
         if (!confirm(T(`Bloquear ${nome}? Você não verá mais as publicações dessa pessoa.`, `Block ${nome}? You will no longer see their posts.`))) return;
         await sb.from('bloqueios').insert({ usuario: eu.id, bloqueado: p.usuario }); bloqueados.add(p.usuario); recarregar();
-      } }, T('Bloquear', 'Block')));
+      }]);
     }
-    if (!p.resposta && !p.compart_post && !p.compart_pergunta && !p.compart_evento && p.texto) {   // compartilhar uma publicação
+    if (!p.resposta && !p.compart_post && !p.compart_pergunta && !p.compart_evento && (p.texto || p.foto_url)) {   // compartilhar uma publicação
       const autor = (p.perfis && p.perfis.apelido) || '';
-      acoes.append(compartilhar(T(`💬 @${autor} no Eco: "${p.texto.slice(0, 140)}${p.texto.length > 140 ? '…' : ''}"`, `💬 @${autor} on Eco: "${p.texto.slice(0, 140)}${p.texto.length > 140 ? '…' : ''}"`),
+      const tx = p.texto || '📷';
+      acoes.append(compartilhar(T(`💬 @${autor} no Eco: "${tx.slice(0, 140)}${tx.length > 140 ? '…' : ''}"`, `💬 @${autor} on Eco: "${tx.slice(0, 140)}${tx.length > 140 ? '…' : ''}"`),
         'https://ecoforecast.ai/perfil.html?u=' + encodeURIComponent(autor), 'post', p.id));
     }
-    return el('div', {}, el('div', { class: 'linha entre' }, ECO_SOCIAL.linkPerfil(p.perfis, true, 32), el('span', { class: 'mudo', style: 'font-size:.8rem' }, quando(p.criado))),
-      p.texto ? el('p', {}, ECO_SOCIAL.textoRico(p.texto)) : null, conteudo || null, acoes);
+    return el('div', {}, el('div', { class: 'linha entre' }, ECO_SOCIAL.linkPerfil(p.perfis, true, 32),
+        el('span', { class: 'linha', style: 'gap:2px' }, el('span', { class: 'mudo', style: 'font-size:.8rem' }, quando(p.criado)), ECO_SOCIAL.menuMais(mais))),
+      p.texto ? el('p', {}, ECO_SOCIAL.textoRico(p.texto)) : null, ECO_SOCIAL.fotoPub(p.foto_url), conteudo || null, acoes);
   }
 
   // ---------- criar: publicação, enquete ou previsão ----------
@@ -727,7 +757,7 @@
     let modo = 'texto';
     const abas = el('div', { class: 'linha', style: 'gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.88rem' });
     const corpo = el('div', {});
-    const MODOS = [['texto', T('✏️ Escrever', '✏️ Write')], ['enquete', T('📊 Criar enquete', '📊 Create a poll')], ['previsao', T('🎯 Criar previsão', '🎯 Create a prediction')]];
+    const MODOS = [['texto', T('✏️ Escrever', '✏️ Write')], ['enquete', T('📊 Criar enquete', '📊 Create a poll')], ['previsao', T('🎯 Criar previsão', '🎯 Create a prediction')], ['avaliacao', T('⭐ Criar avaliação', '⭐ Create a rating')]];
     const btsModo = MODOS.map(([k, nome]) => el('button', { type: 'button', class: 'lnk', 'data-m': k, style: 'font-weight:600;color:var(--brand)', onclick: () => { modo = k; montar(); } }, nome));
     const inp = (attrs) => el('input', { type: 'text', style: 'width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:10px;padding:9px 11px;font:inherit;background:var(--surface);color:var(--ink)', ...attrs });
     function montar() {
@@ -737,17 +767,22 @@
       if (modo === 'texto') {
         const area = el('textarea', { maxlength: '500', placeholder: T('Escreva o que quiser: um comentário, uma opinião, um palpite, uma notícia…', 'Write anything: a comment, an opinion, a hunch, some news…') });
         const bt = el('button', { class: 'b' }, T('Publicar', 'Post'));
+        const ft = ECO_SOCIAL.escolherFoto();
         bt.onclick = async () => {
-          const texto = area.value.trim(); if (!texto) return;
-          bt.disabled = true; const { error } = await P(sb.from('posts').insert({ usuario: eu.id, texto })); bt.disabled = false;
+          const texto = area.value.trim(), blob = ft.pegar(); if (!texto && !blob) return;
+          bt.disabled = true; m.textContent = blob ? T('Enviando a foto…', 'Uploading the photo…') : '';
+          let foto_url = null;
+          try { if (blob) foto_url = await ECO_SOCIAL.enviarFotoPub(sb, eu.id, blob); }
+          catch (e) { bt.disabled = false; m.textContent = T('Não deu para enviar a foto. Tente de novo.', 'Could not upload the photo. Try again.'); return; }
+          const { error } = await P(sb.from('posts').insert(foto_url ? { usuario: eu.id, texto, foto_url } : { usuario: eu.id, texto })); bt.disabled = false;
           if (error) { m.textContent = erroAmigavel(error); return; }
-          area.value = ''; await recarregar(); window.scrollTo({ top: 0, behavior: 'smooth' });
+          m.textContent = ''; area.value = ''; ft.limpar(); await recarregar(); window.scrollTo({ top: 0, behavior: 'smooth' });
         };
-        corpo.append(area, el('div', { class: 'linha entre', style: 'margin-top:8px' }, m, bt));
+        corpo.append(area, el('div', { class: 'linha entre', style: 'margin-top:8px' }, ft.caixa, el('span', { class: 'linha' }, m, bt)));
         return;
       }
-      const prev = modo === 'previsao';
-      const titulo = inp({ maxlength: '200', placeholder: prev ? T('Ex.: O Flamengo contrata um centroavante até 31/01?', 'E.g.: Will Real Madrid sign a striker by Jan 31?') : T('Ex.: Quem foi o melhor jogador do Brasileirão?', 'E.g.: Who was the best player of the season?') });
+      const prev = modo === 'previsao', avl = modo === 'avaliacao';
+      const titulo = inp({ maxlength: '200', placeholder: avl ? T('Ex.: Que nota você dá para o trailer novo?', 'E.g.: How would you rate the new trailer?') : prev ? T('Ex.: O Flamengo contrata um centroavante até 31/01?', 'E.g.: Will Real Madrid sign a striker by Jan 31?') : T('Ex.: Quem foi o melhor jogador do Brasileirão?', 'E.g.: Who was the best player of the season?') });
       const tema = el('select', { style: 'border:1px solid var(--line-strong);border-radius:10px;padding:8px;font:inherit;background:var(--surface);color:var(--ink)' },
         ...temas.filter((t) => t.ativo !== false).map((t) => el('option', { value: t.id }, (t.icone ? t.icone + ' ' : '') + (ECO.en ? ECO.tr(t.nome_en) : t.nome_pt))));
       tema.value = 'outros';
@@ -764,24 +799,33 @@
         prazoEl = el('select', { style: 'border:1px solid var(--line-strong);border-radius:10px;padding:8px;font:inherit;background:var(--surface);color:var(--ink)' },
           el('option', { value: '1' }, T('1 dia', '1 day')), el('option', { value: '3' }, T('3 dias', '3 days')), el('option', { value: '7', selected: '' }, T('7 dias', '7 days')), el('option', { value: '30' }, T('30 dias', '30 days')));
       }
-      const bt = el('button', { class: 'b' }, prev ? T('Publicar previsão', 'Post prediction') : T('Publicar enquete', 'Post poll'));
+      const bt = el('button', { class: 'b' }, avl ? T('Publicar avaliação', 'Post rating') : prev ? T('Publicar previsão', 'Post prediction') : T('Publicar enquete', 'Post poll'));
+      const ftQ = ECO_SOCIAL.escolherFoto();
       bt.onclick = async () => {
-        const opcoes = [...lista.querySelectorAll('input')].map((x) => x.value.trim()).filter(Boolean).map((pt) => ({ pt }));
+        const opcoes = avl ? ['1', '2', '3', '4', '5'].map((pt) => ({ pt, en: pt })) : [...lista.querySelectorAll('input')].map((x) => x.value.trim()).filter(Boolean).map((pt) => ({ pt }));
         if (titulo.value.trim().length < 5) { m.textContent = T('Escreva a pergunta (pelo menos 5 letras).', 'Write the question (at least 5 characters).'); return; }
         if (opcoes.length < 2) { m.textContent = T('Coloque pelo menos 2 opções.', 'Add at least 2 options.'); return; }
         const fecha = prev ? new Date(prazoEl.value + 'T23:59:00') : new Date(Date.now() + Number(prazoEl.value) * 86400000);
         bt.disabled = true;
-        const { error } = await P(sb.from('perguntas').insert({ tipo: modo, autor: eu.id, tema: tema.value, titulo: titulo.value.trim(), opcoes,
-          fecha_votos: fecha.toISOString(), prazo: fecha.toISOString(), fonte: prev ? (fonte.value.trim() || null) : null }));
+        let foto_url = null;
+        try { if (ftQ.pegar()) { m.textContent = T('Enviando a foto…', 'Uploading the photo…'); foto_url = await ECO_SOCIAL.enviarFotoPub(sb, eu.id, ftQ.pegar()); } }
+        catch (e) { bt.disabled = false; m.textContent = T('Não deu para enviar a foto. Tente de novo.', 'Could not upload the photo. Try again.'); return; }
+        const linhaQ = { tipo: modo, autor: eu.id, tema: tema.value, titulo: titulo.value.trim(), opcoes,
+          fecha_votos: fecha.toISOString(), prazo: fecha.toISOString(), fonte: prev ? (fonte.value.trim() || null) : null };
+        if (foto_url) linhaQ.foto_url = foto_url;
+        const { error } = await P(sb.from('perguntas').insert(linhaQ));
         bt.disabled = false;
         if (error) { m.textContent = erroQ(error); return; }
         location.href = 'index.html' + (ECO.en ? '?lang=' + ECO.lang : '');
       };
-      corpo.append(titulo, el('div', { class: 'pilha', style: 'margin-top:8px' }, lista), maisOp,
+      corpo.append(titulo, el('div', { style: 'margin-top:6px' }, ftQ.caixa),
+        avl ? el('div', { class: 'estrelas', style: 'pointer-events:none' }, ...[1, 2, 3, 4, 5].map(() => el('span', { class: 'estrela sel' }, '★'))) : el('div', { class: 'pilha', style: 'margin-top:8px' }, lista), avl ? '' : maisOp,
         el('div', { class: 'linha', style: 'margin-top:6px' }, el('span', { class: 'mudo', style: 'font-size:.85rem' }, T('Tema:', 'Topic:')), tema,
           el('span', { class: 'mudo', style: 'font-size:.85rem' }, prev ? T('Votação até:', 'Voting until:') : T('Duração:', 'Duration:')), prazoEl),
         fonte ? el('div', { style: 'margin-top:8px' }, fonte) : '',
-        el('p', { class: 'mudo', style: 'font-size:.8rem;margin:8px 0 0' }, prev
+        el('p', { class: 'mudo', style: 'font-size:.8rem;margin:8px 0 0' }, avl
+          ? T('Cada pessoa dá de 1 a 5 estrelas; quem votou vê a média na hora. Avalie produtos, obras e desempenhos, não a aparência ou a vida privada de alguém. Não conta no placar.', 'Each person gives 1 to 5 stars; voters see the average right away. Rate products, works and performances, not someone’s looks or private life. Doesn’t count on the leaderboard.')
+          : prev
           ? T('Previsão conta no placar: quando a votação fechar, você marca o que aconteceu (e a galera pode contestar).', 'Predictions count on the leaderboard: when voting closes, you mark what happened (and others can dispute).')
           : T('Enquete é opinião: não tem resposta certa e não conta no placar.', 'Polls are opinions: no right answer, they don’t count on the leaderboard.')),
         el('div', { class: 'linha entre', style: 'margin-top:8px' }, m, bt));
@@ -899,11 +943,13 @@
     const { data: fotos } = await sb.from('perfis').select('id,apelido,foto_url,selo').in('id', linhas.map((r) => r.usuario));
     const fm = new Map((fotos || []).map((p) => [p.id, p]));
     linhas.forEach((r, i) => top.append(el('div', { class: 'l' }, el('span', { class: 'pos' }, String(i + 1)), ECO_SOCIAL.linkPerfil(fm.get(r.usuario) || { apelido: r.apelido }, true, 26), el('span', { style: 'text-align:right' }, el('b', {}, Math.round(r.ac * 100) + '%'), el('div', { class: 'mudo', style: 'font-size:.72rem' }, T(`${r.a} de ${r.n}`, `${r.a} of ${r.n}`))))));
-    const tn = [...s.values()].reduce((x, r) => x + (r.ne || 0), 0), te = [...s.values()].reduce((x, r) => x + r.ae, 0);
+    const tn = [...s.values()].reduce((x, r) => x + (r.ne || 0), 0), te = Math.round([...s.values()].reduce((x, r) => x + r.ae, 0));
     if (tn) top.append(el('div', { class: 'l eco' }, el('span', {}, ''), el('span', { class: 'linha' }, el('span', { class: 'marca-mini' }, 'e'), el('b', {}, 'Eco')), el('span', { style: 'text-align:right' }, el('b', {}, Math.round((te / tn) * 100) + '%'), el('div', { class: 'mudo', style: 'font-size:.72rem' }, T(`${Math.round(te)} de ${tn}`, `${Math.round(te)} of ${tn}`)))));
   }
 
-  await carregarCartoes();
+  // o resto chega todo ao mesmo tempo: resumos, votos, comentários, corações e publicações
+  await Promise.all([...espera, carregarCartoes(), carregarPosts()]);
+  if (sb && QS_EXTRA.length) somarCurtidas(await curtidasDe('pergunta', QS_EXTRA.filter((id) => !CURT.has('pergunta:' + id))));
   desenhar();
   lado();
   // ao vivo, o placar mexe: recarrega os jogos a cada minuto (espera se alguém estiver escrevendo)

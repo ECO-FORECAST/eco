@@ -147,6 +147,20 @@
       .bt-compartilhar svg { width:17px; height:17px; fill:currentColor; } .bt-compartilhar:hover { border-color:var(--brand); color:var(--brand); }
       .menu-compartilhar { position:absolute; z-index:30; top:calc(100% + 6px); left:0; min-width:250px; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.15); padding:6px; display:grid; }
       .menu-compartilhar[hidden] { display:none; }
+      .mais { position:relative; display:inline-block; }
+      .bt-mais { background:none; border:0; cursor:pointer; color:var(--muted); font:inherit; font-size:1.15rem; line-height:1; padding:2px 8px; border-radius:8px; letter-spacing:1px; }
+      .bt-mais:hover { background:var(--bg); color:var(--ink); }
+      .menu-mais { position:absolute; z-index:30; top:calc(100% + 4px); right:0; min-width:170px; background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.15); padding:4px; display:grid; }
+      .menu-mais[hidden] { display:none; }
+      .menu-mais button { text-align:left; padding:9px 12px; border-radius:8px; background:none; border:0; font:inherit; font-size:.9rem; color:var(--ink); cursor:pointer; }
+      .menu-mais button:hover { background:var(--bg); }
+      .estrelas { display:flex; gap:4px; justify-content:center; margin:8px 0 2px; }
+      .estrela { font-size:2.1rem; line-height:1; background:none; border:0; padding:2px 4px; cursor:pointer; color:var(--line-strong); transition:transform .1s; }
+      .estrela.sel { color:#f5b301; } .estrela:not(:disabled):hover { transform:scale(1.15); } .estrela:disabled { cursor:default; }
+      .media-estrelas { display:flex; align-items:baseline; gap:8px; margin-top:10px; } .media-estrelas b { font-size:1.6rem; } .media-estrelas .ouro { color:#f5b301; }
+      .foto-pub { display:block; width:100%; max-height:520px; object-fit:cover; border-radius:12px; margin-top:10px; background:var(--bg); cursor:zoom-in; }
+      .foto-cheia { position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.92); display:grid; place-items:center; cursor:zoom-out; }
+      .foto-cheia img { max-width:100vw; max-height:100vh; object-fit:contain; }
       .menu-compartilhar a, .menu-compartilhar button { display:flex; align-items:center; gap:10px; text-align:left; padding:9px 12px; border-radius:10px; color:var(--ink); text-decoration:none; font:inherit; font-size:.92rem; background:none; border:0; cursor:pointer; }
       .menu-compartilhar a:hover, .menu-compartilhar button:hover { background:var(--bg); }
       .menu-compartilhar .no-eco { font-weight:700; color:var(--brand); border-bottom:1px solid var(--line); border-radius:10px 10px 0 0; }
@@ -230,5 +244,120 @@
   }
   // "Entrar / criar conta" leva junto a página onde a pessoa estava (definido abaixo)
   const protegido = (pf) => !!(pf && (pf.selo === 'oficial' || pf.selo === 'fundador'));   // @eco e fundador não podem ser denunciados
-  window.ECO_SOCIAL = { protegido, textoRico, carregarCurtidas, botaoCurtir, avatar, linkPerfil, selo, botaoCompartilhar };
+  // Perguntas de mercado do robô: regra, fonte e método no idioma de quem lê (a regra vem dos dados guardados na pergunta)
+  const FONTE_EN = {
+    'Preço de fechamento do dia (UTC) do Bitcoin em dólar, segundo a CoinGecko': 'Bitcoin’s daily closing price (UTC) in US dollars, per CoinGecko',
+    'Fechamento oficial do índice S&P 500 (S&P Dow Jones Indices), pelo Yahoo Finance': 'Official close of the S&P 500 index (S&P Dow Jones Indices), via Yahoo Finance',
+    'Fechamento oficial do índice Euro Stoxx 50 (STOXX), pelo Yahoo Finance': 'Official close of the Euro Stoxx 50 index (STOXX), via Yahoo Finance',
+    'Fechamento oficial do índice Nikkei 225 (Nikkei Inc.), pelo Yahoo Finance': 'Official close of the Nikkei 225 index (Nikkei Inc.), via Yahoo Finance',
+    'Fechamento oficial do Ibovespa (B3), pelo Yahoo Finance': 'Official close of the Ibovespa (B3), via Yahoo Finance' };
+  const METODO_EN = 'Driftless random walk, with volatility from recent data (exponential average λ=0.94 over 1 year) and fat tails (Student’s t, 4 degrees of freedom). Recalculated every 6 hours.';
+  function mercado(q) {
+    let r = null;
+    try { r = JSON.parse((q.descricao || '').split('[eco:')[1].replace(/\]\s*$/, '')); } catch (e) { return null; }
+    if (!r || !r.prazo_dia) return null;
+    const t = ECO.t, util = !String(q.chave || '').startsWith('btc');
+    const d = new Date(r.prazo_dia + 'T12:00:00Z').toLocaleDateString(ECO.loc, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
+    const v = new Date(q.fecha_votos).toLocaleString(ECO.loc, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const regra = [util ? t(`Vale o fechamento do último pregão até ${d}.`, `Settles on the close of the last trading session up to ${d}.`)
+      : t(`Vale o preço de fechamento de ${d} (meia-noite UTC).`, `Settles on the closing price of ${d} (midnight UTC).`),
+      r.tipo === 'acima' ? t('Sim se fechar acima da linha; igual ou abaixo é Não.', 'Yes if it closes above the line; equal or below is No.')
+        : t('Valores iguais a um corte contam na faixa de cima.', 'Values equal to a cut-off count in the upper band.'),
+      t(`A votação fecha em ${v} (no seu horário).`, `Voting closes on ${v} (your local time).`)].join(' ');
+    const fonte = q.fonte && ECO.lang !== 'pt' ? ECO.tr(FONTE_EN[q.fonte] || q.fonte) : q.fonte;
+    const metodo = q.eco_metodo && ECO.lang !== 'pt' && q.eco_metodo.startsWith('Passeio aleatório') ? ECO.tr(METODO_EN) : q.eco_metodo;
+    return { regra, fonte, metodo };
+  }
+  // menu "⋯" discreto (Denunciar, Bloquear, Apagar…): itens = [[rótulo, função], …]
+  function menuMais(itens) {
+    itens = itens.filter(Boolean);
+    if (!itens.length) return null;
+    const T = (pt, e) => (window.ECO ? ECO.t(pt, e) : pt);
+    const caixa = document.createElement('span'); caixa.className = 'mais';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'bt-mais'; b.textContent = '⋯'; b.setAttribute('aria-label', T('Mais opções', 'More options'));
+    const menu = document.createElement('div'); menu.className = 'menu-mais'; menu.hidden = true;
+    for (const [rotulo, acao] of itens) {
+      const x = document.createElement('button'); x.type = 'button'; x.textContent = rotulo;
+      x.onclick = (ev) => { ev.preventDefault(); ev.stopPropagation(); menu.hidden = true; acao(ev); };
+      menu.append(x);
+    }
+    b.onclick = (ev) => { ev.preventDefault(); ev.stopPropagation(); document.querySelectorAll('.menu-mais').forEach((m) => { if (m !== menu) m.hidden = true; }); menu.hidden = !menu.hidden; };
+    document.addEventListener('click', (ev) => { if (!caixa.contains(ev.target)) menu.hidden = true; });
+    caixa.append(b, menu);
+    return caixa;
+  }
+  // foto de publicação/pergunta: no feed fica recortada; um toque abre inteira
+  function fotoPub(url) {
+    if (!url) return null;
+    const i = document.createElement('img'); i.className = 'foto-pub'; i.loading = 'lazy'; i.alt = ''; i.src = url;
+    i.onerror = () => i.remove();
+    i.onclick = (ev) => {
+      ev.preventDefault(); ev.stopPropagation();
+      const fundo = document.createElement('div'); fundo.className = 'foto-cheia';
+      const g = document.createElement('img'); g.src = url; g.alt = ''; fundo.append(g);
+      fundo.onclick = () => fundo.remove(); document.body.append(fundo);
+    };
+    return i;
+  }
+  // reduz a foto no próprio celular (lado maior até 1080 px, JPG de ~150 KB) antes de enviar: fica leve e o feed não pesa
+  async function prepararFoto(arquivo) {
+    if (!arquivo || !/^image\//.test(arquivo.type)) throw new Error('ECO_FOTO_TIPO');
+    const img = await new Promise((ok, falha) => { const i = new Image(); i.onload = () => ok(i); i.onerror = falha; i.src = URL.createObjectURL(arquivo); });
+    const esc = Math.min(1, 1080 / Math.max(img.naturalWidth, img.naturalHeight));
+    const cv = document.createElement('canvas'); cv.width = Math.round(img.naturalWidth * esc); cv.height = Math.round(img.naturalHeight * esc);
+    const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);   // PNG transparente não fica preto
+    ctx.drawImage(img, 0, 0, cv.width, cv.height);
+    URL.revokeObjectURL(img.src);
+    return await new Promise((ok) => cv.toBlob(ok, 'image/jpeg', 0.8));
+  }
+  async function enviarFotoPub(sb, uid, blob) {
+    const caminho = `${uid}/pub-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.jpg`;
+    const { error } = await sb.storage.from('fotos').upload(caminho, blob, { contentType: 'image/jpeg', upsert: false });
+    if (error) throw error;
+    return sb.storage.from('fotos').getPublicUrl(caminho).data.publicUrl;
+  }
+  // botão "📷 Foto" com miniatura e ✕ para tirar; devolve { caixa, pegar() -> Blob|null, limpar() }
+  function escolherFoto() {
+    const T = (pt, e) => (window.ECO ? ECO.t(pt, e) : pt);
+    const caixa = document.createElement('div'); caixa.className = 'linha'; caixa.style.cssText = 'gap:8px;align-items:center';
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.hidden = true;
+    const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'lnk'; bt.style.cssText = 'font-weight:600;color:var(--brand)'; bt.textContent = T('📷 Foto', '📷 Photo');
+    const prev = document.createElement('span'); prev.className = 'linha'; prev.style.gap = '6px';
+    let blob = null;
+    const limpar = () => { blob = null; inp.value = ''; prev.replaceChildren(); bt.hidden = false; };
+    bt.onclick = () => inp.click();
+    inp.onchange = async () => {
+      const f = inp.files && inp.files[0]; if (!f) return;
+      try {
+        blob = await prepararFoto(f);
+        const mini = document.createElement('img'); mini.src = URL.createObjectURL(blob); mini.alt = ''; mini.style.cssText = 'width:64px;height:64px;object-fit:cover;border-radius:10px';
+        const x = document.createElement('button'); x.type = 'button'; x.className = 'lnk'; x.textContent = T('✕ tirar', '✕ remove'); x.onclick = limpar;
+        prev.replaceChildren(mini, x); bt.hidden = true;
+      } catch (e) { limpar(); alert(T('Não deu para usar essa imagem. Tente outra (JPG ou PNG).', 'Could not use this image. Try another one (JPG or PNG).')); }
+    };
+    caixa.append(inp, bt, prev);
+    return { caixa, pegar: () => blob, limpar };
+  }
+  // avaliação (1 a 5 estrelas): média e quantas notas de cada, a partir da contagem por opção
+  function mediaEstrelas(porOpcao) {
+    const n = (porOpcao || []).reduce((a, x) => a + Number(x), 0);
+    if (!n) return null;
+    return { n, media: porOpcao.reduce((a, x, i) => a + Number(x) * (i + 1), 0) / n };
+  }
+  function blocoMedia(porOpcao) {
+    const T = (pt, e) => (window.ECO ? ECO.t(pt, e) : pt), m = mediaEstrelas(porOpcao);
+    if (!m) return null;
+    const caixa = document.createElement('div');
+    const topo = document.createElement('div'); topo.className = 'media-estrelas';
+    const b = document.createElement('b'); b.innerHTML = '<span class="ouro">★</span> ' + m.media.toLocaleString(ECO.loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const s = document.createElement('span'); s.className = 'mudo'; s.textContent = T('média de ', 'average of ') + m.n.toLocaleString(ECO.loc) + ' ' + (m.n === 1 ? T('nota', 'rating') : T('notas', 'ratings'));
+    topo.append(b, s); caixa.append(topo);
+    for (let i = 4; i >= 0; i--) {
+      const x = Number(porOpcao[i] || 0), linha = document.createElement('div'); linha.style.cssText = 'display:grid;grid-template-columns:34px 1fr 40px;gap:8px;align-items:center;font-size:.82rem;margin-top:3px';
+      linha.innerHTML = `<span>${i + 1} <span class="ouro" style="color:#f5b301">★</span></span><span style="height:8px;border-radius:99px;background:var(--bg);overflow:hidden"><i style="display:block;height:100%;width:${(x / m.n) * 100}%;background:#f5b301"></i></span><span class="mudo" style="text-align:right">${Math.round((x / m.n) * 100)}%</span>`;
+      caixa.append(linha);
+    }
+    return caixa;
+  }
+  window.ECO_SOCIAL = { mediaEstrelas, blocoMedia, protegido, textoRico, carregarCurtidas, botaoCurtir, avatar, linkPerfil, selo, botaoCompartilhar, mercado, menuMais, fotoPub, escolherFoto, enviarFotoPub };
 })();

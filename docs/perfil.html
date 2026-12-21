@@ -26,8 +26,8 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js?v=20261221q"></script>
-<script src="social.js?v=20261220p"></script>
+<script src="i18n.js?v=20261221t"></script>
+<script src="social.js?v=20261221t"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .pilha > * + * { margin-top:12px; }
@@ -119,6 +119,7 @@
     <div class="linha entre"><b>📊 Painel do Eco</b><span class="mudo" style="font-size:.78rem">só você vê</span></div>
     <div class="cred" id="painel" style="margin-top:10px"></div>
     <p class="mudo" id="painel-hora" style="margin:8px 0 0;font-size:.78rem"></p>
+    <div id="painel-den" style="margin-top:14px"></div>
   </section>
 
   <section class="cartao" id="caixa-cred" hidden>
@@ -210,10 +211,39 @@
     const n = (v) => Number(v || 0).toLocaleString(ECO.loc);
     const itens = [[data.usuarios, T('usuários com apelido', 'users with a nickname')], [data.contas, T('contas criadas (inclui quem ainda não escolheu apelido)', 'accounts created (incl. no nickname yet)')],
       [data.novos_hoje, T('novos hoje', 'new today')], [data.novos_7d, T('novos nos últimos 7 dias', 'new in the last 7 days')],
-      [data.votos_hoje, T('votos hoje (jogos e perguntas)', 'votes today (matches and questions)')], [(data.publicacoes_hoje || 0) + (data.comentarios_hoje || 0), T(`publicações e comentários hoje (${n(data.publicacoes_hoje)} + ${n(data.comentarios_hoje)})`, `posts and comments today (${n(data.publicacoes_hoje)} + ${n(data.comentarios_hoje)})`)]];
+      [data.votos_hoje, T('votos hoje (jogos e perguntas)', 'votes today (matches and questions)')], ...(data.denunciados != null ? [[data.denunciados, T('publicações denunciadas (lista abaixo)', 'reported posts (list below)')]] : []), [(data.publicacoes_hoje || 0) + (data.comentarios_hoje || 0), T(`publicações e comentários hoje (${n(data.publicacoes_hoje)} + ${n(data.comentarios_hoje)})`, `posts and comments today (${n(data.publicacoes_hoje)} + ${n(data.comentarios_hoje)})`)]];
     $('painel').replaceChildren(...itens.map(([v, rot]) => el('div', {}, el('b', {}, n(v)), el('span', {}, rot))));
     $('painel-hora').textContent = T('Atualizado agora, ', 'Updated just now, ') + new Date(data.gerado).toLocaleTimeString(ECO.loc, { hour: '2-digit', minute: '2-digit' }) + T('. "Hoje" conta a partir da meia-noite de Brasília.', '. "Today" starts at midnight Brasília time.');
     $('caixa-painel').hidden = false;
+    denuncias();
+  }
+  // denúncias: com 3, a publicação já some sozinha; aqui o fundador libera de volta ou apaga de vez (com o arquivo da foto)
+  async function denuncias() {
+    const box = $('painel-den');
+    const { data, error } = await sb.rpc('painel_denuncias');
+    if (error || !data) { box.replaceChildren(); return; }
+    box.replaceChildren(el('b', {}, T(`🚩 Denúncias (${data.length})`, `🚩 Reports (${data.length})`)));
+    if (!data.length) { box.append(el('p', { class: 'mudo', style: 'margin:4px 0 0;font-size:.85rem' }, T('Nenhuma denúncia. Tudo em ordem.', 'No reports. All good.'))); return; }
+    for (const d of data) {
+      const msg = el('span', { class: 'mudo', style: 'font-size:.8rem' });
+      const acao = async (a) => {
+        if (a === 'apagar' && !confirm(T('Apagar de vez? Não dá para desfazer.', 'Delete for good? This can’t be undone.'))) return;
+        const { data: foto, error: e2 } = await sb.rpc('moderar', { p_tipo: d.tipo, p_id: d.id, p_acao: a });
+        if (e2) { msg.textContent = T('Não deu: ', 'Failed: ') + e2.message; return; }
+        if (foto && foto.includes('/object/public/fotos/')) await sb.storage.from('fotos').remove([decodeURIComponent(foto.split('/object/public/fotos/')[1])]);
+        denuncias();
+      };
+      const link = d.tipo === 'post' ? null : 'pergunta.html?id=' + d.id;
+      box.append(el('div', { style: 'border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px' },
+        el('div', { class: 'mudo', style: 'font-size:.8rem' }, `@${d.autor} · ${d.tipo === 'post' ? T('publicação', 'post') : T('enquete/previsão', 'poll/prediction')} · `
+          + T(`${d.denuncias} denúncia(s)`, `${d.denuncias} report(s)`) + (d.escondida ? T(' · escondida', ' · hidden') : T(' · no ar', ' · live'))),
+        d.texto ? el('p', { style: 'margin:6px 0' }, link ? el('a', { href: link }, d.texto) : d.texto) : null,
+        d.foto ? el('img', { src: d.foto, alt: '', style: 'width:120px;height:120px;object-fit:cover;border-radius:10px;display:block;margin:6px 0' }) : null,
+        (d.motivos || []).length ? el('div', { class: 'mudo', style: 'font-size:.8rem' }, T('Motivos: ', 'Reasons: ') + d.motivos.join(' · ')) : null,
+        el('div', { class: 'linha', style: 'margin-top:8px' },
+          el('button', { class: 'b2', onclick: () => acao('liberar') }, T('Liberar', 'Allow')),
+          el('button', { class: 'b', style: 'background:#c0262d', onclick: () => acao('apagar') }, T('Apagar', 'Delete')), msg)));
+    }
   }
   if (meu && perfil.selo === 'fundador') painel();
 
@@ -274,15 +304,13 @@
         await numeros(); mostrarAcoes();
       };
       caixa.append(b);
-      const den = el('button', { class: 'lnk', type: 'button', style: 'justify-self:center;border:0;background:none;color:var(--muted);font:inherit;font-size:.82rem;cursor:pointer' }, T('Denunciar perfil', 'Report profile'));
-      den.onclick = async () => {
+      // denunciar o perfil fica no "⋯", discreto, ao lado do nome
+      if (!ECO_SOCIAL.protegido(perfil) && !$('nome').querySelector('.mais')) $('nome').append(' ', ECO_SOCIAL.menuMais([[T('Denunciar perfil', 'Report profile'), async () => {
         const motivo = prompt(T('O que há de errado neste perfil? (foto, nome ou bio)', 'What is wrong with this profile? (photo, name or bio)'));
         if (motivo === null) return;
         const { error } = await sb.from('denuncias_perfil').insert({ perfil: perfil.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null });
-        den.textContent = !error || String(error.message).includes('duplicate') ? T('Denunciado. Obrigado.', 'Reported. Thank you.') : T('Não deu para denunciar.', 'Could not report.');
-        den.disabled = true;
-      };
-      if (!ECO_SOCIAL.protegido(perfil)) caixa.append(den);
+        alert(!error || String(error.message).includes('duplicate') ? T('Denunciado. Obrigado.', 'Reported. Thank you.') : T('Não deu para denunciar.', 'Could not report.'));
+      }]]));
     } else caixa.append(el('a', { class: 'b', href: 'comunidade.html', style: 'text-align:center;text-decoration:none' }, T('Entre no Eco para seguir', 'Sign in to follow')));
   }
   mostrarAcoes();
@@ -352,12 +380,16 @@
     } catch (e) {}
   };
 
+  // @eco: o histórico de acertos e erros começa a carregar já, em paralelo com o resto (antes vinha por último)
+  const ehEco = perfil.apelido === 'eco';
+  const histP = ehEco ? historicoEco() : null;
+
   // ---------- palpites e credibilidade ----------
   const { data: palp } = await sb.from('palpites')
     .select('evento,rodada,p_casa,p_empate,p_fora,minuto,criado,eventos(id,mandante,visitante,inicio,status,resultado,placar,escudo_m,escudo_v)')
     .eq('usuario', perfil.id).order('criado', { ascending: false }).limit(120);
   const lista = (palp || []).filter((p) => p.eventos);
-  $('n-palpites').textContent = lista.length;
+  if (!ehEco) $('n-palpites').textContent = lista.length;
   const escolha = (p) => [p.p_casa, p.p_empate, p.p_fora].indexOf(Math.max(p.p_casa, p.p_empate, p.p_fora));
 
   // grade de palpites, como as fotos do Instagram
@@ -381,15 +413,15 @@
 
   // enquetes e previsões que a pessoa criou (o "feed pessoal" dela)
   {
-    const { data: pubs } = await sb.from('perguntas').select('id,tipo,tema,titulo,opcoes,fecha_votos,resultado,anulada,criado')
+    const { data: pubs } = await sb.from('perguntas').select('id,tipo,tema,titulo,titulo_en,opcoes,fecha_votos,resultado,anulada,criado')
       .eq('autor', perfil.id).eq('anulada', false).order('criado', { ascending: false }).limit(50);
     const caixa = $('pubs');
     for (const q of pubs || []) {
       const aberta = q.resultado == null && new Date() < new Date(q.fecha_votos);
-      const situ = q.resultado != null ? T('Resultado: ', 'Result: ') + (q.opcoes[q.resultado].pt) : aberta ? T('Aberta até ', 'Open until ') + new Date(q.fecha_votos).toLocaleDateString(ECO.loc) : T('Votação encerrada', 'Voting closed');
+      const situ = q.resultado != null ? T('Resultado: ', 'Result: ') + (ECO.en ? ECO.tr(q.opcoes[q.resultado].en || q.opcoes[q.resultado].pt) : q.opcoes[q.resultado].pt) : aberta ? T('Aberta até ', 'Open until ') + new Date(q.fecha_votos).toLocaleDateString(ECO.loc) : T('Votação encerrada', 'Voting closed');
       caixa.append(el('a', { class: 'cartao', style: 'display:block;text-decoration:none;color:inherit;padding:12px 14px', href: 'pergunta.html?id=' + q.id + (ECO.en ? '&lang=' + ECO.lang : '') },
-        el('div', { class: 'mudo', style: 'font-size:.78rem' }, (q.tipo === 'previsao' ? T('🎯 Previsão', '🎯 Prediction') : q.tipo === 'enquete' ? T('📊 Enquete', '📊 Poll') : T('🔮 Pergunta do Eco', '🔮 Eco question')) + ' · ' + situ),
-        el('b', {}, q.titulo)));
+        el('div', { class: 'mudo', style: 'font-size:.78rem' }, (q.tipo === 'previsao' ? T('🎯 Previsão', '🎯 Prediction') : q.tipo === 'avaliacao' ? T('⭐ Avaliação', '⭐ Rating') : q.tipo === 'enquete' ? T('📊 Enquete', '📊 Poll') : T('🔮 Pergunta do Eco', '🔮 Eco question')) + ' · ' + situ),
+        el('b', {}, ECO.en && q.titulo_en ? q.titulo_en : q.titulo)));
     }
     if ((pubs || []).length) $('caixa-pub').hidden = false;
     else if (meu) { caixa.append(el('p', { class: 'mudo' }, T('Você ainda não criou enquetes nem previsões. Crie a primeira no Início!', 'You haven’t created polls or predictions yet. Create your first one on Home!'))); $('caixa-pub').hidden = false; }
@@ -405,6 +437,12 @@
   let seq = 0; for (const p of fechados) { if (escolha(p) === p.eventos.resultado) seq++; else break; }
   // Histórico público do @eco: cada previsão já conferida, com acerto ou erro (o Eco mostra quando erra)
   async function historicoEco() {
+    const sec = el('section', { class: 'pilha', id: 'historico' });
+    $('caixa-cred').after(sec);
+    sec.append(el('h2', { style: 'margin:8px 0 0;font-size:1.1rem' }, T('Acertos e erros', 'Hits and misses')),
+      el('p', { class: 'mudo' }, T('Carregando o histórico…', 'Loading the track record…')));
+    // no @eco o número do topo é o de previsões conferidas (não votos de uma pessoa)
+    $('n-palpites').textContent = '…'; $('t-palpites').textContent = T('previsões conferidas', 'forecasts checked');
     const [{ data: evs }, { data: qs }] = await Promise.all([
       sb.from('eventos').select('id,competicao,mandante,visitante,inicio,placar,resultado,eco_p').not('resultado', 'is', null).not('eco_p', 'is', null).order('inicio', { ascending: false }).limit(500),
       sb.from('perguntas').select('id,titulo,titulo_en,opcoes,eco_p,resultado,resolvida_em,prazo').eq('tipo', 'eco').not('resultado', 'is', null).order('prazo', { ascending: false }).limit(500)]);
@@ -423,8 +461,8 @@
         titulo: ECO.en ? q.titulo_en || q.titulo : q.titulo, detalhe: T('Eco: ', 'Eco: ') + ops[k] + ' ' + Math.round(pe[k] * 100) + '% · ' + T('Resultado: ', 'Result: ') + ops[q.resultado] });
     }
     itens.sort((a, b) => b.t - a.t);
-    const sec = el('section', { class: 'pilha', id: 'historico' });
-    $('caixa-cred').after(sec);
+    sec.replaceChildren();
+    $('n-palpites').textContent = itens.length.toLocaleString(ECO.loc);
     const taxa = (l) => l.length ? Math.round((l.filter((x) => x.ok).length / l.length) * 100) + '%' : '—';
     const fut = itens.filter((x) => x.area === 'futebol'), mer = itens.filter((x) => x.area === 'mercado');
     sec.append(el('h2', { style: 'margin:8px 0 0;font-size:1.1rem' }, T('Acertos e erros', 'Hits and misses')),
@@ -434,6 +472,7 @@
       el('div', {}, el('b', { style: 'font-size:1.3rem;display:block' }, taxa(fut)), el('span', { class: 'mudo', style: 'font-size:.8rem' }, T(`⚽ futebol (${fut.length})`, `⚽ football (${fut.length})`))),
       el('div', {}, el('b', { style: 'font-size:1.3rem;display:block' }, taxa(mer)), el('span', { class: 'mudo', style: 'font-size:.8rem' }, T(`📈 mercado (${mer.length})`, `📈 markets (${mer.length})`))));
     sec.append(resumo);
+    if (!itens.length) sec.append(el('p', { class: 'cartao mudo', style: 'margin:0' }, T('Ainda não há previsões conferidas. Cada jogo entra aqui quando termina, com a previsão lacrada antes do apito; as perguntas de mercado entram quando vencem.', 'No forecasts checked yet. Each match appears here once it ends, with the forecast sealed before kick-off; market questions appear when they settle.')));
     const chips = el('div', { class: 'linha', style: 'gap:6px' }), lista = el('div', { class: 'cartao', style: 'padding:0;overflow:hidden' });
     let area = 'tudo', n = 30;
     const desenhar = () => {
@@ -464,7 +503,8 @@
     cred.append(quadro((res || []).length ? ok + '/' + res.length : '—', T('perguntas de mercado acertadas (as primeiras vencem em 31/12)', 'market questions right (the first ones settle on Dec 31)')));
     $('selos').append(el('a', { href: 'metodo.html' + (ECO.en ? '?lang=' + ECO.lang : '') }, T('Como medimos nossos acertos →', 'How we measure our accuracy →')));
     $('caixa-cred').hidden = false; $('caixa-palpites').hidden = true;
-    await historicoEco();
+    await histP;
+    if (location.hash === '#historico') $('historico').scrollIntoView();   // a caixa de cima cresceu enquanto carregava
     return;
   }
   if (pre) {
