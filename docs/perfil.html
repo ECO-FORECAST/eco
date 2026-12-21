@@ -115,6 +115,12 @@
     </div>
   </section>
 
+  <section class="cartao" id="caixa-painel" hidden>
+    <div class="linha entre"><b>📊 Painel do Eco</b><span class="mudo" style="font-size:.78rem">só você vê</span></div>
+    <div class="cred" id="painel" style="margin-top:10px"></div>
+    <p class="mudo" id="painel-hora" style="margin:8px 0 0;font-size:.78rem"></p>
+  </section>
+
   <section class="cartao" id="caixa-cred" hidden>
     <b id="t-cred">Credibilidade</b>
     <p class="mudo" id="t-cred-exp" style="margin:4px 0 10px">Conta só os votos em jogos que já terminaram.</p>
@@ -196,6 +202,20 @@
     $('topo').hidden = false; $('carregando').hidden = true;
   }
   mostrarTopo();
+
+  // ---------- Painel do Eco: números da rede, só na conta do fundador (o banco confere quem pede) ----------
+  async function painel() {
+    const { data, error } = await sb.rpc('painel_eco');
+    if (error || !data) return;
+    const n = (v) => Number(v || 0).toLocaleString(ECO.loc);
+    const itens = [[data.usuarios, T('usuários com apelido', 'users with a nickname')], [data.contas, T('contas criadas (inclui quem ainda não escolheu apelido)', 'accounts created (incl. no nickname yet)')],
+      [data.novos_hoje, T('novos hoje', 'new today')], [data.novos_7d, T('novos nos últimos 7 dias', 'new in the last 7 days')],
+      [data.votos_hoje, T('votos hoje (jogos e perguntas)', 'votes today (matches and questions)')], [(data.publicacoes_hoje || 0) + (data.comentarios_hoje || 0), T(`publicações e comentários hoje (${n(data.publicacoes_hoje)} + ${n(data.comentarios_hoje)})`, `posts and comments today (${n(data.publicacoes_hoje)} + ${n(data.comentarios_hoje)})`)]];
+    $('painel').replaceChildren(...itens.map(([v, rot]) => el('div', {}, el('b', {}, n(v)), el('span', {}, rot))));
+    $('painel-hora').textContent = T('Atualizado agora, ', 'Updated just now, ') + new Date(data.gerado).toLocaleTimeString(ECO.loc, { hour: '2-digit', minute: '2-digit' }) + T('. "Hoje" conta a partir da meia-noite de Brasília.', '. "Today" starts at midnight Brasília time.');
+    $('caixa-painel').hidden = false;
+  }
+  if (meu && perfil.selo === 'fundador') painel();
 
   async function contar(tabela, coluna) {
     const { count } = await sb.from(tabela).select('*', { count: 'exact', head: true }).eq(coluna, perfil.id);
