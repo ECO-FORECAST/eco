@@ -1,12 +1,12 @@
 {
- "atualizado": "2026-12-21T15:32:01.369369-03:00",
+ "atualizado": "2026-12-21T15:47:02.076290-03:00",
  "jogos": [
   {
    "id": 1557521,
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-21T17:00:00-03:00",
+   "data": "2026-12-21T20:00:00+00:00",
    "estadio": "Stamford Bridge",
    "mandante": {
     "nome": "Chelsea",
@@ -28,7 +28,7 @@
    "liga": 140,
    "competicao": "La Liga",
    "status": "agendado",
-   "data": "2026-12-21T17:00:00-03:00",
+   "data": "2026-12-21T20:00:00+00:00",
    "estadio": "San Mamés Stadium",
    "mandante": {
     "nome": "Athletic Club",
