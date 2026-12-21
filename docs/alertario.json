@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-21T14:35:00",
+  "atualizado_local": "2026-12-21T15:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-21T14:30:00",
-  "janela": "14:30 às 17:30 de 21/12",
+  "leitura_local": "2026-12-21T15:00:00",
+  "janela": "15:00 às 18:00 de 21/12",
   "estacoes": [
    {
     "cod": 1,
@@ -39,7 +39,7 @@
     "nome": "Tijuca",
     "lat": -22.93194,
     "lon": -43.22167,
-    "prob_3h": 6,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 12.0
    },
@@ -48,7 +48,7 @@
     "nome": "Santa Teresa",
     "lat": -22.93167,
     "lon": -43.19639,
-    "prob_3h": 4,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 8.0
    },
@@ -156,8 +156,8 @@
     "nome": "Barra/Barrinha",
     "lat": -23.00849,
     "lon": -43.29965,
-    "prob_3h": 4,
-    "chuva_1h_mm": 0.0,
+    "prob_3h": null,
+    "chuva_1h_mm": null,
     "chuva_24h_mm": 17.2
    },
    {
@@ -165,8 +165,8 @@
     "nome": "Cidade de Deus",
     "lat": -22.94556,
     "lon": -43.36278,
-    "prob_3h": null,
-    "chuva_1h_mm": null,
+    "prob_3h": 4,
+    "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 7.6
    },
    {
@@ -219,7 +219,7 @@
     "nome": "Anchieta",
     "lat": -22.82694,
     "lon": -43.40333,
-    "prob_3h": 6,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 3.4
    },
@@ -300,18 +300,18 @@
     "nome": "Tijuca/Muda",
     "lat": -22.93278,
     "lon": -43.24333,
-    "prob_3h": 7,
+    "prob_3h": 8,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 25.0
    }
   ],
   "placar": {
-   "n": 6883,
+   "n": 6915,
    "dias": 9,
    "desde": "13/12/2026",
-   "chuva_pct": 22.0,
+   "chuva_pct": 21.9,
    "ganho_pct": 50.8,
-   "acerto_pct": 88.6
+   "acerto_pct": 88.7
   }
  }
 }
