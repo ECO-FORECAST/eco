@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21T20:17:02.073870-03:00",
+ "atualizado": "2026-12-21T20:32:01.433246-03:00",
  "jogos": [
   {
    "id": 1557527,
@@ -220,39 +220,6 @@
     0.6122
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1550240,
-   "liga": 135,
-   "competicao": "Italiano",
-   "status": "encerrado",
-   "data": "2026-12-20T08:30:00-03:00",
-   "estadio": "Stadio Artemio Franchi",
-   "mandante": {
-    "nome": "Fiorentina",
-    "escudo": "escudos/502.png"
-   },
-   "visitante": {
-    "nome": "Bologna",
-    "escudo": "escudos/500.png"
-   },
-   "prob": [
-    0.4584,
-    0.2676,
-    0.274
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    1,
-    3
-   ],
-   "prob_pre": [
-    0.4382,
-    0.2715,
-    0.2903
-   ],
-   "lacrada": true,
-   "resultado": 2
   },
   {
    "id": 1570500,
