@@ -27,7 +27,7 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js?v=20261221y"></script>
+<script src="i18n.js?v=20261221z"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .ponto { width:9px; height:9px; border-radius:50%; background:var(--live); display:inline-block; animation:pisca 1.6s infinite; }
@@ -154,7 +154,7 @@
     <button type="button" role="tab" data-v="aovivo" id="aba-vivo" hidden><span class="ponto"></span><span id="t-aba-vivo">Ao vivo</span></button>
     <button type="button" role="tab" data-v="jogos"><span data-i18n="fut.v.jogos">Jogos</span></button>
     <button type="button" role="tab" data-v="resultados"><span data-i18n="fut.v.resultados">Resultados</span></button>
-    <button type="button" role="tab" data-v="campeoes"><span data-i18n="fut.v.campeoes">Campeões</span></button>
+    <button type="button" role="tab" data-v="campeoes"><span>🏆 </span><span data-i18n="fut.v.campeoes">Campeões</span></button>
   </nav>
   <div class="filtros" id="filtros" role="tablist" data-i18n-aria="fut.filtros" aria-label="Filtrar por competição"></div>
   <div id="aviso"></div>
@@ -416,7 +416,7 @@
   mostrarVisao(location.hash.slice(1));
 
   let CAMP = null;
-  let ligaCamp = null;
+  let ligaCamp = new URLSearchParams(location.search).get('liga');   // futebol.html?liga=71#campeoes abre direto no campeonato
   const ORDEM_CAMP = ['71', '2', '39', '140', '135', '78', '61', '98'];
   const NOME_PARA_ID = { 'Brasileirão': '71', 'Premier League': '39', 'La Liga': '140', 'Italiano': '135', 'Bundesliga': '78', 'Ligue 1': '61', 'Champions League': '2', 'J1 League': '98' };
   // "Quem vai ser campeão?": primeiro o país, depois o campeonato daquele país

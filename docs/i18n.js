@@ -24,7 +24,7 @@
     raiz.classList.add('traduzindo');   // esconde a página só até trocar os textos (evita piscar em português)
     setTimeout(() => raiz.classList.remove('traduzindo'), 1500);
   }
-  if (lang !== 'pt' && lang !== 'en') document.write('<script src="/lang/' + lang + '.js?v=20261221k"><\/script>');
+  if (lang !== 'pt' && lang !== 'en') document.write('<script src="/lang/' + lang + '.js?v=20261221l"><\/script>');
 
   // tradução a partir do inglês: frase exata, ou modelo com partes variáveis (nomes, números)
   let MODELOS = null;

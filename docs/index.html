@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eco · A rede social global de inteligência preditiva</title>
-<meta name="description" content="Eco: a rede social global de inteligência preditiva. Veja a chance do Eco para futebol, mercado e chuva, dê o seu palpite e compare quem acerta mais. Sem apostas.">
-<meta property="og:site_name" content="Eco">
+<title>Eco Forecast · A rede social global de inteligência preditiva</title>
+<meta name="description" content="Eco Forecast (ecoforecast.ai) é a rede social global de inteligência preditiva: publique fotos, crie enquetes, previsões e avaliações com estrelas, veja a chance do Eco para futebol, mercado e chuva e compare quem acerta mais. Grátis e sem apostas.">
+<meta property="og:site_name" content="Eco Forecast">
 <meta property="og:image" content="https://ecoforecast.ai/marca/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ecoforecast.ai/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ecoforecast.ai/">
-<meta property="og:title" content="Eco · A rede social global de inteligência preditiva">
+<meta property="og:title" content="Eco Forecast · A rede social global de inteligência preditiva">
 <meta property="og:description" content="Veja a chance do Eco para futebol, mercado e chuva, dê o seu palpite e compare quem acerta mais.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"Organization","@id":"https://ecoforecast.ai/#org","name":"Eco","alternateName":["Eco Forecast","ecoforecast.ai"],"url":"https://ecoforecast.ai/","logo":"https://ecoforecast.ai/marca/eco-icone.svg?v=2","slogan":"Inteligência para um mundo incerto"},
- {"@type":"WebSite","@id":"https://ecoforecast.ai/#site","name":"Eco","url":"https://ecoforecast.ai/","publisher":{"@id":"https://ecoforecast.ai/#org"},"inLanguage":["pt-BR","en"],
+ {"@type":"Organization","@id":"https://ecoforecast.ai/#org","name":"Eco Forecast","alternateName":["Eco","ecoforecast.ai","EcoForecast"],"url":"https://ecoforecast.ai/","logo":"https://ecoforecast.ai/marca/eco-icone.svg?v=2","slogan":"Inteligência para um mundo incerto"},
+ {"@type":"WebSite","@id":"https://ecoforecast.ai/#site","name":"Eco Forecast","alternateName":["Eco","ecoforecast"],"url":"https://ecoforecast.ai/","publisher":{"@id":"https://ecoforecast.ai/#org"},"inLanguage":["pt-BR","en"],
   "description":"A rede social global de inteligência preditiva: o Eco calcula a chance do que vai acontecer (futebol, mercado, chuva), registra cada previsão antes e confere em público. As pessoas votam e comparam quem acerta mais. Não é aposta."}
 ]}
 </script>
@@ -39,7 +39,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="marca/eco-icone.svg?v=2">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js?v=20261221y"></script>
+<script src="i18n.js?v=20261221z"></script>
 <script src="social.js?v=20261221t"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -97,6 +97,8 @@
   .op.sel { border-color:var(--brand); box-shadow:0 0 0 2px var(--brand) inset; }
   .op.certa { border-color:#1a7f37; } .op.certa .pc::after { content:' ✓'; color:#1a7f37; }
   .op:disabled { cursor:default; }
+  .chip-camp { display:inline-block; padding:7px 12px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink); text-decoration:none; font-size:.86rem; font-weight:600; }
+  .chip-camp:hover { border-color:var(--brand); color:var(--brand); }
   .graf { display:block; width:100%; height:46px; margin-top:8px; }
   .b { border:0; background:var(--brand); color:#fff; border-radius:10px; padding:8px 14px; font:inherit; font-weight:600; cursor:pointer; }
   .b:disabled { opacity:.5; cursor:default; }
@@ -168,6 +170,7 @@
 
   <aside class="lado">
     <div class="card eu-card" id="eu-card"><p class="mudo">…</p></div>
+    <div id="camp-lado"></div>
     <div class="card"><h4 id="t-top">Quem mais acerta</h4><div class="top" id="top"><p class="mudo">…</p></div>
       <p style="margin:10px 0 0;font-size:.85rem"><a href="placar.html" id="t-ver-placar">Ver o placar completo →</a></p></div>
     <div class="card"><h4 id="t-rec">Como o Eco acerta</h4>
@@ -903,6 +906,19 @@
     return L.sort((a, b) => b.t - a.t);
   }
 
+  // atalho no topo do Futebol: "Quem vai ser campeão?" com um botão por país, que abre direto o campeonato
+  function cartaoCampeao() {
+    const P = [['71', '🇧🇷', T('Brasil', 'Brazil')], ['2', '🌍', T('Europa', 'Europe')], ['39', '🏴󠁧󠁢󠁥󠁮󠁧󠁿', T('Inglaterra', 'England')], ['140', '🇪🇸', T('Espanha', 'Spain')],
+      ['135', '🇮🇹', T('Itália', 'Italy')], ['78', '🇩🇪', T('Alemanha', 'Germany')], ['61', '🇫🇷', T('França', 'France')], ['98', '🇯🇵', T('Japão', 'Japan')]];
+    const botoes = el('div', { class: 'linha', style: 'flex-wrap:wrap;gap:6px;margin-top:10px' },
+      ...P.map(([id, b, n]) => el('a', { href: `futebol.html?liga=${id}${ECO.en ? '&lang=' + ECO.lang : ''}#campeoes`, class: 'chip-camp' }, b + ' ' + n)));
+    return el('article', { class: 'card', style: 'background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 10%,var(--surface)),var(--surface))' },
+      el('h3', { style: 'margin:0' }, T('🏆 Quem vai ser campeão?', '🏆 Who will win the title?')),
+      el('p', { class: 'mudo', style: 'margin:4px 0 0;font-size:.88rem' }, T('Veja a chance de cada time segundo o Eco e vote no seu campeão.', 'See each team’s chance according to Eco and vote for your champion.')),
+      botoes);
+  }
+  // também na lateral (computador): sempre à vista, em qualquer aba do feed
+  setTimeout(() => { const cl = document.getElementById('camp-lado'); if (cl) cl.replaceWith(cartaoCampeao()); }, 0);
   let desenhando = 0, mostrar = 30;
   async function desenhar() {
     const vez = ++desenhando;
@@ -915,6 +931,7 @@
     }
     await carregarPosts();
     if (vez !== desenhando) return;
+    if (filtro === 'futebol') f.append(cartaoCampeao());
     const L = itensLinha(filtro);
     L.slice(0, mostrar).forEach((x) => { const c = x.c(); if (c) f.append(c); });
     if (!L.length) f.append(el('p', { class: 'card mudo' }, filtro === 'seguindo' ? T('Quem você segue ainda não publicou nada. Siga mais pessoas, ou o @eco!', 'People you follow haven’t posted yet. Follow more people, or @eco!') : T('Nada por aqui ainda. Comece a conversa!', 'Nothing here yet. Start the conversation!')));
