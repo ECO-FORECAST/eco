@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22T03:17:01.195165-03:00",
+ "atualizado": "2026-12-22T03:32:01.344525-03:00",
  "jogos": [
   {
    "id": 1557527,
@@ -220,39 +220,6 @@
     0.6122
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1575263,
-   "liga": 78,
-   "competicao": "Bundesliga",
-   "status": "encerrado",
-   "data": "2026-12-20T15:30:00-03:00",
-   "estadio": "VELTINS-Arena",
-   "mandante": {
-    "nome": "FC Schalke 04",
-    "escudo": "escudos/174.png"
-   },
-   "visitante": {
-    "nome": "Borussia Mönchengladbach",
-    "escudo": "escudos/163.png"
-   },
-   "prob": [
-    0.3979,
-    0.295,
-    0.3071
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    2,
-    1
-   ],
-   "prob_pre": [
-    0.4234,
-    0.2883,
-    0.2884
-   ],
-   "lacrada": true,
-   "resultado": 0
   },
   {
    "id": 1550239,
