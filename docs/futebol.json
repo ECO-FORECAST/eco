@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22T02:17:01.156031-03:00",
+ "atualizado": "2026-12-22T02:32:01.253886-03:00",
  "jogos": [
   {
    "id": 1557527,
@@ -220,72 +220,6 @@
     0.6122
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1570493,
-   "liga": 140,
-   "competicao": "La Liga",
-   "status": "encerrado",
-   "data": "2026-12-20T14:30:00-03:00",
-   "estadio": "Estadio de Mendizorroza",
-   "mandante": {
-    "nome": "Alaves",
-    "escudo": "escudos/542.png"
-   },
-   "visitante": {
-    "nome": "Elche",
-    "escudo": "escudos/797.png"
-   },
-   "prob": [
-    0.5576,
-    0.2435,
-    0.1989
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    2,
-    0
-   ],
-   "prob_pre": [
-    0.5524,
-    0.2448,
-    0.2028
-   ],
-   "lacrada": true,
-   "resultado": 0
-  },
-  {
-   "id": 1570498,
-   "liga": 140,
-   "competicao": "La Liga",
-   "status": "encerrado",
-   "data": "2026-12-20T14:30:00-03:00",
-   "estadio": "Coliseum Alfonso Pérez",
-   "mandante": {
-    "nome": "Getafe",
-    "escudo": "escudos/546.png"
-   },
-   "visitante": {
-    "nome": "Levante",
-    "escudo": "escudos/539.png"
-   },
-   "prob": [
-    0.3284,
-    0.2821,
-    0.3895
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    1,
-    0
-   ],
-   "prob_pre": [
-    0.3508,
-    0.2798,
-    0.3695
-   ],
-   "lacrada": true,
-   "resultado": 0
   },
   {
    "id": 1575263,
