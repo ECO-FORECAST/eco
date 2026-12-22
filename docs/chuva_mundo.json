@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22T21:50+00:00",
+ "atualizado": "2026-12-22T22:50+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -11,10 +11,10 @@
    "icao": "KJFK",
    "prob_3h": 3,
    "chovendo": false,
-   "temp": 7,
-   "hora_local": "15:51",
-   "boletim": "METAR KJFK 222051Z 13008KT 10SM BKN250 07/M03 A3029 RMK AO2 SLP258 T00671028 55001 $",
-   "atualizado": "2026-12-22T20:51+00:00",
+   "temp": 5,
+   "hora_local": "16:51",
+   "boletim": "METAR KJFK 222151Z 12006KT 10SM BKN250 05/M02 A3030 RMK AO2 SLP260 T00501022 $",
+   "atualizado": "2026-12-22T21:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,7 +26,7 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 38,
+    "n": 39,
     "acerto": 1.0,
     "brier": 0.0024
    }
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 5,
+   "prob_3h": 6,
    "chovendo": false,
    "temp": 5,
-   "hora_local": "22:30",
-   "boletim": "METAR LFPG 222130Z 27006KT CAVOK 05/04 Q1019 NOSIG",
-   "atualizado": "2026-12-22T21:30+00:00",
+   "hora_local": "23:30",
+   "boletim": "METAR LFPG 222230Z 28005KT CAVOK 05/04 Q1019 NOSIG",
+   "atualizado": "2026-12-22T22:30+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 41,
-    "acerto": 0.805,
-    "brier": 0.149
+    "n": 42,
+    "acerto": 0.81,
+    "brier": 0.1455
    }
   },
   {
@@ -65,12 +65,12 @@
    "nome_en": "Tokyo",
    "aeroporto": "Haneda",
    "icao": "RJTT",
-   "prob_3h": 3,
+   "prob_3h": 2,
    "chovendo": false,
-   "temp": 4,
-   "hora_local": "06:30",
-   "boletim": "METAR RJTT 222130Z 29003KT 9999 FEW030 04/00 Q1029 NOSIG",
-   "atualizado": "2026-12-22T21:30+00:00",
+   "temp": 6,
+   "hora_local": "07:30",
+   "boletim": "METAR RJTT 222230Z 34003KT 300V360 9999 FEW030 SCT/// 06/00 Q1030 NOSIG",
+   "atualizado": "2026-12-22T22:30+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 41,
-    "acerto": 0.902,
-    "brier": 0.0596
+    "n": 42,
+    "acerto": 0.905,
+    "brier": 0.0582
    }
   }
  ]
