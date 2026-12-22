@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-22T00:35:00",
+  "atualizado_local": "2026-12-22T01:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-22T00:30:00",
-  "janela": "00:30 às 03:30 de 22/12",
+  "leitura_local": "2026-12-22T01:00:00",
+  "janela": "01:00 às 04:00 de 22/12",
   "estacoes": [
    {
     "cod": 1,
@@ -30,7 +30,7 @@
     "nome": "Rocinha",
     "lat": -22.98583,
     "lon": -43.245,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -102,7 +102,7 @@
     "nome": "Irajá",
     "lat": -22.82694,
     "lon": -43.33694,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -147,7 +147,7 @@
     "nome": "Jardim Botânico",
     "lat": -22.97278,
     "lon": -43.22389,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.2
    },
@@ -210,7 +210,7 @@
     "nome": "Grande Méier",
     "lat": -22.89056,
     "lon": -43.27806,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.2
    },
@@ -284,7 +284,7 @@
     "lon": -43.1875,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.2
+    "chuva_24h_mm": 0.0
    },
    {
     "cod": 32,
@@ -300,16 +300,16 @@
     "nome": "Tijuca/Muda",
     "lat": -22.93278,
     "lon": -43.24333,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    }
   ],
   "placar": {
-   "n": 7592,
+   "n": 7624,
    "dias": 9,
    "desde": "13/12/2026",
-   "chuva_pct": 20.0,
+   "chuva_pct": 19.9,
    "ganho_pct": 51.0,
    "acerto_pct": 89.7
   }
