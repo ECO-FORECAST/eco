@@ -27,7 +27,8 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js?v=20261221t"></script>
+<script src="i18n.js?v=20261221y"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .ponto { width:9px; height:9px; border-radius:50%; background:var(--live); display:inline-block; animation:pisca 1.6s infinite; }
   @keyframes pisca { 50% { opacity:.25; } }
@@ -89,11 +90,24 @@
   .tabela th, .tabela td { padding-left:3px; padding-right:3px; }
   .tabela td.nome .escudo { width:20px; height:20px; flex:0 0 20px; font-size:.55rem; }
   .tabela td.forte { font-weight:700; color:var(--home); }
+  .tabela td.galera { color:var(--brand); font-weight:600; }
   .tabela td.perigo { color:#b42318; font-weight:600; }
   .jogo { box-shadow:var(--shadow); border-radius:var(--radius); padding:16px; }
   .placar { font:800 1.5rem/1 Inter,system-ui,sans-serif; letter-spacing:-.02em; }
   .tabela td.perigo { color:var(--danger); }
   .tabela td.forte { color:var(--brand); }
+  .voto-camp { margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
+  .voto-camp h3 { margin:0 0 10px; font-size:1rem; }
+  .linha-camp { display:flex; gap:8px; margin-bottom:6px; }
+  .sel-camp { flex:1; min-width:0; padding:9px 10px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font:inherit; }
+  .bt-camp { padding:9px 16px; border:0; border-radius:10px; background:var(--brand); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+  .bt-camp:disabled { opacity:.6; }
+  .rank-camp { display:grid; grid-template-columns:minmax(0, 150px) 1fr 42px; gap:8px; align-items:center; font-size:.85rem; margin-top:6px; }
+  .rank-camp .nm { display:flex; align-items:center; gap:6px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .rank-camp .nm .escudo { width:18px; height:18px; flex:0 0 18px; font-size:.5rem; }
+  .rank-camp .br { height:8px; border-radius:99px; background:var(--bg); overflow:hidden; }
+  .rank-camp .br i { display:block; height:100%; background:var(--brand); }
+  .rank-camp b { text-align:right; font-variant-numeric:tabular-nums; }
   .filtros { display:flex; gap:6px; overflow-x:auto; padding:2px 0 8px; margin:18px 0 0; scrollbar-width:none; }
   .filtros::-webkit-scrollbar { display:none; }
   .filtros[hidden], .visao[hidden] { display:none; }
@@ -403,15 +417,36 @@
 
   let CAMP = null;
   let ligaCamp = null;
-  const ORDEM_CAMP = ['71', '39', '140', '135', '78', '61'];
-  const NOME_PARA_ID = { 'Brasileirão': '71', 'Premier League': '39', 'La Liga': '140', 'Italiano': '135', 'Bundesliga': '78', 'Ligue 1': '61' };
+  const ORDEM_CAMP = ['71', '2', '39', '140', '135', '78', '61', '98'];
+  const NOME_PARA_ID = { 'Brasileirão': '71', 'Premier League': '39', 'La Liga': '140', 'Italiano': '135', 'Bundesliga': '78', 'Ligue 1': '61', 'Champions League': '2', 'J1 League': '98' };
+  // "Quem vai ser campeão?": primeiro o país, depois o campeonato daquele país
+  const PAISES = [['br', '🇧🇷', 'Brasil', 'Brazil', ['71']], ['eu', '🌍', 'Europa', 'Europe', ['2']], ['en', '🏴󠁧󠁢󠁥󠁮󠁧󠁿', 'Inglaterra', 'England', ['39']],
+    ['es', '🇪🇸', 'Espanha', 'Spain', ['140']], ['it', '🇮🇹', 'Itália', 'Italy', ['135']], ['de', '🇩🇪', 'Alemanha', 'Germany', ['78']],
+    ['fr', '🇫🇷', 'França', 'France', ['61']], ['jp', '🇯🇵', 'Japão', 'Japan', ['98']]];
+  const paisDa = (id) => (PAISES.find((p) => p[4].includes(id)) || PAISES[0])[0];
+  // banco do Eco (só para o voto da galera)
+  const sb = window.supabase ? window.supabase.createClient('https://ukkbripnrgsdegnxxqwa.supabase.co', 'sb_publishable_x2Olc-rTdo1sA0lOJw1pGw_kTI1FvVU') : null;
+  let euCamp = undefined;   // undefined = ainda não sei; null = sem conta; {id, apelido}
+  async function quemSouCamp() {
+    if (euCamp !== undefined || !sb) return euCamp || null;
+    try {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) { euCamp = null; return null; }
+      const { data } = await sb.from('perfis').select('apelido').eq('id', session.user.id).maybeSingle();
+      euCamp = { id: session.user.id, apelido: data ? data.apelido : null };
+    } catch (e) { euCamp = null; }
+    return euCamp;
+  }
 
   // nomes das colunas e explicação de cada liga, por extenso (PT e EN)
   const BR_LIGA = (id) => id === '71';
   function rotulos(id) {
     const br = BR_LIGA(id);
+    if (id === '2') return ECO.en
+      ? { top8: ECO.tr('Top 8 (straight to last 16)'), oitavas: ECO.tr('Reaches last 16'), quartas: ECO.tr('Reaches quarter-finals'), semi: ECO.tr('Reaches semi-finals'), final: ECO.tr('Reaches the final'), campeao: ECO.tr('Wins the title') }
+      : { top8: 'Top 8 (direto às oitavas)', oitavas: 'Chega às oitavas', quartas: 'Chega às quartas', semi: 'Chega à semifinal', final: 'Chega à final', campeao: 'Campeão' };
     return ECO.en
-      ? { campeao: 'Wins the title', continental: br ? 'Libertadores' : 'Champions League', secundaria: br ? 'Sudamericana' : 'Europa League', rebaixamento: 'Rele\u00adgated' }
+      ? { campeao: ECO.tr('Wins the title'), continental: br ? 'Libertadores' : 'Champions League', secundaria: br ? 'Sudamericana' : ECO.tr('Europa League'), rebaixamento: ECO.tr('Rele\u00adgated') }
       : { campeao: 'Campeão', continental: br ? 'Vai à Libertadores' : 'Vai à Champions', secundaria: br ? 'Vai à Sul-Americana' : 'Vai à Liga Europa', rebaixamento: 'Rebai\u00adxado' };
   }
   const NOTAS = {
@@ -420,36 +455,57 @@
       uefa4: 'Cada número é a chance do time, contada em 10 mil simulações do resto do campeonato. Vai à Champions = terminar entre os 4 primeiros. Vai à Liga Europa = terminar em 5º ou 6º. Rebaixado = terminar entre os 3 últimos. Vagas extras podem vir das copas e do ranking da UEFA.',
       '78': 'Cada número é a chance do time, contada em 10 mil simulações do resto do campeonato. Vai à Champions = terminar entre os 4 primeiros. Vai à Liga Europa = terminar em 5º ou 6º. Rebaixado = terminar entre os 2 últimos (o 16º ainda disputa uma repescagem).',
       '61': 'Cada número é a chance do time, contada em 10 mil simulações do resto do campeonato. Vai à Champions = terminar entre os 3 primeiros. Vai à Liga Europa = terminar em 4º ou 5º. Rebaixado = terminar entre os 2 últimos (o 16º ainda disputa uma repescagem).',
+      '2': 'Cada número é a chance do time, contada em 10 mil simulações do resto da Champions. Na fase de liga são 36 times com 8 jogos cada: do 1º ao 8º vão direto às oitavas, do 9º ao 24º jogam a repescagem e do 25º em diante estão fora. Depois é mata-mata em ida e volta, com final em jogo único. Pontos = pontos na fase de liga.',
     },
     en: {
       '71': "Each number is the team's chance, counted over 10,000 simulations of the rest of the season. Libertadores = finishing in the top 6. Sudamericana = finishing 7th to 12th. Relegated = finishing in the bottom 4. Final places also depend on the cups.",
       uefa4: "Each number is the team's chance, counted over 10,000 simulations of the rest of the season. Champions League = finishing in the top 4. Europa League = finishing 5th or 6th. Relegated = finishing in the bottom 3. Extra places can also come from the cups and UEFA rankings.",
       '78': "Each number is the team's chance, counted over 10,000 simulations of the rest of the season. Champions League = finishing in the top 4. Europa League = finishing 5th or 6th. Relegated = finishing in the bottom 2 (16th goes into a relegation play-off).",
       '61': "Each number is the team's chance, counted over 10,000 simulations of the rest of the season. Champions League = finishing in the top 3. Europa League = finishing 4th or 5th. Relegated = finishing in the bottom 2 (16th goes into a relegation play-off).",
+      '2': "Each number is the team's chance, counted over 10,000 simulations of the rest of the Champions League. The league phase has 36 teams playing 8 matches each: 1st to 8th go straight to the last 16, 9th to 24th play the knockout play-offs and 25th and below are out. Then it's two-legged knockout ties and a one-off final. Pts = league-phase points.",
     },
   };
-  const notaLiga = (id) => { const n = NOTAS[ECO.lang] || NOTAS.pt; return n[id] || (['39', '140', '135'].includes(id) ? n.uefa4 : null); };
+  const notaLiga = (id) => { const n = ECO.lang === 'pt' ? NOTAS.pt : NOTAS.en, x = n[id] || (['39', '140', '135'].includes(id) ? n.uefa4 : null); return x && ECO.lang !== 'pt' && ECO.lang !== 'en' ? ECO.tr(x) : x; };
 
   function campeao(d) {
     const box = $('campeao'); box.replaceChildren();
     if (d && !d.ligas && d.times) d = { ligas: { '71': d } };   // formato antigo
     CAMP = d;
     const ligas = d && d.ligas ? ORDEM_CAMP.filter((k) => d.ligas[k]) : [];
-    const prontas = ligas.filter((k) => d.ligas[k].status === 'ok');
+    const prontas = ligas.filter((k) => ['ok', 'so_votos'].includes(d.ligas[k].status));
     if (!prontas.length) {
       box.append(el('p', 'vazio-msg', t('Aguardando as tabelas das ligas. Assim que saírem, a simulação aparece aqui sozinha e se atualiza a cada rodada.',
         'Waiting for the league tables. As soon as they are in, the simulation appears here and updates after every round.')));
       return;
     }
     if (!ligaCamp || !d.ligas[ligaCamp]) ligaCamp = NOME_PARA_ID[filtro] && d.ligas[NOME_PARA_ID[filtro]] ? NOME_PARA_ID[filtro] : prontas[0];
-    const chips = el('div', 'filtros');
-    ligas.forEach((k) => {
-      const b = el('button', k === ligaCamp ? 'ativo' : null, nomeComp(d.ligas[k].liga)); b.type = 'button';
-      b.onclick = () => { ligaCamp = k; campeao(CAMP); };
-      chips.append(b);
+    const paises = PAISES.filter((p) => p[4].some((k) => d.ligas[k]));
+    const chipsP = el('div', 'filtros');
+    paises.forEach((p) => {
+      const b = el('button', p[0] === paisDa(ligaCamp) ? 'ativo' : null, p[1] + ' ' + t(p[2], ECO.tr(p[3]))); b.type = 'button';
+      b.onclick = () => { ligaCamp = p[4].find((k) => d.ligas[k]); campeao(CAMP); };
+      chipsP.append(b);
     });
-    box.append(chips);
+    box.append(chipsP);
+    const doPais = (PAISES.find((p) => p[0] === paisDa(ligaCamp)) || PAISES[0])[4].filter((k) => d.ligas[k]);
+    if (doPais.length > 1) {   // mais de um campeonato no país: escolhe o campeonato
+      const chips = el('div', 'filtros'); chips.style.marginTop = '0';
+      doPais.forEach((k) => {
+        const b = el('button', k === ligaCamp ? 'ativo' : null, nomeComp(d.ligas[k].liga)); b.type = 'button';
+        b.onclick = () => { ligaCamp = k; campeao(CAMP); };
+        chips.append(b);
+      });
+      box.append(chips);
+    }
     const L = d.ligas[ligaCamp];
+    const tempL = String(L.temporada).length === 4 && L.liga !== 'Brasileirão' ? `${L.temporada}/${String(L.temporada + 1).slice(2)}` : L.temporada;
+    if (L.status === 'so_votos') {   // o Eco não dá chance aqui (não passou no teste): só o voto da galera
+      box.append(el('p', 'vazio-msg', `${nomeComp(L.liga)} ${tempL}. ` + (L.motivo === 'em_teste'
+        ? t('A chance do Eco para este campeonato ainda está em teste com as temporadas passadas. Por enquanto, quem decide é a galera!', 'Eco’s odds for this competition are still being tested against past seasons. For now, the crowd decides!')
+        : t('O Eco ainda não dá chance para este campeonato: a previsão dele aqui não passou no teste. Quem decide é a galera!', 'Eco doesn’t give odds for this league yet: its forecast here didn’t pass the test. The crowd decides!'))));
+      votoCampeao(box, ligaCamp, L, null);
+      return;
+    }
     if (L.status !== 'ok') {
       box.append(el('p', 'vazio-msg', t(`Aguardando a lista de times de ${L.liga} ${L.temporada}. Assim que ela sair, a simulação aparece aqui.`,
         `Waiting for the ${nomeComp(L.liga)} ${L.temporada} team list. The simulation will appear here as soon as it is out.`)));
@@ -459,9 +515,9 @@
     const sub = L.jogos_disputados ? t(`Depois de ${L.jogos_disputados} de ${total} jogos.`, `After ${L.jogos_disputados} of ${total} matches.`) :
       (L.tabela_oficial ? t('Antes da 1ª rodada, com a tabela oficial.', 'Before the first round, using the official fixture list.')
         : t('Antes da 1ª rodada. Enquanto a tabela oficial não sai, o Eco usa turno e returno completos.', 'Before the first round. Until the official fixtures are out, Eco plays everyone home and away.'));
-    const temp = String(L.temporada).length === 4 && L.liga !== 'Brasileirão' ? `${L.temporada}/${String(L.temporada + 1).slice(2)}` : L.temporada;
-    box.append(el('p', 'vazio-msg', `${nomeComp(L.liga)} ${temp}. ${sub}`));
+    box.append(el('p', 'vazio-msg', `${nomeComp(L.liga)} ${tempL}. ${sub}`));
     const ROT = rotulos(ligaCamp);
+    const caixaVoto = el('div');
     const cols = (L.colunas || [['campeao'], ['continental'], ['secundaria'], ['rebaixamento']])
       .map(([k, r]) => [k, ROT[k] || ROT[{ libertadores: 'continental', sulamericana: 'secundaria' }[k]] || r]);
     const tab = el('table', 'tabela');
@@ -508,6 +564,80 @@
     box.append(rolagem);
     const nota = notaLiga(ligaCamp) || L.nota;
     if (nota) box.append(el('p', 'vazio-msg', nota));
+    box.append(caixaVoto);
+    votoCampeao(caixaVoto, ligaCamp, L, tab);
+  }
+
+  // ---------- "Quem vai ser campeão? Vote!": o voto da galera (1 time por campeonato; dá para trocar) ----------
+  async function votoCampeao(box, id, L, tab) {
+    const caixa = el('div', 'voto-camp');
+    caixa.append(el('h3', null, t('🗳️ E você? Quem vai ser campeão?', '🗳️ What about you? Who will win it?')));
+    box.append(caixa);
+    if (!sb) return;
+    const liga = Number(id), temporada = Number(L.temporada);
+    const times = [...L.times].sort((a, b) => a.nome.localeCompare(b.nome));
+    const [eu, { data: rk }] = await Promise.all([quemSouCamp(), sb.from('campeao_ranking').select('time_id,time_nome,votos').eq('liga', liga).eq('temporada', temporada)]);
+    if (id !== ligaCamp) return;   // a pessoa já trocou de campeonato enquanto carregava
+    const ranking = (rk || []).filter((r) => times.some((x) => x.id === r.time_id)).sort((a, b) => b.votos - a.votos);
+    const total = ranking.reduce((a, r) => a + r.votos, 0);
+    let meu = null;
+    if (eu && eu.apelido) {
+      const { data } = await sb.from('campeao_votos').select('time_id').eq('liga', liga).eq('temporada', temporada).eq('usuario', eu.id).maybeSingle();
+      meu = data ? data.time_id : null;
+    }
+    // coluna "Galera" ao lado das chances do Eco
+    if (tab && total) {   // logo depois da coluna "Campeão", para comparar Eco × galera lado a lado
+      const cols = L.colunas || [];
+      const pos = 3 + Math.max(0, cols.findIndex((c) => c[0] === 'campeao'));
+      const cab = tab.querySelector('tr'); cab.children[pos].after(el('th', 'col-chance', t('Galera', 'Crowd')));
+      const porId = new Map(ranking.map((r) => [r.time_id, r.votos]));
+      [...tab.querySelectorAll('tr.linha')].forEach((tr, i) => {
+        const x = L.times[i], v = porId.get(x.id) || 0;
+        tr.children[pos].after(el('td', 'galera', v ? Math.round((v / total) * 100) + '%' : '—'));
+      });
+      tab.querySelectorAll('tr.detalhe td').forEach((td) => { td.colSpan += 1; });
+    }
+    if (!eu) {
+      const a = el('a', null, t('Crie sua conta grátis para votar', 'Create your free account to vote')); a.href = 'comunidade.html';
+      caixa.append(el('p', 'vazio-msg', ''), a);
+    } else if (!eu.apelido) {
+      const a = el('a', null, t('Escolha seu apelido para votar', 'Pick a nickname to vote')); a.href = 'comunidade.html';
+      caixa.append(a);
+    } else if (meu) {   // votou, está votado: o voto não se troca
+      caixa.append(el('p', 'vazio-msg', t('Seu voto: ', 'Your vote: ') + ((times.find((x) => x.id === meu) || {}).nome || '')));
+    } else {
+      const sel = el('select', 'sel-camp');
+      sel.append(el('option', null, t('Escolha um time…', 'Pick a team…')));
+      sel.firstChild.value = '';
+      times.forEach((x) => { const o = el('option', null, x.nome); o.value = String(x.id); sel.append(o); });
+      const bt = el('button', 'bt-camp', t('Votar', 'Vote')); bt.type = 'button';
+      const msg = el('span', 'vazio-msg', t('Depois de votar não dá para trocar.', 'Once you vote, you can’t change it.'));
+      bt.onclick = async () => {
+        const tid = Number(sel.value); if (!tid) return;
+        const nome = (times.find((x) => x.id === tid) || {}).nome;
+        if (!confirm(t(`Votar em ${nome} para campeão? Depois não dá para trocar.`, `Vote for ${nome} to win it? You can’t change it afterwards.`))) return;
+        bt.disabled = true;
+        const { error } = await sb.from('campeao_votos').insert({ liga, temporada, usuario: eu.id, time_id: tid, time_nome: nome });
+        bt.disabled = false;
+        if (error) { msg.textContent = t('Não deu para votar. Tente de novo.', 'Could not vote. Try again.'); return; }
+        campeao(CAMP);
+      };
+      const linha = el('div', 'linha-camp'); linha.append(sel, bt);
+      caixa.append(linha, msg);
+    }
+    // ranking da galera
+    if (total) {
+      caixa.append(el('p', 'vazio-msg', t('Ranking da galera', 'Crowd ranking') + ` (${total.toLocaleString(ECO.loc)} ` + (total === 1 ? t('voto', 'vote') : t('votos', 'votes')) + '):'));
+      ranking.slice(0, 8).forEach((r) => {
+        const x = times.find((y) => y.id === r.time_id) || { nome: r.time_nome };
+        const p = r.votos / total;
+        const ln = el('div', 'rank-camp');
+        const nm = el('span', 'nm'); nm.append(escudo(x), el('span', null, x.nome));
+        const barra = el('span', 'br'); const i = el('i'); i.style.width = (p * 100) + '%'; barra.append(i);
+        ln.append(nm, barra, el('b', null, Math.round(p * 100) + '%'));
+        caixa.append(ln);
+      });
+    } else caixa.append(el('p', 'vazio-msg', t('Ninguém votou ainda. Seja o primeiro!', 'No votes yet. Be the first!')));
   }
   fetch('campeao.json', { cache: 'no-store' }).then((r) => r.json()).then(campeao).catch(() => campeao(null));
 

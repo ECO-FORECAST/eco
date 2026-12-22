@@ -26,7 +26,7 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js?v=20261221t"></script>
+<script src="i18n.js?v=20261221y"></script>
 <script src="social.js?v=20261221t"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -250,12 +250,27 @@
   if (hist && hist.length >= 2 && q.eco_p) {
     const alvo = q.eco_p.map(Number).indexOf(Math.max(...q.eco_p.map(Number)));
     const t0 = new Date(hist[0].momento).getTime(), t1 = new Date(hist[hist.length - 1].momento).getTime() || t0 + 1;
-    const pts = hist.map((h) => [((new Date(h.momento).getTime() - t0) / Math.max(1, t1 - t0)) * 600, 115 - Number(h.p[alvo]) * 110]);
+    // mesma escala do feed: se a chance anda pouco, o gráfico aproxima (mas sempre mostra a marca de 50%)
+    const vals = hist.map((h) => Number(h.p[alvo]));
+    let lo = Math.min(...vals, 0.5), hi = Math.max(...vals, 0.5);
+    const meio = (lo + hi) / 2, faixa = Math.max(0.2, hi - lo) / 2 + 0.03;
+    lo = Math.max(0, meio - faixa); hi = Math.min(1, meio + faixa);
+    const Y = (v) => 112 - ((v - lo) / (hi - lo)) * 104;
+    const pts = hist.map((h, i) => [((new Date(h.momento).getTime() - t0) / Math.max(1, t1 - t0)) * 600, Y(vals[i])]);
+    const linha = pts.map((p) => p.map((x) => x.toFixed(1)).join(',')).join(' ');
     const svg = $('hist');
-    svg.innerHTML = '<line x1="0" x2="600" y1="60" y2="60" stroke="var(--line)" stroke-dasharray="4 4"/>' +
-      `<polyline fill="none" stroke="var(--brand)" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${pts.map((p) => p.map((x) => x.toFixed(1)).join(',')).join(' ')}"/>`;
-    $('hist-leg').textContent = T(`Chance de "${ops[alvo]}" desde ${data(hist[0].momento)}: de ${pct(hist[0].p[alvo])} para ${pct(hist[hist.length - 1].p[alvo])}. A linha tracejada marca 50%.`,
-      `Chance of "${ops[alvo]}" since ${data(hist[0].momento)}: from ${pct(hist[0].p[alvo])} to ${pct(hist[hist.length - 1].p[alvo])}. The dashed line marks 50%.`);
+    $('caixa-hist').hidden = false;
+    svg.innerHTML = `<polygon fill="color-mix(in srgb, var(--brand) 12%, transparent)" points="0,120 ${linha} 600,120"/>`
+      + `<line x1="0" x2="600" y1="${Y(0.5).toFixed(1)}" y2="${Y(0.5).toFixed(1)}" stroke="var(--muted)" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>`
+      + `<polyline fill="none" stroke="var(--brand)" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${linha}"/>`;
+    const caixaG = svg.parentNode; caixaG.style.position = 'relative';
+    caixaG.querySelectorAll('.rot-graf').forEach((x) => x.remove());
+    const topo = svg.getBoundingClientRect().top - caixaG.getBoundingClientRect().top;
+    const r50 = el('span', { class: 'mudo rot-graf', style: `position:absolute;left:2px;top:${topo + (Y(0.5) / 120) * svg.clientHeight - 18}px;font-size:.72rem` }, '50%');
+    const rFim = el('b', { class: 'rot-graf', style: `position:absolute;right:2px;top:${topo + (pts[pts.length - 1][1] / 120) * svg.clientHeight - 22}px;font-size:.85rem;color:var(--brand)` }, pct(vals[vals.length - 1]));
+    caixaG.append(r50, rFim);
+    $('hist-leg').textContent = T(`Chance de "${ops[alvo]}" desde ${data(hist[0].momento)}: de ${pct(hist[0].p[alvo])} para ${pct(hist[hist.length - 1].p[alvo])}. A linha tracejada marca 50%. Não é o preço: é a chance do Eco.`,
+      `Chance of "${ops[alvo]}" since ${data(hist[0].momento)}: from ${pct(hist[0].p[alvo])} to ${pct(hist[hist.length - 1].p[alvo])}. The dashed line marks 50%. It isn’t the price: it’s Eco’s chance.`);
     $('caixa-hist').hidden = false;
   }
   // fonte e método
