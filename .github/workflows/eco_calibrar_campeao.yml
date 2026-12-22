@@ -1,0 +1,43 @@
+name: Eco Futebol - calibrar o "Quem vai ser campeão?"
+
+# Roda só quando alguém manda (botão "Run workflow"). Testa a simulação do campeão em temporadas passadas
+# e grava a "dose" certa de incerteza em modelos/campeao_calibracao.json (o robô do futebol passa a usar sozinho).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  calibrar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Buscar o motor (repositório privado)
+        uses: actions/checkout@v4
+        with:
+          repository: ECO-FORECAST/eco-motor
+          token: ${{ secrets.MOTOR_TOKEN }}
+          path: motor
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Instalar bibliotecas
+        run: pip install -q numpy
+
+      - name: Calibrar com temporadas passadas
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: cd motor && python calibrar_campeao.py
+
+      - name: Guardar o resultado no motor
+        run: |
+          cd motor
+          git config user.name "eco-robo"
+          git config user.email "eco-robo@users.noreply.github.com"
+          git add modelos/campeao_calibracao.json
+          git commit -q -m "Eco Futebol: calibração do campeão $(date -u +%Y-%m-%d)" || echo "sem mudança"
+          for t in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 10; done
