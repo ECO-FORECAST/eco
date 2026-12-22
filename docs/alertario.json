@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-22T14:05:00",
+  "atualizado_local": "2026-12-22T14:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-22T14:00:00",
-  "janela": "14:00 às 17:00 de 22/12",
+  "leitura_local": "2026-12-22T14:30:00",
+  "janela": "14:30 às 17:30 de 22/12",
   "estacoes": [
    {
     "cod": 1,
@@ -228,7 +228,7 @@
     "nome": "Grota Funda",
     "lat": -23.01444,
     "lon": -43.52139,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -237,7 +237,7 @@
     "nome": "Campo Grande",
     "lat": -22.90361,
     "lon": -43.56194,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -291,7 +291,7 @@
     "nome": "São Cristóvão",
     "lat": -22.89667,
     "lon": -43.22167,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -306,10 +306,10 @@
    }
   ],
   "placar": {
-   "n": 8510,
+   "n": 8543,
    "dias": 10,
    "desde": "13/12/2026",
-   "chuva_pct": 17.8,
+   "chuva_pct": 17.7,
    "ganho_pct": 51.1,
    "acerto_pct": 90.8
   }
