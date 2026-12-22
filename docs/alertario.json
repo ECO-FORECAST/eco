@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-22T15:35:00",
+  "atualizado_local": "2026-12-22T16:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-22T15:30:00",
-  "janela": "15:30 às 18:30 de 22/12",
+  "leitura_local": "2026-12-22T16:00:00",
+  "janela": "16:00 às 19:00 de 22/12",
   "estacoes": [
    {
     "cod": 1,
@@ -102,9 +102,9 @@
     "nome": "Irajá",
     "lat": -22.82694,
     "lon": -43.33694,
-    "prob_3h": 2,
-    "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": null
+    "prob_3h": null,
+    "chuva_1h_mm": null,
+    "chuva_24h_mm": 0.0
    },
    {
     "cod": 12,
@@ -306,10 +306,10 @@
    }
   ],
   "placar": {
-   "n": 8609,
+   "n": 8641,
    "dias": 10,
    "desde": "13/12/2026",
-   "chuva_pct": 17.6,
+   "chuva_pct": 17.5,
    "ganho_pct": 51.1,
    "acerto_pct": 90.9
   }
