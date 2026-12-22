@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22T17:02:01.938268-03:00",
+ "atualizado": "2026-12-22T17:17:00.926693-03:00",
  "jogos": [
   {
    "id": 1557527,
@@ -262,6 +262,28 @@
     0.2559,
     0.274,
     0.4701
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557540,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-29T17:15:00-03:00",
+   "estadio": "Hill Dickinson Stadium",
+   "mandante": {
+    "nome": "Everton",
+    "escudo": "escudos/45.png"
+   },
+   "visitante": {
+    "nome": "Manchester City",
+    "escudo": "escudos/50.png"
+   },
+   "prob": [
+    0.1773,
+    0.264,
+    0.5587
    ],
    "escalacao_confirmada": false
   },
