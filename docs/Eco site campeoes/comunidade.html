@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eco · Entrar</title>
+<meta name="description" content="Comunidade Eco: a rede social global de inteligência preditiva. Vote nos jogos, veja o resultado da comunidade e compare com o Eco.">
+<meta property="og:site_name" content="Eco">
+<meta property="og:image" content="https://ecoforecast.ai/marca/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="marca/favicon.svg?v=2" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" hreflang="pt-BR" href="https://ecoforecast.ai/comunidade.html?lang=pt">
+<link rel="alternate" hreflang="en" href="https://ecoforecast.ai/comunidade.html?lang=en">
+<link rel="alternate" hreflang="es" href="https://ecoforecast.ai/comunidade.html?lang=es">
+<link rel="alternate" hreflang="fr" href="https://ecoforecast.ai/comunidade.html?lang=fr">
+<link rel="alternate" hreflang="de" href="https://ecoforecast.ai/comunidade.html?lang=de">
+<link rel="alternate" hreflang="it" href="https://ecoforecast.ai/comunidade.html?lang=it">
+<link rel="alternate" hreflang="ja" href="https://ecoforecast.ai/comunidade.html?lang=ja">
+<link rel="alternate" hreflang="x-default" href="https://ecoforecast.ai/comunidade.html">
+<meta name="theme-color" content="#1E7BEF">
+<link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eco">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="estilo.css?v=20261220">
+<script src="i18n.js?v=20261221x"></script>
+<script src="social.js?v=20261221t"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  .com-abas { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 14px; }
+  .com-abas button { border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); border-radius:999px; padding:8px 14px; font:inherit; font-size:.92rem; cursor:pointer; }
+  .com-abas button.ativo { background:var(--brand); border-color:var(--brand); color:#fff; }
+  .pilha > * + * { margin-top:12px; }
+  .linha { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .entre { justify-content:space-between; }
+  .mudo { color:var(--muted); font-size:.88rem; }
+  .b { border:0; background:var(--brand); color:#fff; border-radius:10px; padding:9px 14px; font:inherit; font-weight:600; cursor:pointer; }
+  .b:disabled { opacity:.5; cursor:default; }
+  .b2 { border:1px solid var(--line-strong); background:transparent; color:var(--ink); border-radius:10px; padding:6px 10px; font:inherit; font-size:.85rem; cursor:pointer; }
+  .lnk { border:0; background:none; color:var(--muted); font:inherit; font-size:.82rem; cursor:pointer; padding:2px 4px; }
+  .lnk:hover { color:var(--ink); text-decoration:underline; }
+  input[type=email], input[type=text], textarea { width:100%; box-sizing:border-box; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); border-radius:10px; padding:10px 12px; font:inherit; }
+  textarea { min-height:70px; resize:vertical; }
+  .tres { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:10px 0 6px; }
+  .tres label { display:flex; flex-direction:column; gap:4px; font-size:.8rem; color:var(--muted); }
+  .tres input { width:100%; box-sizing:border-box; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); border-radius:10px; padding:9px; font:inherit; font-size:1.05rem; text-align:center; }
+  .soma { font-size:.85rem; }
+  .soma.erro { color:var(--danger); }
+  .ok { color:#1a7f37; font-size:.85rem; }
+  .erro-msg { color:var(--danger); font-size:.88rem; }
+  .post .autor { font-weight:700; }
+  .post p { margin:6px 0; white-space:pre-wrap; word-wrap:break-word; }
+  .respostas { margin-left:14px; padding-left:12px; border-left:2px solid var(--line); }
+  .tabela { width:100%; border-collapse:collapse; font-size:.92rem; }
+  .tabela th, .tabela td { padding:8px 6px; border-bottom:1px solid var(--line); text-align:left; }
+  .tabela td.n, .tabela th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .eu { background:var(--brand-soft); }
+  .selo { display:inline-block; font-size:.75rem; border-radius:999px; padding:2px 8px; background:var(--brand-soft); color:var(--brand); }
+  .bt-google { display:flex; align-items:center; justify-content:center; gap:12px; width:100%; max-width:360px; margin:6px auto 0; padding:13px 18px;
+    border:1.5px solid var(--line-strong); border-radius:999px; background:#fff; color:#1f1f1f; font:inherit; font-weight:600; font-size:1rem; cursor:pointer; }
+  .bt-google:hover { border-color:var(--brand); box-shadow:var(--shadow); }
+  #gis-botao { display:flex; justify-content:center; min-height:44px; margin:6px auto 0; }
+  .aviso-app { background:var(--brand-soft); border-radius:14px; padding:14px 16px; text-align:left; }
+  .aviso-app b { display:block; margin-bottom:4px; }
+  .aviso-app .linha { margin-top:10px; gap:8px; flex-wrap:wrap; }
+  .aviso-app a.b { text-decoration:none; }
+  .escolhas { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:10px 0 8px; }
+  .escolhas button { border:1.5px solid var(--line-strong); background:var(--surface); color:var(--ink); border-radius:12px; padding:12px 6px; font:inherit; font-weight:600; cursor:pointer; line-height:1.2; }
+  .escolhas button:hover { border-color:var(--brand); }
+  .escolhas button.sel { background:var(--brand); border-color:var(--brand); color:#fff; }
+  .escolhas button:disabled { cursor:default; }
+  .mencao { color:var(--brand); font-weight:600; }
+  .secao-jogos { font-size:1.05rem; margin:18px 0 0; display:flex; align-items:center; gap:8px; }
+  .ponto-vivo { width:9px; height:9px; border-radius:50%; background:#d93a3a; display:inline-block; animation:pulsa 1.4s infinite; }
+  @keyframes pulsa { 50% { opacity:.25; } }
+  .link-fora { color:var(--brand); word-break:break-all; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header class="topo-site"><div class="dentro">
+  <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca.rede">A rede social global de inteligência preditiva</small></span></a>
+  <nav class="abas" aria-label="Menu"><a href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="buscar.html"><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav>
+</div></header>
+
+<main class="pagina"><div class="dentro pilha" style="max-width:760px">
+  <section>
+    <h1 id="titulo" style="margin-bottom:2px">Comunidade Eco</h1>
+    <p id="lema" style="margin:0 0 8px;color:var(--brand);font-weight:700">A rede social global de inteligência preditiva</p>
+    <p class="mudo" id="sub">Vote nos jogos, no mercado e nas enquetes da galera. Votou, já vê como a galera votou. Depois do resultado, veja quem acertou mais: você, o Eco ou os outros.</p>
+  </section>
+
+  <!-- entrar -->
+  <section class="cartao pilha" id="caixa-entrar" hidden style="text-align:center">
+    <h2 style="margin:0" id="t-entrar">Entrar</h2>
+    <div class="aviso-app" id="aviso-app" hidden>
+      <b id="t-app-tit">Abra no navegador para entrar com o Google</b>
+      <span id="t-app-exp">Você abriu o Eco por dentro de outro aplicativo. Por segurança, o Google só permite entrar pelo Safari ou pelo Chrome.</span>
+      <div class="linha"><a class="b" id="bt-abrir-chrome" hidden>Abrir no Chrome</a><button class="b" id="bt-copiar-link">Copiar o link</button></div>
+      <span class="mudo" id="t-app-dica" style="display:block;margin-top:8px;font-size:.85rem">No iPhone: toque em ⋯ ou no ícone de compartilhar e escolha "Abrir no Safari".</span>
+    </div>
+    <div id="gis-botao" hidden></div>
+    <button class="bt-google" id="bt-google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="t-google">Continuar com Google</span></button>
+    <button class="lnk" id="bt-mostra-email" style="margin:0 auto;text-decoration:underline">Não tem conta Google? Entrar por e-mail</button>
+    <div id="form-email" class="pilha" hidden style="text-align:left">
+      <p class="mudo" id="t-entrar-exp" style="margin:0">Digite seu e-mail. Mandamos um link; é só clicar nele para entrar. Sem senha.</p>
+      <input type="email" id="email" placeholder="seu@email.com" autocomplete="email">
+      <div class="linha"><button class="b" id="bt-email">Receber link</button></div>
+    </div>
+    <span id="msg-entrar" class="mudo"></span>
+    <p class="mudo" id="t-termos" style="font-size:.8rem;margin:0">Comunidade exclusiva para maiores de 18 anos. Ao continuar, você concorda com os <a href="termos.html">Termos de Uso</a> e a <a href="privacidade.html">Política de Privacidade</a>. O Eco não é aposta: não há dinheiro envolvido.</p>
+  </section>
+
+  <!-- apelido -->
+  <section class="cartao pilha" id="caixa-apelido" hidden>
+    <h2 style="margin:0" id="t-apelido">Escolha seu apelido</h2>
+    <p class="mudo" id="t-apelido-exp">É o nome que os outros vão ver. De 3 a 24 caracteres: letras, números, ponto e sublinhado.</p>
+    <input type="text" id="apelido" maxlength="24" autocomplete="nickname">
+    <label class="mudo" style="display:flex;gap:8px;align-items:flex-start;font-size:.9rem"><input type="checkbox" id="aceite" style="margin-top:3px">
+      <span id="t-aceite">Tenho 18 anos ou mais e li e aceito os <a href="termos.html" target="_blank">Termos de Uso</a> e a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</span></label>
+    <div class="linha"><button class="b" id="bt-apelido">Salvar</button><span id="msg-apelido" class="erro-msg"></span></div>
+  </section>
+
+  <!-- conectado -->
+  <div id="area" hidden>
+    <div class="linha entre"><span class="mudo"><span id="t-ola">Olá,</span> <a id="meu-apelido" href="perfil.html" style="font-weight:700;color:inherit"></a> · <a href="perfil.html" id="t-meu-perfil">Meu perfil</a> · <a href="perguntas.html" id="t-perguntas">Perguntas</a></span><button class="lnk" id="bt-sair">Sair</button></div>
+    <div class="com-abas" role="tablist">
+      <button data-aba="jogos" class="ativo" id="ab-jogos">Jogos</button>
+      <button data-aba="meus" id="ab-meus">Meus resultados</button>
+      <button data-aba="conversa" id="ab-conversa">Conversa</button>
+      <button data-aba="placar" id="ab-placar">Placar</button>
+    </div>
+    <section id="p-jogos" class="pilha"></section>
+    <section id="p-meus" class="pilha" hidden></section>
+    <section id="p-conversa" class="pilha" hidden>
+      <div class="cartao pilha">
+        <textarea id="novo-post" maxlength="500"></textarea>
+        <div class="linha entre"><label class="mudo"><input type="checkbox" id="so-sigo"> <span id="t-so-sigo">Só quem eu sigo</span></label><button class="b" id="bt-post">Publicar</button></div>
+        <span id="msg-post" class="erro-msg"></span>
+      </div>
+      <div id="feed" class="pilha"></div>
+    </section>
+    <section id="p-placar" class="pilha" hidden></section>
+  </div>
+  <p class="mudo" id="carregando">…</p>
+</div></main>
+
+<nav class="barra-baixo" aria-label="Menu"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.inicio">Início</span></a><a href="buscar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24-1.42 1.42-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10zm6 0V4h4v17zm6 0v-7h4v7z"/></svg><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg><span data-i18n="nav.perfil">Perfil</span></a></nav>
+<footer class="rodape"><div class="dentro"><div class="colunas"><div>
+  <p class="assinatura" data-i18n="assinatura">Eco · Inteligência para um mundo incerto</p>
+  <p><a href="termos.html" data-i18n="rod.termos">Termos de Uso</a> · <a href="privacidade.html" data-i18n="rod.priv">Política de Privacidade</a></p>
+</div></div></div></footer>
+
+<script>
+// guarda para onde voltar depois do login (só páginas do próprio Eco)
+(function () {
+  const v = new URLSearchParams(location.search).get('volta');
+  if (v && /^[a-z0-9_-]+\.html(\?[^\s<>"]*)?$/i.test(v)) { try { sessionStorage.setItem('eco_volta', v); } catch (e) {} }
+  let atual = null; try { atual = sessionStorage.getItem('eco_volta'); } catch (e) {}
+  if (atual && /^(jogo|pergunta)\.html/.test(atual)) document.addEventListener('DOMContentLoaded', () => {
+    const p = document.createElement('p'); p.className = 'cartao'; p.style.cssText = 'margin:0 0 12px;background:var(--brand-soft)';
+    p.textContent = ECO.t(atual.startsWith('jogo') ? 'Entre ou crie sua conta grátis. Depois você volta direto para o jogo que escolheu.' : 'Entre ou crie sua conta grátis. Depois você volta direto para a pergunta que escolheu.',
+      atual.startsWith('jogo') ? 'Sign in or create your free account. You’ll go straight back to the match you picked.' : 'Sign in or create your free account. You’ll go straight back to the question you picked.');
+    const m = document.querySelector('main .dentro') || document.querySelector('main'); if (m) m.prepend(p);
+  });
+})();
+</script>
+<script>
+(async function () {
+  const SUPABASE_URL = 'https://ukkbripnrgsdegnxxqwa.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_x2Olc-rTdo1sA0lOJw1pGw_kTI1FvVU';   // chave pública: feita para ficar no site
+  const T = (pt, en) => ECO.t(pt, en);
+  const VERSAO_TERMOS = '1.0';   // versão dos Termos e da Política em vigor
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, attrs, ...filhos) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+    for (const f of filhos) if (f != null) e.append(f);
+    return e;
+  };
+  const quando = (iso) => new Date(iso).toLocaleString(ECO.loc, { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const pct = (v) => Math.round(Number(v) * 100) + '%';
+  const erroAmigavel = (e) => {
+    const m = (e && (e.message || e.error_description)) || String(e);
+    if (m.includes('ECO_FILTRO')) return T('A publicação tem palavras que não são permitidas no Eco.', 'Your post contains words that are not allowed on Eco.');
+    if (m.includes('ECO_LIMITE')) return T('Muitas publicações seguidas. Tente de novo daqui a pouco.', 'Too many posts in a row. Try again in a while.');
+    if (m.includes('row-level security')) return T('Não deu: o jogo já começou ou você não tem permissão.', 'Not allowed: the match has started or you lack permission.');
+    if (m.includes('perfis_apelido_key') || m.includes('duplicate key')) return T('Esse apelido já existe. Escolha outro.', 'That nickname is taken. Pick another.');
+    if (m.includes('apelido_check')) return T('Apelido inválido: 3 a 24 caracteres, só letras, números, ponto e sublinhado.', 'Invalid nickname: 3–24 characters, letters, digits, dot and underscore only.');
+    if (m.toLowerCase().includes('rate limit')) return T('Muitos pedidos de e-mail. Espere alguns minutos e tente de novo.', 'Too many email requests. Wait a few minutes and try again.');
+    return T('Algo deu errado: ', 'Something went wrong: ') + m;
+  };
+
+  // textos fixos em inglês
+  if (ECO.en) {
+    const tx = { 'aba-com': 'Community', titulo: 'Eco Community', lema: 'The global social network for predictive intelligence',
+      sub: 'Vote on matches, markets and community polls. Once you vote, you see how everyone voted. After the result, see who did best: you, Eco or everyone else.',
+      't-entrar': 'Sign in', 't-entrar-exp': 'Type your email. We send you a link; click it to sign in. No password.',
+      'bt-email': 'Send link', 't-google': 'Continue with Google', 'bt-mostra-email': 'No Google account? Sign in with email', 't-termos': 'By signing in you agree to treat the community with respect. Eco is not betting: no money is involved.',
+      't-apelido': 'Choose your nickname', 't-apelido-exp': 'This is the name others will see. 3 to 24 characters: letters, digits, dot and underscore.',
+      'bt-apelido': 'Save', 't-ola': 'Hi,', 't-meu-perfil': 'My profile', 't-perguntas': 'Questions', 'bt-sair': 'Sign out', 'ab-jogos': 'Matches', 'ab-meus': 'My results',
+      'ab-conversa': 'Talk', 'ab-placar': 'Leaderboard', 't-so-sigo': 'Only people I follow', 'bt-post': 'Post' };
+    for (const [k, v] of Object.entries(tx)) if ($(k)) $(k).textContent = ECO.tr(v);
+    $('t-termos').innerHTML = ECO.tr('Community for adults 18+ only. By continuing you agree to the <a href="termos.html">Terms of Use</a> and the <a href="privacidade.html">Privacy Policy</a> Eco is not betting: no money is involved.');
+    $('t-aceite').innerHTML = ECO.tr('I am 18 or older and I have read and accept the <a href="termos.html" target="_blank">Terms of Use</a> and the <a href="privacidade.html" target="_blank">Privacy Policy</a>.');
+    document.title = ECO.tr('Eco · Community');
+  }
+  $('novo-post').placeholder = T('O que você acha dos jogos de hoje?', 'What do you think about today’s matches?');
+
+  if (!window.supabase) { $('carregando').textContent = T('Não foi possível carregar a comunidade. Recarregue a página.', 'Could not load the community. Reload the page.'); return; }
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  let eu = null, meuPerfil = null, bloqueados = new Set(), sigo = new Set();
+
+  // ---------- entrar ----------
+  $('bt-email').onclick = async () => {
+    const email = $('email').value.trim();
+    if (!email.includes('@')) { $('msg-entrar').textContent = T('Digite um e-mail válido.', 'Enter a valid email.'); return; }
+    $('bt-email').disabled = true;
+    const volta = location.origin + location.pathname + (ECO.en ? '?lang=' + ECO.lang : '');
+    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: volta } });
+    $('bt-email').disabled = false;
+    $('msg-entrar').textContent = error ? erroAmigavel(error) : T('Pronto! Abra seu e-mail e clique no link (veja também o spam).', 'Done! Open your email and click the link (check spam too).');
+  };
+  $('bt-google').onclick = async () => {
+    const volta = location.origin + location.pathname + (ECO.en ? '?lang=' + ECO.lang : '');
+    const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: volta } });
+    if (error) $('msg-entrar').textContent = erroAmigavel(error);
+  };
+  // ---------- Google direto no site (mostra "ecoforecast.ai", não o endereço do Supabase) ----------
+  const GOOGLE_CLIENT_ID = '112284362445-prpicl50v88oep3mjpm8uj0k2jaheadf.apps.googleusercontent.com';  // público por natureza
+  const ua = navigator.userAgent || '';
+  const ehIOS = /iPhone|iPad|iPod/.test(ua);
+  const ehAndroid = /Android/.test(ua);
+  const dentroDeApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly|Bytedance|Twitter|LinkedInApp|Snapchat|Pinterest|WhatsApp|Claude/i.test(ua)
+    || (ehAndroid && /; wv\)/.test(ua))
+    || (ehIOS && !/Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua));
+  if (dentroDeApp) {
+    $('bt-google').hidden = true;
+    $('aviso-app').hidden = false;
+    if (ehAndroid) {
+      const a = $('bt-abrir-chrome');
+      a.hidden = false;
+      a.href = 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=https;package=com.android.chrome;end';
+      $('t-app-dica').hidden = true;
+    }
+    if (ECO.en) {
+      $('t-app-tit').textContent = 'Open in your browser to sign in with Google';
+      $('t-app-exp').textContent = 'You opened Eco inside another app. For security, Google only allows sign-in from Safari or Chrome.';
+      $('bt-abrir-chrome').textContent = 'Open in Chrome';
+      $('t-app-dica').textContent = 'On iPhone: tap ⋯ or the share icon and choose "Open in Safari".';
+    }
+    $('bt-copiar-link').textContent = T('Copiar o link', 'Copy link');
+    $('bt-copiar-link').onclick = async () => {
+      try { await navigator.clipboard.writeText(location.href); $('bt-copiar-link').textContent = T('Link copiado! Cole no Safari ou Chrome', 'Copied! Paste it in Safari or Chrome'); }
+      catch (e) { prompt(T('Copie este link e abra no Safari ou Chrome:', 'Copy this link and open it in Safari or Chrome:'), location.href); }
+    };
+  } else {
+    // botão oficial do Google; se não carregar em 5 s, fica o botão antigo
+    const sha256 = async (txt) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt))))
+      .map((b) => b.toString(16).padStart(2, '0')).join('');
+    const nonceCru = Array.from(crypto.getRandomValues(new Uint8Array(16))).map((b) => b.toString(16).padStart(2, '0')).join('');
+    const sc = document.createElement('script');
+    sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+    sc.onload = async () => {
+      try {
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          nonce: await sha256(nonceCru),
+          ux_mode: 'popup',
+          itp_support: true,
+          callback: async (resp) => {
+            $('msg-entrar').textContent = T('Entrando…', 'Signing in…');
+            const { error } = await sb.auth.signInWithIdToken({ provider: 'google', token: resp.credential, nonce: nonceCru });
+            $('msg-entrar').textContent = error ? erroAmigavel(error) : '';
+          },
+        });
+        const w = $('caixa-entrar').clientWidth; const largura = w ? Math.min(360, Math.max(240, w - 40)) : 320;
+        google.accounts.id.renderButton($('gis-botao'), { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with',
+          logo_alignment: 'center', width: largura, locale: ECO.en ? ECO.lang : 'pt-BR' });
+        $('gis-botao').hidden = false;
+        $('bt-google').hidden = true;
+      } catch (e) { /* fica o botão antigo */ }
+    };
+    document.head.appendChild(sc);
+  }
+  $('bt-mostra-email').onclick = () => { $('form-email').hidden = false; $('bt-mostra-email').hidden = true; $('email').focus(); };
+  $('bt-sair').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+
+  $('bt-apelido').onclick = async () => {
+    const ap = $('apelido').value.trim();
+    if (!$('aceite').checked) { $('msg-apelido').textContent = T('Para continuar, confirme que tem 18 anos ou mais e aceita os Termos e a Política.', 'To continue, confirm you are 18 or older and accept the Terms and the Policy.'); return; }
+    const { error } = await sb.from('perfis').insert({ id: eu.id, apelido: ap, maior_18: true, aceite_versao: VERSAO_TERMOS });
+    if (error) {
+      const m = error.message || '';
+      $('msg-apelido').textContent = m.includes('row-level security')
+        ? T('Esse apelido está reservado. Escolha outro.', 'That nickname is reserved. Pick another one.') : erroAmigavel(error);
+      return;
+    }
+    iniciar();
+  };
+
+  // ---------- abas ----------
+  document.querySelectorAll('.com-abas button').forEach((b) => b.onclick = () => {
+    document.querySelectorAll('.com-abas button').forEach((x) => x.classList.toggle('ativo', x === b));
+    for (const a of ['jogos', 'meus', 'conversa', 'placar']) $('p-' + a).hidden = a !== b.dataset.aba;
+    ({ jogos: mostrarJogos, meus: mostrarMeus, conversa: mostrarFeed, placar: mostrarPlacar })[b.dataset.aba]();
+  });
+
+  // ---------- próximos jogos: duas rodadas por jogo ----------
+  // Antes do jogo: vota até 15 min antes do apito; aí fecha e o resultado da comunidade aparece.
+  // Ao vivo: abre no apito, fecha aos 85 minutos; aí o resultado aparece. Quem manda no relógio é o banco.
+  const MIN = 60000;
+  const minutoEst = (j) => {
+    if (j.status === 'intervalo') return 45;
+    if (j.status === 'ao_vivo') return (j.minuto || 0) + Math.floor((Date.now() - new Date(j.atualizado)) / MIN);
+    return Math.floor((Date.now() - new Date(j.inicio)) / MIN);
+  };
+  const fase = (j) => {
+    const ini = new Date(j.inicio).getTime(), agora = Date.now();
+    if (agora < ini - 15 * MIN) return 'pre_aberta';
+    if (agora < ini) return 'pre_fechada';
+    if (agora < ini + 120 * MIN && minutoEst(j) < 85) return 'aovivo_aberta';
+    return 'aovivo_fechada';
+  };
+  const barra = (rot, p) => el('div', { class: 'mudo', style: 'margin-top:4px' }, el('b', {}, rot + ': '), p.map(pct).join(' / '));
+
+  let escolhaPendente = false;   // a pessoa marcou um time e ainda não confirmou: a atualização automática espera
+  async function mostrarJogos(silencioso) {
+    const caixa = $('p-jogos'); if (!silencioso) caixa.replaceChildren(el('p', { class: 'mudo' }, '…'));   // na atualização automática não pisca
+    const desde = new Date(Date.now() - 3 * 3600 * 1000).toISOString(), ate = new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString();
+    const { data: jogos, error } = await sb.from('eventos').select('id,competicao,mandante,visitante,inicio,status,minuto,atualizado,placar,eco_p,eco_p15')
+      .in('status', ['agendado', 'ao_vivo', 'intervalo']).gt('inicio', desde).lt('inicio', ate).order('inicio').limit(60);
+    if (error) { if (!silencioso) caixa.replaceChildren(el('p', { class: 'erro-msg' }, erroAmigavel(error))); return; }
+    const ids = (jogos || []).map((j) => j.id);
+    const [{ data: meus }, { data: resumo }] = ids.length ? await Promise.all([
+      sb.from('palpites').select('evento,rodada,p_casa,p_empate,p_fora,minuto').eq('usuario', eu.id).in('evento', ids),
+      sb.from('comunidade_resumo').select('*').in('evento', ids)]) : [{ data: [] }, { data: [] }];
+    const chave = (e, r) => e + '|' + r;
+    const mapa = new Map((meus || []).map((p) => [chave(p.evento, p.rodada), p]));
+    const com = new Map((resumo || []).map((r) => [chave(r.evento, r.rodada), r]));
+    caixa.replaceChildren(el('div', { class: 'cartao mudo' },
+      el('b', {}, T('Como funciona. ', 'How it works. ')),
+      T('Cada jogo tem duas rodadas. Antes do jogo: escolha quem vence, ou empate, até 15 minutos antes do apito (cada pessoa vota uma vez, sem mudar depois); votou, já vê como a galera votou; nessa hora a votação fecha e o resultado fica visível para todos. Ao vivo: a votação reabre no apito e fecha aos 85 minutos, quando o resultado aparece. Enquanto a rodada está aberta, ninguém vê o voto de cada pessoa: quem votou vê só o total da galera.',
+        'Each match has two rounds. Pre-match: pick the winner, or a draw, until 15 minutes before kick-off (one vote per person, no changes); once you vote you see how everyone voted; then voting closes and the result is visible to all. Live: voting reopens at kick-off and closes at 85 minutes, when the result is shown. While a round is open, nobody sees other people’s votes.')));
+    if (!jogos || !jogos.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('Nenhum jogo nos próximos dias. Os próximos aparecem aqui assim que entram na agenda.', 'No matches in the coming days. New ones appear here as soon as they are scheduled.'))); return; }
+    // ao vivo em cima, separado dos próximos
+    const vivos = jogos.filter((j) => fase(j).startsWith('aovivo')), proximos = jogos.filter((j) => !fase(j).startsWith('aovivo'));
+    const secao = (titulo, lista, vivo) => {
+      if (!lista.length) return;
+      caixa.append(el('h2', { class: 'secao-jogos' }, vivo ? el('span', { class: 'ponto-vivo' }) : null, titulo));
+      for (const j of lista) caixa.append(cartaoJogo(j, fase(j), (r) => mapa.get(chave(j.id, r)), (r) => com.get(chave(j.id, r))));
+    };
+    secao(T('Ao vivo agora', 'Live now') + ` (${vivos.length})`, vivos, true);
+    secao(T('Próximos jogos', 'Upcoming matches'), proximos, false);
+  }
+
+  const escolhaDe = (v) => v ? [v.p_casa, v.p_empate, v.p_fora].indexOf(Math.max(v.p_casa, v.p_empate, v.p_fora)) : null;
+  const nomes = (j) => [j.mandante, T('Empate', 'Draw'), j.visitante];
+
+  function formVoto(j, rodada, meu) {   // votou, acabou: o voto não muda depois de dado
+    let escolha = escolhaDe(meu);
+    const nm = nomes(j);
+    const botoes = nm.map((nome, n) => el('button', { type: 'button', onclick: () => { escolha = n; escolhaPendente = true; marcar(); } }, nome));
+    const msg = el('span', {});
+    const bt = el('button', { class: 'b' }, T('Votar', 'Vote'));
+    const travar = () => { botoes.forEach((b) => (b.disabled = true)); bt.hidden = true; };
+    const marcar = () => { botoes.forEach((b, n) => b.classList.toggle('sel', n === escolha)); bt.disabled = escolha == null; };
+    marcar();
+    if (meu) { travar(); msg.className = 'ok'; msg.textContent = T('Seu voto: ', 'Your vote: ') + nm[escolha] + T(' (registrado)', ' (recorded)'); }
+    bt.onclick = async () => {
+      if (!confirm(T(`Confirmar voto em ${nm[escolha]}? Depois de votar não dá para mudar.`, `Confirm your vote for ${nm[escolha]}? You can’t change it afterwards.`))) return;
+      bt.disabled = true;
+      const v = [0, 0, 0]; v[escolha] = 100;
+      const { error } = await sb.from('palpites').insert({ usuario: eu.id, evento: j.id, rodada, p_casa: v[0], p_empate: v[1], p_fora: v[2] });
+      if (error) {
+        const dup = /duplicate|permission denied/i.test(error.message || '');
+        msg.className = 'erro-msg'; msg.textContent = dup ? T('Você já votou nesta rodada.', 'You already voted in this round.') : erroAmigavel(error);
+        if (dup) travar(); else bt.disabled = false;
+        return;
+      }
+      escolhaPendente = false; travar(); msg.className = 'ok';
+      msg.textContent = T('Voto registrado: ', 'Vote recorded: ') + nm[escolha] + (rodada === 'pre'
+        ? T('. Veja abaixo como a galera votou.', '. See below how everyone voted.')
+        : T('. Veja abaixo como a galera votou.', '. See below how everyone voted.'));
+    };
+    return el('div', {}, el('div', { class: 'escolhas' }, ...botoes), el('div', { class: 'linha entre' }, msg, bt));
+  }
+
+  function cartaoJogo(j, f, meuDe, comDe) {
+    const ao = f.startsWith('aovivo');
+    const mt = () => { const m = j.minuto || 0, e = Math.min(minutoEst(j), m + 16); return m <= 45 && e > 45 ? '45+’' : e > 90 ? '90+’' : e + '’'; };
+    const situacao = ao ? (j.status === 'intervalo' ? T('Intervalo', 'Half-time') : (j.placar ? j.placar.replace('-', ' × ') + ' · ' : '') + (j.status === 'ao_vivo' ? ((j.minuto || 0) > 45 ? T('2º tempo', '2nd half') : T('1º tempo', '1st half')) + ' · ' + mt() : T('ao vivo', 'live')))
+      : (j.competicao ? j.competicao + ' · ' : '') + quando(j.inicio);
+    const card = el('div', { class: 'cartao' },
+      el('div', { class: 'linha entre' }, el('b', {}, j.mandante + ' × ' + j.visitante), el('span', { class: ao ? 'selo' : 'mudo' }, situacao)));
+    const mostraRodada = (r, titulo) => {
+      const meu = meuDe(r), c = comDe(r);
+      const bloco = el('div', { style: 'margin-top:10px' }, el('b', {}, titulo));
+      const nm = nomes(j), comNomes = (p) => nm.map((n, i) => n + ' ' + pct(p[i])).join('  ·  ');
+      if (c) bloco.append(el('div', { class: 'mudo', style: 'margin-top:4px' }, el('b', {}, T(`Comunidade (${c.pessoas} ${c.pessoas === 1 ? 'pessoa' : 'pessoas'}): `, `Community (${c.pessoas}): `)), comNomes([c.casa / 100, c.empate / 100, c.fora / 100])));
+      else bloco.append(el('div', { class: 'mudo', style: 'margin-top:4px' }, T('Ninguém votou nesta rodada.', 'Nobody voted in this round.')));
+      if (r === 'pre' && (j.eco_p15 || j.eco_p)) bloco.append(el('div', { class: 'mudo', style: 'margin-top:4px' }, el('b', {}, 'Eco: '), comNomes((j.eco_p15 || j.eco_p).map(Number))));
+      if (meu) bloco.append(el('div', { class: 'mudo', style: 'margin-top:4px' }, el('b', {}, T('Seu voto: ', 'Your vote: ')), nm[escolhaDe(meu)]));
+      return bloco;
+    };
+    if (f === 'pre_aberta') {
+      card.append(el('p', { class: 'mudo', style: 'margin:8px 0 0' }, T('Rodada antes do jogo: aberta até ', 'Pre-match round: open until ') + new Date(new Date(j.inicio).getTime() - 15 * MIN).toLocaleTimeString(ECO.loc, { hour: '2-digit', minute: '2-digit' })));
+      card.append(formVoto(j, 'pre', meuDe('pre')));
+    } else {
+      card.append(mostraRodada('pre', T('Antes do jogo (fechada)', 'Pre-match (closed)')));
+      if (f === 'pre_fechada') card.append(el('p', { class: 'mudo', style: 'margin:10px 0 0' }, T('A rodada ao vivo abre no apito.', 'The live round opens at kick-off.')));
+      if (f === 'aovivo_aberta') {
+        card.append(el('p', { style: 'margin:12px 0 0' }, el('b', {}, T('Rodada ao vivo: aberta até os 85 minutos', 'Live round: open until minute 85'))));
+        card.append(formVoto(j, 'aovivo', meuDe('aovivo')));
+      }
+      if (f === 'aovivo_fechada') card.append(mostraRodada('aovivo', T('Ao vivo (fechada aos 85’)', 'Live (closed at 85’)')));
+    }
+    card.append(el('p', { style: 'margin:12px 0 0' }, el('a', { href: 'jogo.html?id=' + j.id + (ECO.en ? '&lang=' + ECO.lang : '') },
+      ao ? T('Acompanhar ao vivo: lances e comentários →', 'Follow live: match events and comments →') : T('Página do jogo e comentários →', 'Match page and comments →'))));
+    return card;
+  }
+
+  // ---------- meus resultados ----------
+  async function mostrarMeus() {
+    const caixa = $('p-meus'); caixa.replaceChildren(el('p', { class: 'mudo' }, '…'));
+    const { data, error } = await sb.from('palpites').select('evento,rodada,minuto,atualizado,p_casa,p_empate,p_fora,eventos(mandante,visitante,inicio,status,resultado,placar,eco_p,eco_p15)').eq('usuario', eu.id).order('criado', { ascending: false }).limit(200);
+    if (error) { caixa.replaceChildren(el('p', { class: 'erro-msg' }, erroAmigavel(error))); return; }
+    const fechados = (data || []).filter((p) => p.eventos && p.eventos.resultado != null);
+    caixa.replaceChildren();
+    if (!fechados.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('Seus votos aparecem aqui quando os jogos terminam.', 'Your votes show up here once the matches end.'))); return; }
+    const vivos = [...new Set(fechados.filter((p) => p.rodada === 'aovivo').map((p) => p.evento))];
+    const fotos = new Map();
+    if (vivos.length) {
+      const { data: fs } = await sb.from('eco_aovivo').select('evento,momento,p').in('evento', vivos);
+      for (const f of fs || []) { if (!fotos.has(f.evento)) fotos.set(f.evento, []); fotos.get(f.evento).push(f); }
+    }
+    const ecoDe = (p) => {
+      if (p.rodada === 'pre') return p.eventos.eco_p15 || p.eventos.eco_p;
+      const fs = fotos.get(p.evento) || []; if (!fs.length) return null;
+      const t = new Date(p.atualizado).getTime();
+      return fs.reduce((a, b) => Math.abs(new Date(b.momento) - t) < Math.abs(new Date(a.momento) - t) ? b : a).p;
+    };
+    const favorito = (p) => { const v = p.map(Number); return v.indexOf(Math.max(...v)); };
+    const soma = { pre: [0, 0, 0], aovivo: [0, 0, 0] };   // [meus acertos, acertos do Eco, jogos]
+    const lista = el('div', { class: 'pilha' });
+    for (const p of fechados) {
+      const e = p.eventos, nm = [e.mandante, T('Empate', 'Draw'), e.visitante], eco = ecoDe(p);
+      const meu = escolhaDe(p), acertei = meu === e.resultado;
+      const ecoFav = eco ? favorito(eco) : null, s = soma[p.rodada];
+      s[0] += acertei ? 1 : 0; s[2]++; if (eco) s[1] += ecoFav === e.resultado ? 1 : 0;
+      const rodadaTxt = p.rodada === 'pre' ? T('Antes do jogo', 'Pre-match') : T('Ao vivo', 'Live') + (p.minuto != null ? ' · ' + p.minuto + '’' : '');
+      lista.append(el('div', { class: 'cartao' },
+        el('div', { class: 'linha entre' }, el('b', {}, e.mandante + (e.placar ? ' ' + e.placar.replace('-', ' × ') + ' ' : ' × ') + e.visitante), el('span', { class: 'selo' }, rodadaTxt)),
+        el('p', { class: 'mudo', style: 'margin:6px 0 0' }, T('Seu voto: ', 'Your vote: ') + nm[meu] + (eco ? T('   ·   Favorito do Eco: ', '   ·   Eco’s pick: ') + nm[ecoFav] + ' (' + pct(eco[ecoFav]) + ')' : '')),
+        el('p', { class: acertei ? 'ok' : 'mudo', style: 'margin:6px 0 0' }, acertei ? T('Você acertou!', 'You got it right!') : T('Não foi desta vez.', 'Not this time.'))));
+    }
+    for (const [r, nome] of [['pre', T('Antes do jogo', 'Pre-match')], ['aovivo', T('Ao vivo', 'Live')]]) {
+      const [eu_, eco_, n] = soma[r]; if (!n) continue;
+      caixa.append(el('div', { class: 'cartao' }, el('b', {}, nome + ': '),
+        T(`você acertou ${eu_} de ${n} (${pct(eu_ / n)}). O Eco acertou ${eco_} de ${n} (${pct(eco_ / n)}).`, `you got ${eu_} of ${n} right (${pct(eu_ / n)}). Eco got ${eco_} of ${n} (${pct(eco_ / n)}).`)));
+    }
+    caixa.append(lista);
+  }
+
+  // ---------- conversa ----------
+  $('so-sigo').onchange = mostrarFeed;
+  $('bt-post').onclick = async () => {
+    const texto = $('novo-post').value.trim(); if (!texto) return;
+    $('bt-post').disabled = true;
+    const { error } = await sb.from('posts').insert({ usuario: eu.id, texto });
+    $('bt-post').disabled = false;
+    $('msg-post').textContent = error ? erroAmigavel(error) : '';
+    if (!error) { $('novo-post').value = ''; mostrarFeed(); }
+  };
+
+  async function mostrarFeed() {
+    const feed = $('feed'); feed.replaceChildren(el('p', { class: 'mudo' }, '…'));
+    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,foto_url,perfis!posts_usuario_fkey(apelido,foto_url,selo)').is('evento', null).order('criado', { ascending: false }).limit(200);   // comentários de jogo ficam na página do jogo
+    if (error) { feed.replaceChildren(el('p', { class: 'erro-msg' }, erroAmigavel(error))); return; }
+    const visiveis = (data || []).filter((p) => !bloqueados.has(p.usuario));
+    const filhos = new Map();
+    for (const p of visiveis) if (p.resposta) { if (!filhos.has(p.resposta)) filhos.set(p.resposta, []); filhos.get(p.resposta).push(p); }
+    let raiz = visiveis.filter((p) => !p.resposta);
+    if ($('so-sigo').checked) raiz = raiz.filter((p) => sigo.has(p.usuario) || p.usuario === eu.id);
+    raiz = raiz.slice(0, 50);
+    const mostrados = raiz.flatMap((p) => [p, ...(filhos.get(p.id) || [])]).map((p) => p.id);
+    curtidas = await ECO_SOCIAL.carregarCurtidas(sb, mostrados, eu.id);
+    feed.replaceChildren();
+    if (!raiz.length) { feed.append(el('p', { class: 'cartao vazio-msg' }, T('Nada por aqui ainda. Comece a conversa!', 'Nothing here yet. Start the conversation!'))); return; }
+    for (const p of raiz) {
+      const resp = (filhos.get(p.id) || []).sort((a, b) => a.criado.localeCompare(b.criado));
+      // responder: a resposta fica na mesma conversa; respondendo a uma resposta, já vem o @ de quem escreveu
+      const abrir = (apelido) => {
+        formResp.hidden = false;
+        if (apelido && !area.value.includes('@' + apelido)) area.value = '@' + apelido + ' ' + area.value;
+        area.focus(); area.setSelectionRange(area.value.length, area.value.length);
+      };
+      const caixaResp = el('div', { class: 'respostas pilha' }, ...resp.map((r) => blocoPost(r, false, () => abrir(r.perfis && r.perfis.apelido))));
+      const area = el('textarea', { maxlength: '200', placeholder: T('Responder…', 'Reply…'), style: 'min-height:44px' });
+      const m = el('span', { class: 'erro-msg' });
+      const formResp = el('div', { class: 'pilha', hidden: '' }, area, el('div', { class: 'linha' }, el('button', { class: 'b2', onclick: async () => {
+        const texto = area.value.trim(); if (!texto) return;
+        const { error } = await sb.from('posts').insert({ usuario: eu.id, texto, resposta: p.id });
+        if (error) m.textContent = erroAmigavel(error); else mostrarFeed();
+      } }, T('Responder', 'Reply')), m));
+      const card = el('div', { class: 'cartao post' }, blocoPost(p, true, () => { if (formResp.hidden) abrir(p.usuario === eu.id ? null : p.perfis && p.perfis.apelido); else formResp.hidden = true; }), caixaResp, formResp);
+      if (!resp.length) caixaResp.hidden = true;
+      feed.append(card);
+    }
+  }
+
+  let curtidas = new Map();
+  function blocoPost(p, principal, abrirResposta) {
+    const meu = p.usuario === eu.id, nome = (p.perfis && p.perfis.apelido) || '—';
+    const acoes = el('div', { class: 'linha' });
+    acoes.append(ECO_SOCIAL.botaoCurtir(sb, p.id, curtidas.get(p.id) || { n: 0, minha: false }, eu.id));
+    if (abrirResposta) acoes.append(el('button', { class: 'lnk', onclick: abrirResposta }, T('Responder', 'Reply')));
+    const mais = [];   // Apagar, Denunciar e Bloquear ficam no "⋯", discretos
+    if (meu) mais.push([T('Apagar', 'Delete'), async () => {
+      if (!confirm(T('Apagar esta publicação?', 'Delete this post?'))) return;
+      await sb.from('posts').delete().eq('id', p.id); mostrarFeed();
+    }]);
+    else {
+      acoes.append(el('button', { class: 'lnk', onclick: async () => {
+        if (sigo.has(p.usuario)) { await sb.from('seguindo').delete().eq('usuario', eu.id).eq('segue', p.usuario); sigo.delete(p.usuario); }
+        else { await sb.from('seguindo').insert({ usuario: eu.id, segue: p.usuario }); sigo.add(p.usuario); }
+        mostrarFeed();
+      } }, sigo.has(p.usuario) ? T('Deixar de seguir ', 'Unfollow ') + nome : T('Seguir ', 'Follow ') + nome));
+      if (!ECO_SOCIAL.protegido(p.perfis)) mais.push([T('Denunciar', 'Report'), async () => {
+        const motivo = prompt(T('Por que você está denunciando? (opcional)', 'Why are you reporting this? (optional)'));
+        if (motivo === null) return;
+        const { error } = await sb.from('denuncias').insert({ post: p.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null });
+        alert(error && !String(error.message).includes('duplicate') ? erroAmigavel(error) : T('Denunciado. Obrigado.', 'Reported. Thank you.'));
+      }]);
+      if (!(p.perfis && p.perfis.selo === 'oficial')) mais.push([T('Bloquear', 'Block'), async () => {
+        if (!confirm(T(`Bloquear ${nome}? Você não verá mais as publicações dessa pessoa.`, `Block ${nome}? You will no longer see their posts.`))) return;
+        await sb.from('bloqueios').insert({ usuario: eu.id, bloqueado: p.usuario }); bloqueados.add(p.usuario); mostrarFeed();
+      }]);
+    }
+    return el('div', {},
+      el('div', { class: 'linha entre' }, ECO_SOCIAL.linkPerfil(p.perfis, true, 28), el('span', { class: 'linha', style: 'gap:2px' }, el('span', { class: 'mudo' }, quando(p.criado)), ECO_SOCIAL.menuMais(mais))),
+      p.texto ? el('p', {}, ECO_SOCIAL.textoRico(p.texto)) : null, ECO_SOCIAL.fotoPub(p.foto_url), acoes);
+  }
+
+  // ---------- placar ----------
+  async function mostrarPlacar() {
+    const caixa = $('p-placar'); caixa.replaceChildren(el('p', { class: 'mudo' }, '…'));
+    const { data, error } = await sb.from('placar_usuarios').select('usuario,apelido,rodada,jogos,acertos,acerto,acerto_eco').order('acerto', { ascending: false }).order('jogos', { ascending: false }).limit(400);
+    if (error) { caixa.replaceChildren(el('p', { class: 'erro-msg' }, erroAmigavel(error))); return; }
+    caixa.replaceChildren(el('p', { class: 'mudo' }, T(
+      'Quem mais acerta fica em cima. A coluna “Eco” mostra quanto o favorito do Eco acertou nos mesmos jogos de cada pessoa: antes do jogo, a previsão lacrada 15 minutos antes do apito; ao vivo, a previsão do mesmo momento do voto.',
+      'Most correct picks on top. The “Eco” column shows how often Eco’s favourite was right in the same matches: pre-match, the forecast sealed 15 minutes before kick-off; live, the forecast from the moment of the vote.')));
+    for (const [r, titulo] of [['pre', T('Antes do jogo', 'Pre-match')], ['aovivo', T('Ao vivo', 'Live')]]) {
+      const linhas = (data || []).filter((x) => x.rodada === r);
+      caixa.append(el('h3', { style: 'margin:14px 0 6px' }, titulo));
+      if (!linhas.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('O placar começa quando os primeiros jogos com votos terminarem.', 'The leaderboard starts once the first matches with votes finish.'))); continue; }
+      const corpo = el('tbody', {});
+      linhas.forEach((x, i) => corpo.append(el('tr', { class: x.usuario === eu.id ? 'eu' : '' },
+        el('td', {}, ECO.ord(i + 1)), el('td', {}, el('a', { href: 'perfil.html?u=' + encodeURIComponent(x.apelido), style: 'color:inherit' }, x.apelido)), el('td', { class: 'n' }, `${x.acertos}/${x.jogos}`),
+        el('td', { class: 'n' }, pct(x.acerto)), el('td', { class: 'n' }, pct(x.acerto_eco)))));
+      caixa.append(el('div', { class: 'cartao', style: 'overflow-x:auto' }, el('table', { class: 'tabela' },
+        el('thead', {}, el('tr', {}, el('th', {}, '#'), el('th', {}, T('Pessoa', 'Person')), el('th', { class: 'n' }, T('Acertos', 'Correct')),
+          el('th', { class: 'n' }, '%'), el('th', { class: 'n' }, 'Eco'))), corpo)));
+    }
+  }
+
+  // ---------- início ----------
+  async function iniciar() {
+    const { data: { session } } = await sb.auth.getSession();
+    $('carregando').hidden = true;
+    eu = session && session.user;
+    $('caixa-apelido').hidden = true; $('area').hidden = true;
+    if (eu) {   // confere com o servidor se a sessão ainda vale; se não valer, pede para entrar de novo
+      const { data: u, error: eU } = await sb.auth.getUser();
+      if (eU || !u || !u.user) { try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {} eu = null;
+        $('msg-entrar').textContent = T('Sua sessão expirou. Digite seu e-mail para entrar de novo.', 'Your session expired. Enter your email to sign in again.'); }
+      else eu = u.user;
+    }
+    $('caixa-entrar').hidden = !!eu;
+    if (!eu) return;
+    const { data: perfil, error: eP } = await sb.from('perfis').select('apelido').eq('id', eu.id).maybeSingle();
+    if (eP) {   // falha de conexão: avisa e oferece tentar de novo, em vez de pedir o apelido
+      $('carregando').hidden = false;
+      $('carregando').replaceChildren(T('Não foi possível falar com o servidor agora. ', 'Could not reach the server right now. '),
+        el('button', { class: 'b2', onclick: () => { $('carregando').textContent = '…'; iniciar(); } }, T('Tentar de novo', 'Try again')));
+      return;
+    }
+    if (!perfil) { $('caixa-apelido').hidden = false; return; }
+    meuPerfil = perfil;
+    if (!new URLSearchParams(location.search).has('ficar')) {   // o Eco é um feed só: depois de entrar, volta para onde a pessoa estava
+      let volta = null; try { volta = sessionStorage.getItem('eco_volta'); sessionStorage.removeItem('eco_volta'); } catch (e) {}
+      location.replace(volta || ('index.html' + (ECO.en ? '?lang=' + ECO.lang : ''))); return;
+    }
+    $('meu-apelido').textContent = perfil.apelido; $('area').hidden = false;
+    const [{ data: bl }, { data: sg }] = await Promise.all([
+      sb.from('bloqueios').select('bloqueado').eq('usuario', eu.id),
+      sb.from('seguindo').select('segue').eq('usuario', eu.id)]);
+    bloqueados = new Set((bl || []).map((x) => x.bloqueado)); sigo = new Set((sg || []).map((x) => x.segue));
+    mostrarJogos();
+  }
+  // a aba Jogos se atualiza sozinha a cada minuto (as rodadas abrem e fecham com o relógio), sem atrapalhar quem está digitando
+  setInterval(() => {
+    const a = document.activeElement;
+    if (eu && !escolhaPendente && !$('p-jogos').hidden && !$('area').hidden && !(a && a.tagName === 'INPUT' && $('p-jogos').contains(a))) mostrarJogos(true);
+  }, 60000);
+  sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT') iniciar(); });
+  iniciar();
+})();
+</script>
+</body>
+</html>

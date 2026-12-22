@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eco · Pergunta</title>
+<meta name="description" content="Pergunta do Eco: a chance de cada resposta, o voto da comunidade, a fonte oficial e os comentários.">
+<meta property="og:site_name" content="Eco">
+<meta property="og:image" content="https://ecoforecast.ai/marca/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="marca/favicon.svg?v=2" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" hreflang="pt-BR" href="https://ecoforecast.ai/pergunta.html?lang=pt">
+<link rel="alternate" hreflang="en" href="https://ecoforecast.ai/pergunta.html?lang=en">
+<link rel="alternate" hreflang="es" href="https://ecoforecast.ai/pergunta.html?lang=es">
+<link rel="alternate" hreflang="fr" href="https://ecoforecast.ai/pergunta.html?lang=fr">
+<link rel="alternate" hreflang="de" href="https://ecoforecast.ai/pergunta.html?lang=de">
+<link rel="alternate" hreflang="it" href="https://ecoforecast.ai/pergunta.html?lang=it">
+<link rel="alternate" hreflang="ja" href="https://ecoforecast.ai/pergunta.html?lang=ja">
+<link rel="alternate" hreflang="x-default" href="https://ecoforecast.ai/pergunta.html">
+<meta name="theme-color" content="#1E7BEF">
+<link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eco">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="estilo.css?v=20261220">
+<script src="i18n.js?v=20261221x"></script>
+<script src="social.js?v=20261221t"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  .pilha > * + * { margin-top:12px; }
+  .linha { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .entre { justify-content:space-between; }
+  .mudo { color:var(--muted); font-size:.88rem; }
+  .b { border:0; background:var(--brand); color:#fff; border-radius:10px; padding:9px 14px; font:inherit; font-weight:600; cursor:pointer; text-decoration:none; display:inline-block; }
+  .b:disabled { opacity:.5; cursor:default; }
+  .b2 { border:1px solid var(--line-strong); background:transparent; color:var(--ink); border-radius:10px; padding:6px 10px; font:inherit; font-size:.85rem; cursor:pointer; }
+  .lnk { border:0; background:none; color:var(--muted); font:inherit; font-size:.82rem; cursor:pointer; padding:2px 4px; }
+  .lnk:hover { color:var(--ink); text-decoration:underline; }
+  textarea { width:100%; box-sizing:border-box; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); border-radius:10px; padding:10px 12px; font:inherit; min-height:60px; resize:vertical; }
+  .ok { color:#1a7f37; font-size:.85rem; }
+  .erro-msg { color:var(--danger); font-size:.88rem; }
+  .selo { display:inline-block; font-size:.75rem; border-radius:999px; padding:2px 8px; background:var(--brand-soft); color:var(--brand); font-weight:600; }
+  .selo.vivo { background:#fde8e8; color:#c0262d; }
+  .selo.vivo::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:#d93a3a; margin-right:6px; vertical-align:1px; animation:pulsa 1.4s infinite; }
+  @keyframes pulsa { 50% { opacity:.25; } }
+  [hidden] { display:none !important; }
+  .mencao { color:var(--brand); font-weight:600; }
+  .link-fora { color:var(--brand); word-break:break-all; }
+
+  .placar { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; text-align:center; margin-top:10px; }
+  .placar .time { display:flex; flex-direction:column; align-items:center; gap:6px; font-weight:700; line-height:1.2; }
+  .placar .time img { width:46px; height:46px; object-fit:contain; }
+  .placar .gols { font-size:2.4rem; font-weight:800; letter-spacing:.02em; font-variant-numeric:tabular-nums; }
+  .chance { display:flex; height:12px; border-radius:999px; overflow:hidden; margin:8px 0 6px; background:var(--line); }
+  .chance span { display:block; height:100%; }
+  .chance .c0 { background:var(--brand); } .chance .c1 { background:#9aa3b5; } .chance .c2 { background:#e0703a; }
+  .legenda { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; font-size:.85rem; }
+  .legenda div:nth-child(2) { text-align:center; } .legenda div:nth-child(3) { text-align:right; }
+  .legenda b { display:block; font-size:1.05rem; }
+
+  .lances { list-style:none; margin:0; padding:0; }
+  .lances li { display:grid; grid-template-columns:52px 26px 1fr; gap:8px; align-items:start; padding:9px 0; border-bottom:1px solid var(--line); }
+  .lances li:last-child { border-bottom:0; }
+  .lances li.parte { display:block; padding:12px 0 4px; border-bottom:0; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--brand); }
+  .lances .min { font-weight:700; font-variant-numeric:tabular-nums; color:var(--muted); }
+  .lances .ic { font-size:1.05rem; text-align:center; }
+  .lances .txt small { display:block; color:var(--muted); font-size:.8rem; }
+  .lances li.v .txt { color:var(--ink); }
+  .lances li.gol .txt b { color:var(--brand); }
+
+  .escolhas { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:10px 0 8px; }
+  .escolhas button { border:1.5px solid var(--line-strong); background:var(--surface); color:var(--ink); border-radius:12px; padding:12px 6px; font:inherit; font-weight:600; cursor:pointer; line-height:1.2; }
+  .escolhas button:hover { border-color:var(--brand); }
+  .escolhas button.sel { background:var(--brand); border-color:var(--brand); color:#fff; }
+  .escolhas button:disabled { cursor:default; }
+
+  .coment { padding:10px 0; border-bottom:1px solid var(--line); }
+  .coment:last-child { border-bottom:0; }
+  .coment p { margin:4px 0; white-space:pre-wrap; word-wrap:break-word; }
+  .coment .autor { font-weight:700; }
+  .respostas { margin-left:14px; padding-left:12px; border-left:2px solid var(--line); }
+  .conta { font-size:.8rem; color:var(--muted); }
+  .conta.cheio { color:var(--danger); }
+  .op { position:relative; display:flex; justify-content:space-between; align-items:center; gap:10px; border:1.5px solid var(--line-strong); border-radius:12px;
+        padding:11px 12px; margin-top:6px; background:var(--surface); color:var(--ink); font:inherit; width:100%; text-align:left; cursor:pointer; overflow:hidden; }
+  .op .fundo { position:absolute; inset:0 auto 0 0; background:var(--brand-soft); z-index:0; }
+  .op span { position:relative; z-index:1; }
+  .op .pc { font-weight:800; font-variant-numeric:tabular-nums; }
+  .op.sel { border-color:var(--brand); box-shadow:0 0 0 2px var(--brand) inset; }
+  .op.certa { border-color:#1a7f37; } .op.certa .pc::after { content:' ✓'; color:#1a7f37; }
+  .op:disabled { cursor:default; }
+  .hist { width:100%; height:120px; display:block; }
+  .fonte-l { font-size:.88rem; }
+</style>
+</head>
+<body>
+<header class="topo-site"><div class="dentro">
+  <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca.rede">A rede social global de inteligência preditiva</small></span></a>
+  <nav class="abas" aria-label="Menu"><a class="ativo" href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="buscar.html"><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav>
+</div></header>
+
+<main class="pagina"><div class="dentro pilha" style="max-width:760px">
+  <p style="margin:0"><a href="index.html" id="voltar" class="mudo">← Início</a></p>
+  <p id="carregando" class="mudo">…</p>
+  <section class="cartao" id="topo" hidden>
+    <div class="linha entre"><span class="mudo" id="tema"></span><span class="selo" id="situacao"></span></div>
+    <h1 id="titulo" style="font-size:1.4rem;line-height:1.25;margin:8px 0 6px"></h1>
+    <p class="mudo" id="descricao" style="margin:0"></p>
+    <div id="opcoes" style="margin-top:10px"></div>
+    <p class="mudo" id="legenda" style="margin:6px 0 0;font-size:.8rem"></p>
+    <div class="linha entre" style="margin-top:10px"><span id="msg-voto"></span><button class="b" id="bt-votar" hidden>Votar</button></div>
+    <p class="mudo" id="comunidade" style="margin:8px 0 0"></p>
+  </section>
+  <section class="cartao" id="caixa-hist" hidden>
+    <b id="t-hist">Como a chance do Eco mudou</b>
+    <svg class="hist" id="hist" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <p class="mudo" id="hist-leg" style="margin:4px 0 0;font-size:.8rem"></p>
+  </section>
+  <section class="cartao" id="caixa-fonte" hidden>
+    <b id="t-fonte">Como funciona</b>
+    <p class="fonte-l" id="fonte" style="margin:6px 0 0"></p>
+    <p class="mudo" id="metodo" style="margin:8px 0 0;font-size:.85rem"></p>
+  </section>
+  <section class="cartao pilha" id="caixa-coment" hidden>
+    <b id="t-coment">Comentários</b>
+    <div id="form-coment" hidden>
+      <textarea id="novo-coment" maxlength="200"></textarea>
+      <div class="linha entre" style="margin-top:6px"><span class="conta" id="conta">0/200</span><span class="erro-msg" id="msg-coment"></span><button class="b" id="bt-coment">Comentar</button></div>
+    </div>
+    <p class="mudo" id="entre-para" hidden style="margin:0"></p>
+    <div id="comentarios"></div>
+  </section>
+</div></main>
+
+<nav class="barra-baixo" aria-label="Menu"><a class="ativo" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.inicio">Início</span></a><a href="buscar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24-1.42 1.42-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10zm6 0V4h4v17zm6 0v-7h4v7z"/></svg><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg><span data-i18n="nav.perfil">Perfil</span></a></nav>
+<footer class="rodape"><div class="dentro"><div class="colunas"><div>
+  <p class="assinatura" data-i18n="assinatura">Eco · Inteligência para um mundo incerto</p>
+  <p><a href="termos.html" data-i18n="rod.termos">Termos de Uso</a> · <a href="privacidade.html" data-i18n="rod.priv">Política de Privacidade</a></p>
+</div></div></div></footer>
+
+<script>
+(async function () {
+  const SUPABASE_URL = 'https://ukkbripnrgsdegnxxqwa.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_x2Olc-rTdo1sA0lOJw1pGw_kTI1FvVU';   // chave pública: feita para ficar no site
+  const T = (pt, en) => ECO.t(pt, en);
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, attrs, ...filhos) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+    for (const f of filhos) if (f != null) e.append(f);
+    return e;
+  };
+  const pct = (v) => { const p = Number(v); return p < 0.01 ? '<1%' : p > 0.99 ? '>99%' : Math.round(p * 100) + '%'; };
+  const data = (iso) => new Date(iso).toLocaleString(ECO.loc, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const id = Number(new URLSearchParams(location.search).get('id'));
+  if (ECO.en) {
+    for (const [k, v] of Object.entries({ voltar: '← Home', 't-hist': 'How Eco’s forecast changed', 't-fonte': 'How it works', 't-coment': 'Comments', 'bt-coment': 'Comment', 'bt-votar': 'Vote' })) $(k).textContent = ECO.tr(v);
+  }
+  $('novo-coment').placeholder = T('O que você acha?', 'What do you think?');
+  if (!window.supabase || !id) { $('carregando').textContent = T('Pergunta não encontrada.', 'Question not found.'); return; }
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const { data: { session } } = await sb.auth.getSession();
+  const eu = session ? session.user : null;
+  let meuApelido = null;
+  if (eu) { const { data } = await sb.from('perfis').select('apelido').eq('id', eu.id).maybeSingle(); meuApelido = data ? data.apelido : null; }
+
+  const { data: q } = await sb.from('perguntas').select('*,perfis!perguntas_autor_fkey(apelido,foto_url,selo)').eq('id', id).maybeSingle();
+  if (!q) { $('carregando').textContent = T('Pergunta não encontrada.', 'Question not found.'); return; }
+  const { data: tema } = await sb.from('temas').select('*').eq('id', q.tema).maybeSingle();
+  const aval = q.tipo === 'avaliacao';
+  const ops = aval ? [1, 2, 3, 4, 5].map((n) => '★'.repeat(n)) : q.opcoes.map((o) => (ECO.en ? ECO.tr(o.en || o.pt) : o.pt));
+  const titulo = ECO.en ? q.titulo_en || q.titulo : q.titulo;
+  document.title = 'Eco · ' + titulo;
+  $('carregando').hidden = true; $('topo').hidden = false;
+  $('tema').textContent = tema ? (tema.icone ? tema.icone + ' ' : '') + (ECO.en ? tema.nome_en : tema.nome_pt) : q.tema;
+  $('titulo').textContent = titulo;
+  if (q.foto_url) $('titulo').after(ECO_SOCIAL.fotoPub(q.foto_url));
+  {
+    const url = 'https://ecoforecast.ai/pergunta.html?id=' + q.id;
+    const opsTxt = q.opcoes.map((o) => (ECO.en ? ECO.tr(o.en || o.pt) : o.pt));
+    let texto;
+    if (q.eco_p && q.resultado == null) { const pe = q.eco_p.map(Number), k = pe.indexOf(Math.max(...pe)); texto = T(`🔮 ${titulo} O Eco diz "${opsTxt[k]}" com ${Math.round(pe[k] * 100)}% de chance. E você? Vote e veja como a galera votou:`, `🔮 ${titulo} Eco says "${opsTxt[k]}" with ${Math.round(pe[k] * 100)}% chance. What about you? Vote and see how everyone voted:`); }
+    else if (aval) texto = T(`⭐ ${titulo} Dê sua nota de 1 a 5 estrelas:`, `⭐ ${titulo} Rate it from 1 to 5 stars:`);
+    else texto = T(`${q.tipo === 'enquete' ? '📊' : '🎯'} ${titulo} Vote e veja o que a galera acha:`, `${q.tipo === 'enquete' ? '📊' : '🎯'} ${titulo} Vote and see what everyone thinks:`);
+    $('titulo').after(el('div', { style: 'margin:4px 0 8px' }, ECO_SOCIAL.botaoCompartilhar(texto, url)));
+  }
+  const daPessoa = q.tipo === 'enquete' || q.tipo === 'previsao' || aval;
+  $('tema').prepend(daPessoa ? (q.tipo === 'enquete' ? T('📊 Enquete · ', '📊 Poll · ') : aval ? T('⭐ Avaliação · ', '⭐ Rating · ') : T('🎯 Previsão · ', '🎯 Prediction · ')) : '');
+  $('titulo').before(el('div', { style: 'margin:6px 0' }, daPessoa ? ECO_SOCIAL.linkPerfil(q.perfis || { apelido: '—' }, true, 28)
+    : el('span', { class: 'linha', style: 'gap:6px' }, el('b', {}, 'Eco'), ECO_SOCIAL.selo('oficial'))));
+  if (daPessoa && eu && meuApelido && q.autor !== eu.id && !ECO_SOCIAL.protegido(q.perfis)) {   // denunciar fica no "⋯"
+    const bm = ECO_SOCIAL.menuMais([[T('Denunciar', 'Report'), async () => {
+      const motivo = prompt(T('Por que você está denunciando? (opcional)', 'Why are you reporting this? (optional)')); if (motivo === null) return;
+      await sb.from('denuncias_pergunta').insert({ pergunta: q.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null });
+      alert(T('Denunciado. Obrigado.', 'Reported. Thank you.'));
+    }]]);
+    const linhaAutor = $('titulo').previousElementSibling; linhaAutor.style.display = 'flex'; linhaAutor.style.justifyContent = 'space-between'; linhaAutor.style.alignItems = 'center'; linhaAutor.append(bm);
+  }
+  const mq = ECO_SOCIAL.mercado(q);   // pergunta do robô: regra, fonte e método no idioma de quem lê
+  const desc = mq ? mq.regra : ((ECO.en ? q.descricao_en || q.descricao : q.descricao) || '').replace(/\s*\[eco:.*\]\s*$/s, '');
+  $('descricao').textContent = desc; $('descricao').hidden = !desc;
+  const agora = new Date(), aberta = q.resultado == null && !q.anulada && agora < new Date(q.fecha_votos), resolvida = q.resultado != null;
+  $('situacao').textContent = q.anulada ? T('Anulada', 'Voided') : resolvida ? T('Resolvida em ', 'Settled on ') + data(q.resolvida_em || q.prazo)
+    : aberta ? T('Votação até ', 'Voting until ') + data(q.fecha_votos) : T('Resultado em ', 'Result on ') + data(q.prazo);
+
+  // opções com a chance do Eco e o voto
+  let meu = null;
+  if (eu) { const { data } = await sb.from('votos').select('opcao').eq('usuario', eu.id).eq('pergunta', q.id).maybeSingle(); meu = data ? data.opcao : null; }
+  const podeVotar = aberta && eu && meuApelido && meu == null;
+  let escolha = meu;
+  const botoes = aval ? [0, 1, 2, 3, 4].map((i) => {   // avaliação: 5 estrelas lado a lado
+    const b = el('button', { type: 'button', class: 'estrela', 'aria-label': (i + 1) + ' ★' }, '★');
+    if (!podeVotar) b.disabled = true;
+    b.onclick = () => { escolha = i; botoes.forEach((x, k) => x.classList.toggle('sel', k <= escolha)); $('bt-votar').disabled = false; };
+    return b;
+  }) : ops.map((nome, i) => {
+    const p = q.eco_p ? ECO.soma100(q.eco_p)[i] : null;
+    const b = el('button', { type: 'button', class: 'op' + (resolvida && i === q.resultado ? ' certa' : '') },
+      el('i', { class: 'fundo', style: `width:${p != null ? (p * 100).toFixed(1) : 0}%` }), el('span', {}, nome), el('span', { class: 'pc' }, p != null ? pct(p) : ''));
+    if (!podeVotar) b.disabled = true;
+    b.onclick = () => { escolha = i; botoes.forEach((x, k) => x.classList.toggle('sel', k === escolha)); $('bt-votar').disabled = false; };
+    return b;
+  });
+  botoes.forEach((b, i) => b.classList.toggle('sel', aval ? meu != null && i <= meu : i === meu));
+  $('opcoes').replaceChildren(aval ? el('div', { class: 'estrelas' }, ...botoes) : '', ...(aval ? [] : botoes));
+  if (aval) $('legenda').textContent = T('Dê sua nota de 1 a 5 estrelas. Quem vota vê a média na hora.', 'Give it 1 to 5 stars. Voters see the average right away.');
+  else $('legenda').textContent = T('Porcentagens: chance segundo o Eco', 'Percentages: Eco’s forecast') + (q.eco_atualizado ? T(', atualizada em ', ', updated ') + data(q.eco_atualizado) : '') + '.';
+  if (meu != null) { $('msg-voto').className = 'ok'; $('msg-voto').textContent = T('Seu voto: ', 'Your vote: ') + ops[meu] + (resolvida ? (meu === q.resultado ? T(' · acertou!', ' · right!') : T(' · errou', ' · wrong')) : ''); }
+  else if (podeVotar) { $('bt-votar').hidden = false; $('bt-votar').disabled = true; }
+  else if (aberta) $('msg-voto').replaceChildren(el('a', { href: 'comunidade.html' }, T('Crie sua conta grátis', 'Create your free account')), T(' para votar e ver como a galera votou.', ' to vote and see how everyone voted.'));
+  $('bt-votar').onclick = async () => {
+    if (escolha == null) return;
+    if (!confirm(T(`Confirmar voto em "${ops[escolha]}"? Depois de votar não dá para mudar.`, `Confirm your vote for "${ops[escolha]}"? You can’t change it afterwards.`))) return;
+    $('bt-votar').disabled = true;
+    const { error } = await sb.from('votos').insert({ pergunta: q.id, usuario: eu.id, opcao: escolha });
+    if (error) { $('msg-voto').className = 'erro-msg'; $('msg-voto').textContent = T('Não deu: você já votou ou a votação fechou.', 'Not possible: you already voted or voting closed.'); return; }
+    location.reload();
+  };
+  const { data: r } = await sb.from('perguntas_resumo').select('*').eq('pergunta', q.id).maybeSingle();
+  if (aval && r && r.por_opcao) $('comunidade').replaceChildren(ECO_SOCIAL.blocoMedia(r.por_opcao));
+  else $('comunidade').textContent = r && r.por_opcao ? T(`A galera (${r.pessoas} ${r.pessoas === 1 ? 'voto' : 'votos'}): `, `Everyone (${r.pessoas}): `) + r.por_opcao.map((n, i) => ops[i] + ' ' + Math.round((n / r.pessoas) * 100) + '%').join(' · ')
+    : r ? T(`${r.pessoas} ${r.pessoas === 1 ? 'pessoa votou' : 'pessoas votaram'} · vote para ver como a galera votou.`, `${r.pessoas} ${r.pessoas === 1 ? 'person has' : 'people have'} voted · vote to see how everyone voted.`)
+    : aberta ? T('Ninguém votou ainda. Seja o primeiro!', 'No votes yet. Be the first!') : '';
+
+  // histórico da chance do Eco (linha da opção que o Eco acha mais provável hoje)
+  const { data: hist } = await sb.from('perguntas_eco').select('momento,p').eq('pergunta', q.id).order('momento').limit(500);
+  if (hist && hist.length >= 2 && q.eco_p) {
+    const alvo = q.eco_p.map(Number).indexOf(Math.max(...q.eco_p.map(Number)));
+    const t0 = new Date(hist[0].momento).getTime(), t1 = new Date(hist[hist.length - 1].momento).getTime() || t0 + 1;
+    // mesma escala do feed: se a chance anda pouco, o gráfico aproxima (mas sempre mostra a marca de 50%)
+    const vals = hist.map((h) => Number(h.p[alvo]));
+    let lo = Math.min(...vals, 0.5), hi = Math.max(...vals, 0.5);
+    const meio = (lo + hi) / 2, faixa = Math.max(0.2, hi - lo) / 2 + 0.03;
+    lo = Math.max(0, meio - faixa); hi = Math.min(1, meio + faixa);
+    const Y = (v) => 112 - ((v - lo) / (hi - lo)) * 104;
+    const pts = hist.map((h, i) => [((new Date(h.momento).getTime() - t0) / Math.max(1, t1 - t0)) * 600, Y(vals[i])]);
+    const linha = pts.map((p) => p.map((x) => x.toFixed(1)).join(',')).join(' ');
+    const svg = $('hist');
+    $('caixa-hist').hidden = false;
+    svg.innerHTML = `<polygon fill="color-mix(in srgb, var(--brand) 12%, transparent)" points="0,120 ${linha} 600,120"/>`
+      + `<line x1="0" x2="600" y1="${Y(0.5).toFixed(1)}" y2="${Y(0.5).toFixed(1)}" stroke="var(--muted)" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>`
+      + `<polyline fill="none" stroke="var(--brand)" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${linha}"/>`;
+    const caixaG = svg.parentNode; caixaG.style.position = 'relative';
+    caixaG.querySelectorAll('.rot-graf').forEach((x) => x.remove());
+    const topo = svg.getBoundingClientRect().top - caixaG.getBoundingClientRect().top;
+    const r50 = el('span', { class: 'mudo rot-graf', style: `position:absolute;left:2px;top:${topo + (Y(0.5) / 120) * svg.clientHeight - 18}px;font-size:.72rem` }, '50%');
+    const rFim = el('b', { class: 'rot-graf', style: `position:absolute;right:2px;top:${topo + (pts[pts.length - 1][1] / 120) * svg.clientHeight - 22}px;font-size:.85rem;color:var(--brand)` }, pct(vals[vals.length - 1]));
+    caixaG.append(r50, rFim);
+    $('hist-leg').textContent = T(`Chance de "${ops[alvo]}" desde ${data(hist[0].momento)}: de ${pct(hist[0].p[alvo])} para ${pct(hist[hist.length - 1].p[alvo])}. A linha tracejada marca 50%. Não é o preço: é a chance do Eco.`,
+      `Chance of "${ops[alvo]}" since ${data(hist[0].momento)}: from ${pct(hist[0].p[alvo])} to ${pct(hist[hist.length - 1].p[alvo])}. The dashed line marks 50%. It isn’t the price: it’s Eco’s chance.`);
+    $('caixa-hist').hidden = false;
+  }
+  // fonte e método
+  if (aval) $('fonte').replaceChildren(T('Avaliação de opinião: cada pessoa dá de 1 a 5 estrelas, não tem resposta certa e não conta no placar. Votação até ', 'Opinion rating: each person gives 1 to 5 stars; there’s no right answer and it doesn’t count on the leaderboard. Voting until ') + data(q.fecha_votos) + '.');
+  else if (q.tipo === 'enquete') $('fonte').replaceChildren(T('Enquete de opinião: não tem resposta certa e não conta no placar. Votação até ', 'Opinion poll: no right answer, it doesn’t count on the leaderboard. Voting until ') + data(q.fecha_votos) + '.');
+  else if (q.tipo === 'previsao') {
+    $('fonte').replaceChildren(T('Quem criou marca o resultado depois que a votação fecha; a galera pode contestar. ', 'The creator marks the result after voting closes; others can dispute it. ')
+      + (q.fonte ? T('Como saber: ', 'How to check: ') + q.fonte + '. ' : '') + T('Votação até ', 'Voting until ') + data(q.fecha_votos) + '.');
+    if (eu && q.autor === eu.id && !aberta && !resolvida) {
+      const caixa = el('div', { class: 'linha', style: 'margin-top:10px' }, el('b', {}, T('O que aconteceu?', 'What happened?')));
+      ops.forEach((nome, i) => caixa.append(el('button', { class: 'b2', onclick: async () => {
+        if (!confirm(T(`Marcar "${nome}" como resultado? Não dá para mudar depois.`, `Mark "${nome}" as the result? This can’t be changed.`))) return;
+        const { error } = await sb.rpc('marcar_resultado', { q: q.id, opcao: i });
+        if (error) alert(T('Não deu para marcar agora.', 'Could not mark it now.')); else location.reload();
+      } }, nome)));
+      $('fonte').after(caixa);
+    }
+  } else $('fonte').replaceChildren(T('Fonte oficial: ', 'Official source: '), q.fonte_url ? el('a', { href: q.fonte_url, target: '_blank', rel: 'noopener' }, mq ? mq.fonte : q.fonte) : (mq ? mq.fonte : q.fonte), '. ',
+    T('Prazo: ', 'Deadline: ') + data(q.prazo) + '.');
+  $('metodo').textContent = q.eco_metodo ? T('Como o Eco calcula: ', 'How Eco computes it: ') + (mq ? mq.metodo : q.eco_metodo) : '';
+  $('caixa-fonte').hidden = false;
+
+  // ---------- comentários da pergunta ----------
+  const quando = (iso) => new Date(iso).toLocaleTimeString(ECO.loc, { hour: '2-digit', minute: '2-digit' }) + (new Date(iso).toDateString() === new Date().toDateString() ? '' : ' · ' + new Date(iso).toLocaleDateString(ECO.loc, { day: '2-digit', month: '2-digit' }));
+  let abertos = new Set(), rascunhos = new Map();   // respostas abertas e o texto digitado não se perdem quando a lista atualiza
+  async function mostrarComentarios() {
+    const pode = !!(eu && meuApelido);
+    $('form-coment').hidden = !pode;
+    $('entre-para').hidden = pode;
+    if (!pode) $('entre-para').replaceChildren(el('a', { href: 'comunidade.html' }, eu ? T('Escolha seu apelido', 'Pick your nickname') : T('Entre no Eco', 'Sign in')), T(' para comentar.', ' to comment.'));
+    const { data, error } = await sb.from('posts').select('id,usuario,resposta,texto,criado,perfis!posts_usuario_fkey(apelido,foto_url,selo)').eq('pergunta', q.id).order('criado', { ascending: true }).limit(300);
+    const caixa = $('comentarios');
+    if (error) { caixa.replaceChildren(el('p', { class: 'erro-msg' }, T('Não deu para carregar os comentários.', 'Could not load comments.'))); return; }
+    const filhos = new Map();
+    for (const p of data || []) if (p.resposta) { if (!filhos.has(p.resposta)) filhos.set(p.resposta, []); filhos.get(p.resposta).push(p); }
+    const raiz = (data || []).filter((p) => !p.resposta).reverse();   // o mais novo em cima
+    curtidas = await ECO_SOCIAL.carregarCurtidas(sb, (data || []).map((p) => p.id), eu ? eu.id : null);
+    if (!raiz.length) { caixa.replaceChildren(el('p', { class: 'mudo', style: 'margin:0' }, T('Ninguém comentou ainda. Seja o primeiro!', 'No comments yet. Be the first!'))); return; }
+    caixa.replaceChildren(...raiz.map((p) => {
+      const resp = filhos.get(p.id) || [];
+      const area = el('textarea', { maxlength: '200', placeholder: T('Responder a @', 'Reply to @') + ((p.perfis && p.perfis.apelido) || ''), style: 'min-height:44px' });
+      area.value = rascunhos.get(p.id) || ''; area.oninput = () => rascunhos.set(p.id, area.value);
+      const m = el('span', { class: 'erro-msg' });
+      const formResp = el('div', { style: 'margin-top:6px' }, area, el('div', { class: 'linha', style: 'margin-top:6px' }, el('button', { class: 'b2', onclick: async () => {
+        const texto = area.value.trim(); if (!texto) return;
+        const { error } = await sb.from('posts').insert({ usuario: eu.id, pergunta: q.id, resposta: p.id, texto });
+        if (error) m.textContent = erroTexto(error); else { abertos.delete(p.id); rascunhos.delete(p.id); mostrarComentarios(); }
+      } }, T('Responder', 'Reply')), m));
+      formResp.hidden = !abertos.has(p.id);
+      // responder: fica na mesma conversa; respondendo a uma resposta, já vem o @ de quem escreveu
+      const abrir = (apelido) => {
+        formResp.hidden = false; abertos.add(p.id);
+        if (apelido && (!eu || apelido !== meuApelido) && !area.value.includes('@' + apelido)) { area.value = '@' + apelido + ' ' + area.value; rascunhos.set(p.id, area.value); }
+        area.focus(); area.setSelectionRange(area.value.length, area.value.length);
+      };
+      return el('div', { class: 'coment' }, linhaComent(p, pode ? () => { if (formResp.hidden) abrir(null); else { formResp.hidden = true; abertos.delete(p.id); } } : null),
+        resp.length ? el('div', { class: 'respostas' }, ...resp.map((r) => linhaComent(r, pode ? () => abrir(r.perfis && r.perfis.apelido) : null))) : null, formResp);
+    }));
+  }
+  let curtidas = new Map();
+  function linhaComent(p, responder) {
+    const nome = (p.perfis && p.perfis.apelido) || '—';
+    const acoes = el('div', { class: 'linha' });
+    acoes.append(ECO_SOCIAL.botaoCurtir(sb, p.id, curtidas.get(p.id) || { n: 0, minha: false }, eu && meuApelido ? eu.id : null));
+    if (responder) acoes.append(el('button', { class: 'lnk', onclick: responder }, T('Responder', 'Reply')));
+    const mais = [];   // Apagar e Denunciar ficam no "⋯", discretos
+    if (eu && p.usuario === eu.id) mais.push([T('Apagar', 'Delete'), async () => {
+      if (!confirm(T('Apagar este comentário?', 'Delete this comment?'))) return;
+      await sb.from('posts').delete().eq('id', p.id); mostrarComentarios();
+    }]);
+    else if (eu && meuApelido && !ECO_SOCIAL.protegido(p.perfis)) mais.push([T('Denunciar', 'Report'), async () => {
+      const motivo = prompt(T('Por que você está denunciando? (opcional)', 'Why are you reporting this? (optional)'));
+      if (motivo === null) return;
+      const { error } = await sb.from('denuncias').insert({ post: p.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null });
+      alert(error && !String(error.message).includes('duplicate') ? T('Não deu para denunciar.', 'Could not report.') : T('Denunciado. Obrigado.', 'Reported. Thank you.'));
+    }]);
+    return el('div', {}, el('div', { class: 'linha entre' }, el('span', { class: 'linha' }, ECO_SOCIAL.linkPerfil(p.perfis, true, 28), el('span', { class: 'mudo' }, quando(p.criado))), ECO_SOCIAL.menuMais(mais)),
+      el('p', {}, ECO_SOCIAL.textoRico(p.texto)), acoes);
+  }
+  const erroTexto = (e) => {
+    const m = (e && e.message) || '';
+    if (m.includes('ECO_FILTRO')) return T('O comentário tem palavras que não são permitidas no Eco.', 'Your comment contains words that are not allowed on Eco.');
+    if (m.includes('ECO_LIMITE')) return T('Muitos comentários seguidos. Tente de novo daqui a pouco.', 'Too many comments in a row. Try again in a while.');
+    if (m.includes('posts_tamanho')) return T('Comentários têm até 200 caracteres.', 'Comments can have up to 200 characters.');
+    return T('Algo deu errado: ', 'Something went wrong: ') + m;
+  };
+  $('novo-coment').oninput = () => { const n = $('novo-coment').value.length; $('conta').textContent = n + '/200'; $('conta').classList.toggle('cheio', n >= 200); };
+  $('bt-coment').onclick = async () => {
+    const texto = $('novo-coment').value.trim(); if (!texto) return;
+    $('bt-coment').disabled = true; $('msg-coment').textContent = '';
+    const { error } = await sb.from('posts').insert({ usuario: eu.id, pergunta: q.id, texto });
+    $('bt-coment').disabled = false;
+    if (error) { $('msg-coment').textContent = erroTexto(error); return; }
+    $('novo-coment').value = ''; $('novo-coment').oninput(); mostrarComentarios();
+  };
+
+
+  await mostrarComentarios();
+  $('caixa-coment').hidden = false;
+})();
+</script>
+</body>
+</html>
