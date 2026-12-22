@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22T01:17:01.579202-03:00",
+ "atualizado": "2026-12-22T01:32:01.581381-03:00",
  "jogos": [
   {
    "id": 1557527,
@@ -220,72 +220,6 @@
     0.6122
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1557517,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "encerrado",
-   "data": "2026-12-20T13:30:00-03:00",
-   "estadio": "Emirates Stadium",
-   "mandante": {
-    "nome": "Arsenal",
-    "escudo": "escudos/42.png"
-   },
-   "visitante": {
-    "nome": "Manchester United",
-    "escudo": "escudos/33.png"
-   },
-   "prob": [
-    0.7156,
-    0.1902,
-    0.0942
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    3,
-    2
-   ],
-   "prob_pre": [
-    0.6892,
-    0.2035,
-    0.1073
-   ],
-   "lacrada": true,
-   "resultado": 0
-  },
-  {
-   "id": 1575262,
-   "liga": 78,
-   "competicao": "Bundesliga",
-   "status": "encerrado",
-   "data": "2026-12-20T13:30:00-03:00",
-   "estadio": "An der Alten Försterei",
-   "mandante": {
-    "nome": "Union Berlin",
-    "escudo": "escudos/182.png"
-   },
-   "visitante": {
-    "nome": "1899 Hoffenheim",
-    "escudo": "escudos/167.png"
-   },
-   "prob": [
-    0.2113,
-    0.2686,
-    0.5201
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    1,
-    5
-   ],
-   "prob_pre": [
-    0.175,
-    0.2622,
-    0.5629
-   ],
-   "lacrada": true,
-   "resultado": 2
   },
   {
    "id": 1550242,
