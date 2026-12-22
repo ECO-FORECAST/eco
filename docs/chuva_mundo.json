@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22T13:15+00:00",
+ "atualizado": "2026-12-22T14:16+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -11,10 +11,10 @@
    "icao": "KJFK",
    "prob_3h": 1,
    "chovendo": false,
-   "temp": 3,
-   "hora_local": "07:51",
-   "boletim": "METAR KJFK 221251Z 33007KT 10SM BKN250 03/M06 A3027 RMK AO2 SLP250 T00331056 $",
-   "atualizado": "2026-12-22T12:51+00:00",
+   "temp": 5,
+   "hora_local": "08:51",
+   "boletim": "METAR KJFK 221351Z 35008KT 10SM BKN250 05/M05 A3029 RMK AO2 SLP255 T00501050 $",
+   "atualizado": "2026-12-22T13:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 30,
+    "n": 31,
     "acerto": 1.0,
-    "brier": 0.0031
+    "brier": 0.003
    }
   },
   {
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 13,
+   "prob_3h": 19,
    "chovendo": false,
-   "temp": 8,
-   "hora_local": "14:00",
-   "boletim": "METAR LFPG 221300Z 32011KT 9999 SCT020 BKN030 BKN092 08/05 Q1009 NOSIG",
-   "atualizado": "2026-12-22T13:00+00:00",
+   "temp": 9,
+   "hora_local": "15:00",
+   "boletim": "METAR LFPG 221400Z 33015KT 9999 BKN026 BKN034 09/03 Q1010 NOSIG",
+   "atualizado": "2026-12-22T14:00+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 33,
-    "acerto": 0.758,
-    "brier": 0.1809
+    "n": 34,
+    "acerto": 0.765,
+    "brier": 0.1762
    }
   },
   {
@@ -65,12 +65,12 @@
    "nome_en": "Tokyo",
    "aeroporto": "Haneda",
    "icao": "RJTT",
-   "prob_3h": 3,
+   "prob_3h": 4,
    "chovendo": false,
-   "temp": 7,
-   "hora_local": "22:00",
-   "boletim": "METAR RJTT 221300Z 32004KT CAVOK 07/02 Q1030 NOSIG",
-   "atualizado": "2026-12-22T13:00+00:00",
+   "temp": 6,
+   "hora_local": "23:00",
+   "boletim": "METAR RJTT 221400Z 28006KT CAVOK 06/03 Q1030 NOSIG",
+   "atualizado": "2026-12-22T14:00+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 33,
-    "acerto": 0.879,
-    "brier": 0.0735
+    "n": 34,
+    "acerto": 0.882,
+    "brier": 0.0713
    }
   }
  ]
