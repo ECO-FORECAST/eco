@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21T23:17:01.782810-03:00",
+ "atualizado": "2026-12-21T23:32:00.899424-03:00",
  "jogos": [
   {
    "id": 1557527,
@@ -220,39 +220,6 @@
     0.6122
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1575260,
-   "liga": 78,
-   "competicao": "Bundesliga",
-   "status": "encerrado",
-   "data": "2026-12-20T11:30:00-03:00",
-   "estadio": "Europa-Park-Stadion",
-   "mandante": {
-    "nome": "SC Freiburg",
-    "escudo": "escudos/160.png"
-   },
-   "visitante": {
-    "nome": "VfB Stuttgart",
-    "escudo": "escudos/172.png"
-   },
-   "prob": [
-    0.4844,
-    0.2769,
-    0.2387
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    2,
-    1
-   ],
-   "prob_pre": [
-    0.4826,
-    0.2754,
-    0.242
-   ],
-   "lacrada": true,
-   "resultado": 0
   },
   {
    "id": 1570496,
