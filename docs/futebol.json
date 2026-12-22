@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22T04:47:01.023293-03:00",
+ "atualizado": "2026-12-22T05:02:01.550815-03:00",
  "jogos": [
   {
    "id": 1557527,
@@ -220,39 +220,6 @@
     0.6122
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1570497,
-   "liga": 140,
-   "competicao": "La Liga",
-   "status": "encerrado",
-   "data": "2026-12-20T17:00:00-03:00",
-   "estadio": "Estadio de Riazor",
-   "mandante": {
-    "nome": "Deportivo La Coruna",
-    "escudo": "escudos/544.png"
-   },
-   "visitante": {
-    "nome": "Real Madrid",
-    "escudo": "escudos/541.png"
-   },
-   "prob": [
-    0.0686,
-    0.1832,
-    0.7482
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    0,
-    3
-   ],
-   "prob_pre": [
-    0.0631,
-    0.1773,
-    0.7595
-   ],
-   "lacrada": true,
-   "resultado": 2
   },
   {
    "id": 1557521,
