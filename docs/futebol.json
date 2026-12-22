@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22T04:32:01.449607-03:00",
+ "atualizado": "2026-12-22T04:47:01.023293-03:00",
  "jogos": [
   {
    "id": 1557527,
@@ -220,39 +220,6 @@
     0.6122
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1550239,
-   "liga": 135,
-   "competicao": "Italiano",
-   "status": "encerrado",
-   "data": "2026-12-20T16:45:00-03:00",
-   "estadio": "New Balance Arena",
-   "mandante": {
-    "nome": "Atalanta",
-    "escudo": "escudos/499.png"
-   },
-   "visitante": {
-    "nome": "Napoli",
-    "escudo": "escudos/492.png"
-   },
-   "prob": [
-    0.3737,
-    0.2821,
-    0.3442
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    2,
-    2
-   ],
-   "prob_pre": [
-    0.3562,
-    0.2844,
-    0.3594
-   ],
-   "lacrada": true,
-   "resultado": 1
   },
   {
    "id": 1570497,
