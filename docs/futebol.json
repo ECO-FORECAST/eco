@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22T00:02:01.275013-03:00",
+ "atualizado": "2026-12-22T00:17:01.705989-03:00",
  "jogos": [
   {
    "id": 1557527,
@@ -220,39 +220,6 @@
     0.6122
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1570496,
-   "liga": 140,
-   "competicao": "La Liga",
-   "status": "encerrado",
-   "data": "2026-12-20T12:15:00-03:00",
-   "estadio": "Municipal de Balaídos",
-   "mandante": {
-    "nome": "Celta Vigo",
-    "escudo": "escudos/538.png"
-   },
-   "visitante": {
-    "nome": "Atletico Madrid",
-    "escudo": "escudos/530.png"
-   },
-   "prob": [
-    0.2618,
-    0.2811,
-    0.4571
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    0,
-    2
-   ],
-   "prob_pre": [
-    0.2467,
-    0.2801,
-    0.4732
-   ],
-   "lacrada": true,
-   "resultado": 2
   },
   {
    "id": 1557517,
