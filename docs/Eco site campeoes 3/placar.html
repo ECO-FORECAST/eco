@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eco · Placar</title>
+<meta name="description" content="Placar do Eco: quem acerta mais, as pessoas ou o Eco? Acertos conferidos em público, em futebol, mercado e outros temas.">
+<meta property="og:site_name" content="Eco">
+<meta property="og:image" content="https://ecoforecast.ai/marca/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="marca/favicon.svg?v=2" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" hreflang="pt-BR" href="https://ecoforecast.ai/placar.html?lang=pt">
+<link rel="alternate" hreflang="en" href="https://ecoforecast.ai/placar.html?lang=en">
+<link rel="alternate" hreflang="es" href="https://ecoforecast.ai/placar.html?lang=es">
+<link rel="alternate" hreflang="fr" href="https://ecoforecast.ai/placar.html?lang=fr">
+<link rel="alternate" hreflang="de" href="https://ecoforecast.ai/placar.html?lang=de">
+<link rel="alternate" hreflang="it" href="https://ecoforecast.ai/placar.html?lang=it">
+<link rel="alternate" hreflang="ja" href="https://ecoforecast.ai/placar.html?lang=ja">
+<link rel="alternate" hreflang="x-default" href="https://ecoforecast.ai/placar.html">
+<meta name="theme-color" content="#1E7BEF">
+<link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eco">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="estilo.css?v=20261220">
+<script src="i18n.js?v=20261221z"></script>
+<script src="social.js?v=20261221t"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 14px; }
+  .chips button { font:inherit; font-size:.9rem; font-weight:600; padding:7px 14px; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); cursor:pointer; }
+  .chips button.ativo { background:var(--ink); color:var(--surface); border-color:var(--ink); }
+  .eco-linha { display:flex; align-items:center; gap:12px; background:var(--brand-soft); border-radius:14px; padding:14px 16px; margin-bottom:12px; }
+  .eco-linha .ic { width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg, var(--brand), var(--rain)); color:#fff; display:grid; place-items:center; font-weight:800; }
+  .eco-linha b { font-size:1.4rem; }
+  .lista { display:grid; gap:0; padding:4px 0; }
+  .linha-p { display:grid; grid-template-columns:34px 1fr auto auto; align-items:center; gap:10px; padding:10px 16px; border-top:1px solid var(--line); }
+  .linha-p:first-child { border-top:0; }
+  .linha-p.eu { background:var(--brand-soft); }
+  .linha-p .pos { font-weight:800; color:var(--muted); text-align:center; }
+  .linha-p .pos.ouro { color:#c69214; } .linha-p .pos.prata { color:#8a96a8; } .linha-p .pos.bronze { color:#b46a35; }
+  .linha-p .quem { display:flex; align-items:center; gap:10px; min-width:0; }
+  .linha-p .quem a { color:inherit; text-decoration:none; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .linha-p .pct { font-weight:800; font-size:1.05rem; text-align:right; }
+  .linha-p .det { font-size:.78rem; color:var(--muted); text-align:right; min-width:86px; }
+  .mudo { color:var(--muted); }
+</style>
+</head>
+<body>
+<header class="topo-site"><div class="dentro">
+  <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca.rede">A rede social global de inteligência preditiva</small></span></a>
+  <nav class="abas" aria-label="Menu"><a href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="buscar.html"><span data-i18n="nav.buscar">Buscar</span></a><a class="ativo" href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav>
+</div></header>
+
+<main class="pagina"><div class="dentro" style="max-width:720px">
+  <h1 style="margin:6px 0 4px" id="t-tit">Placar</h1>
+  <p class="mudo" id="t-sub" style="margin:0 0 12px">Quem acerta mais: as pessoas ou o Eco? Só contam votos em perguntas que já tiveram resultado.</p>
+  <div class="chips" id="chips"></div>
+  <div id="caixa"><p class="mudo">…</p></div>
+</div></main>
+
+<nav class="barra-baixo" aria-label="Menu"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.inicio">Início</span></a><a href="buscar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24-1.42 1.42-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg><span data-i18n="nav.buscar">Buscar</span></a><a class="ativo" href="placar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10zm6 0V4h4v17zm6 0v-7h4v7z"/></svg><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg><span data-i18n="nav.perfil">Perfil</span></a></nav>
+<footer class="rodape"><div class="dentro"><div class="colunas"><div>
+  <p class="assinatura" data-i18n="assinatura">Eco · Inteligência para um mundo incerto</p>
+  <p><a href="termos.html" data-i18n="rod.termos">Termos de Uso</a> · <a href="privacidade.html" data-i18n="rod.priv">Política de Privacidade</a></p>
+</div></div></div></footer>
+
+<script>
+(async function () {
+  const T = (pt, en) => ECO.t(pt, en);
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, attrs, ...filhos) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+    for (const f of filhos) if (f != null) e.append(f);
+    return e;
+  };
+  const pct = (v) => Math.round(Number(v) * 100) + '%';
+  if (ECO.en) { $('t-tit').textContent = ECO.tr('Leaderboard'); $('t-sub').textContent = ECO.tr('Who gets it right more often: people or Eco? Only votes on questions that already have a result count.'); document.title = ECO.tr('Eco · Leaderboard'); }
+  if (!window.supabase) { $('caixa').replaceChildren(el('p', { class: 'mudo' }, T('Não foi possível carregar. Recarregue a página.', 'Could not load. Reload the page.'))); return; }
+  const sb = window.supabase.createClient('https://ukkbripnrgsdegnxxqwa.supabase.co', 'sb_publishable_x2Olc-rTdo1sA0lOJw1pGw_kTI1FvVU');
+  let euId = null;
+  try { const { data: { session } } = await sb.auth.getSession(); euId = session && session.user && session.user.id; } catch (e) {}
+
+  const [fut, per] = await Promise.all([
+    sb.from('placar_usuarios').select('usuario,apelido,rodada,jogos,acertos,acerto,acerto_eco').limit(2000),
+    sb.from('placar_perguntas').select('usuario,apelido,tema,perguntas,acertos,acerto,acerto_eco').limit(2000)]);
+  // junta tudo por pessoa e por recorte
+  const recortes = {
+    tudo: { nome: T('Tudo', 'All'), linhas: [] },
+    futebol: { nome: T('⚽ Futebol', '⚽ Football'), linhas: [] },
+    aovivo: { nome: T('⚽ Ao vivo', '⚽ Live'), linhas: [] },
+    perguntas: { nome: T('🎯 Previsões', '🎯 Predictions'), linhas: [] },
+  };
+  const soma = new Map();
+  const add = (chave, x, n, a, ae) => {
+    const m = recortes[chave].linhas; let r = m.find((y) => y.usuario === x.usuario);
+    if (!r) { r = { usuario: x.usuario, apelido: x.apelido, n: 0, a: 0, ae: 0, ne: 0 }; m.push(r); }
+    r.n += n; r.a += a; if (ae != null) { r.ae += ae * n; r.ne += n; }   // previsões criadas pelas pessoas não têm chance do Eco
+  };
+  for (const x of fut.data || []) { const n = Number(x.jogos), a = Number(x.acertos), ae = x.acerto_eco == null ? null : Number(x.acerto_eco);
+    add(x.rodada === 'pre' ? 'futebol' : 'aovivo', x, n, a, ae); add('tudo', x, n, a, ae); }
+  for (const x of per.data || []) { const n = Number(x.perguntas), a = Number(x.acertos), ae = x.acerto_eco == null ? null : Number(x.acerto_eco);
+    add('perguntas', x, n, a, ae); add('tudo', x, n, a, ae); }
+
+  let atual = 'tudo';
+  const chips = $('chips');
+  for (const [k, r] of Object.entries(recortes)) chips.append(el('button', { 'data-k': k, class: k === atual ? 'ativo' : '', onclick: () => { atual = k; desenhar(); } }, r.nome));
+
+  // fotos de quem aparece
+  const ids = [...new Set(Object.values(recortes).flatMap((r) => r.linhas.map((x) => x.usuario)))];
+  const fotos = new Map();
+  if (ids.length) { const { data } = await sb.from('perfis').select('id,apelido,foto_url,selo').in('id', ids.slice(0, 500)); (data || []).forEach((p) => fotos.set(p.id, p)); }
+
+  function desenhar() {
+    chips.querySelectorAll('button').forEach((b) => b.classList.toggle('ativo', b.dataset.k === atual));
+    const caixa = $('caixa'); caixa.replaceChildren();
+    const linhas = recortes[atual].linhas.map((r) => ({ ...r, acerto: r.n ? r.a / r.n : 0, eco: r.ne ? r.ae / r.ne : null }))
+      .sort((a, b) => b.acerto - a.acerto || b.n - a.n);
+    if (!linhas.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('O placar começa quando as primeiras perguntas com votos tiverem resultado.', 'The leaderboard starts when the first questions with votes have a result.'))); return; }
+    const tn = linhas.reduce((s, r) => s + r.n, 0), ne = linhas.reduce((s, r) => s + r.ne, 0), te = Math.round(linhas.reduce((s, r) => s + r.ae, 0)), ta = linhas.reduce((s, r) => s + r.a, 0);
+    caixa.append(el('div', { class: 'eco-linha' }, el('span', { class: 'ic' }, 'e'),
+      el('div', {}, el('div', {}, el('b', {}, ne ? pct(te / ne) : '—'), ' ', el('span', { class: 'mudo' }, T('de acerto do Eco', 'Eco accuracy') + (ne ? ` (${te} ${T('de', 'of')} ${ne})` : ''))),
+        el('div', { class: 'mudo', style: 'font-size:.85rem' }, T(`nas mesmas perguntas, a comunidade acertou ${pct(ta / tn)} (${ta} de ${tn})`, `on the same questions, the community got ${pct(ta / tn)} (${ta} of ${tn})`)),
+        tn < 30 ? el('div', { class: 'mudo', style: 'font-size:.8rem;margin-top:4px' }, T('Amostra ainda pequena: os percentuais mudam muito a cada novo resultado.', 'Still a small sample: the percentages will swing a lot with each new result.')) : '')));
+    const lista = el('div', { class: 'cartao lista', style: 'padding:0' });
+    linhas.slice(0, 100).forEach((r, i) => {
+      const pf = fotos.get(r.usuario) || { apelido: r.apelido };
+      const classe = ['ouro', 'prata', 'bronze'][i] || '';
+      lista.append(el('div', { class: 'linha-p' + (r.usuario === euId ? ' eu' : '') },
+        el('span', { class: 'pos ' + classe }, String(i + 1)),
+        el('div', { class: 'quem' }, ECO_SOCIAL.linkPerfil(pf, true, 34)),
+        el('span', { class: 'det' }, `${r.a}/${r.n}` + (r.eco != null ? ` · Eco ${pct(r.eco)}` : '')),
+        el('span', { class: 'pct' }, pct(r.acerto))));
+    });
+    caixa.append(lista);
+    caixa.append(el('p', { class: 'mudo', style: 'font-size:.82rem;margin-top:10px' }, T(
+      '“Eco” ao lado de cada pessoa: quanto o Eco acertou nas mesmas perguntas que ela votou. Antes do jogo vale a previsão lacrada 15 minutos antes do apito; ao vivo, a do momento do voto.',
+      '“Eco” next to each person: how often Eco was right on the same questions they voted on. Pre-match uses the forecast sealed 15 minutes before kick-off; live, the one from the moment of the vote.'),
+      ' ', T('São 15 minutos porque é quando a votação fecha: o Eco e a pessoa sabem as mesmas coisas na hora do palpite. É uma comparação diferente do placar oficial do Eco, que confere a previsão lacrada 60 minutos antes do apito.',
+        'It’s 15 minutes because that’s when voting closes, so Eco and the person know the same things when they make the call. This is a different comparison from Eco’s official scoreboard, which checks the forecast sealed 60 minutes before kick-off.'), ' ',
+      el('a', { href: 'metodo.html' + (ECO.en ? '?lang=' + ECO.lang : '') }, T('Como medimos →', 'How we measure →'))));
+  }
+  desenhar();
+})();
+</script>
+</body>
+</html>

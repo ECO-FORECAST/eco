@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eco · Buscar</title>
+<meta name="description" content="Buscar no Eco: pessoas, times, perguntas, enquetes e publicações.">
+<meta property="og:site_name" content="Eco">
+<meta property="og:image" content="https://ecoforecast.ai/marca/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="marca/favicon.svg?v=2" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" hreflang="pt-BR" href="https://ecoforecast.ai/buscar.html?lang=pt">
+<link rel="alternate" hreflang="en" href="https://ecoforecast.ai/buscar.html?lang=en">
+<link rel="alternate" hreflang="es" href="https://ecoforecast.ai/buscar.html?lang=es">
+<link rel="alternate" hreflang="fr" href="https://ecoforecast.ai/buscar.html?lang=fr">
+<link rel="alternate" hreflang="de" href="https://ecoforecast.ai/buscar.html?lang=de">
+<link rel="alternate" hreflang="it" href="https://ecoforecast.ai/buscar.html?lang=it">
+<link rel="alternate" hreflang="ja" href="https://ecoforecast.ai/buscar.html?lang=ja">
+<link rel="alternate" hreflang="x-default" href="https://ecoforecast.ai/buscar.html">
+<meta name="theme-color" content="#1E7BEF">
+<link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eco">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="estilo.css?v=20261220">
+<script src="i18n.js?v=20261221z"></script>
+<script src="social.js?v=20261221t"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  .busca { position:sticky; top:57px; z-index:5; background:var(--bg); padding:6px 0 10px; }
+  .busca label { display:flex; align-items:center; gap:10px; border:1.5px solid var(--line-strong); border-radius:999px; padding:10px 16px; background:var(--surface); }
+  .busca label:focus-within { border-color:var(--brand); }
+  .busca svg { width:20px; height:20px; fill:var(--muted); flex:0 0 20px; }
+  .busca input { border:0; outline:0; font:inherit; font-size:1.02rem; flex:1; background:transparent; color:var(--ink); min-width:0; }
+  .grupo { margin:14px 0 4px; font-size:.95rem; }
+  .res { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; border-top:1px solid var(--line); text-decoration:none; color:inherit; }
+  .res:first-child { border-top:0; }
+  a.res:hover { background:var(--bg); }
+  .res .sub { font-size:.8rem; color:var(--muted); }
+  .lista { padding:0; overflow:hidden; }
+  .mudo { color:var(--muted); }
+  .b2 { border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); border-radius:10px; padding:6px 12px; font:inherit; font-weight:600; cursor:pointer; }
+</style>
+</head>
+<body>
+<header class="topo-site"><div class="dentro">
+  <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca.rede">A rede social global de inteligência preditiva</small></span></a>
+  <nav class="abas" aria-label="Menu"><a href="index.html"><span data-i18n="nav.inicio">Início</span></a><a class="ativo" href="buscar.html"><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav>
+</div></header>
+
+<main class="pagina"><div class="dentro" style="max-width:720px">
+  <div class="busca"><label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24-1.42 1.42-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
+    <input type="search" id="q" autocomplete="off" placeholder="Buscar pessoas, times, perguntas…" autofocus></label></div>
+  <div id="saida"><p class="mudo" id="dica">Digite o nome de um amigo, de um time ou de um assunto.</p></div>
+</div></main>
+
+<nav class="barra-baixo" aria-label="Menu"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.inicio">Início</span></a><a class="ativo" href="buscar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24-1.42 1.42-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10zm6 0V4h4v17zm6 0v-7h4v7z"/></svg><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg><span data-i18n="nav.perfil">Perfil</span></a></nav>
+<footer class="rodape"><div class="dentro"><div class="colunas"><div>
+  <p class="assinatura" data-i18n="assinatura">Eco · Inteligência para um mundo incerto</p>
+  <p><a href="termos.html" data-i18n="rod.termos">Termos de Uso</a> · <a href="privacidade.html" data-i18n="rod.priv">Política de Privacidade</a></p>
+</div></div></div></footer>
+
+<script>
+(async function () {
+  const T = (pt, en) => ECO.t(pt, en);
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, attrs, ...filhos) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+    for (const f of filhos) if (f != null) e.append(f);
+    return e;
+  };
+  const lang = ECO.en ? '&lang=' + ECO.lang : '';
+  if (ECO.en) { $('q').placeholder = ECO.tr('Search people, teams, questions…'); $('dica').textContent = ECO.tr('Type the name of a friend, a team or a topic.'); }
+  const sb = window.supabase ? window.supabase.createClient('https://ukkbripnrgsdegnxxqwa.supabase.co', 'sb_publishable_x2Olc-rTdo1sA0lOJw1pGw_kTI1FvVU') : null;
+  let eu = null, sigo = new Set();
+  if (sb) try {
+    const { data: { session } } = await sb.auth.getSession(); eu = session ? session.user : null;
+    if (eu) { const { data } = await sb.from('seguindo').select('segue').eq('usuario', eu.id); sigo = new Set((data || []).map((x) => x.segue)); }
+  } catch (e) {}
+  const fut = await fetch('futebol.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => null);
+  const jogos = (fut && fut.jogos) || [];
+  const sem = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+  async function buscar(termo) {
+    const saida = $('saida');
+    const q = termo.trim();
+    if (q.length < 2) { saida.replaceChildren(el('p', { class: 'mudo' }, T('Digite pelo menos 2 letras.', 'Type at least 2 letters.'))); return; }
+    const limpo = q.replace(/[,()%*\\]/g, ' ').trim(), padrao = '%' + limpo + '%';
+    const [pessoas, perguntas, posts] = sb ? await Promise.all([
+      sb.from('perfis').select('id,apelido,nome,foto_url,selo').or(`apelido.ilike.${padrao},nome.ilike.${padrao}`).limit(20),
+      sb.from('perguntas').select('id,tipo,titulo,titulo_en,fecha_votos,resultado').eq('anulada', false).or(`titulo.ilike.${padrao.replace(/[,()]/g, ' ')},titulo_en.ilike.${padrao.replace(/[,()]/g, ' ')}`).order('criado', { ascending: false }).limit(20),
+      sb.from('posts').select('id,usuario,texto,criado,perfis!posts_usuario_fkey(apelido,foto_url,selo)').is('evento', null).is('pergunta', null).ilike('texto', padrao).order('criado', { ascending: false }).limit(20)])
+      : [{}, {}, {}];
+    if ($('q').value.trim() !== q) return;   // a pessoa já digitou outra coisa
+    saida.replaceChildren();
+    const grupo = (titulo, itens) => { if (!itens.length) return; saida.append(el('h2', { class: 'grupo' }, titulo), el('div', { class: 'card lista' }, ...itens)); };
+    // pessoas
+    grupo(T('Pessoas', 'People'), (pessoas.data || []).map((p) => {
+      const linha = el('div', { class: 'res' }, el('div', {}, ECO_SOCIAL.linkPerfil(p, true, 36), p.nome ? el('div', { class: 'sub', style: 'margin-left:44px' }, p.nome) : null));
+      if (eu && p.id !== eu.id) {
+        const bt = el('button', { class: 'b2' }, sigo.has(p.id) ? T('Seguindo', 'Following') : T('Seguir', 'Follow'));
+        bt.onclick = async () => {
+          if (sigo.has(p.id)) { await sb.from('seguindo').delete().eq('usuario', eu.id).eq('segue', p.id); sigo.delete(p.id); }
+          else { await sb.from('seguindo').insert({ usuario: eu.id, segue: p.id }); sigo.add(p.id); }
+          bt.textContent = sigo.has(p.id) ? T('Seguindo', 'Following') : T('Seguir', 'Follow');
+        };
+        linha.append(bt);
+      }
+      return linha;
+    }));
+    // times e jogos
+    const alvo = sem(q);
+    const js = jogos.filter((j) => sem(j.mandante.nome).includes(alvo) || sem(j.visitante.nome).includes(alvo) || sem(j.competicao).includes(alvo)).slice(0, 20);
+    grupo(T('Times e jogos', 'Teams and matches'), js.map((j) => el('a', { class: 'res', href: 'jogo.html?id=' + j.id + lang },
+      el('div', {}, el('b', {}, j.mandante.nome + ' × ' + j.visitante.nome), el('div', { class: 'sub' }, (j.competicao || '') + ' · ' + new Date(j.data).toLocaleString(ECO.loc, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }))),
+      el('span', { class: 'sub' }, j.status === 'ao_vivo' || j.status === 'intervalo' ? T('● ao vivo', '● live') : '→'))));
+    // perguntas, enquetes e previsões
+    grupo(T('Perguntas, enquetes e previsões', 'Questions, polls and predictions'), (perguntas.data || []).map((q2) => el('a', { class: 'res', href: 'pergunta.html?id=' + q2.id + lang },
+      el('div', {}, el('b', {}, ECO.en && q2.titulo_en ? q2.titulo_en : q2.titulo), el('div', { class: 'sub' }, (q2.tipo === 'enquete' ? T('📊 Enquete', '📊 Poll') : q2.tipo === 'avaliacao' ? T('⭐ Avaliação', '⭐ Rating') : q2.tipo === 'previsao' ? T('🎯 Previsão', '🎯 Prediction') : T('🔮 Pergunta do Eco', '🔮 Eco question'))
+        + ' · ' + (q2.resultado != null ? T('resolvida', 'settled') : new Date() < new Date(q2.fecha_votos) ? T('aberta', 'open') : T('votação encerrada', 'voting closed')))), el('span', { class: 'sub' }, '→'))));
+    // publicações
+    grupo(T('Publicações', 'Posts'), (posts.data || []).map((p) => el('a', { class: 'res', href: 'perfil.html?u=' + encodeURIComponent((p.perfis || {}).apelido || '') + lang },
+      el('div', { style: 'min-width:0' }, el('b', {}, '@' + ((p.perfis || {}).apelido || '—')), el('div', { class: 'sub', style: 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis' }, p.texto)))));
+    if (!saida.children.length) saida.append(el('p', { class: 'mudo' }, T(`Nada encontrado para "${q}".`, `Nothing found for "${q}".`)));
+  }
+  let espera = null;
+  $('q').addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(() => buscar($('q').value), 300); });
+  const inicial = new URLSearchParams(location.search).get('q');
+  if (inicial) { $('q').value = inicial; buscar(inicial); }
+})();
+</script>
+</body>
+</html>

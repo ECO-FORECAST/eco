@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eco · Perfil</title>
+<meta name="description" content="Perfil na Comunidade Eco: palpites, taxa de acerto e comparação com o Eco.">
+<meta property="og:site_name" content="Eco">
+<meta property="og:image" content="https://ecoforecast.ai/marca/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="marca/favicon.svg?v=2" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" hreflang="pt-BR" href="https://ecoforecast.ai/perfil.html?lang=pt">
+<link rel="alternate" hreflang="en" href="https://ecoforecast.ai/perfil.html?lang=en">
+<link rel="alternate" hreflang="es" href="https://ecoforecast.ai/perfil.html?lang=es">
+<link rel="alternate" hreflang="fr" href="https://ecoforecast.ai/perfil.html?lang=fr">
+<link rel="alternate" hreflang="de" href="https://ecoforecast.ai/perfil.html?lang=de">
+<link rel="alternate" hreflang="it" href="https://ecoforecast.ai/perfil.html?lang=it">
+<link rel="alternate" hreflang="ja" href="https://ecoforecast.ai/perfil.html?lang=ja">
+<link rel="alternate" hreflang="x-default" href="https://ecoforecast.ai/perfil.html">
+<meta name="theme-color" content="#1E7BEF">
+<link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eco">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="estilo.css?v=20261220">
+<script src="i18n.js?v=20261221z"></script>
+<script src="social.js?v=20261221t"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  .pilha > * + * { margin-top:12px; }
+  .linha { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .entre { justify-content:space-between; }
+  .mudo { color:var(--muted); font-size:.88rem; }
+  .b { border:0; background:var(--brand); color:#fff; border-radius:10px; padding:9px 14px; font:inherit; font-weight:600; cursor:pointer; }
+  .b:disabled { opacity:.5; cursor:default; }
+  .b2 { border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); border-radius:10px; padding:9px 14px; font:inherit; font-weight:600; cursor:pointer; }
+  .ok { color:#1a7f37; font-size:.85rem; }
+  .erro-msg { color:var(--danger); font-size:.88rem; }
+  input[type=text], textarea { width:100%; box-sizing:border-box; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); border-radius:10px; padding:10px 12px; font:inherit; }
+  textarea { min-height:70px; resize:vertical; }
+  label.campo { display:block; font-size:.85rem; font-weight:600; margin-bottom:4px; }
+  [hidden] { display:none !important; }
+
+  .cabeca { display:grid; grid-template-columns:auto 1fr; gap:22px; align-items:center; }
+  .numeros { display:grid; grid-template-columns:repeat(3, 1fr); text-align:center; }
+  .numeros b { display:block; font-size:1.2rem; }
+  .numeros span { font-size:.82rem; color:var(--muted); }
+  .quem { margin-top:12px; }
+  .quem .nome { font-weight:700; }
+  .quem .ap { color:var(--muted); font-size:.9rem; }
+  .quem .bio { margin:6px 0 0; white-space:pre-wrap; word-wrap:break-word; }
+  .acoes-perfil { display:grid; grid-template-columns:1fr; gap:8px; margin-top:14px; }
+  .acoes-perfil .b, .acoes-perfil .b2 { width:100%; }
+
+  .cred { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; }
+  .cred div { background:var(--bg); border-radius:12px; padding:12px; }
+  .cred b { display:block; font-size:1.35rem; }
+  .cred span { font-size:.8rem; color:var(--muted); }
+  .selos { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .selo { display:inline-block; font-size:.8rem; border-radius:999px; padding:4px 10px; background:var(--brand-soft); color:var(--brand); font-weight:600; }
+
+  .grade { display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; }
+  @media (min-width:620px) { .grade { grid-template-columns:repeat(3, 1fr); } }
+  .palpite { display:block; border:1px solid var(--line); border-radius:12px; padding:10px; background:var(--surface); color:inherit; text-decoration:none; font-size:.85rem; }
+  .palpite:hover { border-color:var(--brand); }
+  .palpite .jg { font-weight:700; line-height:1.25; }
+  .palpite .esc { display:flex; gap:4px; margin-bottom:6px; }
+  .palpite .esc img { width:22px; height:22px; object-fit:contain; }
+  .palpite .res { display:inline-block; margin-top:6px; font-weight:700; font-size:.8rem; border-radius:999px; padding:2px 8px; }
+  .res.certo { background:#e6f4ea; color:#1a7f37; } .res.errado { background:#fdecec; color:#b42318; } .res.espera { background:var(--bg); color:var(--muted); }
+  .num-bt { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; display:block; width:100%; text-align:center; }
+  .num-bt:hover span { text-decoration:underline; }
+  .seg-item { display:flex; align-items:center; gap:10px; padding:8px 10px; border:1px solid var(--line); border-radius:12px; text-decoration:none; color:inherit; background:var(--surface); }
+  .seg-item:hover { border-color:var(--line-strong); }
+</style>
+</head>
+<body>
+<header class="topo-site"><div class="dentro">
+  <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca.rede">A rede social global de inteligência preditiva</small></span></a>
+  <nav class="abas" aria-label="Menu"><a href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="buscar.html"><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a class="ativo" href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav>
+</div></header>
+
+<main class="pagina"><div class="dentro pilha" style="max-width:760px">
+  <p style="margin:0"><a href="index.html" id="voltar" class="mudo">← Início</a></p>
+  <p id="carregando" class="mudo">Carregando o perfil…</p>
+
+  <section class="cartao" id="topo" hidden>
+    <div class="cabeca">
+      <div id="foto"></div>
+      <div class="numeros">
+        <div><b id="n-palpites">0</b><span id="t-palpites">palpites</span></div>
+        <button type="button" class="num-bt" id="bt-seguidores"><b id="n-seguidores">0</b><span id="t-seguidores">seguidores</span></button>
+        <button type="button" class="num-bt" id="bt-seguindo"><b id="n-seguindo">0</b><span id="t-seguindo">seguindo</span></button>
+      </div>
+    </div>
+    <div class="quem">
+      <div class="nome" id="nome"></div>
+      <div class="ap" id="apelido"></div>
+      <p class="bio" id="bio" hidden></p>
+    </div>
+    <div class="acoes-perfil" id="acoes"></div>
+    <div id="lista-seg" hidden style="margin-top:14px">
+      <div class="linha entre" style="margin-bottom:6px"><b id="lista-seg-tit"></b><button type="button" class="b2" id="lista-seg-fechar" style="padding:4px 10px">✕</button></div>
+      <div id="lista-seg-itens" class="pilha" style="gap:6px"></div>
+    </div>
+
+    <div id="editar" class="pilha" hidden style="margin-top:16px">
+      <div><label class="campo" for="ed-nome" id="t-ed-nome">Nome</label><input type="text" id="ed-nome" maxlength="40"></div>
+      <div><label class="campo" for="ed-bio" id="t-ed-bio">Bio</label><textarea id="ed-bio" maxlength="150"></textarea><span class="mudo" id="conta-bio">0/150</span></div>
+      <div id="ed-foto"></div>
+      <div class="linha entre"><span id="msg-ed"></span><span class="linha"><button class="b2" id="bt-cancelar">Cancelar</button><button class="b" id="bt-salvar">Salvar</button></span></div>
+    </div>
+  </section>
+
+  <section class="cartao" id="caixa-painel" hidden>
+    <div class="linha entre"><b>📊 Painel do Eco</b><span class="mudo" style="font-size:.78rem">só você vê</span></div>
+    <div class="cred" id="painel" style="margin-top:10px"></div>
+    <p class="mudo" id="painel-hora" style="margin:8px 0 0;font-size:.78rem"></p>
+    <div id="painel-den" style="margin-top:14px"></div>
+  </section>
+
+  <section class="cartao" id="caixa-cred" hidden>
+    <b id="t-cred">Credibilidade</b>
+    <p class="mudo" id="t-cred-exp" style="margin:4px 0 10px">Conta só os votos em jogos que já terminaram.</p>
+    <div class="cred" id="cred"></div>
+    <div class="selos" id="selos"></div>
+  </section>
+
+  <section class="pilha" id="caixa-pub" hidden>
+    <h2 style="margin:8px 0 0;font-size:1.1rem" id="t-pub">Perguntas</h2>
+    <div class="pilha" id="pubs"></div>
+  </section>
+
+  <section class="pilha" id="caixa-palpites" hidden>
+    <h2 style="margin:8px 0 0;font-size:1.1rem" id="t-grade">Votos nos jogos</h2>
+    <div class="grade" id="grade"></div>
+  </section>
+</div></main>
+
+<nav class="barra-baixo" aria-label="Menu"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.inicio">Início</span></a><a href="buscar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24-1.42 1.42-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10zm6 0V4h4v17zm6 0v-7h4v7z"/></svg><span data-i18n="nav.placar">Placar</span></a><a class="ativo" href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg><span data-i18n="nav.perfil">Perfil</span></a></nav>
+<footer class="rodape"><div class="dentro"><div class="colunas"><div>
+  <p class="assinatura" data-i18n="assinatura">Eco · Inteligência para um mundo incerto</p>
+  <p><a href="termos.html" id="l-termos">Termos de Uso</a> · <a href="privacidade.html" id="l-priv">Política de Privacidade</a></p>
+</div></div></div></footer>
+
+<script>
+(async function () {
+  const SUPABASE_URL = 'https://ukkbripnrgsdegnxxqwa.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_x2Olc-rTdo1sA0lOJw1pGw_kTI1FvVU';   // chave pública: feita para ficar no site
+  const T = (pt, en) => ECO.t(pt, en);
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, attrs, ...filhos) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+    for (const f of filhos) if (f != null) e.append(f);
+    return e;
+  };
+  const pct = (v) => Math.round(Number(v) * 100) + '%';
+  const apelidoPedido = (new URLSearchParams(location.search).get('u') || '').trim().replace(/^@/, '');
+
+  if (ECO.en) {
+    for (const [k, v] of Object.entries({ voltar: '← Home', carregando: 'Loading profile…', 't-palpites': 'predictions', 't-seguidores': 'followers',
+      't-seguindo': 'following', 't-cred': 'Track record', 't-cred-exp': 'Only votes on matches that have finished count.', 't-grade': 'Votes', 't-pub': 'Questions',
+      't-ed-nome': 'Name', 'bt-cancelar': 'Cancel', 'bt-salvar': 'Save', 'l-termos': 'Terms of Use', 'l-priv': 'Privacy Policy' })) if ($(k)) $(k).textContent = ECO.tr(v);
+  }
+  if (!window.supabase) { $('carregando').textContent = T('Não foi possível carregar. Recarregue a página.', 'Could not load. Reload the page.'); return; }
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const { data: { session } } = await sb.auth.getSession();
+  const eu = session ? session.user : null;
+
+  // sem ?u= : abre o meu perfil
+  let perfil = null;
+  if (apelidoPedido) {
+    const { data } = await sb.from('perfis').select('id,apelido,nome,bio,foto_url,criado,selo').eq('apelido', apelidoPedido).maybeSingle();
+    perfil = data;
+    if (!perfil) {   // o @ pode ter sido digitado com maiúsculas diferentes
+      const { data: d2 } = await sb.from('perfis').select('id,apelido,nome,bio,foto_url,criado,selo').ilike('apelido', apelidoPedido.replace(/[\\%_]/g, (c) => '\\' + c)).limit(1);
+      perfil = d2 && d2[0];
+    }
+  } else if (eu) {
+    const { data } = await sb.from('perfis').select('id,apelido,nome,bio,foto_url,criado,selo').eq('id', eu.id).maybeSingle();
+    perfil = data;
+  }
+  if (!perfil) {
+    $('carregando').replaceChildren(apelidoPedido ? T('Não encontramos ninguém com o apelido @', 'We could not find anyone called @') + apelidoPedido + '.' : T('Entre na comunidade para ver o seu perfil.', 'Sign in to the community to see your profile.'),
+      ' ', el('a', { href: 'comunidade.html' }, T('Entrar no Eco', 'Sign in to Eco')));
+    return;
+  }
+  const meu = !!(eu && eu.id === perfil.id);
+  document.title = 'Eco · @' + perfil.apelido;
+  if (!apelidoPedido) history.replaceState(null, '', 'perfil.html?u=' + encodeURIComponent(perfil.apelido) + (ECO.en ? '&lang=' + ECO.lang : ''));
+
+  // ---------- cabeçalho ----------
+  function mostrarTopo() {
+    $('foto').replaceChildren(ECO_SOCIAL.avatar(perfil, 86));
+    $('nome').textContent = perfil.nome || perfil.apelido;
+    const sl = ECO_SOCIAL.selo(perfil.selo); if (sl) $('nome').append(' ', sl);
+    $('apelido').textContent = '@' + perfil.apelido;
+    $('bio').hidden = !perfil.bio; $('bio').replaceChildren(perfil.bio ? ECO_SOCIAL.textoRico(perfil.bio) : '');
+    $('topo').hidden = false; $('carregando').hidden = true;
+  }
+  mostrarTopo();
+
+  // ---------- Painel do Eco: números da rede, só na conta do fundador (o banco confere quem pede) ----------
+  async function painel() {
+    const { data, error } = await sb.rpc('painel_eco');
+    if (error || !data) return;
+    const n = (v) => Number(v || 0).toLocaleString(ECO.loc);
+    const itens = [[data.usuarios, T('usuários com apelido', 'users with a nickname')], [data.contas, T('contas criadas (inclui quem ainda não escolheu apelido)', 'accounts created (incl. no nickname yet)')],
+      [data.novos_hoje, T('novos hoje', 'new today')], [data.novos_7d, T('novos nos últimos 7 dias', 'new in the last 7 days')],
+      [data.votos_hoje, T('votos hoje (jogos e perguntas)', 'votes today (matches and questions)')], ...(data.denunciados != null ? [[data.denunciados, T('publicações denunciadas (lista abaixo)', 'reported posts (list below)')]] : []), [(data.publicacoes_hoje || 0) + (data.comentarios_hoje || 0), T(`publicações e comentários hoje (${n(data.publicacoes_hoje)} + ${n(data.comentarios_hoje)})`, `posts and comments today (${n(data.publicacoes_hoje)} + ${n(data.comentarios_hoje)})`)]];
+    $('painel').replaceChildren(...itens.map(([v, rot]) => el('div', {}, el('b', {}, n(v)), el('span', {}, rot))));
+    $('painel-hora').textContent = T('Atualizado agora, ', 'Updated just now, ') + new Date(data.gerado).toLocaleTimeString(ECO.loc, { hour: '2-digit', minute: '2-digit' }) + T('. "Hoje" conta a partir da meia-noite de Brasília.', '. "Today" starts at midnight Brasília time.');
+    $('caixa-painel').hidden = false;
+    denuncias();
+  }
+  // denúncias: com 3, a publicação já some sozinha; aqui o fundador libera de volta ou apaga de vez (com o arquivo da foto)
+  async function denuncias() {
+    const box = $('painel-den');
+    const { data, error } = await sb.rpc('painel_denuncias');
+    if (error || !data) { box.replaceChildren(); return; }
+    box.replaceChildren(el('b', {}, T(`🚩 Denúncias (${data.length})`, `🚩 Reports (${data.length})`)));
+    if (!data.length) { box.append(el('p', { class: 'mudo', style: 'margin:4px 0 0;font-size:.85rem' }, T('Nenhuma denúncia. Tudo em ordem.', 'No reports. All good.'))); return; }
+    for (const d of data) {
+      const msg = el('span', { class: 'mudo', style: 'font-size:.8rem' });
+      const acao = async (a) => {
+        if (a === 'apagar' && !confirm(T('Apagar de vez? Não dá para desfazer.', 'Delete for good? This can’t be undone.'))) return;
+        const { data: foto, error: e2 } = await sb.rpc('moderar', { p_tipo: d.tipo, p_id: d.id, p_acao: a });
+        if (e2) { msg.textContent = T('Não deu: ', 'Failed: ') + e2.message; return; }
+        if (foto && foto.includes('/object/public/fotos/')) await sb.storage.from('fotos').remove([decodeURIComponent(foto.split('/object/public/fotos/')[1])]);
+        denuncias();
+      };
+      const link = d.tipo === 'post' ? null : 'pergunta.html?id=' + d.id;
+      box.append(el('div', { style: 'border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px' },
+        el('div', { class: 'mudo', style: 'font-size:.8rem' }, `@${d.autor} · ${d.tipo === 'post' ? T('publicação', 'post') : T('enquete/previsão', 'poll/prediction')} · `
+          + T(`${d.denuncias} denúncia(s)`, `${d.denuncias} report(s)`) + (d.escondida ? T(' · escondida', ' · hidden') : T(' · no ar', ' · live'))),
+        d.texto ? el('p', { style: 'margin:6px 0' }, link ? el('a', { href: link }, d.texto) : d.texto) : null,
+        d.foto ? el('img', { src: d.foto, alt: '', style: 'width:120px;height:120px;object-fit:cover;border-radius:10px;display:block;margin:6px 0' }) : null,
+        (d.motivos || []).length ? el('div', { class: 'mudo', style: 'font-size:.8rem' }, T('Motivos: ', 'Reasons: ') + d.motivos.join(' · ')) : null,
+        el('div', { class: 'linha', style: 'margin-top:8px' },
+          el('button', { class: 'b2', onclick: () => acao('liberar') }, T('Liberar', 'Allow')),
+          el('button', { class: 'b', style: 'background:#c0262d', onclick: () => acao('apagar') }, T('Apagar', 'Delete')), msg)));
+    }
+  }
+  if (meu && perfil.selo === 'fundador') painel();
+
+  async function contar(tabela, coluna) {
+    const { count } = await sb.from(tabela).select('*', { count: 'exact', head: true }).eq(coluna, perfil.id);
+    return count || 0;
+  }
+  let sigo = false;
+  async function numeros() {
+    const [seguidores, seguindo] = await Promise.all([contar('seguindo', 'segue'), contar('seguindo', 'usuario')]);
+    $('n-seguidores').textContent = seguidores; $('n-seguindo').textContent = seguindo;
+    if (eu && !meu) { const { data } = await sb.from('seguindo').select('segue').eq('usuario', eu.id).eq('segue', perfil.id); sigo = !!(data && data.length); }
+  }
+  await numeros();
+
+  // ---------- quem segue / quem é seguido (toque no número) ----------
+  let listaAberta = null;
+  async function abrirLista(qual) {
+    const box = $('lista-seg');
+    if (listaAberta === qual && !box.hidden) { box.hidden = true; listaAberta = null; return; }
+    listaAberta = qual; box.hidden = false;
+    $('lista-seg-tit').textContent = qual === 'seguidores' ? T('Seguidores de @', 'Followers of @') + perfil.apelido : T('@' + perfil.apelido + ' segue', '@' + perfil.apelido + ' follows');
+    const itens = $('lista-seg-itens'); itens.replaceChildren(el('p', { class: 'mudo' }, T('carregando…', 'loading…')));
+    const col = qual === 'seguidores' ? 'segue' : 'usuario', outra = qual === 'seguidores' ? 'usuario' : 'segue';
+    const { data: ligs } = await sb.from('seguindo').select(outra + ',criado').eq(col, perfil.id).order('criado', { ascending: false }).limit(500);
+    const ids = (ligs || []).map((r) => r[outra]);
+    if (!ids.length) { itens.replaceChildren(el('p', { class: 'mudo' }, qual === 'seguidores' ? T('Ninguém segue este perfil ainda.', 'Nobody follows this profile yet.') : T('Este perfil ainda não segue ninguém.', 'This profile doesn’t follow anyone yet.'))); return; }
+    const { data: pfs } = await sb.from('perfis').select('id,apelido,nome,foto_url,selo').in('id', ids);
+    const porId = new Map((pfs || []).map((x) => [x.id, x]));
+    itens.replaceChildren();
+    ids.forEach((id) => {
+      const x = porId.get(id); if (!x) return;
+      const a = el('a', { class: 'seg-item', href: 'perfil.html?u=' + encodeURIComponent(x.apelido) + (ECO.en ? '&lang=' + ECO.lang : '') });
+      const nome = el('div', {}, el('b', {}, x.nome || x.apelido));
+      const sl = ECO_SOCIAL.selo(x.selo); if (sl) nome.firstChild.append(' ', sl);
+      nome.append(el('div', { class: 'mudo', style: 'font-size:.85rem' }, '@' + x.apelido));
+      a.append(ECO_SOCIAL.avatar(x, 40), nome);
+      itens.append(a);
+    });
+  }
+  $('bt-seguidores').onclick = () => abrirLista('seguidores');
+  $('bt-seguindo').onclick = () => abrirLista('seguindo');
+  $('lista-seg-fechar').onclick = () => { $('lista-seg').hidden = true; listaAberta = null; };
+  const listaPedida = new URLSearchParams(location.search).get('lista');
+  if (listaPedida === 'seguidores' || listaPedida === 'seguindo') abrirLista(listaPedida);
+
+  // ---------- botões: editar (o meu) ou seguir (dos outros) ----------
+  function mostrarAcoes() {
+    const caixa = $('acoes'); caixa.replaceChildren();
+    if (meu) caixa.append(el('button', { class: 'b2', onclick: abrirEdicao }, T('Editar perfil', 'Edit profile')));
+    else if (eu) {
+      const b = el('button', { class: sigo ? 'b2' : 'b' }, sigo ? T('Seguindo ✓', 'Following ✓') : T('Seguir', 'Follow'));
+      b.onclick = async () => {
+        b.disabled = true;
+        const { error } = sigo ? await sb.from('seguindo').delete().eq('usuario', eu.id).eq('segue', perfil.id)
+                               : await sb.from('seguindo').insert({ usuario: eu.id, segue: perfil.id });
+        if (!error) sigo = !sigo;
+        await numeros(); mostrarAcoes();
+      };
+      caixa.append(b);
+      // denunciar o perfil fica no "⋯", discreto, ao lado do nome
+      if (!ECO_SOCIAL.protegido(perfil) && !$('nome').querySelector('.mais')) $('nome').append(' ', ECO_SOCIAL.menuMais([[T('Denunciar perfil', 'Report profile'), async () => {
+        const motivo = prompt(T('O que há de errado neste perfil? (foto, nome ou bio)', 'What is wrong with this profile? (photo, name or bio)'));
+        if (motivo === null) return;
+        const { error } = await sb.from('denuncias_perfil').insert({ perfil: perfil.id, usuario: eu.id, motivo: motivo.slice(0, 300) || null });
+        alert(!error || String(error.message).includes('duplicate') ? T('Denunciado. Obrigado.', 'Reported. Thank you.') : T('Não deu para denunciar.', 'Could not report.'));
+      }]]));
+    } else caixa.append(el('a', { class: 'b', href: 'comunidade.html', style: 'text-align:center;text-decoration:none' }, T('Entre no Eco para seguir', 'Sign in to follow')));
+  }
+  mostrarAcoes();
+
+  // ---------- editar perfil ----------
+  const fotoGoogle = eu && ((eu.user_metadata || {}).avatar_url || (eu.user_metadata || {}).picture);
+  let fotoEscolhida = perfil.foto_url || null;
+  // foto enviada do computador ou do celular: corta em quadrado, reduz para 400 px e guarda na pasta da pessoa
+  async function enviarFoto(arquivo, msg) {
+    if (!/^image\//.test(arquivo.type)) { msg.textContent = T('Escolha uma imagem (JPG, PNG ou WebP).', 'Pick an image (JPG, PNG or WebP).'); return; }
+    msg.className = 'mudo'; msg.textContent = T('Enviando…', 'Uploading…');
+    try {
+      const img = await new Promise((ok, falha) => { const i = new Image(); i.onload = () => ok(i); i.onerror = falha; i.src = URL.createObjectURL(arquivo); });
+      const lado = Math.min(img.naturalWidth, img.naturalHeight), alvo = Math.min(400, lado);
+      const cv = document.createElement('canvas'); cv.width = cv.height = alvo;
+      cv.getContext('2d').drawImage(img, (img.naturalWidth - lado) / 2, (img.naturalHeight - lado) / 2, lado, lado, 0, 0, alvo, alvo);
+      const blob = await new Promise((ok) => cv.toBlob(ok, 'image/jpeg', 0.86));
+      const caminho = `${eu.id}/foto-${Date.now()}.jpg`;
+      const { error } = await sb.storage.from('fotos').upload(caminho, blob, { contentType: 'image/jpeg', upsert: false });
+      if (error) throw error;
+      fotoEscolhida = sb.storage.from('fotos').getPublicUrl(caminho).data.publicUrl;
+      caixaFoto();
+    } catch (e) {
+      msg.className = 'erro-msg';
+      msg.textContent = T('Não deu para usar essa imagem. Tente outra (JPG ou PNG, até 2 MB).', 'Could not use this image. Try another one (JPG or PNG, up to 2 MB).');
+    }
+  }
+  function caixaFoto() {
+    const c = $('ed-foto'); c.replaceChildren(el('label', { class: 'campo' }, T('Foto', 'Photo')));
+    const linha = el('div', { class: 'linha' }, ECO_SOCIAL.avatar({ apelido: perfil.apelido, foto_url: fotoEscolhida }, 64));
+    const arq = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp,image/*', hidden: '' });
+    const msg = el('span', { class: 'mudo' });
+    arq.onchange = () => { if (arq.files && arq.files[0]) enviarFoto(arq.files[0], msg); };
+    linha.append(arq, el('button', { class: 'b2', type: 'button', onclick: () => arq.click() }, fotoEscolhida ? T('Trocar foto', 'Change photo') : T('Escolher foto', 'Choose photo')));
+    if (!fotoEscolhida && fotoGoogle && /^https:\/\/lh[0-9]\.googleusercontent\.com\//.test(fotoGoogle))
+      linha.append(el('button', { class: 'b2', type: 'button', onclick: () => { fotoEscolhida = fotoGoogle; caixaFoto(); } }, T('Usar a do Google', 'Use my Google photo')));
+    if (fotoEscolhida) linha.append(el('button', { class: 'b2', type: 'button', onclick: () => { fotoEscolhida = null; caixaFoto(); } }, T('Remover', 'Remove')));
+    c.append(linha, msg, el('p', { class: 'mudo', style: 'margin:6px 0 0' }, T('Do computador ou do rolo da câmera. A foto fica pública no seu perfil; não use foto de outra pessoa nem imagem imprópria. Toque em Salvar para confirmar.',
+      'From your computer or camera roll. The photo is public on your profile; do not use someone else’s photo or an inappropriate image. Tap Save to confirm.')));
+  }
+  function abrirEdicao() {
+    $('ed-nome').value = perfil.nome || ''; $('ed-bio').value = perfil.bio || ''; $('ed-bio').oninput();
+    fotoEscolhida = perfil.foto_url || null; caixaFoto();
+    $('editar').hidden = false; $('acoes').hidden = true; $('msg-ed').textContent = ''; $('ed-nome').focus();
+  }
+  $('ed-bio').oninput = () => { $('conta-bio').textContent = $('ed-bio').value.length + '/150'; };
+  $('bt-cancelar').onclick = () => { $('editar').hidden = true; $('acoes').hidden = false; };
+  $('bt-salvar').onclick = async () => {
+    const nome = $('ed-nome').value.trim(), bio = $('ed-bio').value.trim();
+    $('bt-salvar').disabled = true;
+    const { data, error } = await sb.from('perfis').update({ nome: nome || null, bio: bio || null, foto_url: fotoEscolhida })
+      .eq('id', perfil.id).select('id,apelido,nome,bio,foto_url,criado,selo').maybeSingle();
+    $('bt-salvar').disabled = false;
+    if (error || !data) {
+      const m = (error && error.message) || '';
+      $('msg-ed').className = 'erro-msg';
+      $('msg-ed').textContent = m.includes('ECO_FILTRO') ? T('O nome ou a bio têm palavras que não são permitidas no Eco.', 'Your name or bio contains words that are not allowed on Eco.')
+        : T('Não deu para salvar. Tente de novo.', 'Could not save. Try again.');
+      return;
+    }
+    perfil = data; mostrarTopo(); $('editar').hidden = true; $('acoes').hidden = false;
+    try {   // fotos enviadas antes e que não são mais a do perfil: apaga para não acumular
+      const { data: arqs } = await sb.storage.from('fotos').list(eu.id);
+      const atual = (perfil.foto_url || '').split('/').pop();
+      const velhas = (arqs || []).map((a) => a.name).filter((n) => n !== atual).map((n) => eu.id + '/' + n);
+      if (velhas.length) await sb.storage.from('fotos').remove(velhas);
+    } catch (e) {}
+  };
+
+  // @eco: o histórico de acertos e erros começa a carregar já, em paralelo com o resto (antes vinha por último)
+  const ehEco = perfil.apelido === 'eco';
+  const histP = ehEco ? historicoEco() : null;
+
+  // ---------- palpites e credibilidade ----------
+  const { data: palp } = await sb.from('palpites')
+    .select('evento,rodada,p_casa,p_empate,p_fora,minuto,criado,eventos(id,mandante,visitante,inicio,status,resultado,placar,escudo_m,escudo_v)')
+    .eq('usuario', perfil.id).order('criado', { ascending: false }).limit(120);
+  const lista = (palp || []).filter((p) => p.eventos);
+  if (!ehEco) $('n-palpites').textContent = lista.length;
+  const escolha = (p) => [p.p_casa, p.p_empate, p.p_fora].indexOf(Math.max(p.p_casa, p.p_empate, p.p_fora));
+
+  // grade de palpites, como as fotos do Instagram
+  const grade = $('grade');
+  if (!lista.length) grade.append(el('p', { class: 'mudo', style: 'grid-column:1/-1' }, meu ? T('Seus votos aparecem aqui. Vote nos jogos da Comunidade!', 'Your votes show up here. Vote on matches in the Community!')
+    : T('Nenhum palpite visível ainda. Os votos aparecem quando a rodada fecha.', 'No visible predictions yet. Votes appear once a round closes.')));
+  for (const p of lista) {
+    const e = p.eventos, nm = [e.mandante, T('Empate', 'Draw'), e.visitante], c = escolha(p);
+    const fechado = e.resultado != null;
+    const res = fechado ? (c === e.resultado ? el('span', { class: 'res certo' }, T('✓ Acertou', '✓ Right')) : el('span', { class: 'res errado' }, T('✗ Errou', '✗ Wrong')))
+      : el('span', { class: 'res espera' }, T('Aguardando', 'Pending'));
+    const esc = el('div', { class: 'esc' });
+    for (const src of [e.escudo_m, e.escudo_v]) if (src) { const i = el('img', { alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }); i.src = src; i.onerror = () => i.remove(); esc.append(i); }
+    grade.append(el('a', { class: 'palpite', href: 'jogo.html?id=' + e.id + (ECO.en ? '&lang=' + ECO.lang : '') },
+      esc.children.length ? esc : null,
+      el('div', { class: 'jg' }, e.mandante + ' × ' + e.visitante + (e.placar && fechado ? ' (' + e.placar.replace('-', '×') + ')' : '')),
+      el('div', { class: 'mudo', style: 'font-size:.8rem;margin-top:2px' }, (p.rodada === 'pre' ? T('Antes do jogo', 'Pre-match') : T('Ao vivo', 'Live') + (p.minuto != null ? ' · ' + p.minuto + '’' : ''))),
+      el('div', { style: 'margin-top:4px' }, T('Votou: ', 'Picked: '), el('b', {}, nm[c])), res));
+  }
+  $('caixa-palpites').hidden = false;
+
+  // enquetes e previsões que a pessoa criou (o "feed pessoal" dela)
+  {
+    const { data: pubs } = await sb.from('perguntas').select('id,tipo,tema,titulo,titulo_en,opcoes,fecha_votos,resultado,anulada,criado')
+      .eq('autor', perfil.id).eq('anulada', false).order('criado', { ascending: false }).limit(50);
+    const caixa = $('pubs');
+    for (const q of pubs || []) {
+      const aberta = q.resultado == null && new Date() < new Date(q.fecha_votos);
+      const situ = q.resultado != null ? T('Resultado: ', 'Result: ') + (ECO.en ? ECO.tr(q.opcoes[q.resultado].en || q.opcoes[q.resultado].pt) : q.opcoes[q.resultado].pt) : aberta ? T('Aberta até ', 'Open until ') + new Date(q.fecha_votos).toLocaleDateString(ECO.loc) : T('Votação encerrada', 'Voting closed');
+      caixa.append(el('a', { class: 'cartao', style: 'display:block;text-decoration:none;color:inherit;padding:12px 14px', href: 'pergunta.html?id=' + q.id + (ECO.en ? '&lang=' + ECO.lang : '') },
+        el('div', { class: 'mudo', style: 'font-size:.78rem' }, (q.tipo === 'previsao' ? T('🎯 Previsão', '🎯 Prediction') : q.tipo === 'avaliacao' ? T('⭐ Avaliação', '⭐ Rating') : q.tipo === 'enquete' ? T('📊 Enquete', '📊 Poll') : T('🔮 Pergunta do Eco', '🔮 Eco question')) + ' · ' + situ),
+        el('b', {}, ECO.en && q.titulo_en ? q.titulo_en : q.titulo)));
+    }
+    if ((pubs || []).length) $('caixa-pub').hidden = false;
+    else if (meu) { caixa.append(el('p', { class: 'mudo' }, T('Você ainda não criou enquetes nem previsões. Crie a primeira no Início!', 'You haven’t created polls or predictions yet. Create your first one on Home!'))); $('caixa-pub').hidden = false; }
+  }
+
+  // credibilidade: acerto, comparação com o Eco, posição e sequência
+  const { data: placar } = await sb.from('placar_usuarios').select('usuario,rodada,jogos,acertos,acerto,acerto_eco');
+  const minha = (r) => (placar || []).find((x) => x.usuario === perfil.id && x.rodada === r);
+  const pre = minha('pre'), vivo = minha('aovivo');
+  const ranking = (placar || []).filter((x) => x.rodada === 'pre').sort((a, b) => b.acerto - a.acerto || b.jogos - a.jogos);
+  const pos = pre ? ranking.findIndex((x) => x.usuario === perfil.id) + 1 : 0;
+  const fechados = lista.filter((p) => p.rodada === 'pre' && p.eventos.resultado != null).sort((a, b) => new Date(b.eventos.inicio) - new Date(a.eventos.inicio));
+  let seq = 0; for (const p of fechados) { if (escolha(p) === p.eventos.resultado) seq++; else break; }
+  // Histórico público do @eco: cada previsão já conferida, com acerto ou erro (o Eco mostra quando erra)
+  async function historicoEco() {
+    const sec = el('section', { class: 'pilha', id: 'historico' });
+    $('caixa-cred').after(sec);
+    sec.append(el('h2', { style: 'margin:8px 0 0;font-size:1.1rem' }, T('Acertos e erros', 'Hits and misses')),
+      el('p', { class: 'mudo' }, T('Carregando o histórico…', 'Loading the track record…')));
+    // no @eco o número do topo é o de previsões conferidas (não votos de uma pessoa)
+    $('n-palpites').textContent = '…'; $('t-palpites').textContent = T('previsões conferidas', 'forecasts checked');
+    const [{ data: evs }, { data: qs }] = await Promise.all([
+      sb.from('eventos').select('id,competicao,mandante,visitante,inicio,placar,resultado,eco_p').not('resultado', 'is', null).not('eco_p', 'is', null).order('inicio', { ascending: false }).limit(500),
+      sb.from('perguntas').select('id,titulo,titulo_en,opcoes,eco_p,resultado,resolvida_em,prazo').eq('tipo', 'eco').not('resultado', 'is', null).order('prazo', { ascending: false }).limit(500)]);
+    const itens = [];
+    for (const e of evs || []) {
+      const pe = e.eco_p.map(Number), k = pe.indexOf(Math.max(...pe));
+      const nomes = [e.mandante, T('Empate', 'Draw'), e.visitante];
+      itens.push({ area: 'futebol', t: new Date(e.inicio), ok: k === e.resultado, href: 'jogo.html?id=' + e.id,
+        titulo: e.mandante + (e.placar ? ' ' + e.placar.replace('-', ' × ') + ' ' : ' × ') + e.visitante,
+        detalhe: T('Eco: ', 'Eco: ') + nomes[k] + ' ' + Math.round(pe[k] * 100) + '% · ' + (e.competicao || '') });
+    }
+    for (const q of qs || []) {
+      if (!q.eco_p) continue;
+      const pe = q.eco_p.map(Number), k = pe.indexOf(Math.max(...pe)), ops = q.opcoes.map((o) => (ECO.en ? ECO.tr(o.en || o.pt) : o.pt));
+      itens.push({ area: 'mercado', t: new Date(q.resolvida_em || q.prazo), ok: k === q.resultado, href: 'pergunta.html?id=' + q.id,
+        titulo: ECO.en ? q.titulo_en || q.titulo : q.titulo, detalhe: T('Eco: ', 'Eco: ') + ops[k] + ' ' + Math.round(pe[k] * 100) + '% · ' + T('Resultado: ', 'Result: ') + ops[q.resultado] });
+    }
+    itens.sort((a, b) => b.t - a.t);
+    sec.replaceChildren();
+    $('n-palpites').textContent = itens.length.toLocaleString(ECO.loc);
+    const taxa = (l) => l.length ? Math.round((l.filter((x) => x.ok).length / l.length) * 100) + '%' : '—';
+    const fut = itens.filter((x) => x.area === 'futebol'), mer = itens.filter((x) => x.area === 'mercado');
+    sec.append(el('h2', { style: 'margin:8px 0 0;font-size:1.1rem' }, T('Acertos e erros', 'Hits and misses')),
+      el('p', { class: 'mudo', style: 'margin:0;font-size:.88rem' }, T('Toda previsão do Eco fica registrada antes e é conferida depois, aqui, acertando ou errando. No futebol vale a previsão lacrada antes do apito e o resultado dos 90 minutos.', 'Every Eco forecast is recorded beforehand and checked afterwards, here, right or wrong. In football it’s the forecast sealed before kick-off against the 90-minute result.')));
+    const resumo = el('div', { class: 'cartao', style: 'display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center' },
+      el('div', {}, el('b', { style: 'font-size:1.3rem;display:block' }, taxa(itens)), el('span', { class: 'mudo', style: 'font-size:.8rem' }, T(`geral (${itens.length})`, `overall (${itens.length})`))),
+      el('div', {}, el('b', { style: 'font-size:1.3rem;display:block' }, taxa(fut)), el('span', { class: 'mudo', style: 'font-size:.8rem' }, T(`⚽ futebol (${fut.length})`, `⚽ football (${fut.length})`))),
+      el('div', {}, el('b', { style: 'font-size:1.3rem;display:block' }, taxa(mer)), el('span', { class: 'mudo', style: 'font-size:.8rem' }, T(`📈 mercado (${mer.length})`, `📈 markets (${mer.length})`))));
+    sec.append(resumo);
+    if (!itens.length) sec.append(el('p', { class: 'cartao mudo', style: 'margin:0' }, T('Ainda não há previsões conferidas. Cada jogo entra aqui quando termina, com a previsão lacrada antes do apito; as perguntas de mercado entram quando vencem.', 'No forecasts checked yet. Each match appears here once it ends, with the forecast sealed before kick-off; market questions appear when they settle.')));
+    const chips = el('div', { class: 'linha', style: 'gap:6px' }), lista = el('div', { class: 'cartao', style: 'padding:0;overflow:hidden' });
+    let area = 'tudo', n = 30;
+    const desenhar = () => {
+      chips.querySelectorAll('button').forEach((b) => { const on = b.dataset.a === area; b.style.background = on ? 'var(--ink)' : 'var(--surface)'; b.style.color = on ? 'var(--surface)' : 'var(--ink)'; });
+      const l = itens.filter((x) => area === 'tudo' || x.area === area);
+      lista.replaceChildren(...l.slice(0, n).map((x) => el('a', { href: x.href + (ECO.en ? '&lang=' + ECO.lang : ''), style: 'display:flex;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);color:inherit;text-decoration:none' },
+        el('span', { style: `flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:${x.ok ? '#1a7f37' : '#c0262d'}` }, x.ok ? '✓' : '✗'),
+        el('div', { style: 'min-width:0;flex:1' }, el('b', { style: 'display:block' }, x.titulo), el('span', { class: 'mudo', style: 'font-size:.8rem' }, x.detalhe)),
+        el('span', { class: 'mudo', style: 'font-size:.78rem;white-space:nowrap' }, x.t.toLocaleDateString(ECO.loc, { day: '2-digit', month: '2-digit' })))));
+      if (!l.length) lista.append(el('p', { class: 'mudo', style: 'padding:12px 14px;margin:0' }, area === 'mercado' ? T('As primeiras perguntas de mercado vencem em 31/12.', 'The first market questions settle on Dec 31.') : T('Ainda nada conferido aqui.', 'Nothing checked here yet.')));
+      if (l.length > n) lista.append(el('button', { class: 'b2', style: 'margin:10px 14px', onclick: () => { n += 30; desenhar(); } }, T('Ver mais', 'See more')));
+    };
+    [['tudo', T('Tudo', 'All')], ['futebol', T('⚽ Futebol', '⚽ Football')], ['mercado', T('📈 Mercado', '📈 Markets')]].forEach(([k, nome]) =>
+      chips.append(el('button', { 'data-a': k, style: 'font:inherit;font-weight:600;font-size:.88rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);cursor:pointer', onclick: () => { area = k; n = 30; desenhar(); } }, nome)));
+    sec.append(chips, lista);
+    desenhar();
+    if (location.hash === '#historico') sec.scrollIntoView({ behavior: 'smooth' });
+  }
+  const cred = $('cred');
+  const quadro = (num, txt) => el('div', {}, el('b', {}, num), el('span', {}, txt));
+  if (perfil.apelido === 'eco') {   // o @eco mostra o acerto do próprio Eco, medido antes e conferido em público
+    $('t-cred-exp').textContent = T('Acertos do Eco medidos em dados que o modelo não tinha visto, e as perguntas que já tiveram resultado.', 'Eco’s accuracy measured on data the model had never seen, plus questions already settled.');
+    const { data: res } = await sb.from('perguntas').select('eco_p,resultado').eq('tipo', 'eco').not('resultado', 'is', null).limit(1000);
+    const ok = (res || []).filter((q) => q.eco_p && q.eco_p.map(Number).indexOf(Math.max(...q.eco_p.map(Number))) === q.resultado).length;
+    cred.append(quadro('52%', T('de acerto no futebol antes do apito (teste em 2.515 jogos)', 'right in football before kick-off (test on 2,515 matches)')));
+    cred.append(quadro('62%', T('de acerto no intervalo', 'right at half-time')));
+    cred.append(quadro('42%', T('menos erro que a média histórica na chuva do Rio', 'less error than the historical average for rain in Rio')));
+    cred.append(quadro((res || []).length ? ok + '/' + res.length : '—', T('perguntas de mercado acertadas (as primeiras vencem em 31/12)', 'market questions right (the first ones settle on Dec 31)')));
+    $('selos').append(el('a', { href: 'metodo.html' + (ECO.en ? '?lang=' + ECO.lang : '') }, T('Como medimos nossos acertos →', 'How we measure our accuracy →')));
+    $('caixa-cred').hidden = false; $('caixa-palpites').hidden = true;
+    await histP;
+    if (location.hash === '#historico') $('historico').scrollIntoView();   // a caixa de cima cresceu enquanto carregava
+    return;
+  }
+  if (pre) {
+    cred.append(quadro(pct(pre.acerto), T(`de acerto antes do jogo (${pre.acertos} de ${pre.jogos})`, `right before kick-off (${pre.acertos} of ${pre.jogos})`)));
+    cred.append(quadro(pct(pre.acerto_eco), T('do Eco nos mesmos jogos', 'Eco on the same matches')));
+    cred.append(quadro('#' + pos, T(`no placar, entre ${ranking.length} ${ranking.length === 1 ? 'pessoa' : 'pessoas'}`, `on the leaderboard, of ${ranking.length}`)));
+    cred.append(quadro(String(seq), T(seq === 1 ? 'acerto seguido agora' : 'acertos seguidos agora', 'right in a row now')));
+  }
+  if (vivo) cred.append(quadro(pct(vivo.acerto), T(`de acerto ao vivo (${vivo.acertos} de ${vivo.jogos})`, `right in live rounds (${vivo.acertos} of ${vivo.jogos})`)));
+  if (!pre && !vivo) cred.append(el('p', { class: 'mudo', style: 'grid-column:1/-1;margin:0' }, T('Ainda sem jogos encerrados. A credibilidade aparece quando os primeiros jogos votados terminarem.', 'No finished matches yet. The track record appears once the first voted matches end.')));
+  const selos = $('selos');
+  if (pre && pre.jogos >= 10 && pre.acerto > pre.acerto_eco) selos.append(el('span', { class: 'selo' }, T('🎯 Acerta mais que o Eco', '🎯 Beats Eco')));
+  if (seq >= 5) selos.append(el('span', { class: 'selo' }, T(`🔥 ${seq} acertos seguidos`, `🔥 ${seq} in a row`)));
+  if (pre && pre.jogos >= 50) selos.append(el('span', { class: 'selo' }, T('📊 50+ jogos', '📊 50+ matches')));
+  if (new Date(perfil.criado) < new Date('2027-02-01T00:00:00-03:00')) selos.append(el('span', { class: 'selo' }, T('🌱 Pioneiro do Eco', '🌱 Eco pioneer')));
+  $('caixa-cred').hidden = false;
+})();
+</script>
+</body>
+</html>
