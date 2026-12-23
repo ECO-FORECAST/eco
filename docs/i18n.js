@@ -53,7 +53,7 @@
     'marca': 'Intelligence for an Uncertain World',
     'marca.rede': 'The global social network for predictive intelligence',
     'feed.boas': 'See Eco’s forecasts, make your call and compare who gets it right. No betting: here what counts is being right.', 'feed.entrar': 'Sign in', 'feed.ver': 'See live forecasts',
-    'nav.inicio': 'Home', 'nav.buscar': 'Search', 'nav.placar': 'Leaderboard', 'nav.perfil': 'Profile',
+    'nav.inicio': 'Home', 'nav.futebol': 'Football', 'fut.chamada.t': '🏆 Who will win the title?', 'fut.chamada.s': 'See each team’s chance according to Eco and vote for your champion.', 'nav.buscar': 'Search', 'nav.placar': 'Leaderboard', 'nav.perfil': 'Profile',
     'aba.chuva': 'Rain', 'rod.termos': 'Terms of Use', 'rod.priv': 'Privacy Policy',
     'ini.sobre': 'Eco · Intelligence for an Uncertain World', 'ini.h1': 'The global social network for predictive intelligence.',
     'ini.sub': 'Eco works out the chance of what will happen, logs every forecast in advance and checks it in public. Vote too, compare with Eco and see who gets it right more often.',
@@ -182,7 +182,7 @@
     const main = document.querySelector('main'); if (!main) return;
     const box = document.createElement('div'); box.id = 'eco-app';
     box.style.cssText = 'display:flex;align-items:center;gap:12px;background:var(--surface,#fff);border:1px solid var(--line,#e3e6ea);border-radius:14px;padding:12px 14px;margin:0 0 12px;box-shadow:0 2px 10px rgba(0,0,0,.05)';
-    const ic = document.createElement('img'); ic.src = '/marca/app-192.png'; ic.alt = ''; ic.style.cssText = 'width:44px;height:44px;border-radius:10px;flex:0 0 44px';
+    const ic = document.createElement('img'); ic.src = '/marca/app-192.png?v=3'; ic.alt = ''; ic.style.cssText = 'width:44px;height:44px;border-radius:10px;flex:0 0 44px';
     const tx = document.createElement('div'); tx.style.cssText = 'flex:1;font-size:.88rem;line-height:1.35';
     const b = document.createElement('b'); b.textContent = T('Tenha o Eco como aplicativo', 'Get Eco as an app');
     const s = document.createElement('div'); s.style.color = 'var(--muted,#667)';
@@ -192,7 +192,7 @@
     box.append(ic, tx);
     if (!ios) {
       const ok = document.createElement('button'); ok.type = 'button'; ok.textContent = T('Instalar', 'Install');
-      ok.style.cssText = 'font:inherit;font-weight:700;background:#1E7BEF;color:#fff;border:0;border-radius:999px;padding:8px 14px;cursor:pointer';
+      ok.style.cssText = 'font:inherit;font-weight:700;background:#DB2777;color:#fff;border:0;border-radius:999px;padding:8px 14px;cursor:pointer';
       ok.onclick = async () => { if (!pedido) return; pedido.prompt(); try { await pedido.userChoice; } catch (e) {} pedido = null; box.remove(); };
       box.append(ok);
     }

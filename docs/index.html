@@ -6,7 +6,7 @@
 <title>Eco Forecast · A rede social global de inteligência preditiva</title>
 <meta name="description" content="Eco Forecast (ecoforecast.ai) é a rede social global de inteligência preditiva: publique fotos, crie enquetes, previsões e avaliações com estrelas, veja a chance do Eco para futebol, mercado e chuva e compare quem acerta mais. Grátis e sem apostas.">
 <meta property="og:site_name" content="Eco Forecast">
-<meta property="og:image" content="https://ecoforecast.ai/marca/og.jpg">
+<meta property="og:image" content="https://ecoforecast.ai/marca/og.jpg?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ecoforecast.ai/">
@@ -16,12 +16,13 @@
 <meta property="og:description" content="Veja a chance do Eco para futebol, mercado e chuva, dê o seu palpite e compare quem acerta mais.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"Organization","@id":"https://ecoforecast.ai/#org","name":"Eco Forecast","alternateName":["Eco","ecoforecast.ai","EcoForecast"],"url":"https://ecoforecast.ai/","logo":"https://ecoforecast.ai/marca/eco-icone.svg?v=2","slogan":"Inteligência para um mundo incerto"},
+ {"@type":"Organization","@id":"https://ecoforecast.ai/#org","name":"Eco Forecast","alternateName":["Eco","ecoforecast.ai","EcoForecast"],"url":"https://ecoforecast.ai/","logo":"https://ecoforecast.ai/marca/app-512.png?v=3","slogan":"Inteligência para um mundo incerto"},
  {"@type":"WebSite","@id":"https://ecoforecast.ai/#site","name":"Eco Forecast","alternateName":["Eco","ecoforecast"],"url":"https://ecoforecast.ai/","publisher":{"@id":"https://ecoforecast.ai/#org"},"inLanguage":["pt-BR","en"],
   "description":"A rede social global de inteligência preditiva: o Eco calcula a chance do que vai acontecer (futebol, mercado, chuva), registra cada previsão antes e confere em público. As pessoas votam e comparam quem acerta mais. Não é aposta."}
 ]}
 </script>
-<link rel="icon" href="marca/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="marca/favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="marca/app-192.png?v=3" sizes="192x192" type="image/png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" hreflang="pt-BR" href="https://ecoforecast.ai/?lang=pt">
 <link rel="alternate" hreflang="en" href="https://ecoforecast.ai/?lang=en">
@@ -31,16 +32,16 @@
 <link rel="alternate" hreflang="it" href="https://ecoforecast.ai/?lang=it">
 <link rel="alternate" hreflang="ja" href="https://ecoforecast.ai/?lang=ja">
 <link rel="alternate" hreflang="x-default" href="https://ecoforecast.ai/">
-<meta name="theme-color" content="#1E7BEF">
-<link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
+<meta name="theme-color" content="#F2546B">
+<link rel="apple-touch-icon" href="/marca/apple-touch-icon.png?v=3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="apple-touch-icon" href="marca/eco-icone.svg?v=2">
-<link rel="stylesheet" href="estilo.css?v=20261220">
-<script src="i18n.js?v=20261222a"></script>
-<script src="social.js?v=20261221t"></script>
+<link rel="apple-touch-icon" href="marca/eco-icone.svg?v=3">
+<link rel="stylesheet" href="estilo.css?v=20261222c">
+<script src="i18n.js?v=20261222c"></script>
+<script src="social.js?v=20261222b"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .topo-site .dentro, .rodape .dentro { max-width: 1060px; }
@@ -48,6 +49,7 @@
   @media (min-width:980px) { .grade { grid-template-columns:minmax(0, 640px) 320px; justify-content:center; } }
   .grade > main { min-width:0; }
   .lado { display:none; }
+  @media (min-width:980px) { .so-cel { display:none !important; } }
   @media (min-width:980px) { .lado { display:flex; flex-direction:column; gap:14px; position:sticky; top:72px; align-self:start; } }
   .mudo { color:var(--muted); }
   [hidden] { display:none !important; }
@@ -132,7 +134,7 @@
   .top .l .link-perfil { min-width:0; overflow:hidden; }
   .top .l .link-perfil .autor { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .top .eco { background:var(--brand-soft); border-radius:10px; padding:6px 8px; }
-  .marca-mini { width:24px; height:24px; border-radius:7px; background:linear-gradient(135deg, var(--brand), var(--rain)); color:#fff; display:inline-grid; place-items:center; font-weight:800; font-size:.8rem; }
+  .marca-mini { width:24px; height:24px; border-radius:7px; background:linear-gradient(135deg, #F97316, #EC4899); color:#fff; display:inline-grid; place-items:center; font-weight:800; font-size:.8rem; }
   .rec { display:grid; gap:10px; }
   .rec div b { display:block; font-size:1.25rem; color:var(--brand); }
   .rec div span { font-size:.82rem; color:var(--muted); }
@@ -151,7 +153,7 @@
 <body>
 <header class="topo-site"><div class="dentro">
   <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca.rede">A rede social global de inteligência preditiva</small></span></a>
-  <nav class="abas" aria-label="Menu"><a class="ativo" href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="buscar.html"><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav>
+  <nav class="abas" aria-label="Menu"><a class="ativo" href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="futebol.html"><span data-i18n="nav.futebol">Futebol</span></a><a href="buscar.html"><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav>
 </div></header>
 
 <div class="grade">
@@ -185,7 +187,7 @@
   </aside>
 </div>
 
-<nav class="barra-baixo" aria-label="Menu"><a class="ativo" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.inicio">Início</span></a><a href="buscar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24-1.42 1.42-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10zm6 0V4h4v17zm6 0v-7h4v7z"/></svg><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg><span data-i18n="nav.perfil">Perfil</span></a></nav>
+<nav class="barra-baixo" aria-label="Menu"><a class="ativo" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.inicio">Início</span></a><a href="futebol.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/><path d="M12 7.3l3.5 2.5-1.3 4.1H9.8L8.5 9.8z"/><path d="M12 7.3V4.2M15.5 9.8l2.9-1M14.2 13.9l1.8 2.5M9.8 13.9 8 16.4M8.5 9.8l-2.9-1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="nav.futebol">Futebol</span></a><a href="buscar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24-1.42 1.42-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10zm6 0V4h4v17zm6 0v-7h4v7z"/></svg><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg><span data-i18n="nav.perfil">Perfil</span></a></nav>
 <footer class="rodape"><div class="dentro"><div class="colunas"><div>
   <p class="assinatura" data-i18n="assinatura">Eco · Inteligência para um mundo incerto</p>
   <p><a href="termos.html" data-i18n="rod.termos">Termos de Uso</a> · <a href="privacidade.html" data-i18n="rod.priv">Política de Privacidade</a> · <a href="metodo.html" data-i18n="btn.metodo">Como medimos nossos acertos</a></p>
@@ -925,6 +927,7 @@
     chips.querySelectorAll('button').forEach((b) => b.classList.toggle('ativo', b.dataset.k === filtro));
     const f = el('div', { class: 'feed', id: 'feed' });
     if (filtro === 'tudo' || filtro === 'conversa') { const cr = criar(); if (cr) f.append(cr); }
+    if (filtro === 'tudo') { const cc = cartaoCampeao(); cc.classList.add('so-cel'); f.append(cc); }
     if (filtro === 'seguindo' && !podeAgir) {
       f.append(el('p', { class: 'card mudo' }, T('Entre no Eco para seguir pessoas e ver aqui o que elas publicam.', 'Sign in to follow people and see their posts here.'), ' ', el('a', { href: 'comunidade.html' }, T('Criar conta grátis →', 'Create free account →'))));
       $('feed').replaceWith(f); return;

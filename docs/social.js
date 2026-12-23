@@ -101,7 +101,7 @@
     caixa.style.cssText = `width:${t}px;height:${t}px;flex:0 0 ${t}px;font-size:${Math.round(t * 0.42)}px`;
     let h = 0; for (const c of ap) h = (h * 31 + c.charCodeAt(0)) >>> 0;
     const inicial = () => { caixa.textContent = ap[0].toUpperCase(); caixa.style.background = CORES[h % CORES.length]; };
-    if (ap === 'eco') { const i = document.createElement('img'); i.alt = 'Eco'; i.src = 'marca/eco-icone.svg?v=2'; caixa.style.background = 'transparent'; caixa.append(i); return caixa; }
+    if (ap === 'eco') { const i = document.createElement('img'); i.alt = 'Eco'; i.src = 'marca/eco-icone.svg?v=3'; caixa.style.background = 'transparent'; caixa.append(i); return caixa; }
     if (perfil && perfil.foto_url) {
       const i = document.createElement('img'); i.alt = ''; i.referrerPolicy = 'no-referrer'; i.loading = 'lazy';
       i.src = /googleusercontent\.com\//.test(perfil.foto_url)   // foto do Google: pede no tamanho certo
