@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-23T10:57+00:00",
+ "atualizado": "2026-12-23T11:54+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -9,12 +9,12 @@
    "nome_en": "New York",
    "aeroporto": "JFK",
    "icao": "KJFK",
-   "prob_3h": 12,
+   "prob_3h": 13,
    "chovendo": false,
-   "temp": 7,
-   "hora_local": "05:51",
-   "boletim": "METAR KJFK 231051Z 07006KT 10SM BKN038 OVC075 07/05 A3032 RMK AO2 SLP267 T00720050 $",
-   "atualizado": "2026-12-23T10:51+00:00",
+   "temp": 8,
+   "hora_local": "06:51",
+   "boletim": "METAR KJFK 231151Z 07007KT 10SM BKN040 BKN070 BKN170 08/06 A3032 RMK AO2 SLP266 T00830056 10083 20017 57007 $",
+   "atualizado": "2026-12-23T11:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,7 +26,7 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 49,
+    "n": 50,
     "acerto": 1.0,
     "brier": 0.0021
    }
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 9,
+   "prob_3h": 19,
    "chovendo": false,
-   "temp": 8,
-   "hora_local": "11:30",
-   "boletim": "METAR LFPG 231030Z 22010KT 9999 BKN039 BKN055 08/05 Q1025 NOSIG",
-   "atualizado": "2026-12-23T10:30+00:00",
+   "temp": 9,
+   "hora_local": "12:30",
+   "boletim": "METAR LFPG 231130Z 23012KT 9999 BKN015 09/05 Q1024 NOSIG",
+   "atualizado": "2026-12-23T11:30+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 52,
-    "acerto": 0.846,
-    "brier": 0.118
+    "n": 53,
+    "acerto": 0.849,
+    "brier": 0.1158
    }
   },
   {
@@ -65,12 +65,12 @@
    "nome_en": "Tokyo",
    "aeroporto": "Haneda",
    "icao": "RJTT",
-   "prob_3h": 10,
+   "prob_3h": 13,
    "chovendo": false,
-   "temp": 8,
-   "hora_local": "19:30",
-   "boletim": "METAR RJTT 231030Z 32005KT CAVOK 08/01 Q1026 NOSIG",
-   "atualizado": "2026-12-23T10:30+00:00",
+   "temp": 9,
+   "hora_local": "20:30",
+   "boletim": "METAR RJTT 231130Z 01005KT 9999 FEW040 BKN080 09/02 Q1025 NOSIG",
+   "atualizado": "2026-12-23T11:30+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 52,
-    "acerto": 0.904,
-    "brier": 0.0652
+    "n": 53,
+    "acerto": 0.887,
+    "brier": 0.0817
    }
   }
  ]
