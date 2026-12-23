@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-23T17:02:01.676026-03:00",
+ "atualizado": "2026-12-23T17:17:01.551983-03:00",
  "jogos": [
   {
    "id": 1557527,
@@ -394,6 +394,50 @@
     0.2324,
     0.2656,
     0.5021
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557543,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-30T17:15:00-03:00",
+   "estadio": "Portman Road",
+   "mandante": {
+    "nome": "Ipswich",
+    "escudo": "escudos/57.png"
+   },
+   "visitante": {
+    "nome": "Chelsea",
+    "escudo": "escudos/49.png"
+   },
+   "prob": [
+    0.1574,
+    0.2458,
+    0.5968
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557537,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-30T17:15:00-03:00",
+   "estadio": "Villa Park",
+   "mandante": {
+    "nome": "Aston Villa",
+    "escudo": "escudos/66.png"
+   },
+   "visitante": {
+    "nome": "Liverpool",
+    "escudo": "escudos/40.png"
+   },
+   "prob": [
+    0.3204,
+    0.2802,
+    0.3994
    ],
    "escalacao_confirmada": false
   }
