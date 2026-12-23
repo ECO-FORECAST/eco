@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-23T14:05:00",
+  "atualizado_local": "2026-12-23T14:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-23T14:00:00",
-  "janela": "14:00 às 17:00 de 23/12",
+  "leitura_local": "2026-12-23T14:30:00",
+  "janela": "14:30 às 17:30 de 23/12",
   "estacoes": [
    {
     "cod": 1,
@@ -39,9 +39,9 @@
     "nome": "Tijuca",
     "lat": -22.93194,
     "lon": -43.22167,
-    "prob_3h": 4,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": null
+    "chuva_24h_mm": 0.0
    },
    {
     "cod": 5,
@@ -158,7 +158,7 @@
     "lon": -43.29965,
     "prob_3h": 2,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": null
+    "chuva_24h_mm": 0.0
    },
    {
     "cod": 18,
@@ -306,10 +306,10 @@
    }
   ],
   "placar": {
-   "n": 10219,
+   "n": 10285,
    "dias": 11,
    "desde": "13/12/2026",
-   "chuva_pct": 14.9,
+   "chuva_pct": 14.8,
    "ganho_pct": 51.0,
    "acerto_pct": 92.3
   }
