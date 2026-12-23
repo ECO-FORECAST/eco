@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-23T22:52+00:00",
+ "atualizado": "2026-12-23T23:49+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -9,12 +9,12 @@
    "nome_en": "New York",
    "aeroporto": "JFK",
    "icao": "KJFK",
-   "prob_3h": 19,
+   "prob_3h": 11,
    "chovendo": false,
    "temp": 14,
-   "hora_local": "16:51",
-   "boletim": "METAR KJFK 232151Z 14018G28KT 10SM SCT047 BKN060 OVC230 14/12 A3020 RMK AO2 PK WND 15030/2053 SLP225 T01440117",
-   "atualizado": "2026-12-23T21:51+00:00",
+   "hora_local": "17:51",
+   "boletim": "METAR KJFK 232251Z 13018G27KT 10SM SCT060 OVC240 14/12 A3019 RMK AO2 PK WND 14032/2219 SLP222 T01440122",
+   "atualizado": "2026-12-23T22:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 59,
+    "n": 60,
     "acerto": 1.0,
-    "brier": 0.0048
+    "brier": 0.005
    }
   },
   {
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 15,
+   "prob_3h": 14,
    "chovendo": false,
    "temp": 8,
-   "hora_local": "23:30",
-   "boletim": "METAR LFPG 232230Z 22010KT CAVOK 08/07 Q1025 NOSIG",
-   "atualizado": "2026-12-23T22:30+00:00",
+   "hora_local": "00:30",
+   "boletim": "METAR LFPG 232330Z 23010KT CAVOK 08/07 Q1025 NOSIG",
+   "atualizado": "2026-12-23T23:30+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 61,
-    "acerto": 0.787,
-    "brier": 0.1672
+    "n": 62,
+    "acerto": 0.79,
+    "brier": 0.1661
    }
   },
   {
@@ -65,12 +65,12 @@
    "nome_en": "Tokyo",
    "aeroporto": "Haneda",
    "icao": "RJTT",
-   "prob_3h": 24,
+   "prob_3h": 13,
    "chovendo": false,
    "temp": 9,
-   "hora_local": "07:30",
-   "boletim": "METAR RJTT 232230Z 03005KT 9999 FEW020 BKN047 09/06 Q1018 NOSIG",
-   "atualizado": "2026-12-23T22:30+00:00",
+   "hora_local": "08:30",
+   "boletim": "METAR RJTT 232330Z 33004KT 9999 FEW015 BKN050 09/06 Q1018 NOSIG",
+   "atualizado": "2026-12-23T23:30+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 62,
-    "acerto": 0.839,
-    "brier": 0.1232
+    "n": 63,
+    "acerto": 0.841,
+    "brier": 0.1215
    }
   }
  ]
