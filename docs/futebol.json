@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-23T16:17:01.516770-03:00",
+ "atualizado": "2026-12-23T16:32:01.187966-03:00",
  "jogos": [
   {
    "id": 1557527,
@@ -284,6 +284,116 @@
     0.1773,
     0.264,
     0.5587
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557544,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-30T16:30:00-03:00",
+   "estadio": "Old Trafford",
+   "mandante": {
+    "nome": "Manchester United",
+    "escudo": "escudos/33.png"
+   },
+   "visitante": {
+    "nome": "Sunderland",
+    "escudo": "escudos/746.png"
+   },
+   "prob": [
+    0.5537,
+    0.2525,
+    0.1938
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557545,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-30T16:30:00-03:00",
+   "estadio": "St. James' Park",
+   "mandante": {
+    "nome": "Newcastle",
+    "escudo": "escudos/34.png"
+   },
+   "visitante": {
+    "nome": "Nottingham Forest",
+    "escudo": "escudos/65.png"
+   },
+   "prob": [
+    0.4616,
+    0.2804,
+    0.2581
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557541,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-30T16:30:00-03:00",
+   "estadio": "Craven Cottage",
+   "mandante": {
+    "nome": "Fulham",
+    "escudo": "escudos/36.png"
+   },
+   "visitante": {
+    "nome": "Arsenal",
+    "escudo": "escudos/42.png"
+   },
+   "prob": [
+    0.1648,
+    0.259,
+    0.5763
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557539,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-30T16:30:00-03:00",
+   "estadio": "Selhurst Park",
+   "mandante": {
+    "nome": "Crystal Palace",
+    "escudo": "escudos/52.png"
+   },
+   "visitante": {
+    "nome": "Bournemouth",
+    "escudo": "escudos/35.png"
+   },
+   "prob": [
+    0.2405,
+    0.2788,
+    0.4807
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557538,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2026-12-30T16:30:00-03:00",
+   "estadio": "Coventry Building Society Arena",
+   "mandante": {
+    "nome": "Coventry",
+    "escudo": "escudos/1346.png"
+   },
+   "visitante": {
+    "nome": "Brentford",
+    "escudo": "escudos/55.png"
+   },
+   "prob": [
+    0.2324,
+    0.2656,
+    0.5021
    ],
    "escalacao_confirmada": false
   }
