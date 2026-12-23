@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-23T04:47:01.905486-03:00",
+ "atualizado": "2026-12-23T05:02:01.319776-03:00",
  "jogos": [
   {
    "id": 1557527,
@@ -286,72 +286,6 @@
     0.5587
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1557521,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "encerrado",
-   "data": "2026-12-21T17:00:00-03:00",
-   "estadio": "Stamford Bridge",
-   "mandante": {
-    "nome": "Chelsea",
-    "escudo": "escudos/49.png"
-   },
-   "visitante": {
-    "nome": "Aston Villa",
-    "escudo": "escudos/66.png"
-   },
-   "prob": [
-    0.3951,
-    0.2862,
-    0.3187
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    0,
-    2
-   ],
-   "prob_pre": [
-    0.4132,
-    0.282,
-    0.3048
-   ],
-   "lacrada": true,
-   "resultado": 2
-  },
-  {
-   "id": 1570494,
-   "liga": 140,
-   "competicao": "La Liga",
-   "status": "encerrado",
-   "data": "2026-12-21T17:00:00-03:00",
-   "estadio": "San Mamés Stadium",
-   "mandante": {
-    "nome": "Athletic Club",
-    "escudo": "escudos/531.png"
-   },
-   "visitante": {
-    "nome": "Real Betis",
-    "escudo": "escudos/543.png"
-   },
-   "prob": [
-    0.5039,
-    0.2584,
-    0.2376
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    2,
-    1
-   ],
-   "prob_pre": [
-    0.5012,
-    0.2588,
-    0.2401
-   ],
-   "lacrada": true,
-   "resultado": 0
   }
  ],
  "placar_eco": {
