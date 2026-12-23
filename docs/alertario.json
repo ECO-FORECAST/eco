@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-23T05:05:00",
+  "atualizado_local": "2026-12-23T05:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-23T05:00:00",
-  "janela": "05:00 às 08:00 de 23/12",
+  "leitura_local": "2026-12-23T05:30:00",
+  "janela": "05:30 às 08:30 de 23/12",
   "estacoes": [
    {
     "cod": 1,
@@ -39,8 +39,8 @@
     "nome": "Tijuca",
     "lat": -22.93194,
     "lon": -43.22167,
-    "prob_3h": 0,
-    "chuva_1h_mm": 0.0,
+    "prob_3h": null,
+    "chuva_1h_mm": null,
     "chuva_24h_mm": 0.0
    },
    {
@@ -246,8 +246,8 @@
     "nome": "Sepetiba",
     "lat": -22.96889,
     "lon": -43.71167,
-    "prob_3h": null,
-    "chuva_1h_mm": null,
+    "prob_3h": 0,
+    "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
    {
@@ -306,10 +306,10 @@
    }
   ],
   "placar": {
-   "n": 9596,
+   "n": 9627,
    "dias": 11,
    "desde": "13/12/2026",
-   "chuva_pct": 15.9,
+   "chuva_pct": 15.8,
    "ganho_pct": 50.9,
    "acerto_pct": 91.8
   }
