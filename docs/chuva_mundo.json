@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-23T04:02+00:00",
+ "atualizado": "2026-12-23T05:03+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -12,9 +12,9 @@
    "prob_3h": 4,
    "chovendo": false,
    "temp": 4,
-   "hora_local": "22:51",
-   "boletim": "METAR KJFK 230351Z 12004KT 10SM BKN250 04/01 A3035 RMK AO2 SLP276 T00440006 $",
-   "atualizado": "2026-12-23T03:51+00:00",
+   "hora_local": "23:51",
+   "boletim": "METAR KJFK 230451Z 11004KT 10SM SCT250 04/01 A3035 RMK AO2 SLP276 T00390011 400830028 $",
+   "atualizado": "2026-12-23T04:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,7 +26,7 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 44,
+    "n": 45,
     "acerto": 1.0,
     "brier": 0.0022
    }
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 5,
+   "prob_3h": 6,
    "chovendo": false,
    "temp": 5,
-   "hora_local": "04:30",
-   "boletim": "METAR LFPG 230330Z 22006KT 9000 NSC 05/04 Q1022 NOSIG",
-   "atualizado": "2026-12-23T03:30+00:00",
+   "hora_local": "05:30",
+   "boletim": "METAR LFPG 230430Z 24008KT CAVOK 05/04 Q1023 NOSIG",
+   "atualizado": "2026-12-23T04:30+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 47,
-    "acerto": 0.83,
-    "brier": 0.1302
+    "n": 48,
+    "acerto": 0.833,
+    "brier": 0.1275
    }
   },
   {
@@ -67,10 +67,10 @@
    "icao": "RJTT",
    "prob_3h": 3,
    "chovendo": false,
-   "temp": 10,
-   "hora_local": "12:30",
-   "boletim": "METAR RJTT 230330Z 04004KT 9999 FEW030 BKN/// 10/00 Q1027 NOSIG",
-   "atualizado": "2026-12-23T03:30+00:00",
+   "temp": 9,
+   "hora_local": "13:30",
+   "boletim": "METAR RJTT 230430Z 03004KT 360V070 CAVOK 09/01 Q1027 NOSIG",
+   "atualizado": "2026-12-23T04:30+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 47,
-    "acerto": 0.915,
-    "brier": 0.0521
+    "n": 48,
+    "acerto": 0.917,
+    "brier": 0.051
    }
   }
  ]
