@@ -204,3 +204,32 @@
   }
   if (ios) { if (document.readyState === 'complete') setTimeout(mostrar, 2500); else window.addEventListener('load', () => setTimeout(mostrar, 2500)); }
 })();
+
+// ---------- De onde vêm as visitas (só contadores: dia, origem e idioma; nada pessoal) ----------
+// Links de divulgação usam ?ref=nome-do-canal (ex.: ecoforecast.ai/?ref=chelsea-fancast).
+// Conta 1 visita por sessão do navegador e guarda a primeira origem, para saber de onde veio quem se cadastrou.
+(function () {
+  try {
+    if (navigator.webdriver || /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent)) return;
+    if (sessionStorage.getItem('eco_visita')) return;
+    const q = new URLSearchParams(location.search);
+    let o = (q.get('ref') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+    if (!o) {
+      let h = '';
+      try { h = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+      if (h === location.hostname) return;   // navegação dentro do próprio site
+      const mapa = [[/google\./, 'google'], [/bing\./, 'bing'], [/duckduckgo/, 'duckduckgo'], [/(^|\.)t\.co$|twitter|x\.com/, 'x'],
+        [/facebook|fb\./, 'facebook'], [/instagram/, 'instagram'], [/reddit/, 'reddit'], [/ycombinator/, 'hackernews'],
+        [/producthunt/, 'producthunt'], [/linkedin|lnkd/, 'linkedin'], [/whatsapp|wa\.me/, 'whatsapp'], [/youtube|youtu\.be/, 'youtube'],
+        [/bsky/, 'bluesky'], [/t\.me|telegram/, 'telegram'], [/github/, 'github']];
+      o = h ? ((mapa.find(([r]) => r.test(h)) || [null, h.replace(/[^a-z0-9-]/g, '-').slice(0, 40)])[1]) : 'direto';
+    }
+    sessionStorage.setItem('eco_visita', o);
+    if (!localStorage.getItem('eco_origem')) localStorage.setItem('eco_origem', o);
+    fetch('https://ukkbripnrgsdegnxxqwa.supabase.co/rest/v1/rpc/registrar_visita', {
+      method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_x2Olc-rTdo1sA0lOJw1pGw_kTI1FvVU' },
+      body: JSON.stringify({ p_origem: o, p_idioma: (window.ECO && ECO.lang) || 'pt' }),
+    }).catch(() => {});
+  } catch (e) {}
+})();

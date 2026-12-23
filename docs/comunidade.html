@@ -27,7 +27,7 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css?v=20261222c">
-<script src="i18n.js?v=20261222c"></script>
+<script src="i18n.js?v=20261223a"></script>
 <script src="social.js?v=20261222b"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -300,6 +300,11 @@
         ? T('Esse apelido está reservado. Escolha outro.', 'That nickname is reserved. Pick another one.') : erroAmigavel(error);
       return;
     }
+    // de onde a pessoa veio (só o total por origem aparece no Painel do Eco; ninguém lê o registro individual)
+    try {
+      const o = (localStorage.getItem('eco_origem') || 'direto').replace(/[^a-z0-9_-]/g, '').slice(0, 40) || 'direto';
+      await sb.from('cadastro_origem').insert({ usuario: eu.id, origem: o });
+    } catch (e) {}
     iniciar();
   };
 

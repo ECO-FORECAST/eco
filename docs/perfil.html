@@ -27,7 +27,7 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css?v=20261222c">
-<script src="i18n.js?v=20261222c"></script>
+<script src="i18n.js?v=20261223a"></script>
 <script src="social.js?v=20261222b"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -120,7 +120,8 @@
     <div class="linha entre"><b>📊 Painel do Eco</b><span class="mudo" style="font-size:.78rem">só você vê</span></div>
     <div class="cred" id="painel" style="margin-top:10px"></div>
     <p class="mudo" id="painel-hora" style="margin:8px 0 0;font-size:.78rem"></p>
-    <div id="painel-den" style="margin-top:14px"></div>
+    <div id="painel-orig" style="margin-top:14px"></div>
+      <div id="painel-den" style="margin-top:14px"></div>
   </section>
 
   <section class="cartao" id="caixa-cred" hidden>
@@ -216,7 +217,27 @@
     $('painel').replaceChildren(...itens.map(([v, rot]) => el('div', {}, el('b', {}, n(v)), el('span', {}, rot))));
     $('painel-hora').textContent = T('Atualizado agora, ', 'Updated just now, ') + new Date(data.gerado).toLocaleTimeString(ECO.loc, { hour: '2-digit', minute: '2-digit' }) + T('. "Hoje" conta a partir da meia-noite de Brasília.', '. "Today" starts at midnight Brasília time.');
     $('caixa-painel').hidden = false;
+    origens();
     denuncias();
+  }
+  // de onde vêm as visitas e os cadastros (últimos 30 dias), para saber qual divulgação funciona
+  async function origens() {
+    const box = $('painel-orig');
+    const { data, error } = await sb.rpc('painel_origens');
+    if (error || !data) { box.replaceChildren(); return; }
+    const n = (v) => Number(v || 0).toLocaleString(ECO.loc);
+    const nomes = { direto: T('direto (link sem marca, app ou digitado)', 'direct (untagged link, app or typed)'), outro: T('outros', 'other') };
+    box.replaceChildren(el('b', {}, T(`📍 De onde vêm as pessoas · ${n(data.visitas_hoje)} visitas hoje`, `📍 Where people come from · ${n(data.visitas_hoje)} visits today`)));
+    if (!data.origens.length) { box.append(el('p', { class: 'mudo', style: 'margin:4px 0 0;font-size:.85rem' }, T('Ainda sem visitas contadas.', 'No visits counted yet.'))); return; }
+    const th = (t) => el('th', { style: 'text-align:right;padding:4px 6px;font-weight:600' }, t);
+    const td = (t) => el('td', { style: 'text-align:right;padding:4px 6px' }, t);
+    box.append(el('table', { style: 'width:100%;border-collapse:collapse;font-size:.85rem;margin-top:6px' },
+      el('thead', {}, el('tr', { class: 'mudo' }, el('th', { style: 'text-align:left;padding:4px 6px;font-weight:600' }, T('Origem', 'Source')),
+        th(T('visitas 7 dias', 'visits 7 days')), th(T('visitas 30 dias', 'visits 30 days')), th(T('cadastros 30 dias', 'sign-ups 30 days')))),
+      el('tbody', {}, ...data.origens.map((o) => el('tr', { style: 'border-top:1px solid var(--line)' },
+        el('td', { style: 'padding:4px 6px' }, nomes[o.origem] || o.origem), td(n(o.v7)), td(n(o.v30)), td(n(o.c30)))))));
+    const id = Object.entries(data.idiomas || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${n(v)}`).join(' · ');
+    if (id) box.append(el('p', { class: 'mudo', style: 'margin:6px 0 0;font-size:.8rem' }, T('Idioma do site (30 dias): ', 'Site language (30 days): ') + id));
   }
   // denúncias: com 3, a publicação já some sozinha; aqui o fundador libera de volta ou apaga de vez (com o arquivo da foto)
   async function denuncias() {
