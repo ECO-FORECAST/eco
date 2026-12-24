@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-24T05:59+00:00",
+ "atualizado": "2026-12-24T07:24+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -9,12 +9,12 @@
    "nome_en": "New York",
    "aeroporto": "JFK",
    "icao": "KJFK",
-   "prob_3h": 32,
-   "chovendo": false,
-   "temp": 16,
-   "hora_local": "00:51",
-   "boletim": "METAR KJFK 240551Z 13020G32KT 10SM BKN060 OVC080 16/13 A3003 RMK AO2 PK WND 15033/0522 SLP167 T01560128 10156 20144 58032",
-   "atualizado": "2026-12-24T05:51+00:00",
+   "prob_3h": 94,
+   "chovendo": true,
+   "temp": 14,
+   "hora_local": "01:51",
+   "boletim": "METAR KJFK 240651Z 13019G31KT 6SM -RA BR BKN047 OVC070 14/13 A3001 RMK AO2 PK WND 12034/0617 RAB05 SLP163 P0002 T01440128",
+   "atualizado": "2026-12-24T06:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 65,
+    "n": 66,
     "acerto": 1.0,
-    "brier": 0.0071
+    "brier": 0.0079
    }
   },
   {
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 27,
+   "prob_3h": 8,
    "chovendo": false,
-   "temp": 8,
-   "hora_local": "06:30",
-   "boletim": "METAR LFPG 240530Z 24013KT 9999 BKN009 08/07 Q1027 NOSIG",
-   "atualizado": "2026-12-24T05:30+00:00",
+   "temp": 7,
+   "hora_local": "08:00",
+   "boletim": "METAR LFPG 240700Z 23010KT 9999 FEW015 BKN230 07/06 Q1028 NOSIG",
+   "atualizado": "2026-12-24T07:00+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 68,
-    "acerto": 0.809,
-    "brier": 0.1545
+    "n": 69,
+    "acerto": 0.812,
+    "brier": 0.1528
    }
   },
   {
@@ -65,12 +65,12 @@
    "nome_en": "Tokyo",
    "aeroporto": "Haneda",
    "icao": "RJTT",
-   "prob_3h": 5,
+   "prob_3h": 3,
    "chovendo": false,
-   "temp": 15,
-   "hora_local": "14:30",
-   "boletim": "METAR RJTT 240530Z 19009KT 9999 FEW025 15/08 Q1017 BECMG FM0700 26006KT",
-   "atualizado": "2026-12-24T05:30+00:00",
+   "temp": 16,
+   "hora_local": "16:00",
+   "boletim": "METAR RJTT 240700Z 20010KT 160V230 9999 FEW030 BKN/// 16/07 Q1018 BECMG TL0800 26006KT",
+   "atualizado": "2026-12-24T07:00+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 69,
-    "acerto": 0.841,
-    "brier": 0.1229
+    "n": 70,
+    "acerto": 0.843,
+    "brier": 0.1212
    }
   }
  ]
