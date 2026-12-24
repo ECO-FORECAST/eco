@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-24T16:35:00",
+  "atualizado_local": "2026-12-24T17:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-24T16:30:00",
-  "janela": "16:30 às 19:30 de 24/12",
+  "leitura_local": "2026-12-24T17:00:00",
+  "janela": "17:00 às 20:00 de 24/12",
   "estacoes": [
    {
     "cod": 1,
@@ -228,7 +228,7 @@
     "nome": "Grota Funda",
     "lat": -23.01444,
     "lon": -43.52139,
-    "prob_3h": 4,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -246,7 +246,7 @@
     "nome": "Sepetiba",
     "lat": -22.96889,
     "lon": -43.71167,
-    "prob_3h": 4,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
