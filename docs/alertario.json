@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-24T19:05:00",
+  "atualizado_local": "2026-12-24T19:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-24T19:00:00",
-  "janela": "19:00 às 22:00 de 24/12",
+  "leitura_local": "2026-12-24T19:30:00",
+  "janela": "19:30 às 22:30 de 24/12",
   "estacoes": [
    {
     "cod": 1,
@@ -66,7 +66,7 @@
     "nome": "Grajaú",
     "lat": -22.92222,
     "lon": -43.2675,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -120,7 +120,7 @@
     "nome": "Piedade",
     "lat": -22.89182,
     "lon": -43.31005,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -156,7 +156,7 @@
     "nome": "Barra/Barrinha",
     "lat": -23.00849,
     "lon": -43.29965,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -306,11 +306,11 @@
    }
   ],
   "placar": {
-   "n": 10943,
+   "n": 10976,
    "dias": 12,
    "desde": "13/12/2026",
    "chuva_pct": 13.9,
-   "ganho_pct": 51.2,
+   "ganho_pct": 51.3,
    "acerto_pct": 92.8
   }
  }
