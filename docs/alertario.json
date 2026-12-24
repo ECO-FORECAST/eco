@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-24T20:05:00",
+  "atualizado_local": "2026-12-24T20:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-24T20:00:00",
-  "janela": "20:00 às 23:00 de 24/12",
+  "leitura_local": "2026-12-24T20:30:00",
+  "janela": "20:30 às 23:30 de 24/12",
   "estacoes": [
    {
     "cod": 1,
@@ -201,7 +201,7 @@
     "nome": "Santa Cruz",
     "lat": -22.90944,
     "lon": -43.68444,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -306,7 +306,7 @@
    }
   ],
   "placar": {
-   "n": 11009,
+   "n": 11042,
    "dias": 12,
    "desde": "13/12/2026",
    "chuva_pct": 13.8,
