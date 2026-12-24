@@ -1,6 +1,6 @@
 {
  "status": {
-  "atualizado_local": "2026-12-24T09:05:00",
+  "atualizado_local": "2026-12-24T09:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)",
   "erro": "A página do Alerta Rio não respondeu nesta rodada.",
   "erro_tecnico": "https://pluviometro.rio.rj.gov.br/: URLError: <urlopen error [Errno 111] Connection refused> | http://pluviometro.rio.rj.gov.br/: URLError: <urlopen error [Errno 111] Connection refused> | http://pluviometro.rio.rj.gov.br: URLError: <urlopen error [Errno 111] Connection refused> | https://pluviometro.rio.rj.gov.br/: URLError: <urlopen error [Errno 111] Connection refused>",
