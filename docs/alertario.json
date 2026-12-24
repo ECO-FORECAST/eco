@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-24T17:35:00",
+  "atualizado_local": "2026-12-24T18:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-24T17:30:00",
-  "janela": "17:30 às 20:30 de 24/12",
+  "leitura_local": "2026-12-24T18:00:00",
+  "janela": "18:00 às 21:00 de 24/12",
   "estacoes": [
    {
     "cod": 1,
@@ -237,7 +237,7 @@
     "nome": "Campo Grande",
     "lat": -22.90361,
     "lon": -43.56194,
-    "prob_3h": 4,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -306,8 +306,8 @@
    }
   ],
   "placar": {
-   "n": 10845,
-   "dias": 11,
+   "n": 10877,
+   "dias": 12,
    "desde": "13/12/2026",
    "chuva_pct": 14.0,
    "ganho_pct": 51.2,
