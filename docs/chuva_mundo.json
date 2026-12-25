@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-25T17:49+00:00",
+ "atualizado": "2026-12-25T18:58+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -9,12 +9,12 @@
    "nome_en": "New York",
    "aeroporto": "JFK",
    "icao": "KJFK",
-   "prob_3h": 8,
+   "prob_3h": 4,
    "chovendo": false,
-   "temp": 3,
-   "hora_local": "11:51",
-   "boletim": "METAR KJFK 251651Z 28018G29KT 10SM SCT036 BKN050 03/M05 A2984 RMK AO2 PK WND 29031/1600 SLP104 T00331050 $",
-   "atualizado": "2026-12-25T16:51+00:00",
+   "temp": 4,
+   "hora_local": "13:51",
+   "boletim": "METAR KJFK 251851Z 28022G34KT 10SM BKN055 BKN120 04/M08 A2989 RMK AO2 PK WND 26034/1848 SLP122 T00391083 $",
+   "atualizado": "2026-12-25T18:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 93,
+    "n": 94,
     "acerto": 0.968,
-    "brier": 0.029
+    "brier": 0.0301
    }
   },
   {
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 24,
+   "prob_3h": 21,
    "chovendo": false,
    "temp": 10,
-   "hora_local": "18:30",
-   "boletim": "METAR LFPG 251730Z 25006KT 210V290 9999 OVC005 10/09 Q1031 NOSIG",
-   "atualizado": "2026-12-25T17:30+00:00",
+   "hora_local": "19:30",
+   "boletim": "METAR LFPG 251830Z 23005KT 180V280 9999 BKN005 10/09 Q1032 NOSIG",
+   "atualizado": "2026-12-25T18:30+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 99,
-    "acerto": 0.838,
-    "brier": 0.1402
+    "n": 100,
+    "acerto": 0.84,
+    "brier": 0.1405
    }
   },
   {
@@ -68,9 +68,9 @@
    "prob_3h": 4,
    "chovendo": false,
    "temp": 8,
-   "hora_local": "02:30",
-   "boletim": "METAR RJTT 251730Z 36005KT 9999 FEW008 SCT050 BKN/// 08/06 Q0998 NOSIG",
-   "atualizado": "2026-12-25T17:30+00:00",
+   "hora_local": "03:30",
+   "boletim": "METAR RJTT 251830Z 02004KT 9999 FEW008 SCT045 BKN/// 08/06 Q0998 BECMG FM1900 34020KT",
+   "atualizado": "2026-12-25T18:30+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,8 +82,8 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 100,
-    "acerto": 0.82,
+    "n": 101,
+    "acerto": 0.822,
     "brier": 0.138
    }
   }
