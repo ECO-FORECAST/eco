@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-24T23:17:00.781259-03:00",
+ "atualizado": "2026-12-24T23:32:01.096309-03:00",
  "jogos": [
   {
    "id": 1557527,
@@ -95,7 +95,7 @@
    "competicao": "Premier League",
    "status": "agendado",
    "data": "2026-12-26T12:00:00-03:00",
-   "estadio": "Portman Road",
+   "estadio": "Portman Road Stadium",
    "mandante": {
     "nome": "Ipswich",
     "escudo": "escudos/57.png"
@@ -139,7 +139,7 @@
    "competicao": "Premier League",
    "status": "agendado",
    "data": "2026-12-26T17:00:00-03:00",
-   "estadio": "St. James' Park",
+   "estadio": "St James' Park",
    "mandante": {
     "nome": "Newcastle",
     "escudo": "escudos/34.png"
