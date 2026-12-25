@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-25T13:04+00:00",
+ "atualizado": "2026-12-25T14:00+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -9,12 +9,12 @@
    "nome_en": "New York",
    "aeroporto": "JFK",
    "icao": "KJFK",
-   "prob_3h": 4,
-   "chovendo": false,
-   "temp": 6,
-   "hora_local": "07:51",
-   "boletim": "METAR KJFK 251251Z 29014G23KT 10SM FEW026 OVC060 06/01 A2975 RMK AO2 PK WND 29029/1239 SLP072 T00560006 $",
-   "atualizado": "2026-12-25T12:51+00:00",
+   "prob_3h": 64,
+   "chovendo": true,
+   "temp": 4,
+   "hora_local": "08:51",
+   "boletim": "METAR KJFK 251351Z 28015G27KT 10SM -RA BKN020 OVC030 04/01 A2976 RMK AO2 PK WND 28027/1344 RAB44 SLP078 P0000 T00440011 $",
+   "atualizado": "2026-12-25T13:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 90,
+    "n": 91,
     "acerto": 0.978,
-    "brier": 0.0169
+    "brier": 0.0172
    }
   },
   {
@@ -40,9 +40,9 @@
    "prob_3h": 41,
    "chovendo": false,
    "temp": 11,
-   "hora_local": "14:00",
-   "boletim": "METAR LFPG 251300Z 24008KT 220V290 9999 BKN010 11/09 Q1030 TEMPO 3000 -DZ BKN006",
-   "atualizado": "2026-12-25T13:00+00:00",
+   "hora_local": "14:30",
+   "boletim": "METAR LFPG 251330Z 24009KT 9999 BKN008 11/09 Q1030 TEMPO 3000 -DZ BKN006",
+   "atualizado": "2026-12-25T13:30+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 95,
-    "acerto": 0.842,
-    "brier": 0.1344
+    "n": 96,
+    "acerto": 0.844,
+    "brier": 0.1342
    }
   },
   {
@@ -67,10 +67,10 @@
    "icao": "RJTT",
    "prob_3h": 37,
    "chovendo": false,
-   "temp": 8,
-   "hora_local": "21:30",
-   "boletim": "METAR RJTT 251230Z 11005KT 9999 FEW010 BKN012 08/06 Q0998 NOSIG",
-   "atualizado": "2026-12-25T12:30+00:00",
+   "temp": 9,
+   "hora_local": "22:30",
+   "boletim": "METAR RJTT 251330Z 08004KT 050V110 9999 FEW008 BKN010 BKN025 09/06 Q0997 NOSIG",
+   "atualizado": "2026-12-25T13:30+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 96,
-    "acerto": 0.833,
-    "brier": 0.1338
+    "n": 97,
+    "acerto": 0.825,
+    "brier": 0.1364
    }
   }
  ]
