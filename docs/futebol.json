@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-25T16:47:00.798538-03:00",
+ "atualizado": "2026-12-25T17:02:01.560930-03:00",
  "jogos": [
   {
    "id": 1557527,
@@ -438,6 +438,28 @@
     0.3204,
     0.2802,
     0.3994
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557552,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2027-01-01T17:00:00-03:00",
+   "estadio": "Elland Road",
+   "mandante": {
+    "nome": "Leeds",
+    "escudo": "escudos/63.png"
+   },
+   "visitante": {
+    "nome": "Everton",
+    "escudo": "escudos/45.png"
+   },
+   "prob": [
+    0.6267,
+    0.2347,
+    0.1386
    ],
    "escalacao_confirmada": false
   }
