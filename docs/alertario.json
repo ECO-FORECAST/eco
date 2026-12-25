@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-25T06:05:00",
+  "atualizado_local": "2026-12-25T06:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-25T06:00:00",
-  "janela": "06:00 às 09:00 de 25/12",
+  "leitura_local": "2026-12-25T06:30:00",
+  "janela": "06:30 às 09:30 de 25/12",
   "estacoes": [
    {
     "cod": 1,
@@ -41,7 +41,7 @@
     "lon": -43.22167,
     "prob_3h": 0,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.0
+    "chuva_24h_mm": null
    },
    {
     "cod": 5,
@@ -165,8 +165,8 @@
     "nome": "Cidade de Deus",
     "lat": -22.94556,
     "lon": -43.36278,
-    "prob_3h": 0,
-    "chuva_1h_mm": 0.0,
+    "prob_3h": null,
+    "chuva_1h_mm": null,
     "chuva_24h_mm": 0.0
    },
    {
@@ -306,12 +306,12 @@
    }
   ],
   "placar": {
-   "n": 11699,
+   "n": 11732,
    "dias": 13,
    "desde": "13/12/2026",
    "chuva_pct": 13.0,
    "ganho_pct": 51.5,
-   "acerto_pct": 93.2
+   "acerto_pct": 93.3
   }
  }
 }
