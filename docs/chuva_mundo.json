@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-24T23:49+00:00",
+ "atualizado": "2026-12-25T01:20+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -9,12 +9,12 @@
    "nome_en": "New York",
    "aeroporto": "JFK",
    "icao": "KJFK",
-   "prob_3h": 95,
+   "prob_3h": 88,
    "chovendo": true,
-   "temp": 15,
-   "hora_local": "17:51",
-   "boletim": "METAR KJFK 242251Z 18015G22KT 1/2SM R04R/5500VP6000FT -RA BR BKN004 OVC011 15/14 A2960 RMK AO2 PK WND 18027/2219 SFC VIS 4 RAB09 SLP024 P0000 T01500144 $",
-   "atualizado": "2026-12-24T22:51+00:00",
+   "temp": 14,
+   "hora_local": "19:51",
+   "boletim": "METAR KJFK 250051Z 14008KT 7SM -RA FEW008 SCT060 OVC080 14/14 A2957 RMK AO2 VIS 2 W SLP014 P0006 T01440144 $",
+   "atualizado": "2026-12-25T00:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 80,
+    "n": 81,
     "acerto": 0.975,
-    "brier": 0.018
+    "brier": 0.0178
    }
   },
   {
@@ -40,9 +40,9 @@
    "prob_3h": 9,
    "chovendo": false,
    "temp": 10,
-   "hora_local": "00:30",
-   "boletim": "METAR LFPG 242330Z 25010KT 9999 BKN014 10/08 Q1027 NOSIG",
-   "atualizado": "2026-12-24T23:30+00:00",
+   "hora_local": "02:00",
+   "boletim": "METAR LFPG 250100Z 26009KT 9999 OVC011 10/08 Q1027 NOSIG",
+   "atualizado": "2026-12-25T01:00+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 83,
-    "acerto": 0.843,
-    "brier": 0.1302
+    "n": 85,
+    "acerto": 0.847,
+    "brier": 0.1272
    }
   },
   {
@@ -65,12 +65,12 @@
    "nome_en": "Tokyo",
    "aeroporto": "Haneda",
    "icao": "RJTT",
-   "prob_3h": 89,
+   "prob_3h": 93,
    "chovendo": true,
-   "temp": 6,
-   "hora_local": "08:30",
-   "boletim": "METAR RJTT 242330Z 32013KT 8000 -RA FEW025 BKN030 06/05 Q1017 TEMPO 4000 -RA BR FEW005 BKN008",
-   "atualizado": "2026-12-24T23:30+00:00",
+   "temp": 7,
+   "hora_local": "10:00",
+   "boletim": "METAR RJTT 250100Z 32009KT 7000 -RA FEW007 BKN015 BKN050 07/06 Q1015 TEMPO 4000 -RA BR FEW008 BKN012",
+   "atualizado": "2026-12-25T01:00+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 84,
-    "acerto": 0.833,
-    "brier": 0.1312
+    "n": 86,
+    "acerto": 0.826,
+    "brier": 0.1382
    }
   }
  ]
