@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T16:02:01.218683-03:00",
+ "atualizado": "2026-12-26T16:17:01.501865-03:00",
  "jogos": [
   {
    "id": 1557532,
@@ -17,12 +17,12 @@
     "escudo": "escudos/40.png"
    },
    "prob": [
-    0.1614,
-    0.568,
-    0.2706
+    0.0881,
+    0.763,
+    0.1489
    ],
    "escalacao_confirmada": true,
-   "minuto": 74,
+   "minuto": 89,
    "placar": [
     1,
     1
@@ -32,8 +32,8 @@
     0.2687,
     0.5018
    ],
-   "motivo": "Caiu com o gol de Hull City aos 60'.",
-   "motivo_en": "Down after Hull City scored (60')."
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1557535,
