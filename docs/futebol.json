@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T15:02:01.605671-03:00",
+ "atualizado": "2026-12-26T15:17:01.065352-03:00",
  "jogos": [
   {
    "id": 1557532,
@@ -17,23 +17,23 @@
     "escudo": "escudos/40.png"
    },
    "prob": [
-    0.2224,
-    0.3479,
-    0.4297
+    0.0535,
+    0.2074,
+    0.7391
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     0,
-    0
+    1
    ],
    "prob_pre": [
     0.2295,
     0.2687,
     0.5018
    ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
+   "motivo": "Subiu com o gol de Liverpool aos 45'.",
+   "motivo_en": "Up after Liverpool scored (45')."
   },
   {
    "id": 1557535,
