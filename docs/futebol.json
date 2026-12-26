@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T14:47:01.362518-03:00",
+ "atualizado": "2026-12-26T15:02:01.605671-03:00",
  "jogos": [
   {
    "id": 1557532,
@@ -17,12 +17,12 @@
     "escudo": "escudos/40.png"
    },
    "prob": [
-    0.2277,
-    0.306,
-    0.4663
+    0.2224,
+    0.3479,
+    0.4297
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     0,
     0
@@ -32,8 +32,8 @@
     0.2687,
     0.5018
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1557535,
