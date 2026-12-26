@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T12:17:01.742072-03:00",
+ "atualizado": "2026-12-26T12:32:01.602972-03:00",
  "jogos": [
   {
    "id": 1557531,
@@ -17,12 +17,12 @@
     "escudo": "escudos/51.png"
    },
    "prob": [
-    0.0507,
-    0.1554,
-    0.7939
+    0.0445,
+    0.1666,
+    0.7889
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     0,
     1
@@ -32,8 +32,8 @@
     0.2397,
     0.5955
    ],
-   "motivo": "Subiu com o gol de Brighton aos 6'.",
-   "motivo_en": "Up after Brighton scored (6')."
+   "motivo": "Subiu porque o tempo passa e o Brighton segue na frente.",
+   "motivo_en": "Up: time is passing and Brighton are still ahead."
   },
   {
    "id": 1557530,
@@ -51,12 +51,12 @@
     "escudo": "escudos/746.png"
    },
    "prob": [
-    0.4458,
-    0.3089,
-    0.2454
+    0.4131,
+    0.3489,
+    0.2379
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     0,
     0
@@ -66,8 +66,8 @@
     0.2735,
     0.2499
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1557536,
@@ -85,12 +85,12 @@
     "escudo": "escudos/35.png"
    },
    "prob": [
-    0.6795,
-    0.2108,
-    0.1096
+    0.6889,
+    0.2181,
+    0.0929
    ],
    "escalacao_confirmada": true,
-   "minuto": 16,
+   "minuto": 31,
    "placar": [
     1,
     0
@@ -119,12 +119,12 @@
     "escudo": "escudos/55.png"
    },
    "prob": [
-    0.1801,
-    0.2846,
-    0.5353
+    0.1804,
+    0.3286,
+    0.491
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     0,
     0
@@ -134,8 +134,8 @@
     0.2453,
     0.5784
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1557532,
