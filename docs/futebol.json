@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T09:32:00.666260-03:00",
+ "atualizado": "2026-12-26T09:47:01.552515-03:00",
  "jogos": [
   {
    "id": 1557527,
@@ -17,14 +17,14 @@
     "escudo": "escudos/63.png"
    },
    "prob": [
-    0.4279,
-    0.2722,
-    0.2999
+    0.6623,
+    0.213,
+    0.1247
    ],
    "escalacao_confirmada": true,
-   "minuto": 1,
+   "minuto": 16,
    "placar": [
-    0,
+    1,
     0
    ],
    "prob_pre": [
@@ -32,8 +32,8 @@
     0.2704,
     0.3003
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu com o gol de Aston Villa aos 16'.",
+   "motivo_en": "Up after Aston Villa scored (16')."
   },
   {
    "id": 1557531,
