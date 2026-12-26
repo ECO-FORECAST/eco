@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-26T16:05:00",
+  "atualizado_local": "2026-12-26T16:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-26T16:00:00",
-  "janela": "16:00 às 19:00 de 26/12",
+  "leitura_local": "2026-12-26T16:30:00",
+  "janela": "16:30 às 19:30 de 26/12",
   "estacoes": [
    {
     "cod": 1,
@@ -192,7 +192,7 @@
     "nome": "Grajaú/Jacarepaguá",
     "lat": -22.92556,
     "lon": -43.31583,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -306,7 +306,7 @@
    }
   ],
   "placar": {
-   "n": 13442,
+   "n": 13475,
    "dias": 14,
    "desde": "13/12/2026",
    "chuva_pct": 11.3,
