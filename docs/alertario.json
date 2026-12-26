@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-25T21:05:00",
+  "atualizado_local": "2026-12-25T21:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-25T21:00:00",
-  "janela": "21:00 às 00:00 de 25/12",
+  "leitura_local": "2026-12-25T21:30:00",
+  "janela": "21:30 às 00:30 de 25/12",
   "estacoes": [
    {
     "cod": 1,
@@ -93,8 +93,8 @@
     "nome": "Madureira",
     "lat": -22.87333,
     "lon": -43.33889,
-    "prob_3h": 1,
-    "chuva_1h_mm": 0.0,
+    "prob_3h": null,
+    "chuva_1h_mm": null,
     "chuva_24h_mm": 0.0
    },
    {
@@ -165,8 +165,8 @@
     "nome": "Cidade de Deus",
     "lat": -22.94556,
     "lon": -43.36278,
-    "prob_3h": null,
-    "chuva_1h_mm": null,
+    "prob_3h": 2,
+    "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
    {
@@ -306,7 +306,7 @@
    }
   ],
   "placar": {
-   "n": 12160,
+   "n": 12192,
    "dias": 13,
    "desde": "13/12/2026",
    "chuva_pct": 12.5,
