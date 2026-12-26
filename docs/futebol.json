@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T12:02:01.277964-03:00",
+ "atualizado": "2026-12-26T12:17:01.742072-03:00",
  "jogos": [
   {
    "id": 1557531,
@@ -17,23 +17,23 @@
     "escudo": "escudos/51.png"
    },
    "prob": [
-    0.1655,
-    0.2439,
-    0.5906
+    0.0507,
+    0.1554,
+    0.7939
    ],
    "escalacao_confirmada": true,
-   "minuto": 2,
+   "minuto": 17,
    "placar": [
     0,
-    0
+    1
    ],
    "prob_pre": [
     0.1649,
     0.2397,
     0.5955
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu com o gol de Brighton aos 6'.",
+   "motivo_en": "Up after Brighton scored (6')."
   },
   {
    "id": 1557530,
@@ -51,12 +51,12 @@
     "escudo": "escudos/746.png"
    },
    "prob": [
-    0.4733,
-    0.2772,
-    0.2495
+    0.4458,
+    0.3089,
+    0.2454
    ],
    "escalacao_confirmada": true,
-   "minuto": 2,
+   "minuto": 17,
    "placar": [
     0,
     0
@@ -85,14 +85,14 @@
     "escudo": "escudos/35.png"
    },
    "prob": [
-    0.4326,
-    0.2845,
-    0.2829
+    0.6795,
+    0.2108,
+    0.1096
    ],
    "escalacao_confirmada": true,
-   "minuto": 1,
+   "minuto": 16,
    "placar": [
-    0,
+    1,
     0
    ],
    "prob_pre": [
@@ -100,8 +100,8 @@
     0.2827,
     0.2833
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu com o gol de Tottenham aos 12'.",
+   "motivo_en": "Up after Tottenham scored (12')."
   },
   {
    "id": 1557533,
@@ -119,12 +119,12 @@
     "escudo": "escudos/55.png"
    },
    "prob": [
-    0.1769,
-    0.2495,
-    0.5737
+    0.1801,
+    0.2846,
+    0.5353
    ],
    "escalacao_confirmada": true,
-   "minuto": 2,
+   "minuto": 17,
    "placar": [
     0,
     0
@@ -710,11 +710,33 @@
    "escalacao_confirmada": false
   },
   {
+   "id": 1570506,
+   "liga": 140,
+   "competicao": "La Liga",
+   "status": "agendado",
+   "data": "2027-01-02T12:15:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Levante",
+    "escudo": "escudos/539.png"
+   },
+   "visitante": {
+    "nome": "Valencia",
+    "escudo": "escudos/532.png"
+   },
+   "prob": [
+    0.3522,
+    0.29,
+    0.3578
+   ],
+   "escalacao_confirmada": false
+  },
+  {
    "id": 1557527,
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-26T12:30:00+00:00",
+   "data": "2026-12-26T09:30:00-03:00",
    "estadio": "Villa Park",
    "mandante": {
     "nome": "Aston Villa",
