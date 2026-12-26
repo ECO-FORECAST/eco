@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T11:45+00:00",
+ "atualizado": "2026-12-26T13:53+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -11,10 +11,10 @@
    "icao": "KJFK",
    "prob_3h": 2,
    "chovendo": false,
-   "temp": 2,
-   "hora_local": "05:51",
-   "boletim": "METAR KJFK 261051Z 26016KT 10SM CLR 02/M07 A3033 RMK AO2 SLP268 T00171072 $",
-   "atualizado": "2026-12-26T10:51+00:00",
+   "temp": 3,
+   "hora_local": "08:51",
+   "boletim": "METAR KJFK 261351Z 25012KT 10SM FEW150 FEW250 03/M07 A3037 RMK AO2 SLP284 T00331072 $",
+   "atualizado": "2026-12-26T13:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 108,
-    "acerto": 0.963,
-    "brier": 0.0298
+    "n": 110,
+    "acerto": 0.964,
+    "brier": 0.0293
    }
   },
   {
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 27,
+   "prob_3h": 42,
    "chovendo": false,
    "temp": 10,
-   "hora_local": "12:30",
-   "boletim": "METAR LFPG 261130Z 23011KT 9999 SCT006 OVC012 10/07 Q1028 NOSIG",
-   "atualizado": "2026-12-26T11:30+00:00",
+   "hora_local": "14:30",
+   "boletim": "METAR LFPG 261330Z 22015KT 9999 SCT008 OVC013 10/07 Q1026 NOSIG",
+   "atualizado": "2026-12-26T13:30+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 117,
-    "acerto": 0.863,
-    "brier": 0.1273
+    "n": 119,
+    "acerto": 0.866,
+    "brier": 0.1258
    }
   },
   {
@@ -65,12 +65,12 @@
    "nome_en": "Tokyo",
    "aeroporto": "Haneda",
    "icao": "RJTT",
-   "prob_3h": 4,
+   "prob_3h": 5,
    "chovendo": false,
-   "temp": 5,
-   "hora_local": "20:30",
-   "boletim": "METAR RJTT 261130Z 34012KT 9999 FEW015 BKN060 05/M09 Q1012 NOSIG",
-   "atualizado": "2026-12-26T11:30+00:00",
+   "temp": 4,
+   "hora_local": "22:30",
+   "boletim": "METAR RJTT 261330Z 33011KT 9999 FEW015 BKN050 04/M09 Q1012 NOSIG",
+   "atualizado": "2026-12-26T13:30+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 118,
-    "acerto": 0.822,
-    "brier": 0.1453
+    "n": 120,
+    "acerto": 0.825,
+    "brier": 0.143
    }
   }
  ]
