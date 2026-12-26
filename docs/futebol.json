@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-26T18:02:01.748130-03:00",
+ "atualizado": "2026-12-26T18:17:00.861650-03:00",
  "jogos": [
   {
    "id": 1557535,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-26T20:00:00+00:00",
    "estadio": "St James' Park",
    "mandante": {
@@ -17,12 +17,12 @@
     "escudo": "escudos/50.png"
    },
    "prob": [
-    0.064,
-    0.2292,
-    0.7068
+    0.0473,
+    0.223,
+    0.7297
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 57,
    "placar": [
     1,
     2
@@ -33,9 +33,7 @@
     0.4357
    ],
    "motivo": "Subiu com o gol de Manchester City aos 44'.",
-   "motivo_en": "Up after Manchester City scored (44').",
-   "retrato": "1 a 2, nenhuma expulsão. Com 45 minutos pela frente, o Manchester City chega ao 2º tempo com vantagem.",
-   "retrato_en": "1–2, no red cards. With 45 minutes to play, Manchester City go into the second half ahead."
+   "motivo_en": "Up after Manchester City scored (44')."
   },
   {
    "id": 1557528,
