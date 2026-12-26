@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T18:17:00.861650-03:00",
+ "atualizado": "2026-12-26T18:32:00.788452-03:00",
  "jogos": [
   {
    "id": 1557535,
@@ -17,12 +17,12 @@
     "escudo": "escudos/50.png"
    },
    "prob": [
-    0.0473,
-    0.223,
-    0.7297
+    0.025,
+    0.1941,
+    0.7809
    ],
    "escalacao_confirmada": true,
-   "minuto": 57,
+   "minuto": 72,
    "placar": [
     1,
     2
@@ -32,8 +32,8 @@
     0.288,
     0.4357
    ],
-   "motivo": "Subiu com o gol de Manchester City aos 44'.",
-   "motivo_en": "Up after Manchester City scored (44')."
+   "motivo": "Subiu porque o tempo passa e o Manchester City segue na frente.",
+   "motivo_en": "Up: time is passing and Manchester City are still ahead."
   },
   {
    "id": 1557528,
@@ -865,7 +865,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-26T15:00:00+00:00",
+   "data": "2026-12-26T12:00:00-03:00",
    "estadio": "Craven Cottage",
    "mandante": {
     "nome": "Fulham",
@@ -898,7 +898,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-26T15:00:00+00:00",
+   "data": "2026-12-26T12:00:00-03:00",
    "estadio": "Hill Dickinson Stadium",
    "mandante": {
     "nome": "Everton",
@@ -931,7 +931,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-26T15:00:00+00:00",
+   "data": "2026-12-26T12:00:00-03:00",
    "estadio": "Tottenham Hotspur Stadium",
    "mandante": {
     "nome": "Tottenham",
@@ -964,7 +964,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-26T15:00:00+00:00",
+   "data": "2026-12-26T12:00:00-03:00",
    "estadio": "Portman Road Stadium",
    "mandante": {
     "nome": "Ipswich",
@@ -997,7 +997,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-26T17:30:00+00:00",
+   "data": "2026-12-26T14:30:00-03:00",
    "estadio": "MKM Stadium",
    "mandante": {
     "nome": "Hull City",
