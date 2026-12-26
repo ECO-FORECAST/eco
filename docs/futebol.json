@@ -1,40 +1,6 @@
 {
- "atualizado": "2026-12-26T18:47:01.186029-03:00",
+ "atualizado": "2026-12-26T19:02:01.349610-03:00",
  "jogos": [
-  {
-   "id": 1557535,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-26T20:00:00+00:00",
-   "estadio": "St James' Park",
-   "mandante": {
-    "nome": "Newcastle",
-    "escudo": "escudos/34.png"
-   },
-   "visitante": {
-    "nome": "Manchester City",
-    "escudo": "escudos/50.png"
-   },
-   "prob": [
-    0.0051,
-    0.1109,
-    0.884
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 87,
-   "placar": [
-    1,
-    2
-   ],
-   "prob_pre": [
-    0.2763,
-    0.288,
-    0.4357
-   ],
-   "motivo": "Subiu porque o tempo passa e o Manchester City segue na frente.",
-   "motivo_en": "Up: time is passing and Manchester City are still ahead."
-  },
   {
    "id": 1557528,
    "liga": 39,
@@ -161,9 +127,9 @@
     "escudo": "escudos/50.png"
    },
    "prob": [
-    0.1771,
-    0.2623,
-    0.5607
+    0.173,
+    0.261,
+    0.566
    ],
    "escalacao_confirmada": false
   },
@@ -205,9 +171,9 @@
     "escudo": "escudos/65.png"
    },
    "prob": [
-    0.4616,
-    0.2804,
-    0.2581
+    0.4323,
+    0.2824,
+    0.2853
    ],
    "escalacao_confirmada": false
   },
@@ -828,6 +794,28 @@
    "escalacao_confirmada": false
   },
   {
+   "id": 1657026,
+   "liga": 622,
+   "competicao": "Pernambucano",
+   "status": "agendado",
+   "data": "2027-01-02T19:00:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Íbis",
+    "escudo": "escudos/18319.png"
+   },
+   "visitante": {
+    "nome": "Maguary PE",
+    "escudo": "escudos/20781.png"
+   },
+   "prob": [
+    0.4314,
+    0.2805,
+    0.288
+   ],
+   "escalacao_confirmada": false
+  },
+  {
    "id": 1557527,
    "liga": 39,
    "competicao": "Premier League",
@@ -1024,11 +1012,44 @@
    ],
    "lacrada": true,
    "resultado": 1
+  },
+  {
+   "id": 1557535,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-26T20:00:00+00:00",
+   "estadio": "St James' Park",
+   "mandante": {
+    "nome": "Newcastle",
+    "escudo": "escudos/34.png"
+   },
+   "visitante": {
+    "nome": "Manchester City",
+    "escudo": "escudos/50.png"
+   },
+   "prob": [
+    0.2763,
+    0.288,
+    0.4357
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    1,
+    2
+   ],
+   "prob_pre": [
+    0.2569,
+    0.2893,
+    0.4538
+   ],
+   "lacrada": true,
+   "resultado": 2
   }
  ],
  "placar_eco": {
-  "jogos": 45,
-  "acerto": 0.622,
+  "jogos": 46,
+  "acerto": 0.63,
   "rps": 0.1818,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
@@ -1038,8 +1059,8 @@
     "acerto": 0.818
    },
    "media": {
-    "jogos": 23,
-    "acerto": 0.609
+    "jogos": 24,
+    "acerto": 0.625
    },
    "baixa": {
     "jogos": 11,
@@ -1047,8 +1068,8 @@
    }
   },
   "t15": {
-   "jogos": 45,
-   "acerto": 0.622
+   "jogos": 46,
+   "acerto": 0.63
   }
  },
  "modelo": {
