@@ -1,12 +1,12 @@
 {
- "atualizado": "2026-12-26T08:02:00.754270-03:00",
+ "atualizado": "2026-12-26T08:17:01.087283-03:00",
  "jogos": [
   {
    "id": 1557527,
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-26T09:30:00-03:00",
+   "data": "2026-12-26T12:30:00+00:00",
    "estadio": "Villa Park",
    "mandante": {
     "nome": "Aston Villa",
