@@ -26,3 +26,21 @@ self.addEventListener('fetch', (e) => {
     return guardado;
   }));
 });
+
+// ---------- aviso de resultado (só para quem ligou) ----------
+self.addEventListener('push', (e) => {
+  let d = {}; try { d = e.data.json(); } catch (x) {}
+  const n = Number(d.n) || 1;
+  e.waitUntil(Promise.all([
+    self.registration.showNotification(d.t || 'Eco', { body: d.b || '', icon: '/marca/app-192.png?v=3', badge: '/marca/app-192.png?v=3', tag: 'eco-resultado', data: { u: d.u || '/' } }),
+    self.navigator.setAppBadge ? self.navigator.setAppBadge(n).catch(() => {}) : null]));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const alvo = new URL((e.notification.data && e.notification.data.u) || '/', self.location.origin);
+  if (alvo.origin !== self.location.origin) return;   // o aviso só abre o próprio Eco
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((js) => {
+    const j = js.find((c) => new URL(c.url).origin === alvo.origin);
+    return j ? j.navigate(alvo.href).then((c) => (c || j).focus()).catch(() => self.clients.openWindow(alvo.href)) : self.clients.openWindow(alvo.href);
+  }));
+});

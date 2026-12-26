@@ -39,9 +39,10 @@
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="marca/eco-icone.svg?v=3">
-<link rel="stylesheet" href="estilo.css?v=20261222c">
-<script src="i18n.js?v=20261223a"></script>
+<link rel="stylesheet" href="estilo.css?v=20261226a">
+<script src="i18n.js?v=20261226a"></script>
 <script src="social.js?v=20261222b"></script>
+<script src="jogar.js?v=20261226a"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .topo-site .dentro, .rodape .dentro { max-width: 1060px; }
@@ -53,9 +54,7 @@
   @media (min-width:980px) { .lado { display:flex; flex-direction:column; gap:14px; position:sticky; top:72px; align-self:start; } }
   .mudo { color:var(--muted); }
   [hidden] { display:none !important; }
-  .boas { background:var(--brand-soft); border-radius:16px; padding:16px 18px; margin-bottom:12px; }
-  .boas h1 { font-size:1.35rem; line-height:1.2; margin:0 0 6px; letter-spacing:-.01em; }
-  .boas p { margin:0 0 12px; color:var(--ink); font-size:.95rem; }
+  @media (max-width:760px) { .topo-site .logo small { display:none; } }
   .bt1 { display:inline-flex; align-items:center; gap:6px; padding:10px 18px; border-radius:999px; font-weight:700; text-decoration:none; background:var(--brand); color:#fff; border:0; font:inherit; cursor:pointer; }
   .bt2 { display:inline-flex; align-items:center; gap:6px; padding:9px 17px; border-radius:999px; font-weight:700; text-decoration:none; background:var(--surface); color:var(--brand); border:1px solid var(--line-strong); }
   .chips { display:flex; gap:8px; overflow-x:auto; padding:2px 0 10px; scrollbar-width:none; position:sticky; top:57px; z-index:5; background:var(--bg); }
@@ -82,7 +81,7 @@
   .card .pe .ir { color:var(--brand); font-weight:700; }
   .times { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; margin:10px 0; font-weight:700; }
   .times .t { display:flex; align-items:center; gap:8px; min-width:0; }
-  .times .t span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .times .t span { overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.2; }
   .times .t.fora { justify-content:flex-end; text-align:right; }
   .times img { width:28px; height:28px; object-fit:contain; flex:0 0 28px; }
   .times .placar { font-size:1.3rem; font-weight:800; }
@@ -153,19 +152,13 @@
 <body>
 <header class="topo-site"><div class="dentro">
   <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca.rede">A rede social global de inteligência preditiva</small></span></a>
-  <nav class="abas" aria-label="Menu"><a class="ativo" href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="futebol.html"><span data-i18n="nav.futebol">Futebol</span></a><a href="buscar.html"><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav>
+  <nav class="abas" aria-label="Menu"><a class="ativo" href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="futebol.html"><span data-i18n="nav.futebol">Futebol</span></a><a href="liga.html"><span data-i18n="nav.ligas">Ligas</span></a><a href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav><a class="lupa" href="buscar.html" aria-label="Buscar" data-i18n-aria="nav.buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24-1.42 1.42-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg></a><a class="entrar-topo" id="bt-entrar" href="comunidade.html" data-i18n="feed.entrar" hidden>Entrar</a>
 </div></header>
 
 <div class="grade">
   <main>
-    <section class="boas" id="boas" hidden>
-      <h1 data-i18n="ini.h1">A rede social global de inteligência preditiva.</h1>
-      <p data-i18n="feed.boas">Veja a chance do Eco, dê o seu palpite e compare quem acerta mais. Sem apostas: aqui o que vale é acertar.</p>
-      <div class="linha" style="gap:10px;flex-wrap:wrap">
-        <a class="bt1" href="index.html?f=futebol" id="bt-ver" data-i18n="feed.ver">Ver previsões ao vivo</a>
-        <a class="bt2" href="comunidade.html" id="bt-entrar" data-i18n="feed.entrar">Entrar</a>
-      </div>
-    </section>
+    <section id="jogar"><div class="jg"><div id="jogar-abre"><h1 data-i18n="jogar.h1">Você acerta mais que a máquina?</h1><p class="sub" data-i18n="jogar.sub">Diga quem vence. No fim do jogo, veja quem acertou: você, seus amigos ou o Eco.</p></div></div></section>
+    <script>try { if (localStorage.getItem('sb-ukkbripnrgsdegnxxqwa-auth-token')) document.getElementById('jogar-abre').style.visibility = 'hidden'; if (/[?&]f=(?!tudo)/.test(location.search)) document.getElementById('jogar').hidden = true; } catch (e) {}</script>
     <div class="chips" id="chips"></div>
     <div class="feed" id="feed"><p class="mudo" data-i18n="carregando">carregando…</p></div>
   </main>
@@ -187,7 +180,7 @@
   </aside>
 </div>
 
-<nav class="barra-baixo" aria-label="Menu"><a class="ativo" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.inicio">Início</span></a><a href="futebol.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/><path d="M12 7.3l3.5 2.5-1.3 4.1H9.8L8.5 9.8z"/><path d="M12 7.3V4.2M15.5 9.8l2.9-1M14.2 13.9l1.8 2.5M9.8 13.9 8 16.4M8.5 9.8l-2.9-1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="nav.futebol">Futebol</span></a><a href="buscar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24-1.42 1.42-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10zm6 0V4h4v17zm6 0v-7h4v7z"/></svg><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg><span data-i18n="nav.perfil">Perfil</span></a></nav>
+<nav class="barra-baixo" aria-label="Menu"><a class="ativo" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.inicio">Início</span></a><a href="futebol.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/><path d="M12 7.3l3.5 2.5-1.3 4.1H9.8L8.5 9.8z"/><path d="M12 7.3V4.2M15.5 9.8l2.9-1M14.2 13.9l1.8 2.5M9.8 13.9 8 16.4M8.5 9.8l-2.9-1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="nav.futebol">Futebol</span></a><a href="liga.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3.6"/><path d="M1.6 19.6c.6-3.7 3.4-5.9 6.9-5.9s6.3 2.2 6.9 5.9z"/><circle cx="16.8" cy="9.2" r="2.8"/><path d="M16.6 19.6h5.9c-.4-3.1-2.5-5-5.5-5.1-.7 0-1.3.1-1.9.3 1 1.2 1.5 2.8 1.5 4.8z"/></svg><span data-i18n="nav.ligas">Ligas</span></a><a href="placar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10zm6 0V4h4v17zm6 0v-7h4v7z"/></svg><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg><span data-i18n="nav.perfil">Perfil</span></a></nav>
 <footer class="rodape"><div class="dentro"><div class="colunas"><div>
   <p class="assinatura" data-i18n="assinatura">Eco · Inteligência para um mundo incerto</p>
   <p><a href="termos.html" data-i18n="rod.termos">Termos de Uso</a> · <a href="privacidade.html" data-i18n="rod.priv">Política de Privacidade</a> · <a href="metodo.html" data-i18n="btn.metodo">Como medimos nossos acertos</a></p>
@@ -244,8 +237,7 @@
     } catch (e) {}
   }
   const podeAgir = !!(eu && meuPerfil);
-  $('boas').hidden = podeAgir;
-  if (eu && !meuPerfil) $('bt-entrar').textContent = T('Escolher meu apelido', 'Choose my nickname');
+  $('bt-entrar').hidden = podeAgir;
 
   const [fut, chuva, pergs, temas, mundo] = await dadosP;
   const espera = [];   // pedidos que correm ao mesmo tempo; o feed é desenhado quando todos chegam
@@ -262,16 +254,21 @@
   }
 
   // ---------- cartão de jogo ----------
-  const jogos = (fut && fut.jogos) || [];
+  const jogos = ECO.arruma((fut && fut.jogos) || []);
   const votosJogo = new Map(), resumoJogo = new Map(), meusPalp = new Map();   // chave "123:pre" / "123:aovivo"
+  let meusP = Promise.resolve();
+  // visitante: os votos guardados no aparelho. Já tem conta: manda para o banco o que ficou guardado antes de entrar.
+  if (!podeAgir) for (const [k, x] of Object.entries(ECO_JOGAR.locais())) meusPalp.set(k, x.i);
+  else if (sb && ECO_JOGAR.abertosLocais().length) await ECO_JOGAR.enviar(sb, eu.id);
   if (sb && jogos.length) {
     const ids = jogos.map((j) => j.id);
-    espera.push(Promise.all([
+    meusP = Promise.all([
       P(sb.from('comunidade_resumo').select('evento,rodada,pessoas,casa,empate,fora').in('evento', ids)),
       eu ? P(sb.from('palpites').select('evento,rodada,p_casa,p_empate,p_fora').eq('usuario', eu.id).in('evento', ids)) : { data: [] }]).then(([{ data }, mp]) => {
       (data || []).forEach((r) => { votosJogo.set(r.evento, (votosJogo.get(r.evento) || 0) + Number(r.pessoas)); resumoJogo.set(r.evento + ':' + r.rodada, r); });
       (mp.data || []).forEach((v) => meusPalp.set(v.evento + ':' + v.rodada, [v.p_casa, v.p_empate, v.p_fora].map(Number).indexOf(100)));
-    }));
+    });
+    espera.push(meusP);
   }
   // rodada aberta agora (mesmas regras do banco: antes do jogo até 15 min antes do apito; ao vivo até os 85 min)
   const MIN = 60000;
@@ -310,9 +307,9 @@
       const b = el('button', { type: 'button', class: 'op' + (meu === i ? ' sel' : '') }, el('span', {}, rot));
       if (meu != null) b.disabled = true;
       b.onclick = async () => {
-        if (!podeAgir) { location.href = 'comunidade.html'; return; }
         if (!confirm(T(`Confirmar voto: ${rot}? Depois de votar não dá para mudar.`, `Confirm your vote: ${rot}? You can’t change it afterwards.`))) return;
         linha.querySelectorAll('button').forEach((x) => (x.disabled = true));
+        if (!podeAgir) { ECO_JOGAR.guardar(j.id, r, i, j.data); meusPalp.set(j.id + ':' + r, i); caixa.replaceWith(votoJogo(j)); return; }
         const v = [0, 0, 0]; v[i] = 100;
         const { error } = await P(sb.from('palpites').insert({ usuario: eu.id, evento: j.id, rodada: r, p_casa: v[0], p_empate: v[1], p_fora: v[2] }));
         if (error && !/duplicate/i.test(error.message || '')) { alert(T('Não deu para votar: a rodada pode ter fechado.', 'Could not vote: the round may have closed.')); linha.querySelectorAll('button').forEach((x) => (x.disabled = false)); return; }
@@ -325,7 +322,8 @@
     });
     caixa.append(linha);
     if (meu != null) caixa.append(el('div', { class: 'ok', style: 'font-size:.84rem;margin-top:6px' }, T('Seu voto: ', 'Your vote: ') + nm[meu]));
-    caixa.append(galera(r));
+    if (!podeAgir && meu != null) caixa.append(el('div', { class: 'mudo', style: 'font-size:.84rem;margin-top:6px' }, T('💾 Voto guardado só neste aparelho. ', '💾 Vote saved only on this device. '), el('a', { href: 'comunidade.html' }, T('Criar conta para ele valer', 'Create an account to make it count'))));
+    else caixa.append(galera(r));
     return caixa;
   }
   const nVotos = (n) => n ? T(`${n} ${n === 1 ? 'voto' : 'votos'}`, `${n} ${n === 1 ? 'vote' : 'votes'}`) : T('Seja o primeiro a votar', 'Be the first to vote');
@@ -677,7 +675,7 @@
       faltaP.length ? P(sb.from('posts').select('id,usuario,texto,criado,foto_url,perfis!posts_usuario_fkey(apelido,foto_url,selo)').in('id', faltaP)) : { data: [] }]);
     (rq.data || []).forEach((q) => pergs.push(q));
     QS_EXTRA = (rq.data || []).map((q) => q.id);
-    EXTRA_EV = new Map((re.data || []).map((e) => [e.id, e]));
+    EXTRA_EV = new Map(ECO.arruma(re.data || []).map((e) => [e.id, e]));
     TODOS_POSTS = new Map([...vis, ...(rp.data || [])].map((p) => [p.id, p]));
     curtidas = await ECO_SOCIAL.carregarCurtidas(sb, vis.map((p) => p.id), eu && eu.id);
   }
@@ -867,12 +865,8 @@
   const chips = $('chips');
   FILTROS.forEach(([k, nome]) => chips.append(el('button', { 'data-k': k, onclick: () => { filtro = k; mostrar = 30; history.replaceState(null, '', k === 'tudo' ? location.pathname + (ECO.en ? '?lang=' + ECO.lang : '') : '?f=' + k + lang); desenhar(); window.scrollTo({ top: 0 }); } }, nome)));
 
-  const IMPORTANTE = /bras|liberta|copa do brasil|sul-?americ|champions|carioca|paulista/i;
   const vivos = jogos.filter(aoVivo);
   const proximos = jogos.filter((j) => j.status === 'agendado' && new Date(j.data) > agora).sort((a, b) => new Date(a.data) - new Date(b.data));
-  const destaque = () => proximos.filter((j) => new Date(j.data) - new Date() < 48 * 3600000)
-    .sort((a, b) => (IMPORTANTE.test(b.competicao) - IMPORTANTE.test(a.competicao)) || (new Date(a.data) - new Date(b.data))).slice(0, 5)
-    .sort((a, b) => new Date(a.data) - new Date(b.data));
   const abertasDe = (tema) => recentes.filter((q) => q.tipo === 'eco' && (!tema || q.tema === tema) && q.resultado == null);
   const dasPessoas = (tema) => recentes.filter((q) => q.tipo !== 'eco' && (!tema || q.tema === tema));
 
@@ -894,7 +888,7 @@
       L.push({ t, c: () => cartaoPergunta(q) });
     }
     if (f === 'tudo' || f === 'futebol') {
-      const jogosLinha = f === 'futebol' ? [...vivos, ...proximos] : [...vivos, ...destaque()];
+      const jogosLinha = f === 'futebol' ? [...vivos, ...proximos] : vivos;
       for (const j of jogosLinha) { const t = horaDoJogo(j); if (f === 'futebol' || t <= agoraMs) L.push({ t: Math.min(t, agoraMs), c: () => cartaoJogo(j) }); }
     }
     if (f === 'tudo' || f === 'chuva') {
@@ -919,6 +913,20 @@
       el('p', { class: 'mudo', style: 'margin:4px 0 0;font-size:.88rem' }, T('Veja a chance de cada time segundo o Eco e vote no seu campeão.', 'See each team’s chance according to Eco and vote for your champion.')),
       botoes);
   }
+  // Liga entre amigos: quem ainda não tem vê o convite para criar; quem tem vê a posição em cada uma
+  let ligasP = null;
+  function cartaoLiga() {
+    const lg = ECO.en ? '?lang=' + ECO.lang : '', caixa = el('div', { class: 'linha', style: 'flex-wrap:wrap;gap:6px;margin-top:10px' }, el('a', { class: 'chip-camp', style: 'background:var(--brand);color:#fff;border-color:var(--brand)', href: 'liga.html' + lg }, T('Criar minha liga', 'Create my league')));
+    const sub = el('p', { class: 'mudo', style: 'margin:4px 0 0;font-size:.88rem' }, T('Crie a sua, chame a turma e veja quem acerta mais. O Eco também joga.', 'Create yours, invite people and see who gets more right. Eco plays too.'));
+    const card = el('article', { class: 'card' }, el('h3', { style: 'margin:0' }, T('👥 Liga entre amigos', '👥 Friends league')), sub, caixa);
+    if (podeAgir) (ligasP = ligasP || P(sb.rpc('minhas_ligas'))).then(({ data }) => {
+      const m = (data && data.minhas) || []; if (!m.length) return;
+      sub.hidden = true;
+      caixa.replaceChildren(...m.slice(0, 6).map((l) => el('a', { class: 'chip-camp', href: 'liga.html?c=' + l.codigo + (ECO.en ? '&lang=' + ECO.lang : '') }, l.nome + (l.eu && l.eu.votos ? ' · ' + ECO.ord(l.eu.pos) : ''))),
+        el('a', { class: 'chip-camp', href: 'liga.html' + lg, 'aria-label': T('Ligas', 'Leagues') }, m.length > 6 ? T('Ver todos', 'See all') : '+'));
+    }).catch(() => {});
+    return card;
+  }
   // também na lateral (computador): sempre à vista, em qualquer aba do feed
   setTimeout(() => { const cl = document.getElementById('camp-lado'); if (cl) cl.replaceWith(cartaoCampeao()); }, 0);
   let desenhando = 0, mostrar = 30;
@@ -927,6 +935,7 @@
     chips.querySelectorAll('button').forEach((b) => b.classList.toggle('ativo', b.dataset.k === filtro));
     const f = el('div', { class: 'feed', id: 'feed' });
     if (filtro === 'tudo' || filtro === 'conversa') { const cr = criar(); if (cr) f.append(cr); }
+    $('jogar').hidden = filtro !== 'tudo';
     if (filtro === 'tudo') { const cc = cartaoCampeao(); cc.classList.add('so-cel'); f.append(cc); }
     if (filtro === 'seguindo' && !podeAgir) {
       f.append(el('p', { class: 'card mudo' }, T('Entre no Eco para seguir pessoas e ver aqui o que elas publicam.', 'Sign in to follow people and see their posts here.'), ' ', el('a', { href: 'comunidade.html' }, T('Criar conta grátis →', 'Create free account →'))));
@@ -934,7 +943,7 @@
     }
     await carregarPosts();
     if (vez !== desenhando) return;
-    if (filtro === 'futebol') f.append(cartaoCampeao());
+    if (filtro === 'futebol') f.append(cartaoLiga(), cartaoCampeao());
     const L = itensLinha(filtro);
     L.slice(0, mostrar).forEach((x) => { const c = x.c(); if (c) f.append(c); });
     if (!L.length) f.append(el('p', { class: 'card mudo' }, filtro === 'seguindo' ? T('Quem você segue ainda não publicou nada. Siga mais pessoas, ou o @eco!', 'People you follow haven’t posted yet. Follow more people, or @eco!') : T('Nada por aqui ainda. Comece a conversa!', 'Nothing here yet. Start the conversation!')));
@@ -981,6 +990,10 @@
     if (tn) top.append(el('div', { class: 'l eco' }, el('span', {}, ''), el('span', { class: 'linha' }, el('span', { class: 'marca-mini' }, 'e'), el('b', {}, 'Eco')), el('span', { style: 'text-align:right' }, el('b', {}, Math.round((te / tn) * 100) + '%'), el('div', { class: 'mudo', style: 'font-size:.72rem' }, T(`${Math.round(te)} de ${tn}`, `${Math.round(te)} of ${tn}`)))));
   }
 
+  // a parte de cima não espera o feed: aparece assim que se sabe em quem a pessoa já votou
+  let jg = null;
+  const jogarP = meusP.catch(() => {}).then(() => { jg = ECO_JOGAR.montar({ onde: $('jogar'), sb, eu, membro: podeAgir, jogos, meus: meusPalp }); });
+
   // o resto chega todo ao mesmo tempo: resumos, votos, comentários, corações e publicações
   await Promise.all([...espera, carregarCartoes(), carregarPosts()]);
   if (sb && QS_EXTRA.length) somarCurtidas(await curtidasDe('pergunta', QS_EXTRA.filter((id) => !CURT.has('pergunta:' + id))));
@@ -991,8 +1004,9 @@
     const a = document.activeElement; if (a && a.tagName === 'TEXTAREA') return;
     if (filtro === 'conversa' || filtro === 'mercado') return;
     const novo = await pegarJSON('futebol.json'); if (!novo) return;
-    jogos.splice(0, jogos.length, ...(novo.jogos || []));
+    jogos.splice(0, jogos.length, ...ECO.arruma(novo.jogos || []));
     vivos.splice(0, vivos.length, ...jogos.filter(aoVivo));
+    if (jg) jg.atualizar();
     desenhar();
   }, 60000);
 })();

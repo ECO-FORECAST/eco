@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eco · Liga entre amigos</title>
+<meta name="description" content="Vote em quem vence os jogos e veja quem acerta mais: você, seus amigos ou o Eco. Crie a liga, mande o link e acompanhe o ranking. Grátis e sem aposta.">
+<meta property="og:title" content="Entre na liga no Eco ⚽">
+<meta property="og:description" content="Vote em quem vence os jogos e veja quem acerta mais: você, seus amigos ou o Eco. Grátis e sem aposta.">
+<meta property="og:site_name" content="Eco">
+<meta property="og:image" content="https://ecoforecast.ai/marca/og-liga.jpg?v=1">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="marca/favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="marca/app-192.png?v=3" sizes="192x192" type="image/png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" hreflang="pt-BR" href="https://ecoforecast.ai/liga.html?lang=pt">
+<link rel="alternate" hreflang="en" href="https://ecoforecast.ai/liga.html?lang=en">
+<link rel="alternate" hreflang="es" href="https://ecoforecast.ai/liga.html?lang=es">
+<link rel="alternate" hreflang="fr" href="https://ecoforecast.ai/liga.html?lang=fr">
+<link rel="alternate" hreflang="de" href="https://ecoforecast.ai/liga.html?lang=de">
+<link rel="alternate" hreflang="it" href="https://ecoforecast.ai/liga.html?lang=it">
+<link rel="alternate" hreflang="ja" href="https://ecoforecast.ai/liga.html?lang=ja">
+<link rel="alternate" hreflang="x-default" href="https://ecoforecast.ai/liga.html">
+<meta name="theme-color" content="#F2546B">
+<link rel="apple-touch-icon" href="/marca/apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eco">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="estilo.css?v=20261226a">
+<script src="i18n.js?v=20261226a"></script>
+<script src="social.js?v=20261222b"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  .mudo { color:var(--muted); }
+  .cartao + .cartao, .bloco { margin-top:12px; }
+  .linha { display:flex; align-items:center; gap:10px; } .entre { justify-content:space-between; }
+  .b { border:0; background:var(--brand); color:#fff; border-radius:12px; padding:11px 18px; font:inherit; font-weight:700; cursor:pointer; text-decoration:none; display:inline-block; text-align:center; }
+  .b.cheio { width:100%; } .b:disabled { opacity:.55; cursor:default; }
+  .b2 { border:1px solid var(--line-strong); background:transparent; color:var(--ink); border-radius:10px; padding:8px 12px; font:inherit; font-size:.88rem; font-weight:600; cursor:pointer; text-decoration:none; display:inline-block; }
+  .erro-msg { color:var(--danger); font-size:.88rem; }
+  .campo { display:grid; gap:4px; margin-top:12px; font-weight:600; font-size:.9rem; }
+  .campo input, .campo select { font:inherit; font-weight:400; font-size:1rem; padding:11px 12px; border:1px solid var(--line-strong); border-radius:10px; background:var(--surface); color:var(--ink); width:100%; }
+  .passos { margin:10px 0 0; padding:0; list-style:none; display:grid; gap:8px; }
+  .passos li { display:grid; grid-template-columns:28px 1fr; gap:8px; align-items:start; }
+  .item-liga { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-top:1px solid var(--line); text-decoration:none; color:var(--ink); }
+  .item-liga:first-of-type { border-top:0; } .item-liga b { display:block; } .item-liga .seta { color:var(--muted); font-size:1.3rem; }
+  .item-liga .minha-pos { text-align:right; font-weight:800; white-space:nowrap; } .item-liga .minha-pos small { display:block; font-weight:500; color:var(--muted); }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 10px; }
+  .chips button, .chips a { font:inherit; font-size:.9rem; font-weight:600; padding:7px 14px; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); cursor:pointer; text-decoration:none; }
+  .chips button.ativo { background:var(--ink); color:var(--surface); border-color:var(--ink); }
+  .linha-p { display:grid; grid-template-columns:30px 1fr auto; align-items:center; gap:10px; padding:10px 14px; border-top:1px solid var(--line); }
+  .linha-p:first-child { border-top:0; } .linha-p.eu { background:var(--brand-soft); } .linha-p.eco { background:color-mix(in srgb,#F97316 9%,var(--surface)); }
+  .linha-p .pos { font-weight:800; color:var(--muted); text-align:center; } .pos.ouro { color:#c69214 !important; } .pos.prata { color:#8a96a8 !important; } .pos.bronze { color:#b46a35 !important; }
+  .linha-p .quem { min-width:0; overflow:hidden; } .linha-p .quem a { color:inherit; text-decoration:none; font-weight:700; max-width:100%; } .linha-p .quem .autor { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .linha-p .pts { text-align:right; font-weight:800; font-size:1.08rem; font-variant-numeric:tabular-nums; } .linha-p .pts small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); }
+  .jogo { padding:12px 0; border-top:1px solid var(--line); } .jogo:first-of-type { border-top:0; }
+  .escolhas { display:grid; grid-template-columns:1fr .8fr 1fr; gap:8px; margin-top:6px; }
+  .escolhas button { border:1.5px solid var(--line-strong); background:var(--surface); color:var(--ink); border-radius:12px; padding:9px 6px; font:inherit; font-size:.92rem; font-weight:600; cursor:pointer; line-height:1.2; min-width:0; overflow-wrap:anywhere; }
+  .escolhas button small { display:block; font-weight:500; color:var(--muted); font-size:.78rem; margin-top:2px; }
+  .escolhas button.sel { background:var(--brand); border-color:var(--brand); color:#fff; } .escolhas button.sel small { color:#fff; } .escolhas button:disabled { cursor:default; } .escolhas button:disabled:not(.sel) { opacity:.55; }
+  .confirma { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px; font-size:.88rem; }
+  .cartao-img { display:block; width:100%; max-width:340px; margin:10px auto; border-radius:16px; box-shadow:0 8px 28px rgba(0,0,0,.16); }
+  .aviso-liga { background:var(--brand-soft); border-radius:12px; padding:11px 14px; margin-top:12px; font-size:.92rem; }
+</style>
+</head>
+<body>
+<header class="topo-site"><div class="dentro">
+  <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca.rede">A rede social global de inteligência preditiva</small></span></a>
+  <nav class="abas" aria-label="Menu"><a href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="futebol.html"><span data-i18n="nav.futebol">Futebol</span></a><a class="ativo" href="liga.html"><span data-i18n="nav.ligas">Ligas</span></a><a href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav><a class="lupa" href="buscar.html" aria-label="Buscar" data-i18n-aria="nav.buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24-1.42 1.42-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg></a>
+</div></header>
+
+<main class="pagina"><div class="dentro" style="max-width:640px;margin:0 auto">
+  <div id="caixa"><p class="mudo">…</p></div>
+</div></main>
+
+<nav class="barra-baixo" aria-label="Menu"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.inicio">Início</span></a><a href="futebol.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/><path d="M12 7.3l3.5 2.5-1.3 4.1H9.8L8.5 9.8z"/><path d="M12 7.3V4.2M15.5 9.8l2.9-1M14.2 13.9l1.8 2.5M9.8 13.9 8 16.4M8.5 9.8l-2.9-1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="nav.futebol">Futebol</span></a><a class="ativo" href="liga.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3.6"/><path d="M1.6 19.6c.6-3.7 3.4-5.9 6.9-5.9s6.3 2.2 6.9 5.9z"/><circle cx="16.8" cy="9.2" r="2.8"/><path d="M16.6 19.6h5.9c-.4-3.1-2.5-5-5.5-5.1-.7 0-1.3.1-1.9.3 1 1.2 1.5 2.8 1.5 4.8z"/></svg><span data-i18n="nav.ligas">Ligas</span></a><a href="placar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10zm6 0V4h4v17zm6 0v-7h4v7z"/></svg><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg><span data-i18n="nav.perfil">Perfil</span></a></nav>
+<footer class="rodape"><div class="dentro"><div class="colunas"><div>
+  <p class="assinatura" data-i18n="assinatura">Eco · Inteligência para um mundo incerto</p>
+  <p><a href="termos.html" data-i18n="rod.termos">Termos de Uso</a> · <a href="privacidade.html" data-i18n="rod.priv">Política de Privacidade</a></p>
+</div></div></div></footer>
+
+<script>
+(async function () {
+  const T = (pt, en) => ECO.t(pt, en);
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, attrs, ...filhos) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+    for (const f of filhos) if (f != null) e.append(f);
+    return e;
+  };
+  const caixa = $('caixa');
+  const LANG = ECO.en ? '&lang=' + ECO.lang : '', LANG1 = ECO.en ? '?lang=' + ECO.lang : '';
+  const falhou = () => caixa.replaceChildren(el('p', { class: 'mudo' }, T('Não foi possível carregar. Recarregue a página.', 'Could not load. Reload the page.')));
+  document.title = 'Eco · ' + T('Liga entre amigos', 'Friends league');
+  if (!window.supabase) { falhou(); return; }
+  const sb = window.supabase.createClient('https://ukkbripnrgsdegnxxqwa.supabase.co', 'sb_publishable_x2Olc-rTdo1sA0lOJw1pGw_kTI1FvVU');   // chave pública: feita para ficar no site
+  const CAMPS = [[0, T('Todos os jogos do Eco', 'All Eco matches')], [71, 'Brasileirão'], [2, 'Champions League'], [39, 'Premier League'], [140, 'La Liga'], [135, T('Italiano', 'Serie A')], [78, 'Bundesliga'], [61, 'Ligue 1'], [98, 'J1 League']];
+  const nomeCamp = (id) => (CAMPS.find((c) => c[0] === Number(id)) || CAMPS[0])[1];
+  const pessoasTxt = (n) => n + ' ' + (n === 1 ? T('pessoa', 'person') : T('pessoas', 'people'));
+  const seta = () => el('span', { class: 'seta', 'aria-hidden': 'true' }, '›');
+  const guarda = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
+  const le = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const linkLiga = (c) => 'liga.html?c=' + encodeURIComponent(c) + LANG;
+  const erroTexto = (e) => {
+    const m = (e && e.message) || '';
+    for (const [k, v] of Object.entries({
+      ECO_NOME: T('O nome precisa ter de 3 a 40 letras.', 'The name needs 3 to 40 characters.'),
+      ECO_FILTRO: T('Esse nome tem palavras que não são permitidas no Eco.', 'This name has words that are not allowed on Eco.'),
+      ECO_LIMITE: T('Você já chegou ao limite de ligas.', 'You have reached the league limit.'),
+      ECO_CHEIA: T('Esta liga já está cheia: o limite é de 50 pessoas.', 'This league is full: the limit is 50 people.'),
+      ECO_REMOVIDO: T('Quem criou esta liga tirou você dela.', 'The league’s creator removed you from it.'),
+      ECO_CONTA: T('Entre na sua conta para continuar.', 'Sign in to continue.') })) if (m.includes(k)) return v;
+    return T('Algo deu errado. Tente de novo.', 'Something went wrong. Try again.');
+  };
+
+  let eu = null, apelido = null;
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    eu = session ? session.user : null;
+    if (eu) { const { data } = await sb.from('perfis').select('apelido').eq('id', eu.id).maybeSingle(); apelido = data ? data.apelido : null; }
+  } catch (e) {}
+  const pode = !!(eu && apelido);
+  const codigo = (new URLSearchParams(location.search).get('c') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
+  const entrarNaConta = (rotulo) => el('a', { class: 'b cheio', href: 'comunidade.html' }, rotulo);
+
+  if (!codigo) return inicio();
+  return liga();
+
+  // ---------- tela 1: minhas ligas e criar ----------
+  async function inicio() {
+    const { data, error } = await sb.rpc('minhas_ligas');
+    if (error) { falhou(); return; }
+    const minhas = (data && data.minhas) || [], gerais = (data && data.gerais) || [];
+    caixa.replaceChildren();
+    const lista = () => el('div', { class: 'cartao' }, el('h2', { style: 'margin:0 0 4px' }, T('Suas ligas', 'Your leagues')), ...minhas.map((l) => el('a', { class: 'item-liga', href: linkLiga(l.codigo) },
+      el('span', {}, el('b', {}, l.nome), el('span', { class: 'mudo', style: 'font-size:.86rem' }, nomeCamp(l.campeonato) + ' · ' + pessoasTxt(l.membros))),
+      el('span', { class: 'linha' }, el('span', { class: 'minha-pos' }, l.eu && l.eu.votos ? ECO.ord(l.eu.pos) : '—', el('small', {}, T('no mês', 'this month'))), seta()))));
+    const nome = el('input', { maxlength: '40', placeholder: T('Ex.: Turma do churrasco', 'E.g. Sunday league crew'), autocomplete: 'off' });
+    const sel = el('select', {}, ...CAMPS.map(([id, n]) => el('option', { value: String(id) }, n)));
+    if (ECO.lang === 'pt' && Date.now() > Date.parse('2027-01-24')) sel.value = '71';   // com o Brasileirão rolando, ele já vem escolhido
+    const msg = el('p', { class: 'erro-msg', style: 'margin:8px 0 0' }), bt = el('button', { class: 'b cheio', type: 'button', style: 'margin-top:14px' }, T('Criar liga', 'Create league'));
+    bt.onclick = async () => {
+      msg.textContent = ''; bt.disabled = true;
+      const { data: c, error: e } = await sb.rpc('criar_liga', { p_nome: nome.value, p_campeonato: Number(sel.value) });
+      if (e) { msg.textContent = erroTexto(e); bt.disabled = false; return; }
+      location.href = linkLiga(c);
+    };
+    const criar = el('div', { class: 'cartao' }, el('h2', { style: 'margin:0' }, minhas.length ? T('Criar outra liga', 'Create another league') : T('Liga entre amigos', 'Friends league')),
+      minhas.length ? null : el('ul', { class: 'passos' },
+        el('li', {}, el('span', {}, '👥'), T('Crie a liga e mande o link para os amigos. Cabem até 50 pessoas.', 'Create the league and send the link to your friends. Up to 50 people.')),
+        el('li', {}, el('span', {}, '⚽'), T('Cada um vota em quem vence os jogos. Um voto vale em todas as suas ligas.', 'Everyone votes on who wins each match. One vote counts in all your leagues.')),
+        el('li', {}, el('span', {}, '🏆'), T('Quem acerta mais é o campeão do mês. O Eco também joga: tente vencer a máquina.', 'Whoever gets the most right wins the month. Eco plays too: try to beat the machine.'))),
+      ...(pode ? [el('label', { class: 'campo' }, T('Nome da liga', 'League name'), nome), el('label', { class: 'campo' }, T('Jogos que valem', 'Matches that count'), sel), msg, bt]
+        : [el('div', { style: 'margin-top:14px' }, entrarNaConta(eu ? T('Escolha seu apelido para criar', 'Pick your nickname to create one') : T('Entrar e criar minha liga', 'Sign in and create my league')))]));
+    if (minhas.length) caixa.append(lista(), criar); else caixa.append(criar);
+    caixa.append(el('div', { class: 'cartao' }, el('h2', { style: 'margin:0' }, T('Liga Geral', 'Overall league')),
+      el('p', { class: 'mudo', style: 'margin:2px 0 0;font-size:.9rem' }, T('Todo mundo que vota no campeonato já está nela.', 'Everyone who votes on the competition is already in it.')),
+      el('div', { class: 'chips', style: 'margin-bottom:0' }, ...gerais.map((l) => el('a', { href: linkLiga(l.codigo) }, nomeCamp(l.campeonato))))));
+  }
+
+  // ---------- tela 2: a liga ----------
+  async function liga() {
+    let { data: conv, error } = await sb.rpc('liga_convite', { p_codigo: codigo });
+    if (error) { falhou(); return; }
+    if (!conv) { caixa.replaceChildren(el('div', { class: 'cartao' }, el('b', {}, T('Liga não encontrada.', 'League not found.')), el('p', { style: 'margin:8px 0 0' }, el('a', { href: 'liga.html' + LANG1 }, T('Ver minhas ligas', 'See my leagues'))))); return; }
+    const entrar = async () => {
+      const { error: e } = await sb.rpc('entrar_liga', { p_codigo: codigo });
+      guarda('eco_liga_convite', null);
+      return e;
+    };
+    if (conv.tipo === 'amigos' && !conv.membro) {
+      if (pode && le('eco_liga_convite') === codigo) {   // tocou em "Entrar na liga", criou a conta e voltou: entra direto
+        const e = await entrar();
+        if (!e) return liga();
+        return convite(erroTexto(e));
+      }
+      return convite('');
+    }
+    return mostrar();
+
+    function convite(aviso) {
+      const msg = el('p', { class: 'erro-msg', style: 'margin:8px 0 0' }, aviso);
+      let acao;
+      if (pode) {
+        acao = el('button', { class: 'b cheio', type: 'button' }, T('Entrar na liga', 'Join the league'));
+        acao.onclick = async () => { acao.disabled = true; const e = await entrar(); if (e) { msg.textContent = erroTexto(e); acao.disabled = false; } else liga(); };
+      } else {
+        acao = entrarNaConta(T('Entrar na liga', 'Join the league'));
+        acao.addEventListener('click', () => guarda('eco_liga_convite', codigo));
+      }
+      const quem = conv.dono;
+      caixa.replaceChildren(el('div', { class: 'cartao', style: 'text-align:center;padding:26px 18px' },
+        el('div', { style: 'font-size:2.4rem;line-height:1' }, '👥'),
+        el('p', { class: 'mudo', style: 'margin:10px 0 0' }, quem ? T(`@${quem} chamou você para a liga`, `@${quem} invited you to the league`) : T('Você foi convidado para a liga', 'You’re invited to the league')),
+        el('h1', { style: 'margin:2px 0 4px;font-size:1.7rem;overflow-wrap:anywhere' }, conv.nome),
+        el('p', { class: 'mudo', style: 'margin:0 0 16px' }, nomeCamp(conv.campeonato) + ' · ' + pessoasTxt(conv.membros)),
+        acao, msg,
+        el('p', { class: 'mudo', style: 'margin:14px 0 0;font-size:.88rem' }, T('Vote em quem vence os jogos e veja quem acerta mais: você, seus amigos ou o Eco. É grátis e sem aposta.', 'Vote on who wins each match and see who gets more right: you, your friends or Eco. Free, and no betting.'))));
+    }
+
+    async function mostrar() {
+      const url = 'https://ecoforecast.ai/liga.html?c=' + codigo + '&ref=liga' + LANG;
+      const geral = conv.tipo === 'geral', nomeLiga = geral ? T('Liga Geral', 'Overall league') + ' · ' + nomeCamp(conv.campeonato) : conv.nome;
+      document.title = 'Eco · ' + nomeLiga;
+      const [tMes, tRod, tPas, prox] = await Promise.all(['mes', 'rodada', 'mes_passado'].map((p) => sb.rpc('liga_tabela', { p_codigo: codigo, p_periodo: p }).then((r) => r.data))
+        .concat(sb.rpc('liga_proximos', { p_codigo: codigo }).then((r) => r.data)));
+      if (!tMes) { falhou(); return; }
+      const tabelas = { mes: tMes, rodada: tRod };
+      caixa.replaceChildren();
+
+      // topo: nome, convidar e o menu ⋯
+      const itens = [];
+      if (!geral) {
+        if (conv.sou_dono) for (const x of tMes.linhas.filter((r) => !r.eu).slice(0, 50)) { if (itens.length < 50) itens.push([T(`Tirar @${x.apelido}`, `Remove @${x.apelido}`), async () => {
+          if (!confirm(T(`Tirar @${x.apelido} da liga? A pessoa não consegue voltar pelo link.`, `Remove @${x.apelido} from the league? They won’t be able to come back through the link.`))) return;
+          await sb.rpc('tirar_da_liga', { p_codigo: codigo, p_apelido: x.apelido }); mostrar(); }]); }
+        itens.push([T('Sair da liga', 'Leave the league'), async () => {
+          if (!confirm(T('Sair desta liga? Seus votos continuam valendo nas outras.', 'Leave this league? Your votes still count in the others.'))) return;
+          await sb.rpc('sair_liga', { p_codigo: codigo }); location.href = 'liga.html' + LANG1; }]);
+      }
+      const mais = ECO_SOCIAL.menuMais(itens);
+      if (mais) { const m = mais.querySelector('.menu-mais'); m.style.maxHeight = '300px'; m.style.overflowY = 'auto'; }
+      caixa.append(el('p', { style: 'margin:0 0 6px' }, el('a', { class: 'mudo', href: 'liga.html' + LANG1 }, '← ' + T('Ligas', 'Leagues'))),
+        el('div', { class: 'linha entre', style: 'align-items:flex-start' }, el('div', { style: 'min-width:0' }, el('h1', { style: 'margin:0;font-size:1.6rem;line-height:1.2;overflow-wrap:anywhere' }, nomeLiga),
+          el('p', { class: 'mudo', style: 'margin:3px 0 0;font-size:.92rem' }, (geral ? '' : nomeCamp(conv.campeonato) + ' · ') + pessoasTxt(geral ? tMes.pessoas : conv.membros))), mais));
+      if (!geral) {
+        const textoConvite = T(`👥 Entra na minha liga no Eco: "${conv.nome}". A gente vota em quem vence os jogos e vê quem acerta mais. O Eco também joga! É grátis e sem aposta:`,
+          `👥 Join my league on Eco: "${conv.nome}". We vote on who wins each match and see who gets more right. Eco plays too! Free, and no betting:`);
+        const conv1 = ECO_SOCIAL.botaoCompartilhar(textoConvite, url);
+        const b = conv1.querySelector('.bt-compartilhar'); b.classList.add('b'); b.style.cssText = 'background:var(--brand);color:#fff;border:0;padding:11px 18px;font-size:1rem;display:inline-flex;gap:8px';
+        const rot = b.querySelector('span'); if (rot) rot.textContent = T('Convidar amigos', 'Invite friends');
+        caixa.append(el('div', { style: 'margin-top:12px' }, conv1));
+        if (conv.membros < 3) caixa.append(el('p', { class: 'aviso-liga' }, T('A liga fica boa com 5 pessoas ou mais. Mande o convite no grupo.', 'The league gets good with 5 or more people. Send the invite to your group.')));
+      }
+
+      const votar = blocoVotar(prox, geral), rank = blocoRanking(), cartao = await blocoCartao();
+      const pendente = pode && prox && prox.jogos.some((j) => j.meu == null);
+      // quem ainda tem voto a dar vê os jogos primeiro; quem já votou vê o ranking primeiro
+      if (cartao) caixa.append(cartao);
+      if (pendente) caixa.append(votar, rank); else caixa.append(rank, votar);
+      caixa.append(el('p', { class: 'mudo', style: 'font-size:.84rem;margin:14px 2px 0' },
+        T('Pontos: acerto vale 10. Zebra (resultado com menos de 25% de chance no Eco) vale 15. Vale a votação antes do jogo, que fecha 15 minutos antes do apito, e só contam jogos depois que a liga foi criada.',
+          'Points: a correct pick is worth 10. An upset (a result Eco gave less than 25%) is worth 15. The pre-match vote counts, closing 15 minutes before kick-off, and only matches after the league was created count.')));
+
+      function blocoRanking() {
+        const box = el('div', { class: 'cartao bloco', style: 'padding:14px 0 0;overflow:hidden' });
+        let atual = 'mes', todos = false;
+        const abas = [['rodada', T('Rodada', 'Round')], ['mes', T('Mês', 'Month')], ['temporada', T('Temporada', 'Season')]];
+        const chips = el('div', { class: 'chips', style: 'margin:0;padding:0 14px 12px' }, ...abas.map(([k, n]) => el('button', { type: 'button', 'data-k': k, onclick: async () => {
+          atual = k; todos = false; pintar();
+          if (!tabelas[k]) { const { data } = await sb.rpc('liga_tabela', { p_codigo: codigo, p_periodo: k }); tabelas[k] = data; if (atual === k) pintar(); } } }, n)));
+        const corpo = el('div', {});
+        const pintar = () => {
+          chips.querySelectorAll('button').forEach((x) => x.classList.toggle('ativo', x.dataset.k === atual));
+          corpo.replaceChildren();
+          const t = tabelas[atual];
+          if (!t) { corpo.append(el('p', { class: 'mudo', style: 'padding:0 14px 14px;margin:0' }, '…')); return; }
+          const passado = tPas && tPas.linhas.filter((x) => x.pos === 1 && x.pontos > 0);
+          if (atual === 'mes' && passado && passado.length) corpo.append(el('p', { style: 'margin:0;padding:0 14px 12px' }, T('🏆 Campeão do mês passado: ', '🏆 Last month’s champion: '), el('b', {}, passado.slice(0, 3).map((x) => '@' + x.apelido).join(', '))));
+          if (!t.jogos) { corpo.append(el('p', { class: 'mudo', style: 'padding:0 14px 14px;margin:0' }, T('O ranking começa quando o primeiro jogo terminar.', 'The table starts when the first match ends.'))); }
+          const linhas = t.linhas.slice();
+          const eco = t.eco ? { eco: true, pontos: t.eco.pontos, acertos: t.eco.acertos, votos: t.eco.votos } : null;
+          if (eco) { let i = linhas.findIndex((x) => x.pontos < eco.pontos || (x.pontos === eco.pontos && x.acertos <= eco.acertos)); if (i < 0) i = linhas.length; linhas.splice(i, 0, eco); }
+          const mostra = todos ? linhas : linhas.slice(0, 11);
+          const minhaLinha = linhas.find((x) => x.eu); if (!todos && minhaLinha && !mostra.includes(minhaLinha)) mostra.push(minhaLinha);
+          for (const x of mostra) {
+            const med = t.jogos && x.pontos ? ({ 1: 'ouro', 2: 'prata', 3: 'bronze' }[x.pos] || '') : '';
+            corpo.append(el('div', { class: 'linha-p' + (x.eu ? ' eu' : '') + (x.eco ? ' eco' : '') }, el('span', { class: 'pos ' + med }, x.eco ? '🤖' : t.jogos ? String(x.pos) : '–'),
+              el('div', { class: 'quem' }, x.eco ? ECO_SOCIAL.linkPerfil({ apelido: 'eco', selo: 'oficial' }, true, 32) : ECO_SOCIAL.linkPerfil(x, true, 32)),
+              el('span', { class: 'pts' }, String(x.pontos), el('small', {}, T(`${x.acertos} de ${x.votos} certos`, `${x.acertos} of ${x.votos} right`)))));
+          }
+          if (!todos && linhas.length > mostra.length) corpo.append(el('p', { style: 'text-align:center;margin:0;padding:12px' }, el('button', { class: 'b2', type: 'button', onclick: () => { todos = true; pintar(); } }, T('Ver todos', 'See all'))));
+        };
+        box.append(el('h2', { style: 'margin:0;padding:0 14px 10px' }, T('Ranking', 'Table')), chips, corpo); pintar();
+        return box;
+      }
+
+      // ---------- votar sem sair da liga ----------
+      function blocoVotar(p, ehGeral) {
+        const box = el('div', { class: 'cartao bloco' });
+        const js = (p && p.jogos) || [];
+        box.append(el('h2', { style: 'margin:0' }, T('Vote na próxima rodada', 'Vote on the next round')));
+        if (!js.length) { box.append(el('p', { class: 'mudo', style: 'margin:6px 0 0' }, T('Nenhum jogo com votação aberta agora. Eles aparecem aqui até 7 dias antes.', 'No matches open for voting right now. They show up here up to 7 days before.'))); return box; }
+        const cont = el('p', { class: 'mudo', style: 'margin:2px 0 4px;font-size:.9rem' });
+        const conta = () => { const n = js.filter((j) => j.meu != null).length, total = js.length; cont.textContent = T(`Você votou em ${n} de ${total} jogos`, `You voted on ${n} of ${total} matches`); };
+        const lista = el('div', {}); let ver = 6;
+        // os que faltam votar vêm antes; os já votados ficam embaixo
+        const ordem = js.slice().sort((a, b) => (a.meu != null) - (b.meu != null) || new Date(a.inicio) - new Date(b.inicio));
+        const pintar = () => {
+          lista.replaceChildren(...ordem.slice(0, ver).map(jogo));
+          if (ordem.length > ver) lista.append(el('p', { style: 'text-align:center;margin:10px 0 0' }, el('button', { class: 'b2', type: 'button', onclick: () => { ver += 12; pintar(); } }, T('Ver mais jogos', 'See more matches'))));
+        };
+        conta(); pintar(); box.append(cont, lista);
+        const faltam = (p.faltam || []);
+        if (!ehGeral && faltam.length) {
+          const nomes = faltam.slice(0, 6).map((a) => '@' + a).join(', ') + (faltam.length > 6 ? '…' : '');
+          const cobrar = ECO_SOCIAL.botaoCompartilhar(T(`⏰ Faltam votar na liga "${conv.nome}": ${nomes}. A votação fecha 15 minutos antes de cada jogo:`, `⏰ Still to vote in the league "${conv.nome}": ${nomes}. Voting closes 15 minutes before each match:`), url);
+          const r = cobrar.querySelector('.bt-compartilhar span'); if (r) r.textContent = T('Cobrar no grupo', 'Nudge the group');
+          box.append(el('div', { class: 'aviso-liga' }, el('div', { style: 'margin-bottom:8px' }, T('Ainda não votaram: ', 'Haven’t voted yet: ') + nomes), cobrar));
+        }
+        return box;
+
+        function jogo(j) {
+          ECO.arruma(j);
+          const nm = [j.mandante, T('Empate', 'Draw'), j.visitante], pe = j.eco_p ? ECO.soma100(j.eco_p.map(Number)) : null;
+          const quando = new Date(j.inicio).toLocaleString(ECO.loc, { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+          const linha = el('div', { class: 'jogo' }), conf = el('div', {});
+          let esc = j.meu;
+          const bts = nm.map((n, i) => el('button', { type: 'button', onclick: () => { esc = i; marca(); confirmar(); } }, n, pe ? el('small', {}, 'Eco ' + Math.round(pe[i] * 100) + '%') : null));
+          const marca = () => bts.forEach((b, i) => { b.classList.toggle('sel', i === esc); b.disabled = !pode || j.meu != null; });
+          const confirmar = () => {
+            const ok = el('button', { class: 'b', type: 'button', style: 'padding:8px 14px' }, T('Confirmar', 'Confirm'));
+            ok.onclick = async () => {
+              ok.disabled = true;
+              const v = [0, 0, 0]; v[esc] = 100;
+              const { error: e } = await sb.from('palpites').insert({ usuario: eu.id, evento: j.id, rodada: 'pre', p_casa: v[0], p_empate: v[1], p_fora: v[2] });
+              if (e) { conf.replaceChildren(el('span', { class: 'erro-msg' }, /duplicate|row-level|permission/i.test(e.message || '') ? T('Não deu: você já votou ou a votação fechou.', 'Not possible: you already voted or voting closed.') : erroTexto(e))); return; }
+              j.meu = esc; marca(); conta(); conf.replaceChildren(el('div', { class: 'confirma mudo' }, T('Voto registrado ✓', 'Vote recorded ✓')));
+            };
+            conf.replaceChildren(el('div', { class: 'confirma' }, el('span', { class: 'mudo' }, T('Depois de votar não dá para trocar.', 'Once you vote, you can’t change it.')), ok));
+          };
+          marca();
+          linha.append(el('div', { class: 'linha entre mudo', style: 'font-size:.82rem' }, el('span', {}, quando + (conv.campeonato ? '' : ' · ' + (j.competicao || ''))), el('a', { class: 'mudo', href: 'jogo.html?id=' + j.id + LANG }, T('ver jogo', 'see match'))), el('div', { class: 'escolhas' }, ...bts), conf);
+          return linha;
+        }
+      }
+
+      // ---------- cartão da rodada: imagem pronta para o grupo ----------
+      async function blocoCartao() {
+        const t = tRod; if (!t || !t.jogos) return null;
+        const jogaram = t.linhas.filter((x) => x.votos > 0);
+        if (!jogaram.length || (geral && jogaram.length < 3)) return null;
+        const f = (iso, menos) => { const d = new Date(new Date(iso).getTime() - (menos ? 86400000 : 0)); return d.toLocaleDateString(ECO.loc, { day: 'numeric', month: 'short', timeZone: 'America/Sao_Paulo' }); };
+        const de = f(t.ini), ate = f(t.fim, true), periodo = de + ' – ' + ate;
+        let blob; try { blob = await desenharCartao(t, jogaram, periodo, nomeLiga); } catch (e) { return null; }
+        if (!blob) return null;
+        const arq = new File([blob], 'eco-liga-rodada.png', { type: 'image/png' }), img = el('img', { class: 'cartao-img', alt: T('Cartão da rodada', 'Round card'), src: URL.createObjectURL(blob) });
+        const texto = T(`Rodada da liga "${nomeLiga}" no Eco. Quem acerta mais? ${url}`, `Round results for the league "${nomeLiga}" on Eco. Who gets more right? ${url}`);
+        const celular = !!(navigator.canShare && navigator.canShare({ files: [arq] }));
+        const b = el('button', { class: 'b', type: 'button' }, celular ? T('Mandar no grupo', 'Send to the group') : T('Baixar imagem', 'Download image'));
+        b.onclick = async () => {
+          if (celular) { try { await navigator.share({ files: [arq], text: texto }); } catch (e) {} return; }
+          el('a', { href: img.src, download: 'eco-liga-rodada.png' }).click();
+        };
+        const aberto = t.faltam > 0;
+        return el('div', { class: 'cartao bloco', style: 'text-align:center' }, el('h2', { style: 'margin:0;justify-content:center' }, T('Cartão da rodada', 'Round card')),
+          el('p', { class: 'mudo', style: 'margin:2px 0 0;font-size:.9rem' }, aberto ? T('Parcial: ainda há jogos desta rodada.', 'So far: there are still matches in this round.') : periodo), img, b);
+      }
+    }
+  }
+
+  async function desenharCartao(t, jogaram, periodo, nomeLiga) {
+    const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const c = cv.getContext('2d'), F = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans JP", Arial, sans-serif';
+    const txt = (s, x, y, px, cor, peso, al, max) => {
+      c.font = `${peso || 400} ${px}px ${F}`; c.fillStyle = cor; c.textAlign = al || 'left'; let r = String(s);
+      if (max) while (c.measureText(r).width > max && r.length > 2) r = r.replace(/…$/, '').slice(0, -1) + '…';
+      c.fillText(r, x, y);
+    };
+    const cx = (x, y, w, h, r, cor) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); c.fillStyle = cor; c.fill(); };
+    const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#F97316'); g.addColorStop(1, '#DB2777'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const logo = await new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = 'marca/app-192.png?v=3'; });
+    if (logo) { cx(66, 58, 100, 100, 26, '#fff'); c.drawImage(logo, 70, 62, 92, 92); }
+    txt('Eco', 186, 128, 58, '#fff', 800); txt(periodo, W - 70, 124, 36, '#fff', 600, 'right', 520);
+    txt(nomeLiga, 70, 262, 68, '#fff', 800, 'left', W - 140);
+    const topo = jogaram.filter((x) => x.pos === jogaram[0].pos && x.pontos > 0);
+    cx(60, 306, W - 120, 236, 36, '#fff');
+    if (topo.length) {
+      txt(t.faltam > 0 ? T('NA FRENTE ATÉ AGORA', 'LEADING SO FAR') : topo.length > 1 ? T('LÍDERES DA RODADA', 'ROUND LEADERS') : T('LÍDER DA RODADA', 'ROUND LEADER'), 104, 374, 34, '#DB2777', 800, 'left', 600);
+      txt(topo.slice(0, 3).map((x) => '@' + x.apelido).join(', '), 104, 468, 72, '#0e1726', 800, 'left', 640);
+      txt(String(topo[0].pontos), W - 104, 460, 124, '#DB2777', 800, 'right'); txt(T('pontos', 'points'), W - 104, 508, 34, '#5d6779', 600, 'right');
+    } else txt(T('Ninguém pontuou desta vez', 'Nobody scored this time'), W / 2, 440, 54, '#0e1726', 800, 'center', W - 200);
+    // ranking com o Eco no meio da turma
+    const L = jogaram.map((x) => ({ nome: '@' + x.apelido, p: x.pontos, a: x.acertos, pos: x.pos }));
+    const eco = t.eco ? { nome: 'Eco', p: t.eco.pontos, a: t.eco.acertos, eco: true } : null;
+    if (eco) { let i = L.findIndex((x) => x.p < eco.p || (x.p === eco.p && x.a <= eco.a)); if (i < 0) i = L.length; L.splice(i, 0, eco); }
+    let V = L.slice(0, 5); if (eco && !V.includes(eco)) V = [...L.slice(0, 4), eco];
+    const alt = 90, y0 = 574; cx(60, y0, W - 120, V.length * alt + 28, 36, 'rgba(255,255,255,.96)');
+    V.forEach((x, i) => {
+      const y = y0 + 14 + i * alt; if (x.eco) cx(76, y + 4, W - 152, alt - 8, 22, '#FFE9DC');
+      txt(x.eco ? '🤖' : String(x.pos), 128, y + 60, 42, '#5d6779', 800, 'center'); txt(x.nome, 180, y + 61, 46, '#0e1726', x.eco ? 800 : 600, 'left', 580); txt(String(x.p), W - 104, y + 62, 50, '#0e1726', 800, 'right');
+    });
+    let y = y0 + V.length * alt + 28 + 66;
+    if (eco) {
+      const v = jogaram.filter((x) => x.pontos > eco.p), nomes = v.slice(0, 4).map((x) => '@' + x.apelido).join(', ') + (v.length > 4 ? '…' : '');
+      txt(v.length ? T('🔥 Venceu o Eco: ', '🔥 Beat Eco: ') + nomes : T('🤖 Ninguém venceu o Eco nesta rodada', '🤖 Nobody beat Eco this round'), 70, y, 42, '#fff', 700, 'left', W - 140); y += 60;
+    }
+    const ult = jogaram[jogaram.length - 1];
+    if (jogaram.length >= 3 && ult.pontos < jogaram[0].pontos) txt(T('🔦 Lanterna: ', '🔦 Bottom of the table: ') + '@' + ult.apelido, 70, y, 42, '#fff', 700, 'left', W - 140);
+    txt('ecoforecast.ai', 70, H - 62, 40, '#fff', 800); txt(T('Previsão sem aposta', 'Predictions, no betting'), W - 70, H - 62, 36, 'rgba(255,255,255,.92)', 500, 'right');
+    return await new Promise((ok) => cv.toBlob(ok, 'image/png'));
+  }
+})();
+</script>
+</body>
+</html>

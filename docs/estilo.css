@@ -110,3 +110,10 @@ html.traduzindo body { visibility: hidden; }
   body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 }
 .marca-mini, .eco-linha .ic { background: url("marca/eco-icone.svg?v=3") center / cover no-repeat !important; color: transparent !important; font-size: 0 !important; }
+
+/* lupa no topo (a busca saiu do menu de baixo para dar lugar às Ligas) */
+.topo-site .abas { margin-left: auto; }
+.lupa { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--ink); flex: 0 0 40px; }
+.lupa svg { width: 23px; height: 23px; fill: currentColor; } .lupa:hover, .lupa.ativo { background: var(--bg); color: var(--brand); }
+.entrar-topo { font-weight: 700; text-decoration: none; padding: 8px 4px; white-space: nowrap; }
+@media (max-width: 760px) { .topo-site .lupa { margin-left: auto; } }

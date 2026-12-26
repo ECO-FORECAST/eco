@@ -24,7 +24,7 @@
     raiz.classList.add('traduzindo');   // esconde a página só até trocar os textos (evita piscar em português)
     setTimeout(() => raiz.classList.remove('traduzindo'), 1500);
   }
-  if (lang !== 'pt' && lang !== 'en') document.write('<script src="/lang/' + lang + '.js?v=20261221m"><\/script>');
+  if (lang !== 'pt' && lang !== 'en') document.write('<script src="/lang/' + lang + '.js?v=20261226a"><\/script>');
 
   // tradução a partir do inglês: frase exata, ou modelo com partes variáveis (nomes, números)
   let MODELOS = null;
@@ -53,7 +53,7 @@
     'marca': 'Intelligence for an Uncertain World',
     'marca.rede': 'The global social network for predictive intelligence',
     'feed.boas': 'See Eco’s forecasts, make your call and compare who gets it right. No betting: here what counts is being right.', 'feed.entrar': 'Sign in', 'feed.ver': 'See live forecasts',
-    'nav.inicio': 'Home', 'nav.futebol': 'Football', 'fut.chamada.t': '🏆 Who will win the title?', 'fut.chamada.s': 'See each team’s chance according to Eco and vote for your champion.', 'nav.buscar': 'Search', 'nav.placar': 'Leaderboard', 'nav.perfil': 'Profile',
+    'nav.inicio': 'Home', 'nav.ligas': 'Leagues', 'jogar.h1': 'Can you beat the machine?', 'jogar.sub': 'Say who wins. After the match, see who got it right: you, your friends or Eco.', 'nav.futebol': 'Football', 'liga.chamada.t': '👥 Friends league', 'liga.chamada.s': 'Create yours, invite people and see who gets more right.', 'fut.chamada.t': '🏆 Who will win the title?', 'fut.chamada.s': 'See each team’s chance according to Eco and vote for your champion.', 'nav.buscar': 'Search', 'nav.placar': 'Leaderboard', 'nav.perfil': 'Profile',
     'aba.chuva': 'Rain', 'rod.termos': 'Terms of Use', 'rod.priv': 'Privacy Policy',
     'ini.sobre': 'Eco · Intelligence for an Uncertain World', 'ini.h1': 'The global social network for predictive intelligence.',
     'ini.sub': 'Eco works out the chance of what will happen, logs every forecast in advance and checks it in public. Vote too, compare with Eco and see who gets it right more often.',
@@ -149,11 +149,25 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aplicar); else aplicar();
 
   const ORD_EN = (n) => { const r = n % 100; return n + (r >= 11 && r <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); };
+  const TIMES = { 'Vasco DA Gama': 'Vasco', 'Sao Paulo': 'São Paulo', 'Gremio': 'Grêmio', 'Vitoria': 'Vitória', 'Atletico-MG': 'Atlético-MG', 'Atletico Paranaense': 'Athletico-PR',
+    'Fortaleza EC': 'Fortaleza', 'RB Bragantino': 'Bragantino', 'Ceara': 'Ceará', 'Goias': 'Goiás', 'Criciuma': 'Criciúma', 'Cuiaba': 'Cuiabá', 'America Mineiro': 'América-MG', 'Avai': 'Avaí',
+    'Nautico Recife': 'Náutico', 'Atletico Goianiense': 'Atlético-GO', 'Atletico Madrid': 'Atlético de Madrid', 'Alaves': 'Alavés', 'Malaga': 'Málaga', 'Deportivo La Coruna': 'La Coruña', 'AS Roma': 'Roma', 'AC Milan': 'Milan',
+    'Paris Saint Germain': 'PSG', 'Stade Brestois 29': 'Brest', 'Estac Troyes': 'Troyes', '1899 Hoffenheim': 'Hoffenheim', 'FSV Mainz 05': 'Mainz 05', 'SC Paderborn 07': 'Paderborn', 'Bodo/Glimt': 'Bodø/Glimt', 'Lask Linz': 'LASK' };
   window.ECO = {
     lang, en,
     t: (pt, ing) => (lang === 'pt' ? pt : lang === 'en' ? ing : traduzir(ing)),
     tr: traduzir,
     loc: LOCAL[lang],
+    // nomes dos times como a gente escreve (a fonte dos dados manda sem acento). arruma() troca dentro de jogos, listas e tabelas.
+    arruma: (x) => {
+      if (Array.isArray(x)) { x.forEach(ECO.arruma); return x; }
+      if (!x || typeof x !== 'object') return x;
+      for (const k of ['mandante', 'visitante', 'nome']) {
+        if (typeof x[k] === 'string') x[k] = TIMES[x[k]] || x[k]; else if (x[k]) ECO.arruma(x[k]);
+      }
+      if (x.eventos) ECO.arruma(x.eventos);
+      return x;
+    },
     ord: (n) => ({ pt: n + 'º', en: ORD_EN(n), es: n + '.º', it: n + 'º', fr: n === 1 ? '1er' : n + 'e', de: n + '.', ja: n + '位' }[lang]),
     soma100: (arr) => {   // arredonda probabilidades para os inteiros somarem exatamente 100 (evita 55% + 46% = 101%)
       const v = arr.map((x) => Math.max(0, Number(x) || 0) * 100), base = v.map(Math.floor);
@@ -200,7 +214,8 @@
     x.style.cssText = 'font:inherit;background:none;border:0;color:var(--muted,#667);font-size:1rem;padding:4px;cursor:pointer';
     x.onclick = () => { try { localStorage.setItem('eco_app_nao', String(Date.now())); } catch (e) {} box.remove(); };
     box.append(x);
-    main.prepend(box);
+    const jg = document.getElementById('jogar');   // na página inicial o jogo vem primeiro
+    if (jg && !jg.hidden) jg.after(box); else main.prepend(box);
   }
   if (ios) { if (document.readyState === 'complete') setTimeout(mostrar, 2500); else window.addEventListener('load', () => setTimeout(mostrar, 2500)); }
 })();

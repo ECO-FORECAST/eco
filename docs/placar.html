@@ -26,8 +26,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="estilo.css?v=20261222c">
-<script src="i18n.js?v=20261223a"></script>
+<link rel="stylesheet" href="estilo.css?v=20261226a">
+<script src="i18n.js?v=20261226a"></script>
 <script src="social.js?v=20261222b"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -47,23 +47,25 @@
   .linha-p .quem a { color:inherit; text-decoration:none; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .linha-p .pct { font-weight:800; font-size:1.05rem; text-align:right; }
   .linha-p .det { font-size:.78rem; color:var(--muted); text-align:right; min-width:86px; }
+  @media (max-width:560px) { .linha-p { grid-template-columns:34px 1fr auto; row-gap:0; } .linha-p .pos, .linha-p .pct { grid-row:1 / span 2; } .linha-p .pct { grid-column:3; } .linha-p .det { grid-column:2; grid-row:2; text-align:left; padding-left:44px; } }
   .mudo { color:var(--muted); }
 </style>
 </head>
 <body>
 <header class="topo-site"><div class="dentro">
   <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca.rede">A rede social global de inteligência preditiva</small></span></a>
-  <nav class="abas" aria-label="Menu"><a href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="futebol.html"><span data-i18n="nav.futebol">Futebol</span></a><a href="buscar.html"><span data-i18n="nav.buscar">Buscar</span></a><a class="ativo" href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav>
+  <nav class="abas" aria-label="Menu"><a href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="futebol.html"><span data-i18n="nav.futebol">Futebol</span></a><a href="liga.html"><span data-i18n="nav.ligas">Ligas</span></a><a class="ativo" href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav><a class="lupa" href="buscar.html" aria-label="Buscar" data-i18n-aria="nav.buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24-1.42 1.42-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg></a>
 </div></header>
 
 <main class="pagina"><div class="dentro" style="max-width:720px">
   <h1 style="margin:6px 0 4px" id="t-tit">Placar</h1>
   <p class="mudo" id="t-sub" style="margin:0 0 12px">Quem acerta mais: as pessoas ou o Eco? Só contam votos em perguntas que já tiveram resultado.</p>
+  <p style="margin:0 0 14px"><a href="liga.html" id="l-liga" style="font-weight:700">👥 Liga entre amigos: jogue com a sua turma →</a></p>
   <div class="chips" id="chips"></div>
   <div id="caixa"><p class="mudo">…</p></div>
 </div></main>
 
-<nav class="barra-baixo" aria-label="Menu"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.inicio">Início</span></a><a href="futebol.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/><path d="M12 7.3l3.5 2.5-1.3 4.1H9.8L8.5 9.8z"/><path d="M12 7.3V4.2M15.5 9.8l2.9-1M14.2 13.9l1.8 2.5M9.8 13.9 8 16.4M8.5 9.8l-2.9-1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="nav.futebol">Futebol</span></a><a href="buscar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24-1.42 1.42-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg><span data-i18n="nav.buscar">Buscar</span></a><a class="ativo" href="placar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10zm6 0V4h4v17zm6 0v-7h4v7z"/></svg><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg><span data-i18n="nav.perfil">Perfil</span></a></nav>
+<nav class="barra-baixo" aria-label="Menu"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.inicio">Início</span></a><a href="futebol.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/><path d="M12 7.3l3.5 2.5-1.3 4.1H9.8L8.5 9.8z"/><path d="M12 7.3V4.2M15.5 9.8l2.9-1M14.2 13.9l1.8 2.5M9.8 13.9 8 16.4M8.5 9.8l-2.9-1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="nav.futebol">Futebol</span></a><a href="liga.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3.6"/><path d="M1.6 19.6c.6-3.7 3.4-5.9 6.9-5.9s6.3 2.2 6.9 5.9z"/><circle cx="16.8" cy="9.2" r="2.8"/><path d="M16.6 19.6h5.9c-.4-3.1-2.5-5-5.5-5.1-.7 0-1.3.1-1.9.3 1 1.2 1.5 2.8 1.5 4.8z"/></svg><span data-i18n="nav.ligas">Ligas</span></a><a class="ativo" href="placar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10zm6 0V4h4v17zm6 0v-7h4v7z"/></svg><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg><span data-i18n="nav.perfil">Perfil</span></a></nav>
 <footer class="rodape"><div class="dentro"><div class="colunas"><div>
   <p class="assinatura" data-i18n="assinatura">Eco · Inteligência para um mundo incerto</p>
   <p><a href="termos.html" data-i18n="rod.termos">Termos de Uso</a> · <a href="privacidade.html" data-i18n="rod.priv">Política de Privacidade</a></p>
@@ -80,7 +82,7 @@
     return e;
   };
   const pct = (v) => Math.round(Number(v) * 100) + '%';
-  if (ECO.en) { $('t-tit').textContent = ECO.tr('Leaderboard'); $('t-sub').textContent = ECO.tr('Who gets it right more often: people or Eco? Only votes on questions that already have a result count.'); document.title = ECO.tr('Eco · Leaderboard'); }
+  if (ECO.en) { $('l-liga').textContent = ECO.tr('👥 Friends league: play with your people →'); $('l-liga').href = 'liga.html?lang=' + ECO.lang; $('t-tit').textContent = ECO.tr('Leaderboard'); $('t-sub').textContent = ECO.tr('Who gets it right more often: people or Eco? Only votes on questions that already have a result count.'); document.title = ECO.tr('Eco · Leaderboard'); }
   if (!window.supabase) { $('caixa').replaceChildren(el('p', { class: 'mudo' }, T('Não foi possível carregar. Recarregue a página.', 'Could not load. Reload the page.'))); return; }
   const sb = window.supabase.createClient('https://ukkbripnrgsdegnxxqwa.supabase.co', 'sb_publishable_x2Olc-rTdo1sA0lOJw1pGw_kTI1FvVU');
   let euId = null;
@@ -100,7 +102,7 @@
   const add = (chave, x, n, a, ae) => {
     const m = recortes[chave].linhas; let r = m.find((y) => y.usuario === x.usuario);
     if (!r) { r = { usuario: x.usuario, apelido: x.apelido, n: 0, a: 0, ae: 0, ne: 0 }; m.push(r); }
-    r.n += n; r.a += a; if (ae != null) { r.ae += ae * n; r.ne += n; }   // previsões criadas pelas pessoas não têm chance do Eco
+    r.n += n; r.a += a; if (ae != null) { r.ae += Math.round(ae * n); r.ne += n; }   // previsões criadas pelas pessoas não têm chance do Eco
   };
   for (const x of fut.data || []) { const n = Number(x.jogos), a = Number(x.acertos), ae = x.acerto_eco == null ? null : Number(x.acerto_eco);
     add(x.rodada === 'pre' ? 'futebol' : 'aovivo', x, n, a, ae); add('tudo', x, n, a, ae); }

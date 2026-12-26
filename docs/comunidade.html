@@ -26,9 +26,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Eco">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="estilo.css?v=20261222c">
-<script src="i18n.js?v=20261223a"></script>
+<link rel="stylesheet" href="estilo.css?v=20261226a">
+<script src="i18n.js?v=20261226a"></script>
 <script src="social.js?v=20261222b"></script>
+<script src="jogar.js?v=20261226a"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .com-abas { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 14px; }
@@ -84,7 +85,7 @@
 <body>
 <header class="topo-site"><div class="dentro">
   <a class="logo" href="index.html"><span class="marca-icone">e</span><span><b>Eco</b><small data-i18n="marca.rede">A rede social global de inteligência preditiva</small></span></a>
-  <nav class="abas" aria-label="Menu"><a href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="futebol.html"><span data-i18n="nav.futebol">Futebol</span></a><a href="buscar.html"><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav>
+  <nav class="abas" aria-label="Menu"><a href="index.html"><span data-i18n="nav.inicio">Início</span></a><a href="futebol.html"><span data-i18n="nav.futebol">Futebol</span></a><a href="liga.html"><span data-i18n="nav.ligas">Ligas</span></a><a href="placar.html"><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><span data-i18n="nav.perfil">Perfil</span></a></nav><a class="lupa" href="buscar.html" aria-label="Buscar" data-i18n-aria="nav.buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24-1.42 1.42-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg></a>
 </div></header>
 
 <main class="pagina"><div class="dentro pilha" style="max-width:760px">
@@ -149,7 +150,7 @@
   <p class="mudo" id="carregando">…</p>
 </div></main>
 
-<nav class="barra-baixo" aria-label="Menu"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.inicio">Início</span></a><a href="futebol.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/><path d="M12 7.3l3.5 2.5-1.3 4.1H9.8L8.5 9.8z"/><path d="M12 7.3V4.2M15.5 9.8l2.9-1M14.2 13.9l1.8 2.5M9.8 13.9 8 16.4M8.5 9.8l-2.9-1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="nav.futebol">Futebol</span></a><a href="buscar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24-1.42 1.42-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg><span data-i18n="nav.buscar">Buscar</span></a><a href="placar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10zm6 0V4h4v17zm6 0v-7h4v7z"/></svg><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg><span data-i18n="nav.perfil">Perfil</span></a></nav>
+<nav class="barra-baixo" aria-label="Menu"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i18n="nav.inicio">Início</span></a><a href="futebol.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/><path d="M12 7.3l3.5 2.5-1.3 4.1H9.8L8.5 9.8z"/><path d="M12 7.3V4.2M15.5 9.8l2.9-1M14.2 13.9l1.8 2.5M9.8 13.9 8 16.4M8.5 9.8l-2.9-1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="nav.futebol">Futebol</span></a><a href="liga.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3.6"/><path d="M1.6 19.6c.6-3.7 3.4-5.9 6.9-5.9s6.3 2.2 6.9 5.9z"/><circle cx="16.8" cy="9.2" r="2.8"/><path d="M16.6 19.6h5.9c-.4-3.1-2.5-5-5.5-5.1-.7 0-1.3.1-1.9.3 1 1.2 1.5 2.8 1.5 4.8z"/></svg><span data-i18n="nav.ligas">Ligas</span></a><a href="placar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11h4v10zm6 0V4h4v17zm6 0v-7h4v7z"/></svg><span data-i18n="nav.placar">Placar</span></a><a href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg><span data-i18n="nav.perfil">Perfil</span></a></nav>
 <footer class="rodape"><div class="dentro"><div class="colunas"><div>
   <p class="assinatura" data-i18n="assinatura">Eco · Inteligência para um mundo incerto</p>
   <p><a href="termos.html" data-i18n="rod.termos">Termos de Uso</a> · <a href="privacidade.html" data-i18n="rod.priv">Política de Privacidade</a></p>
@@ -161,10 +162,17 @@
   const v = new URLSearchParams(location.search).get('volta');
   if (v && /^[a-z0-9_-]+\.html(\?[^\s<>"]*)?$/i.test(v)) { try { sessionStorage.setItem('eco_volta', v); } catch (e) {} }
   let atual = null; try { atual = sessionStorage.getItem('eco_volta'); } catch (e) {}
-  if (atual && /^(jogo|pergunta)\.html/.test(atual)) document.addEventListener('DOMContentLoaded', () => {
+  if (atual && /^(jogo|pergunta|liga)\.html/.test(atual)) document.addEventListener('DOMContentLoaded', () => {
     const p = document.createElement('p'); p.className = 'cartao'; p.style.cssText = 'margin:0 0 12px;background:var(--brand-soft)';
-    p.textContent = ECO.t(atual.startsWith('jogo') ? 'Entre ou crie sua conta grátis. Depois você volta direto para o jogo que escolheu.' : 'Entre ou crie sua conta grátis. Depois você volta direto para a pergunta que escolheu.',
+    p.textContent = atual.startsWith('liga') ? ECO.t('Entre ou crie sua conta grátis. Depois você volta direto para a liga.', 'Sign in or create your free account. You’ll go straight back to the league.') : ECO.t(atual.startsWith('jogo') ? 'Entre ou crie sua conta grátis. Depois você volta direto para o jogo que escolheu.' : 'Entre ou crie sua conta grátis. Depois você volta direto para a pergunta que escolheu.',
       atual.startsWith('jogo') ? 'Sign in or create your free account. You’ll go straight back to the match you picked.' : 'Sign in or create your free account. You’ll go straight back to the question you picked.');
+    const m = document.querySelector('main .dentro') || document.querySelector('main'); if (m) m.prepend(p);
+  });
+  // votou antes de ter conta: avisa que os votos entram junto
+  const g = ECO_JOGAR.abertosLocais().length;
+  if (g) document.addEventListener('DOMContentLoaded', () => {
+    const p = document.createElement('p'); p.className = 'cartao'; p.style.cssText = 'margin:0 0 12px;background:var(--brand-soft);font-weight:600';
+    p.textContent = '💾 ' + (g === 1 ? ECO.t('Seu voto está guardado e entra no placar assim que você criar a conta.', 'Your vote is saved and will count as soon as you create your account.') : ECO.t(`Seus ${g} votos estão guardados e entram no placar assim que você criar a conta.`, `Your ${g} votes are saved and will count as soon as you create your account.`));
     const m = document.querySelector('main .dentro') || document.querySelector('main'); if (m) m.prepend(p);
   });
 })();
@@ -288,7 +296,7 @@
     document.head.appendChild(sc);
   }
   $('bt-mostra-email').onclick = () => { $('form-email').hidden = false; $('bt-mostra-email').hidden = true; $('email').focus(); };
-  $('bt-sair').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+  $('bt-sair').onclick = async () => { try { await ECO_JOGAR.desligar(sb); } catch (e) {} await sb.auth.signOut(); location.reload(); };
 
   $('bt-apelido').onclick = async () => {
     const ap = $('apelido').value.trim();
@@ -340,7 +348,7 @@
     const { data: jogos, error } = await sb.from('eventos').select('id,competicao,mandante,visitante,inicio,status,minuto,atualizado,placar,eco_p,eco_p15')
       .in('status', ['agendado', 'ao_vivo', 'intervalo']).gt('inicio', desde).lt('inicio', ate).order('inicio').limit(60);
     if (error) { if (!silencioso) caixa.replaceChildren(el('p', { class: 'erro-msg' }, erroAmigavel(error))); return; }
-    const ids = (jogos || []).map((j) => j.id);
+    const ids = ECO.arruma(jogos || []).map((j) => j.id);
     const [{ data: meus }, { data: resumo }] = ids.length ? await Promise.all([
       sb.from('palpites').select('evento,rodada,p_casa,p_empate,p_fora,minuto').eq('usuario', eu.id).in('evento', ids),
       sb.from('comunidade_resumo').select('*').in('evento', ids)]) : [{ data: [] }, { data: [] }];
@@ -434,7 +442,7 @@
     const caixa = $('p-meus'); caixa.replaceChildren(el('p', { class: 'mudo' }, '…'));
     const { data, error } = await sb.from('palpites').select('evento,rodada,minuto,atualizado,p_casa,p_empate,p_fora,eventos(mandante,visitante,inicio,status,resultado,placar,eco_p,eco_p15)').eq('usuario', eu.id).order('criado', { ascending: false }).limit(200);
     if (error) { caixa.replaceChildren(el('p', { class: 'erro-msg' }, erroAmigavel(error))); return; }
-    const fechados = (data || []).filter((p) => p.eventos && p.eventos.resultado != null);
+    const fechados = ECO.arruma(data || []).filter((p) => p.eventos && p.eventos.resultado != null);
     caixa.replaceChildren();
     if (!fechados.length) { caixa.append(el('p', { class: 'cartao vazio-msg' }, T('Seus votos aparecem aqui quando os jogos terminam.', 'Your votes show up here once the matches end.'))); return; }
     const vivos = [...new Set(fechados.filter((p) => p.rodada === 'aovivo').map((p) => p.evento))];
@@ -596,8 +604,11 @@
     }
     if (!perfil) { $('caixa-apelido').hidden = false; return; }
     meuPerfil = perfil;
+    if (ECO_JOGAR.abertosLocais().length) await ECO_JOGAR.enviar(sb, eu.id);   // votos dados antes de ter conta
     if (!new URLSearchParams(location.search).has('ficar')) {   // o Eco é um feed só: depois de entrar, volta para onde a pessoa estava
       let volta = null; try { volta = sessionStorage.getItem('eco_volta'); sessionStorage.removeItem('eco_volta'); } catch (e) {}
+      // entrou pelo link do e-mail (outra aba): o convite da liga ficou guardado
+      if (!volta) { let c = null; try { c = localStorage.getItem('eco_liga_convite'); } catch (e) {} if (c && /^[a-z0-9]{6,20}$/.test(c)) volta = 'liga.html?c=' + c + (ECO.en ? '&lang=' + ECO.lang : ''); }
       location.replace(volta || ('index.html' + (ECO.en ? '?lang=' + ECO.lang : ''))); return;
     }
     $('meu-apelido').textContent = perfil.apelido; $('area').hidden = false;
