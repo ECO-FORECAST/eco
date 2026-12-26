@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-26T09:17:00.961888-03:00",
+ "atualizado": "2026-12-26T09:32:00.666260-03:00",
  "jogos": [
   {
    "id": 1557527,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-26T12:30:00+00:00",
    "estadio": "Villa Park",
    "mandante": {
@@ -17,11 +17,23 @@
     "escudo": "escudos/63.png"
    },
    "prob": [
+    0.4279,
+    0.2722,
+    0.2999
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 1,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.4293,
     0.2704,
     0.3003
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557531,
@@ -482,6 +494,28 @@
     0.3922,
     0.2788,
     0.329
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557550,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2027-01-02T09:30:00-03:00",
+   "estadio": "Amex Stadium",
+   "mandante": {
+    "nome": "Brighton",
+    "escudo": "escudos/51.png"
+   },
+   "visitante": {
+    "nome": "Manchester United",
+    "escudo": "escudos/33.png"
+   },
+   "prob": [
+    0.6504,
+    0.2334,
+    0.1162
    ],
    "escalacao_confirmada": false
   }
