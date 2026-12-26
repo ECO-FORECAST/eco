@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T04:57+00:00",
+ "atualizado": "2026-12-26T05:53+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 102,
+    "n": 103,
     "acerto": 0.961,
-    "brier": 0.0315
+    "brier": 0.0312
    }
   },
   {
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 27,
+   "prob_3h": 23,
    "chovendo": false,
    "temp": 10,
-   "hora_local": "05:30",
-   "boletim": "METAR LFPG 260430Z 22007KT 9999 OVC007 10/08 Q1030 NOSIG",
-   "atualizado": "2026-12-26T04:30+00:00",
+   "hora_local": "06:30",
+   "boletim": "METAR LFPG 260530Z 21008KT 9999 OVC007 10/08 Q1030 NOSIG",
+   "atualizado": "2026-12-26T05:30+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 110,
-    "acerto": 0.855,
-    "brier": 0.1324
+    "n": 111,
+    "acerto": 0.856,
+    "brier": 0.1314
    }
   },
   {
@@ -68,9 +68,9 @@
    "prob_3h": 8,
    "chovendo": false,
    "temp": 6,
-   "hora_local": "13:30",
-   "boletim": "METAR RJTT 260430Z 33014KT 9999 -SHSN FEW030 BKN050 BKN070 06/M05 Q1007 NOSIG",
-   "atualizado": "2026-12-26T04:30+00:00",
+   "hora_local": "14:30",
+   "boletim": "METAR RJTT 260530Z 33013KT 300V360 9999 -SHSN FEW020 BKN040 BKN070 06/M05 Q1008 NOSIG",
+   "atualizado": "2026-12-26T05:30+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 111,
-    "acerto": 0.811,
-    "brier": 0.1522
+    "n": 112,
+    "acerto": 0.812,
+    "brier": 0.1525
    }
   }
  ]
