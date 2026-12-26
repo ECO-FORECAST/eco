@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T09:47:01.552515-03:00",
+ "atualizado": "2026-12-26T10:02:01.471592-03:00",
  "jogos": [
   {
    "id": 1557527,
@@ -17,14 +17,14 @@
     "escudo": "escudos/63.png"
    },
    "prob": [
-    0.6623,
-    0.213,
-    0.1247
+    0.8658,
+    0.101,
+    0.0332
    ],
    "escalacao_confirmada": true,
-   "minuto": 16,
+   "minuto": 31,
    "placar": [
-    1,
+    2,
     0
    ],
    "prob_pre": [
@@ -32,8 +32,8 @@
     0.2704,
     0.3003
    ],
-   "motivo": "Subiu com o gol de Aston Villa aos 16'.",
-   "motivo_en": "Up after Aston Villa scored (16')."
+   "motivo": "Subiu com o gol de Aston Villa aos 28'.",
+   "motivo_en": "Up after Aston Villa scored (28')."
   },
   {
    "id": 1557531,
@@ -516,6 +516,28 @@
     0.6504,
     0.2334,
     0.1162
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1570509,
+   "liga": 140,
+   "competicao": "La Liga",
+   "status": "agendado",
+   "data": "2027-01-02T10:00:00-03:00",
+   "estadio": "Campo de Futbol de Vallecas",
+   "mandante": {
+    "nome": "Rayo Vallecano",
+    "escudo": "escudos/728.png"
+   },
+   "visitante": {
+    "nome": "Atletico Madrid",
+    "escudo": "escudos/530.png"
+   },
+   "prob": [
+    0.3055,
+    0.293,
+    0.4015
    ],
    "escalacao_confirmada": false
   }
