@@ -1,40 +1,6 @@
 {
- "atualizado": "2026-12-26T16:17:01.501865-03:00",
+ "atualizado": "2026-12-26T16:32:05.797901-03:00",
  "jogos": [
-  {
-   "id": 1557532,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-26T17:30:00+00:00",
-   "estadio": "MKM Stadium",
-   "mandante": {
-    "nome": "Hull City",
-    "escudo": "escudos/64.png"
-   },
-   "visitante": {
-    "nome": "Liverpool",
-    "escudo": "escudos/40.png"
-   },
-   "prob": [
-    0.0881,
-    0.763,
-    0.1489
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 89,
-   "placar": [
-    1,
-    1
-   ],
-   "prob_pre": [
-    0.2295,
-    0.2687,
-    0.5018
-   ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
-  },
   {
    "id": 1557535,
    "liga": 39,
@@ -161,9 +127,9 @@
     "escudo": "escudos/63.png"
    },
    "prob": [
-    0.2853,
-    0.2812,
-    0.4335
+    0.2674,
+    0.2773,
+    0.4554
    ],
    "escalacao_confirmada": false
   },
@@ -337,9 +303,9 @@
     "escudo": "escudos/40.png"
    },
    "prob": [
-    0.3359,
-    0.2812,
-    0.3828
+    0.3487,
+    0.2863,
+    0.3649
    ],
    "escalacao_confirmada": false
   },
@@ -491,9 +457,9 @@
     "escudo": "escudos/1346.png"
    },
    "prob": [
-    0.7682,
-    0.1719,
-    0.0599
+    0.7616,
+    0.1738,
+    0.0647
    ],
    "escalacao_confirmada": false
   },
@@ -579,9 +545,9 @@
     "escudo": "escudos/64.png"
    },
    "prob": [
-    0.4425,
-    0.2758,
-    0.2817
+    0.4629,
+    0.2742,
+    0.2629
    ],
    "escalacao_confirmada": false
   },
@@ -692,6 +658,28 @@
     0.4657,
     0.2805,
     0.2538
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1657025,
+   "liga": 622,
+   "competicao": "Pernambucano",
+   "status": "agendado",
+   "data": "2027-01-02T16:30:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Sport Recife",
+    "escudo": "escudos/123.png"
+   },
+   "visitante": {
+    "nome": "Decisão",
+    "escudo": "escudos/13097.png"
+   },
+   "prob": [
+    0.4078,
+    0.2961,
+    0.2962
    ],
    "escalacao_confirmada": false
   },
@@ -859,12 +847,45 @@
    ],
    "lacrada": true,
    "resultado": 1
+  },
+  {
+   "id": 1557532,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-26T17:30:00+00:00",
+   "estadio": "MKM Stadium",
+   "mandante": {
+    "nome": "Hull City",
+    "escudo": "escudos/64.png"
+   },
+   "visitante": {
+    "nome": "Liverpool",
+    "escudo": "escudos/40.png"
+   },
+   "prob": [
+    0.2295,
+    0.2687,
+    0.5018
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    1,
+    1
+   ],
+   "prob_pre": [
+    0.1953,
+    0.262,
+    0.5427
+   ],
+   "lacrada": true,
+   "resultado": 1
   }
  ],
  "placar_eco": {
-  "jogos": 44,
-  "acerto": 0.636,
-  "rps": 0.1822,
+  "jogos": 45,
+  "acerto": 0.622,
+  "rps": 0.1818,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
@@ -873,8 +894,8 @@
     "acerto": 0.818
    },
    "media": {
-    "jogos": 22,
-    "acerto": 0.636
+    "jogos": 23,
+    "acerto": 0.609
    },
    "baixa": {
     "jogos": 11,
@@ -882,8 +903,8 @@
    }
   },
   "t15": {
-   "jogos": 44,
-   "acerto": 0.636
+   "jogos": 45,
+   "acerto": 0.622
   }
  },
  "modelo": {
