@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T12:32:40.355273-03:00",
+ "atualizado": "2026-12-26T12:47:01.146046-03:00",
  "jogos": [
   {
    "id": 1557531,
@@ -17,12 +17,12 @@
     "escudo": "escudos/51.png"
    },
    "prob": [
-    0.0445,
-    0.1666,
-    0.7889
+    0.0372,
+    0.173,
+    0.7898
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     0,
     1
@@ -51,23 +51,23 @@
     "escudo": "escudos/746.png"
    },
    "prob": [
-    0.4107,
-    0.352,
-    0.2373
+    0.1385,
+    0.3016,
+    0.5599
    ],
    "escalacao_confirmada": true,
-   "minuto": 33,
+   "minuto": 45,
    "placar": [
     0,
-    0
+    1
    ],
    "prob_pre": [
     0.4766,
     0.2735,
     0.2499
    ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
+   "motivo": "Subiu com o gol de Sunderland aos 41'.",
+   "motivo_en": "Up after Sunderland scored (41')."
   },
   {
    "id": 1557536,
@@ -85,12 +85,12 @@
     "escudo": "escudos/35.png"
    },
    "prob": [
-    0.6898,
-    0.2185,
-    0.0917
+    0.7055,
+    0.2199,
+    0.0745
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     1,
     0
@@ -100,8 +100,8 @@
     0.2827,
     0.2833
    ],
-   "motivo": "Subiu com o gol de Tottenham aos 12'.",
-   "motivo_en": "Up after Tottenham scored (12')."
+   "motivo": "Subiu porque o tempo passa e o Tottenham segue na frente.",
+   "motivo_en": "Up: time is passing and Tottenham are still ahead."
   },
   {
    "id": 1557533,
@@ -119,12 +119,12 @@
     "escudo": "escudos/55.png"
    },
    "prob": [
-    0.1804,
-    0.3286,
-    0.491
+    0.1767,
+    0.3774,
+    0.4459
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     0,
     0
