@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-26T10:32:01.249889-03:00",
+ "atualizado": "2026-12-26T10:47:01.588388-03:00",
  "jogos": [
   {
    "id": 1557527,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-26T12:30:00+00:00",
    "estadio": "Villa Park",
    "mandante": {
@@ -17,12 +17,12 @@
     "escudo": "escudos/63.png"
    },
    "prob": [
-    0.8886,
-    0.0887,
-    0.0228
+    0.9173,
+    0.0697,
+    0.0131
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 59,
    "placar": [
     2,
     0
@@ -32,17 +32,15 @@
     0.2704,
     0.3003
    ],
-   "motivo": "Subiu com o gol de Aston Villa aos 28'.",
-   "motivo_en": "Up after Aston Villa scored (28').",
-   "retrato": "2 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Aston Villa chega ao 2º tempo com vantagem.",
-   "retrato_en": "2–0, no red cards. With 45 minutes to play, Aston Villa go into the second half ahead."
+   "motivo": "Subiu porque o tempo passa e o Aston Villa segue na frente.",
+   "motivo_en": "Up: time is passing and Aston Villa are still ahead."
   },
   {
    "id": 1557531,
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-26T12:00:00-03:00",
+   "data": "2026-12-26T15:00:00+00:00",
    "estadio": "Craven Cottage",
    "mandante": {
     "nome": "Fulham",
@@ -64,7 +62,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-26T12:00:00-03:00",
+   "data": "2026-12-26T15:00:00+00:00",
    "estadio": "Hill Dickinson Stadium",
    "mandante": {
     "nome": "Everton",
@@ -86,7 +84,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-26T12:00:00-03:00",
+   "data": "2026-12-26T15:00:00+00:00",
    "estadio": "Tottenham Hotspur Stadium",
    "mandante": {
     "nome": "Tottenham",
@@ -108,7 +106,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-26T12:00:00-03:00",
+   "data": "2026-12-26T15:00:00+00:00",
    "estadio": "Portman Road Stadium",
    "mandante": {
     "nome": "Ipswich",
