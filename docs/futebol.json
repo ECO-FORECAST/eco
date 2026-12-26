@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-26T15:32:01.175024-03:00",
+ "atualizado": "2026-12-26T15:47:01.640220-03:00",
  "jogos": [
   {
    "id": 1557532,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-26T17:30:00+00:00",
    "estadio": "MKM Stadium",
    "mandante": {
@@ -17,12 +17,12 @@
     "escudo": "escudos/40.png"
    },
    "prob": [
-    0.0535,
-    0.2074,
-    0.7391
+    0.0379,
+    0.2027,
+    0.7594
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 59,
    "placar": [
     0,
     1
@@ -33,16 +33,14 @@
     0.5018
    ],
    "motivo": "Subiu com o gol de Liverpool aos 45'.",
-   "motivo_en": "Up after Liverpool scored (45').",
-   "retrato": "0 a 1, nenhuma expulsão. Com 45 minutos pela frente, o Liverpool chega ao 2º tempo com vantagem.",
-   "retrato_en": "0–1, no red cards. With 45 minutes to play, Liverpool go into the second half ahead."
+   "motivo_en": "Up after Liverpool scored (45')."
   },
   {
    "id": 1557535,
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-26T17:00:00-03:00",
+   "data": "2026-12-26T20:00:00+00:00",
    "estadio": "St James' Park",
    "mandante": {
     "nome": "Newcastle",
