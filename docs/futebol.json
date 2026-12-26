@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-26T10:17:01.505843-03:00",
+ "atualizado": "2026-12-26T10:32:01.249889-03:00",
  "jogos": [
   {
    "id": 1557527,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-26T12:30:00+00:00",
    "estadio": "Villa Park",
    "mandante": {
@@ -33,7 +33,9 @@
     0.3003
    ],
    "motivo": "Subiu com o gol de Aston Villa aos 28'.",
-   "motivo_en": "Up after Aston Villa scored (28')."
+   "motivo_en": "Up after Aston Villa scored (28').",
+   "retrato": "2 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Aston Villa chega ao 2º tempo com vantagem.",
+   "retrato_en": "2–0, no red cards. With 45 minutes to play, Aston Villa go into the second half ahead."
   },
   {
    "id": 1557531,
