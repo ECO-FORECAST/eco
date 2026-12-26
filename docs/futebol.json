@@ -1,40 +1,6 @@
 {
- "atualizado": "2026-12-26T11:17:00.843078-03:00",
+ "atualizado": "2026-12-26T11:32:01.320805-03:00",
  "jogos": [
-  {
-   "id": 1557527,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-26T12:30:00+00:00",
-   "estadio": "Villa Park",
-   "mandante": {
-    "nome": "Aston Villa",
-    "escudo": "escudos/66.png"
-   },
-   "visitante": {
-    "nome": "Leeds",
-    "escudo": "escudos/63.png"
-   },
-   "prob": [
-    0.9918,
-    0.0079,
-    0.0003
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 89,
-   "placar": [
-    2,
-    0
-   ],
-   "prob_pre": [
-    0.4293,
-    0.2704,
-    0.3003
-   ],
-   "motivo": "Subiu porque o tempo passa e o Aston Villa segue na frente.",
-   "motivo_en": "Up: time is passing and Aston Villa are still ahead."
-  },
   {
    "id": 1557531,
    "liga": 39,
@@ -271,9 +237,9 @@
     "escudo": "escudos/63.png"
    },
    "prob": [
-    0.2559,
-    0.274,
-    0.4701
+    0.2853,
+    0.2812,
+    0.4335
    ],
    "escalacao_confirmada": false
   },
@@ -447,9 +413,9 @@
     "escudo": "escudos/40.png"
    },
    "prob": [
-    0.3204,
-    0.2802,
-    0.3994
+    0.336,
+    0.2812,
+    0.3828
    ],
    "escalacao_confirmada": false
   },
@@ -469,9 +435,9 @@
     "escudo": "escudos/45.png"
    },
    "prob": [
-    0.6267,
-    0.2347,
-    0.1386
+    0.5974,
+    0.243,
+    0.1597
    ],
    "escalacao_confirmada": false
   },
@@ -584,12 +550,45 @@
     0.2484
    ],
    "escalacao_confirmada": false
+  },
+  {
+   "id": 1557527,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-26T12:30:00+00:00",
+   "estadio": "Villa Park",
+   "mandante": {
+    "nome": "Aston Villa",
+    "escudo": "escudos/66.png"
+   },
+   "visitante": {
+    "nome": "Leeds",
+    "escudo": "escudos/63.png"
+   },
+   "prob": [
+    0.4293,
+    0.2704,
+    0.3003
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    2,
+    0
+   ],
+   "prob_pre": [
+    0.3965,
+    0.2768,
+    0.3267
+   ],
+   "lacrada": true,
+   "resultado": 0
   }
  ],
  "placar_eco": {
-  "jogos": 39,
-  "acerto": 0.641,
-  "rps": 0.1763,
+  "jogos": 40,
+  "acerto": 0.65,
+  "rps": 0.1777,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
@@ -602,13 +601,13 @@
     "acerto": 0.65
    },
    "baixa": {
-    "jogos": 9,
-    "acerto": 0.333
+    "jogos": 10,
+    "acerto": 0.4
    }
   },
   "t15": {
-   "jogos": 39,
-   "acerto": 0.641
+   "jogos": 40,
+   "acerto": 0.65
   }
  },
  "modelo": {
