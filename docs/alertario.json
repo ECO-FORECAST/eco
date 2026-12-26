@@ -1,18 +1,18 @@
 {
  "status": {
-  "atualizado_local": "2026-12-26T14:35:00",
+  "atualizado_local": "2026-12-26T15:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-26T14:30:00",
-  "janela": "14:30 às 17:30 de 26/12",
+  "leitura_local": "2026-12-26T15:00:00",
+  "janela": "15:00 às 18:00 de 26/12",
   "estacoes": [
    {
     "cod": 1,
     "nome": "Vidigal",
     "lat": -22.9925,
     "lon": -43.23306,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -21,7 +21,7 @@
     "nome": "Urca",
     "lat": -22.95583,
     "lon": -43.16667,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -57,7 +57,7 @@
     "nome": "Copacabana",
     "lat": -22.98639,
     "lon": -43.18944,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -93,7 +93,7 @@
     "nome": "Madureira",
     "lat": -22.87333,
     "lon": -43.33889,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -102,7 +102,7 @@
     "nome": "Irajá",
     "lat": -22.82694,
     "lon": -43.33694,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -111,7 +111,7 @@
     "nome": "Bangu",
     "lat": -22.88028,
     "lon": -43.46583,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -129,7 +129,7 @@
     "nome": "Jacarepaguá/Tanque",
     "lat": -22.9125,
     "lon": -43.36472,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -138,7 +138,7 @@
     "nome": "Saúde",
     "lat": -22.89606,
     "lon": -43.18786,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -147,7 +147,7 @@
     "nome": "Jardim Botânico",
     "lat": -22.97278,
     "lon": -43.22389,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -156,7 +156,7 @@
     "nome": "Barra/Barrinha",
     "lat": -23.00849,
     "lon": -43.29965,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -201,7 +201,7 @@
     "nome": "Santa Cruz",
     "lat": -22.90944,
     "lon": -43.68444,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -219,7 +219,7 @@
     "nome": "Anchieta",
     "lat": -22.82694,
     "lon": -43.40333,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -228,7 +228,7 @@
     "nome": "Grota Funda",
     "lat": -23.01444,
     "lon": -43.52139,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -237,7 +237,7 @@
     "nome": "Campo Grande",
     "lat": -22.90361,
     "lon": -43.56194,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -246,7 +246,7 @@
     "nome": "Sepetiba",
     "lat": -22.96889,
     "lon": -43.71167,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -255,7 +255,7 @@
     "nome": "Alto da Boa Vista",
     "lat": -22.96583,
     "lon": -43.27833,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -264,7 +264,7 @@
     "nome": "Av. Brasil/Mendanha",
     "lat": -22.85694,
     "lon": -43.54111,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -282,7 +282,7 @@
     "nome": "Laranjeiras",
     "lat": -22.94056,
     "lon": -43.1875,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -291,7 +291,7 @@
     "nome": "São Cristóvão",
     "lat": -22.89667,
     "lon": -43.22167,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -306,7 +306,7 @@
    }
   ],
   "placar": {
-   "n": 13343,
+   "n": 13376,
    "dias": 14,
    "desde": "13/12/2026",
    "chuva_pct": 11.4,
