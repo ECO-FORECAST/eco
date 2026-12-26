@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-26T11:47:01.831280-03:00",
+ "atualizado": "2026-12-26T12:02:01.277964-03:00",
  "jogos": [
   {
    "id": 1557531,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-26T15:00:00+00:00",
    "estadio": "Craven Cottage",
    "mandante": {
@@ -17,17 +17,29 @@
     "escudo": "escudos/51.png"
    },
    "prob": [
+    0.1655,
+    0.2439,
+    0.5906
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.1649,
     0.2397,
     0.5955
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557530,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-26T15:00:00+00:00",
    "estadio": "Hill Dickinson Stadium",
    "mandante": {
@@ -39,17 +51,29 @@
     "escudo": "escudos/746.png"
    },
    "prob": [
+    0.4733,
+    0.2772,
+    0.2495
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.4766,
     0.2735,
     0.2499
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557536,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-26T15:00:00+00:00",
    "estadio": "Tottenham Hotspur Stadium",
    "mandante": {
@@ -61,17 +85,29 @@
     "escudo": "escudos/35.png"
    },
    "prob": [
+    0.4326,
+    0.2845,
+    0.2829
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 1,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.434,
     0.2827,
     0.2833
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557533,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-26T15:00:00+00:00",
    "estadio": "Portman Road Stadium",
    "mandante": {
@@ -83,11 +119,23 @@
     "escudo": "escudos/55.png"
    },
    "prob": [
+    0.1769,
+    0.2495,
+    0.5737
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.1763,
     0.2453,
     0.5784
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557532,
@@ -548,6 +596,116 @@
     0.4799,
     0.2718,
     0.2484
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557553,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2027-01-02T12:00:00-03:00",
+   "estadio": "Anfield",
+   "mandante": {
+    "nome": "Liverpool",
+    "escudo": "escudos/40.png"
+   },
+   "visitante": {
+    "nome": "Coventry",
+    "escudo": "escudos/1346.png"
+   },
+   "prob": [
+    0.7682,
+    0.1719,
+    0.0599
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557547,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2027-01-02T12:00:00-03:00",
+   "estadio": "Emirates Stadium",
+   "mandante": {
+    "nome": "Arsenal",
+    "escudo": "escudos/42.png"
+   },
+   "visitante": {
+    "nome": "Ipswich",
+    "escudo": "escudos/57.png"
+   },
+   "prob": [
+    0.8652,
+    0.1097,
+    0.0251
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557549,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2027-01-02T12:00:00-03:00",
+   "estadio": "Brentford Community Stadium",
+   "mandante": {
+    "nome": "Brentford",
+    "escudo": "escudos/55.png"
+   },
+   "visitante": {
+    "nome": "Crystal Palace",
+    "escudo": "escudos/52.png"
+   },
+   "prob": [
+    0.5869,
+    0.2446,
+    0.1686
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557555,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2027-01-02T12:00:00-03:00",
+   "estadio": "City Ground",
+   "mandante": {
+    "nome": "Nottingham Forest",
+    "escudo": "escudos/65.png"
+   },
+   "visitante": {
+    "nome": "Fulham",
+    "escudo": "escudos/36.png"
+   },
+   "prob": [
+    0.5217,
+    0.2615,
+    0.2168
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557556,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2027-01-02T12:00:00-03:00",
+   "estadio": "Stadium of Light",
+   "mandante": {
+    "nome": "Sunderland",
+    "escudo": "escudos/746.png"
+   },
+   "visitante": {
+    "nome": "Hull City",
+    "escudo": "escudos/64.png"
+   },
+   "prob": [
+    0.4352,
+    0.2755,
+    0.2893
    ],
    "escalacao_confirmada": false
   },
