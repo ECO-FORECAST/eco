@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T12:32:01.602972-03:00",
+ "atualizado": "2026-12-26T12:32:40.355273-03:00",
  "jogos": [
   {
    "id": 1557531,
@@ -51,12 +51,12 @@
     "escudo": "escudos/746.png"
    },
    "prob": [
-    0.4131,
-    0.3489,
-    0.2379
+    0.4107,
+    0.352,
+    0.2373
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 33,
    "placar": [
     0,
     0
@@ -85,12 +85,12 @@
     "escudo": "escudos/35.png"
    },
    "prob": [
-    0.6889,
-    0.2181,
-    0.0929
+    0.6898,
+    0.2185,
+    0.0917
    ],
    "escalacao_confirmada": true,
-   "minuto": 31,
+   "minuto": 32,
    "placar": [
     1,
     0
