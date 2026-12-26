@@ -1,142 +1,6 @@
 {
- "atualizado": "2026-12-26T13:47:01.850289-03:00",
+ "atualizado": "2026-12-26T14:02:01.840440-03:00",
  "jogos": [
-  {
-   "id": 1557531,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-26T15:00:00+00:00",
-   "estadio": "Craven Cottage",
-   "mandante": {
-    "nome": "Fulham",
-    "escudo": "escudos/36.png"
-   },
-   "visitante": {
-    "nome": "Brighton",
-    "escudo": "escudos/51.png"
-   },
-   "prob": [
-    0.0,
-    0.0003,
-    0.9997
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 88,
-   "placar": [
-    0,
-    3
-   ],
-   "prob_pre": [
-    0.1649,
-    0.2397,
-    0.5955
-   ],
-   "motivo": "Subiu porque o tempo passa e o Brighton segue na frente.",
-   "motivo_en": "Up: time is passing and Brighton are still ahead."
-  },
-  {
-   "id": 1557530,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-26T15:00:00+00:00",
-   "estadio": "Hill Dickinson Stadium",
-   "mandante": {
-    "nome": "Everton",
-    "escudo": "escudos/45.png"
-   },
-   "visitante": {
-    "nome": "Sunderland",
-    "escudo": "escudos/746.png"
-   },
-   "prob": [
-    0.0004,
-    0.0157,
-    0.9839
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 88,
-   "placar": [
-    0,
-    2
-   ],
-   "prob_pre": [
-    0.4766,
-    0.2735,
-    0.2499
-   ],
-   "motivo": "Subiu com o gol de Sunderland aos 70'.",
-   "motivo_en": "Up after Sunderland scored (70')."
-  },
-  {
-   "id": 1557536,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-26T15:00:00+00:00",
-   "estadio": "Tottenham Hotspur Stadium",
-   "mandante": {
-    "nome": "Tottenham",
-    "escudo": "escudos/47.png"
-   },
-   "visitante": {
-    "nome": "Bournemouth",
-    "escudo": "escudos/35.png"
-   },
-   "prob": [
-    0.9198,
-    0.0764,
-    0.0038
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 90,
-   "placar": [
-    1,
-    0
-   ],
-   "prob_pre": [
-    0.434,
-    0.2827,
-    0.2833
-   ],
-   "motivo": "Subiu porque o tempo passa e o Tottenham segue na frente.",
-   "motivo_en": "Up: time is passing and Tottenham are still ahead."
-  },
-  {
-   "id": 1557533,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-26T15:00:00+00:00",
-   "estadio": "Portman Road Stadium",
-   "mandante": {
-    "nome": "Ipswich",
-    "escudo": "escudos/57.png"
-   },
-   "visitante": {
-    "nome": "Brentford",
-    "escudo": "escudos/55.png"
-   },
-   "prob": [
-    0.0846,
-    0.7368,
-    0.1786
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 88,
-   "placar": [
-    0,
-    0
-   ],
-   "prob_pre": [
-    0.1763,
-    0.2453,
-    0.5784
-   ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
-  },
   {
    "id": 1557532,
    "liga": 39,
@@ -153,11 +17,11 @@
     "escudo": "escudos/40.png"
    },
    "prob": [
-    0.1953,
-    0.262,
-    0.5427
+    0.2295,
+    0.2687,
+    0.5018
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1557535,
@@ -263,9 +127,9 @@
     "escudo": "escudos/51.png"
    },
    "prob": [
-    0.2675,
-    0.2718,
-    0.4606
+    0.2419,
+    0.2696,
+    0.4886
    ],
    "escalacao_confirmada": false
   },
@@ -307,9 +171,9 @@
     "escudo": "escudos/50.png"
    },
    "prob": [
-    0.1773,
-    0.264,
-    0.5587
+    0.1771,
+    0.2623,
+    0.5606
    ],
    "escalacao_confirmada": false
   },
@@ -329,9 +193,9 @@
     "escudo": "escudos/746.png"
    },
    "prob": [
-    0.5537,
-    0.2525,
-    0.1938
+    0.5469,
+    0.2533,
+    0.1999
    ],
    "escalacao_confirmada": false
   },
@@ -373,9 +237,9 @@
     "escudo": "escudos/42.png"
    },
    "prob": [
-    0.1648,
-    0.259,
-    0.5763
+    0.1181,
+    0.2269,
+    0.655
    ],
    "escalacao_confirmada": false
   },
@@ -395,9 +259,9 @@
     "escudo": "escudos/35.png"
    },
    "prob": [
-    0.2405,
-    0.2788,
-    0.4807
+    0.2667,
+    0.2887,
+    0.4446
    ],
    "escalacao_confirmada": false
   },
@@ -417,9 +281,9 @@
     "escudo": "escudos/55.png"
    },
    "prob": [
-    0.2324,
-    0.2656,
-    0.5021
+    0.2414,
+    0.269,
+    0.4896
    ],
    "escalacao_confirmada": false
   },
@@ -439,9 +303,9 @@
     "escudo": "escudos/49.png"
    },
    "prob": [
-    0.1574,
-    0.2458,
-    0.5968
+    0.1581,
+    0.2432,
+    0.5988
    ],
    "escalacao_confirmada": false
   },
@@ -483,9 +347,9 @@
     "escudo": "escudos/45.png"
    },
    "prob": [
-    0.5973,
-    0.243,
-    0.1597
+    0.597,
+    0.2441,
+    0.1588
    ],
    "escalacao_confirmada": false
   },
@@ -527,9 +391,9 @@
     "escudo": "escudos/33.png"
    },
    "prob": [
-    0.6504,
-    0.2334,
-    0.1162
+    0.6752,
+    0.2213,
+    0.1035
    ],
    "escalacao_confirmada": false
   },
@@ -637,8 +501,8 @@
     "escudo": "escudos/57.png"
    },
    "prob": [
-    0.8652,
-    0.1097,
+    0.8638,
+    0.1111,
     0.0251
    ],
    "escalacao_confirmada": false
@@ -659,9 +523,9 @@
     "escudo": "escudos/52.png"
    },
    "prob": [
-    0.5869,
-    0.2446,
-    0.1686
+    0.577,
+    0.2465,
+    0.1765
    ],
    "escalacao_confirmada": false
   },
@@ -681,9 +545,9 @@
     "escudo": "escudos/36.png"
    },
    "prob": [
-    0.5217,
-    0.2615,
-    0.2168
+    0.598,
+    0.2453,
+    0.1567
    ],
    "escalacao_confirmada": false
   },
@@ -703,9 +567,9 @@
     "escudo": "escudos/64.png"
    },
    "prob": [
-    0.4352,
-    0.2755,
-    0.2893
+    0.4425,
+    0.2758,
+    0.2817
    ],
    "escalacao_confirmada": false
   },
@@ -754,6 +618,28 @@
    "escalacao_confirmada": false
   },
   {
+   "id": 1550247,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2027-01-02T14:00:00-03:00",
+   "estadio": "Stadio Olimpico",
+   "mandante": {
+    "nome": "AS Roma",
+    "escudo": "escudos/497.png"
+   },
+   "visitante": {
+    "nome": "Frosinone",
+    "escudo": "escudos/512.png"
+   },
+   "prob": [
+    0.6764,
+    0.2082,
+    0.1154
+   ],
+   "escalacao_confirmada": false
+  },
+  {
    "id": 1557527,
    "liga": 39,
    "competicao": "Premier League",
@@ -785,31 +671,163 @@
    ],
    "lacrada": true,
    "resultado": 0
+  },
+  {
+   "id": 1557531,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-26T15:00:00+00:00",
+   "estadio": "Craven Cottage",
+   "mandante": {
+    "nome": "Fulham",
+    "escudo": "escudos/36.png"
+   },
+   "visitante": {
+    "nome": "Brighton",
+    "escudo": "escudos/51.png"
+   },
+   "prob": [
+    0.1649,
+    0.2397,
+    0.5955
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    0,
+    4
+   ],
+   "prob_pre": [
+    0.1696,
+    0.2402,
+    0.5902
+   ],
+   "lacrada": true,
+   "resultado": 2
+  },
+  {
+   "id": 1557530,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-26T15:00:00+00:00",
+   "estadio": "Hill Dickinson Stadium",
+   "mandante": {
+    "nome": "Everton",
+    "escudo": "escudos/45.png"
+   },
+   "visitante": {
+    "nome": "Sunderland",
+    "escudo": "escudos/746.png"
+   },
+   "prob": [
+    0.4766,
+    0.2735,
+    0.2499
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    0,
+    2
+   ],
+   "prob_pre": [
+    0.4579,
+    0.2775,
+    0.2646
+   ],
+   "lacrada": true,
+   "resultado": 2
+  },
+  {
+   "id": 1557536,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-26T15:00:00+00:00",
+   "estadio": "Tottenham Hotspur Stadium",
+   "mandante": {
+    "nome": "Tottenham",
+    "escudo": "escudos/47.png"
+   },
+   "visitante": {
+    "nome": "Bournemouth",
+    "escudo": "escudos/35.png"
+   },
+   "prob": [
+    0.434,
+    0.2827,
+    0.2833
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    1,
+    0
+   ],
+   "prob_pre": [
+    0.3956,
+    0.2918,
+    0.3126
+   ],
+   "lacrada": true,
+   "resultado": 0
+  },
+  {
+   "id": 1557533,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-26T15:00:00+00:00",
+   "estadio": "Portman Road Stadium",
+   "mandante": {
+    "nome": "Ipswich",
+    "escudo": "escudos/57.png"
+   },
+   "visitante": {
+    "nome": "Brentford",
+    "escudo": "escudos/55.png"
+   },
+   "prob": [
+    0.1763,
+    0.2453,
+    0.5784
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
+    0.1445,
+    0.2374,
+    0.6181
+   ],
+   "lacrada": true,
+   "resultado": 1
   }
  ],
  "placar_eco": {
-  "jogos": 40,
-  "acerto": 0.65,
-  "rps": 0.1777,
+  "jogos": 44,
+  "acerto": 0.636,
+  "rps": 0.1822,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
    "alta": {
-    "jogos": 10,
-    "acerto": 0.9
+    "jogos": 11,
+    "acerto": 0.818
    },
    "media": {
-    "jogos": 20,
-    "acerto": 0.65
+    "jogos": 22,
+    "acerto": 0.636
    },
    "baixa": {
-    "jogos": 10,
-    "acerto": 0.4
+    "jogos": 11,
+    "acerto": 0.455
    }
   },
   "t15": {
-   "jogos": 40,
-   "acerto": 0.65
+   "jogos": 44,
+   "acerto": 0.636
   }
  },
  "modelo": {
