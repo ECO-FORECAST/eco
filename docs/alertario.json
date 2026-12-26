@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-25T23:35:00",
+  "atualizado_local": "2026-12-26T00:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-25T23:30:00",
-  "janela": "23:30 às 02:30 de 25/12",
+  "leitura_local": "2026-12-26T00:00:00",
+  "janela": "00:00 às 03:00 de 26/12",
   "estacoes": [
    {
     "cod": 1,
@@ -201,7 +201,7 @@
     "nome": "Santa Cruz",
     "lat": -22.90944,
     "lon": -43.68444,
-    "prob_3h": 1,
+    "prob_3h": 0,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -228,7 +228,7 @@
     "nome": "Grota Funda",
     "lat": -23.01444,
     "lon": -43.52139,
-    "prob_3h": 1,
+    "prob_3h": 0,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -246,7 +246,7 @@
     "nome": "Sepetiba",
     "lat": -22.96889,
     "lon": -43.71167,
-    "prob_3h": 1,
+    "prob_3h": 0,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -255,7 +255,7 @@
     "nome": "Alto da Boa Vista",
     "lat": -22.96583,
     "lon": -43.27833,
-    "prob_3h": 1,
+    "prob_3h": 0,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -264,7 +264,7 @@
     "nome": "Av. Brasil/Mendanha",
     "lat": -22.85694,
     "lon": -43.54111,
-    "prob_3h": 1,
+    "prob_3h": 0,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -300,16 +300,16 @@
     "nome": "Tijuca/Muda",
     "lat": -22.93278,
     "lon": -43.24333,
-    "prob_3h": 1,
+    "prob_3h": 0,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    }
   ],
   "placar": {
-   "n": 12323,
+   "n": 12356,
    "dias": 13,
    "desde": "13/12/2026",
-   "chuva_pct": 12.4,
+   "chuva_pct": 12.3,
    "ganho_pct": 51.6,
    "acerto_pct": 93.6
   }
