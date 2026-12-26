@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-26T13:02:01.146828-03:00",
+ "atualizado": "2026-12-26T13:17:01.840204-03:00",
  "jogos": [
   {
    "id": 1557531,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-26T15:00:00+00:00",
    "estadio": "Craven Cottage",
    "mandante": {
@@ -17,31 +17,29 @@
     "escudo": "escudos/51.png"
    },
    "prob": [
-    0.0372,
-    0.173,
-    0.7898
+    0.0003,
+    0.007,
+    0.9927
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 58,
    "placar": [
     0,
-    1
+    3
    ],
    "prob_pre": [
     0.1649,
     0.2397,
     0.5955
    ],
-   "motivo": "Subiu porque o tempo passa e o Brighton segue na frente.",
-   "motivo_en": "Up: time is passing and Brighton are still ahead.",
-   "retrato": "0 a 1, nenhuma expulsão. Com 45 minutos pela frente, o Brighton chega ao 2º tempo com vantagem.",
-   "retrato_en": "0–1, no red cards. With 45 minutes to play, Brighton go into the second half ahead."
+   "motivo": "Subiu com o gol de Brighton aos 57'.",
+   "motivo_en": "Up after Brighton scored (57')."
   },
   {
    "id": 1557530,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-26T15:00:00+00:00",
    "estadio": "Hill Dickinson Stadium",
    "mandante": {
@@ -53,12 +51,12 @@
     "escudo": "escudos/746.png"
    },
    "prob": [
-    0.1385,
-    0.3016,
-    0.5599
+    0.0973,
+    0.2951,
+    0.6076
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 58,
    "placar": [
     0,
     1
@@ -69,15 +67,13 @@
     0.2499
    ],
    "motivo": "Subiu com o gol de Sunderland aos 41'.",
-   "motivo_en": "Up after Sunderland scored (41').",
-   "retrato": "0 a 1, nenhuma expulsão. Com 45 minutos pela frente, o Sunderland chega ao 2º tempo com vantagem.",
-   "retrato_en": "0–1, no red cards. With 45 minutes to play, Sunderland go into the second half ahead."
+   "motivo_en": "Up after Sunderland scored (41')."
   },
   {
    "id": 1557536,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-26T15:00:00+00:00",
    "estadio": "Tottenham Hotspur Stadium",
    "mandante": {
@@ -89,12 +85,12 @@
     "escudo": "escudos/35.png"
    },
    "prob": [
-    0.7055,
-    0.2199,
-    0.0745
+    0.738,
+    0.2103,
+    0.0517
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 60,
    "placar": [
     1,
     0
@@ -105,15 +101,13 @@
     0.2833
    ],
    "motivo": "Subiu porque o tempo passa e o Tottenham segue na frente.",
-   "motivo_en": "Up: time is passing and Tottenham are still ahead.",
-   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Tottenham chega ao 2º tempo com vantagem.",
-   "retrato_en": "1–0, no red cards. With 45 minutes to play, Tottenham go into the second half ahead."
+   "motivo_en": "Up: time is passing and Tottenham are still ahead."
   },
   {
    "id": 1557533,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-26T15:00:00+00:00",
    "estadio": "Portman Road Stadium",
    "mandante": {
@@ -125,12 +119,12 @@
     "escudo": "escudos/55.png"
    },
    "prob": [
-    0.1767,
-    0.3774,
-    0.4459
+    0.167,
+    0.4415,
+    0.3915
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 58,
    "placar": [
     0,
     0
@@ -141,16 +135,14 @@
     0.5784
    ],
    "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level.",
-   "retrato": "0 a 0, nenhuma expulsão. Com 45 minutos pela frente, o empate ganhou força.",
-   "retrato_en": "0–0, no red cards. With 45 minutes to play, the draw has gained ground."
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1557532,
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-26T14:30:00-03:00",
+   "data": "2026-12-26T17:30:00+00:00",
    "estadio": "MKM Stadium",
    "mandante": {
     "nome": "Hull City",
