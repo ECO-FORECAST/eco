@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T08:17:01.087283-03:00",
+ "atualizado": "2026-12-26T08:32:00.769988-03:00",
  "jogos": [
   {
    "id": 1557527,
@@ -460,6 +460,28 @@
     0.6267,
     0.2347,
     0.1386
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550249,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2027-01-02T08:30:00-03:00",
+   "estadio": "Unipol Domus",
+   "mandante": {
+    "nome": "Cagliari",
+    "escudo": "escudos/490.png"
+   },
+   "visitante": {
+    "nome": "Genoa",
+    "escudo": "escudos/495.png"
+   },
+   "prob": [
+    0.3922,
+    0.2788,
+    0.329
    ],
    "escalacao_confirmada": false
   }
