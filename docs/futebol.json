@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T17:17:01.613553-03:00",
+ "atualizado": "2026-12-26T17:32:01.211666-03:00",
  "jogos": [
   {
    "id": 1557535,
@@ -17,23 +17,23 @@
     "escudo": "escudos/50.png"
    },
    "prob": [
-    0.2681,
-    0.3241,
-    0.4077
+    0.0803,
+    0.2272,
+    0.6925
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     0,
-    0
+    1
    ],
    "prob_pre": [
     0.2763,
     0.288,
     0.4357
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu com o gol de Manchester City aos 17'.",
+   "motivo_en": "Up after Manchester City scored (17')."
   },
   {
    "id": 1557528,
