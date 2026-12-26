@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T10:47:01.588388-03:00",
+ "atualizado": "2026-12-26T11:02:01.683922-03:00",
  "jogos": [
   {
    "id": 1557527,
@@ -17,12 +17,12 @@
     "escudo": "escudos/63.png"
    },
    "prob": [
-    0.9173,
-    0.0697,
-    0.0131
+    0.9544,
+    0.0409,
+    0.0047
    ],
    "escalacao_confirmada": true,
-   "minuto": 59,
+   "minuto": 74,
    "placar": [
     2,
     0
@@ -538,6 +538,50 @@
     0.3055,
     0.293,
     0.4015
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550251,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2027-01-02T11:00:00-03:00",
+   "estadio": "Stadio Artemio Franchi",
+   "mandante": {
+    "nome": "Fiorentina",
+    "escudo": "escudos/502.png"
+   },
+   "visitante": {
+    "nome": "Lazio",
+    "escudo": "escudos/487.png"
+   },
+   "prob": [
+    0.2768,
+    0.2573,
+    0.4659
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550255,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2027-01-02T11:00:00-03:00",
+   "estadio": "Stadio Olimpico di Torino",
+   "mandante": {
+    "nome": "Torino",
+    "escudo": "escudos/503.png"
+   },
+   "visitante": {
+    "nome": "Venezia",
+    "escudo": "escudos/517.png"
+   },
+   "prob": [
+    0.4799,
+    0.2718,
+    0.2484
    ],
    "escalacao_confirmada": false
   }
