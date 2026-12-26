@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-25T23:05:00",
+  "atualizado_local": "2026-12-25T23:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-25T23:00:00",
-  "janela": "23:00 às 02:00 de 25/12",
+  "leitura_local": "2026-12-25T23:30:00",
+  "janela": "23:30 às 02:30 de 25/12",
   "estacoes": [
    {
     "cod": 1,
@@ -30,7 +30,7 @@
     "nome": "Rocinha",
     "lat": -22.98583,
     "lon": -43.245,
-    "prob_3h": 1,
+    "prob_3h": 0,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -167,14 +167,14 @@
     "lon": -43.36278,
     "prob_3h": 0,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": null
+    "chuva_24h_mm": 0.0
    },
    {
     "cod": 19,
     "nome": "Barra/Riocentro",
     "lat": -22.97721,
     "lon": -43.39155,
-    "prob_3h": 1,
+    "prob_3h": 0,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -306,7 +306,7 @@
    }
   ],
   "placar": {
-   "n": 12290,
+   "n": 12323,
    "dias": 13,
    "desde": "13/12/2026",
    "chuva_pct": 12.4,
