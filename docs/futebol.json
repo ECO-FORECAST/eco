@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T08:17:01.536109-03:00",
+ "atualizado": "2026-12-27T08:32:00.616725-03:00",
  "jogos": [
   {
    "id": 1557528,
@@ -812,6 +812,28 @@
     0.4314,
     0.2805,
     0.288
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550252,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2027-01-03T08:30:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Inter",
+    "escudo": "escudos/505.png"
+   },
+   "visitante": {
+    "nome": "Sassuolo",
+    "escudo": "escudos/488.png"
+   },
+   "prob": [
+    0.8142,
+    0.1381,
+    0.0478
    ],
    "escalacao_confirmada": false
   },
