@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T13:02:01.419213-03:00",
+ "atualizado": "2026-12-27T13:17:00.955177-03:00",
  "jogos": [
   {
    "id": 1557534,
@@ -17,11 +17,11 @@
     "escudo": "escudos/65.png"
    },
    "prob": [
-    0.4528,
-    0.2736,
-    0.2736
+    0.4438,
+    0.2761,
+    0.2801
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1557529,
@@ -966,6 +966,50 @@
     0.8957,
     0.0901,
     0.0141
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1552857,
+   "liga": 61,
+   "competicao": "Ligue 1",
+   "status": "agendado",
+   "data": "2027-01-03T13:15:00-03:00",
+   "estadio": "Stade Pierre-Mauroy",
+   "mandante": {
+    "nome": "Lille",
+    "escudo": "escudos/79.png"
+   },
+   "visitante": {
+    "nome": "Strasbourg",
+    "escudo": "escudos/95.png"
+   },
+   "prob": [
+    0.544,
+    0.2577,
+    0.1983
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1552860,
+   "liga": 61,
+   "competicao": "Ligue 1",
+   "status": "agendado",
+   "data": "2027-01-03T13:15:00-03:00",
+   "estadio": "Stade Jean Bouin",
+   "mandante": {
+    "nome": "Paris FC",
+    "escudo": "escudos/114.png"
+   },
+   "visitante": {
+    "nome": "Le Havre",
+    "escudo": "escudos/111.png"
+   },
+   "prob": [
+    0.6905,
+    0.2055,
+    0.104
    ],
    "escalacao_confirmada": false
   },
