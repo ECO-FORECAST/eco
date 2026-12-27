@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T12:17:00.860727-03:00",
+ "atualizado": "2026-12-27T12:32:01.528226-03:00",
  "jogos": [
   {
    "id": 1557528,
@@ -17,23 +17,23 @@
     "escudo": "escudos/49.png"
    },
    "prob": [
-    0.0052,
-    0.053,
-    0.9419
+    0.0001,
+    0.0036,
+    0.9963
    ],
    "escalacao_confirmada": true,
-   "minuto": 60,
+   "minuto": 75,
    "placar": [
     0,
-    2
+    3
    ],
    "prob_pre": [
     0.2344,
     0.2703,
     0.4953
    ],
-   "motivo": "Subiu com o gol de Chelsea aos 56'.",
-   "motivo_en": "Up after Chelsea scored (56')."
+   "motivo": "Subiu com o gol de Chelsea aos 62'.",
+   "motivo_en": "Up after Chelsea scored (62')."
   },
   {
    "id": 1557534,
