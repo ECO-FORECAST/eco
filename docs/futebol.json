@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-27T17:02:01.890511-03:00",
+ "atualizado": "2026-12-27T17:17:01.901525-03:00",
  "jogos": [
   {
    "id": 1557529,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-27T19:00:00+00:00",
    "estadio": "Selhurst Park",
    "mandante": {
@@ -17,12 +17,12 @@
     "escudo": "escudos/42.png"
    },
    "prob": [
-    0.1495,
-    0.3884,
-    0.4621
+    0.1402,
+    0.4665,
+    0.3934
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 60,
    "placar": [
     0,
     0
@@ -33,9 +33,7 @@
     0.6064
    ],
    "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level.",
-   "retrato": "0 a 0, nenhuma expulsão. Com 45 minutos pela frente, o empate ganhou força.",
-   "retrato_en": "0–0, no red cards. With 45 minutes to play, the draw has gained ground."
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1557546,
