@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-27T02:35:00",
+  "atualizado_local": "2026-12-27T03:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-27T02:30:00",
-  "janela": "02:30 às 05:30 de 27/12",
+  "leitura_local": "2026-12-27T03:00:00",
+  "janela": "03:00 às 06:00 de 27/12",
   "estacoes": [
    {
     "cod": 1,
@@ -174,8 +174,8 @@
     "nome": "Barra/Riocentro",
     "lat": -22.97721,
     "lon": -43.39155,
-    "prob_3h": 0,
-    "chuva_1h_mm": 0.0,
+    "prob_3h": null,
+    "chuva_1h_mm": null,
     "chuva_24h_mm": 0.0
    },
    {
@@ -306,8 +306,8 @@
    }
   ],
   "placar": {
-   "n": 13606,
-   "dias": 14,
+   "n": 13639,
+   "dias": 15,
    "desde": "13/12/2026",
    "chuva_pct": 11.2,
    "ganho_pct": 51.8,
