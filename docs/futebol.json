@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T14:47:02.127292-03:00",
+ "atualizado": "2026-12-27T15:02:01.689832-03:00",
  "jogos": [
   {
    "id": 1557534,
@@ -17,12 +17,12 @@
     "escudo": "escudos/65.png"
    },
    "prob": [
-    0.9272,
-    0.0621,
-    0.0106
+    0.9602,
+    0.036,
+    0.0038
    ],
    "escalacao_confirmada": true,
-   "minuto": 59,
+   "minuto": 74,
    "placar": [
     2,
     0
@@ -32,8 +32,8 @@
     0.2761,
     0.2801
    ],
-   "motivo": "Subiu com o gol de Manchester United aos 51'.",
-   "motivo_en": "Up after Manchester United scored (51')."
+   "motivo": "Subiu porque o tempo passa e o Manchester United segue na frente.",
+   "motivo_en": "Up: time is passing and Manchester United are still ahead."
   },
   {
    "id": 1557529,
