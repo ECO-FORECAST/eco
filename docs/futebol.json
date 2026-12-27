@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T11:17:01.562854-03:00",
+ "atualizado": "2026-12-27T11:32:01.121152-03:00",
  "jogos": [
   {
    "id": 1557528,
@@ -17,12 +17,12 @@
     "escudo": "escudos/49.png"
    },
    "prob": [
-    0.0789,
-    0.1953,
-    0.7258
+    0.0669,
+    0.2048,
+    0.7282
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     0,
     1
@@ -32,8 +32,8 @@
     0.2703,
     0.4953
    ],
-   "motivo": "Subiu com o gol de Chelsea aos 7'.",
-   "motivo_en": "Up after Chelsea scored (7')."
+   "motivo": "Subiu porque o tempo passa e o Chelsea segue na frente.",
+   "motivo_en": "Up: time is passing and Chelsea are still ahead."
   },
   {
    "id": 1557534,
