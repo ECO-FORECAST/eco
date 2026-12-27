@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T17:32:00.994433-03:00",
+ "atualizado": "2026-12-27T17:47:01.466399-03:00",
  "jogos": [
   {
    "id": 1557529,
@@ -17,14 +17,14 @@
     "escudo": "escudos/42.png"
    },
    "prob": [
-    0.0099,
-    0.1323,
-    0.8578
+    0.0604,
+    0.7875,
+    0.1521
    ],
    "escalacao_confirmada": true,
-   "minuto": 75,
+   "minuto": 90,
    "placar": [
-    0,
+    1,
     1
    ],
    "prob_pre": [
@@ -32,8 +32,8 @@
     0.249,
     0.6064
    ],
-   "motivo": "Subiu com o gol de Arsenal aos 71'.",
-   "motivo_en": "Up after Arsenal scored (71')."
+   "motivo": "Caiu com o gol de Crystal Palace aos 80'.",
+   "motivo_en": "Down after Crystal Palace scored (80')."
   },
   {
    "id": 1557546,
