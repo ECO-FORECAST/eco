@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T13:47:01.641410-03:00",
+ "atualizado": "2026-12-27T14:02:01.340367-03:00",
  "jogos": [
   {
    "id": 1557534,
@@ -17,12 +17,12 @@
     "escudo": "escudos/65.png"
    },
    "prob": [
-    0.4164,
-    0.3111,
-    0.2724
+    0.3871,
+    0.3509,
+    0.262
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     0,
     0
@@ -32,8 +32,8 @@
     0.2761,
     0.2801
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1557529,
@@ -1044,6 +1044,28 @@
     0.6155,
     0.2272,
     0.1572
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550254,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2027-01-03T14:00:00-03:00",
+   "estadio": "Stadio Ennio Tardini",
+   "mandante": {
+    "nome": "Parma",
+    "escudo": "escudos/523.png"
+   },
+   "visitante": {
+    "nome": "Napoli",
+    "escudo": "escudos/492.png"
+   },
+   "prob": [
+    0.1266,
+    0.251,
+    0.6224
    ],
    "escalacao_confirmada": false
   },
