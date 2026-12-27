@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T09:47:01.340544-03:00",
+ "atualizado": "2026-12-27T10:02:00.713555-03:00",
  "jogos": [
   {
    "id": 1557528,
@@ -834,6 +834,28 @@
     0.8142,
     0.1381,
     0.0478
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1570512,
+   "liga": 140,
+   "competicao": "La Liga",
+   "status": "agendado",
+   "data": "2027-01-03T10:00:00-03:00",
+   "estadio": "Estadio de la Ceramica",
+   "mandante": {
+    "nome": "Villarreal",
+    "escudo": "escudos/533.png"
+   },
+   "visitante": {
+    "nome": "Sevilla",
+    "escudo": "escudos/536.png"
+   },
+   "prob": [
+    0.5666,
+    0.2497,
+    0.1837
    ],
    "escalacao_confirmada": false
   },
