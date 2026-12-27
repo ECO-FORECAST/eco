@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T18:02:01.452273-03:00",
+ "atualizado": "2026-12-27T18:17:01.429857-03:00",
  "jogos": [
   {
    "id": 1557546,
@@ -127,7 +127,7 @@
     "escudo": "escudos/42.png"
    },
    "prob": [
-    0.122,
+    0.1221,
     0.2314,
     0.6466
    ],
@@ -391,7 +391,7 @@
     "escudo": "escudos/57.png"
    },
    "prob": [
-    0.8616,
+    0.8615,
     0.1123,
     0.0262
    ],
@@ -1230,6 +1230,28 @@
     0.4409,
     0.2659,
     0.2932
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1657028,
+   "liga": 622,
+   "competicao": "Pernambucano",
+   "status": "agendado",
+   "data": "2027-01-03T18:15:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Nautico Recife",
+    "escudo": "escudos/755.png"
+   },
+   "visitante": {
+    "nome": "Central SC",
+    "escudo": "escudos/2210.png"
+   },
+   "prob": [
+    0.578,
+    0.2611,
+    0.1609
    ],
    "escalacao_confirmada": false
   },
