@@ -1,40 +1,6 @@
 {
- "atualizado": "2026-12-27T17:47:01.466399-03:00",
+ "atualizado": "2026-12-27T18:02:01.452273-03:00",
  "jogos": [
-  {
-   "id": 1557529,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-27T19:00:00+00:00",
-   "estadio": "Selhurst Park",
-   "mandante": {
-    "nome": "Crystal Palace",
-    "escudo": "escudos/52.png"
-   },
-   "visitante": {
-    "nome": "Arsenal",
-    "escudo": "escudos/42.png"
-   },
-   "prob": [
-    0.0604,
-    0.7875,
-    0.1521
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 90,
-   "placar": [
-    1,
-    1
-   ],
-   "prob_pre": [
-    0.1447,
-    0.249,
-    0.6064
-   ],
-   "motivo": "Caiu com o gol de Crystal Palace aos 80'.",
-   "motivo_en": "Down after Crystal Palace scored (80')."
-  },
   {
    "id": 1557546,
    "liga": 39,
@@ -161,9 +127,9 @@
     "escudo": "escudos/42.png"
    },
    "prob": [
-    0.1181,
-    0.2269,
-    0.655
+    0.122,
+    0.2314,
+    0.6466
    ],
    "escalacao_confirmada": false
   },
@@ -183,9 +149,9 @@
     "escudo": "escudos/35.png"
    },
    "prob": [
-    0.2667,
-    0.2887,
-    0.4446
+    0.2588,
+    0.2873,
+    0.454
    ],
    "escalacao_confirmada": false
   },
@@ -425,9 +391,9 @@
     "escudo": "escudos/57.png"
    },
    "prob": [
-    0.8638,
-    0.1111,
-    0.0251
+    0.8616,
+    0.1123,
+    0.0262
    ],
    "escalacao_confirmada": false
   },
@@ -447,9 +413,9 @@
     "escudo": "escudos/52.png"
    },
    "prob": [
-    0.577,
-    0.2465,
-    0.1765
+    0.5857,
+    0.2441,
+    0.1703
    ],
    "escalacao_confirmada": false
   },
@@ -1563,18 +1529,51 @@
    ],
    "lacrada": true,
    "resultado": 0
+  },
+  {
+   "id": 1557529,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-27T19:00:00+00:00",
+   "estadio": "Selhurst Park",
+   "mandante": {
+    "nome": "Crystal Palace",
+    "escudo": "escudos/52.png"
+   },
+   "visitante": {
+    "nome": "Arsenal",
+    "escudo": "escudos/42.png"
+   },
+   "prob": [
+    0.1447,
+    0.249,
+    0.6064
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    1,
+    1
+   ],
+   "prob_pre": [
+    0.1398,
+    0.2479,
+    0.6122
+   ],
+   "lacrada": true,
+   "resultado": 1
   }
  ],
  "placar_eco": {
-  "jogos": 48,
-  "acerto": 0.646,
-  "rps": 0.1816,
+  "jogos": 49,
+  "acerto": 0.633,
+  "rps": 0.182,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
    "alta": {
-    "jogos": 11,
-    "acerto": 0.818
+    "jogos": 12,
+    "acerto": 0.75
    },
    "media": {
     "jogos": 26,
@@ -1586,8 +1585,8 @@
    }
   },
   "t15": {
-   "jogos": 48,
-   "acerto": 0.646
+   "jogos": 49,
+   "acerto": 0.633
   }
  },
  "modelo": {
