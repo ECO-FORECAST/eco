@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-27T15:47:01.225333-03:00",
+ "atualizado": "2026-12-27T16:02:01.835230-03:00",
  "jogos": [
   {
    "id": 1557529,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-27T19:00:00+00:00",
    "estadio": "Selhurst Park",
    "mandante": {
@@ -17,11 +17,23 @@
     "escudo": "escudos/42.png"
    },
    "prob": [
+    0.1454,
+    0.2534,
+    0.6012
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.1447,
     0.249,
     0.6064
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557546,
@@ -1076,6 +1088,50 @@
     0.1924,
     0.271,
     0.5366
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1651712,
+   "liga": 606,
+   "competicao": "Paranaense",
+   "status": "agendado",
+   "data": "2027-01-03T16:00:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Parana",
+    "escudo": "escudos/122.png"
+   },
+   "visitante": {
+    "nome": "Paranavaí",
+    "escudo": "escudos/23308.png"
+   },
+   "prob": [
+    0.4377,
+    0.2791,
+    0.2832
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1657027,
+   "liga": 622,
+   "competicao": "Pernambucano",
+   "status": "agendado",
+   "data": "2027-01-03T16:00:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Petrolina",
+    "escudo": "escudos/12299.png"
+   },
+   "visitante": {
+    "nome": "Santa Cruz",
+    "escudo": "escudos/753.png"
+   },
+   "prob": [
+    0.4146,
+    0.2841,
+    0.3013
    ],
    "escalacao_confirmada": false
   },
