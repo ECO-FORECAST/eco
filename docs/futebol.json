@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-27T16:32:01.402216-03:00",
+ "atualizado": "2026-12-27T16:47:01.227231-03:00",
  "jogos": [
   {
    "id": 1557529,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-27T19:00:00+00:00",
    "estadio": "Selhurst Park",
    "mandante": {
@@ -17,12 +17,12 @@
     "escudo": "escudos/42.png"
    },
    "prob": [
-    0.1515,
-    0.3374,
-    0.5111
+    0.1495,
+    0.3884,
+    0.4621
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     0,
     0
@@ -33,7 +33,9 @@
     0.6064
    ],
    "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
+   "motivo_en": "Down: time is passing and it is still level.",
+   "retrato": "0 a 0, nenhuma expulsão. Com 45 minutos pela frente, o empate ganhou força.",
+   "retrato_en": "0–0, no red cards. With 45 minutes to play, the draw has gained ground."
   },
   {
    "id": 1557546,
@@ -1132,6 +1134,50 @@
     0.4146,
     0.2841,
     0.3013
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550248,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2027-01-03T16:45:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Bologna",
+    "escudo": "escudos/500.png"
+   },
+   "visitante": {
+    "nome": "Juventus",
+    "escudo": "escudos/496.png"
+   },
+   "prob": [
+    0.3099,
+    0.3028,
+    0.3873
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1552863,
+   "liga": 61,
+   "competicao": "Ligue 1",
+   "status": "agendado",
+   "data": "2027-01-03T16:45:00-03:00",
+   "estadio": "Stade Bollaert-Delelis",
+   "mandante": {
+    "nome": "Lens",
+    "escudo": "escudos/116.png"
+   },
+   "visitante": {
+    "nome": "Paris Saint Germain",
+    "escudo": "escudos/85.png"
+   },
+   "prob": [
+    0.1948,
+    0.2653,
+    0.5399
    ],
    "escalacao_confirmada": false
   },
