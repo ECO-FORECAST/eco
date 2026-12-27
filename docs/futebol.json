@@ -1,40 +1,6 @@
 {
- "atualizado": "2026-12-27T12:47:01.089799-03:00",
+ "atualizado": "2026-12-27T13:02:01.419213-03:00",
  "jogos": [
-  {
-   "id": 1557528,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-27T14:00:00+00:00",
-   "estadio": "Coventry Building Society Arena",
-   "mandante": {
-    "nome": "Coventry",
-    "escudo": "escudos/1346.png"
-   },
-   "visitante": {
-    "nome": "Chelsea",
-    "escudo": "escudos/49.png"
-   },
-   "prob": [
-    0.0001,
-    0.0045,
-    0.9954
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 90,
-   "placar": [
-    1,
-    3
-   ],
-   "prob_pre": [
-    0.2344,
-    0.2703,
-    0.4953
-   ],
-   "motivo": "Subiu com o gol de Coventry aos 76'.",
-   "motivo_en": "Up after Coventry scored (76')."
-  },
   {
    "id": 1557534,
    "liga": 39,
@@ -249,9 +215,9 @@
     "escudo": "escudos/55.png"
    },
    "prob": [
-    0.2414,
-    0.269,
-    0.4896
+    0.2162,
+    0.2575,
+    0.5263
    ],
    "escalacao_confirmada": false
   },
@@ -271,9 +237,9 @@
     "escudo": "escudos/49.png"
    },
    "prob": [
-    0.1581,
-    0.2432,
-    0.5988
+    0.149,
+    0.2381,
+    0.6129
    ],
    "escalacao_confirmada": false
   },
@@ -447,9 +413,9 @@
     "escudo": "escudos/1346.png"
    },
    "prob": [
-    0.7616,
-    0.1738,
-    0.0647
+    0.7787,
+    0.1662,
+    0.0551
    ],
    "escalacao_confirmada": false
   },
@@ -909,9 +875,9 @@
     "escudo": "escudos/34.png"
    },
    "prob": [
-    0.4593,
-    0.2722,
-    0.2684
+    0.4743,
+    0.2705,
+    0.2552
    ],
    "escalacao_confirmada": false
   },
@@ -1233,12 +1199,45 @@
    ],
    "lacrada": true,
    "resultado": 2
+  },
+  {
+   "id": 1557528,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-27T14:00:00+00:00",
+   "estadio": "Coventry Building Society Arena",
+   "mandante": {
+    "nome": "Coventry",
+    "escudo": "escudos/1346.png"
+   },
+   "visitante": {
+    "nome": "Chelsea",
+    "escudo": "escudos/49.png"
+   },
+   "prob": [
+    0.2344,
+    0.2703,
+    0.4953
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    1,
+    3
+   ],
+   "prob_pre": [
+    0.2499,
+    0.2715,
+    0.4786
+   ],
+   "lacrada": true,
+   "resultado": 2
   }
  ],
  "placar_eco": {
-  "jogos": 46,
-  "acerto": 0.63,
-  "rps": 0.1818,
+  "jogos": 47,
+  "acerto": 0.638,
+  "rps": 0.1815,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
@@ -1247,8 +1246,8 @@
     "acerto": 0.818
    },
    "media": {
-    "jogos": 24,
-    "acerto": 0.625
+    "jogos": 25,
+    "acerto": 0.64
    },
    "baixa": {
     "jogos": 11,
@@ -1256,8 +1255,8 @@
    }
   },
   "t15": {
-   "jogos": 46,
-   "acerto": 0.63
+   "jogos": 47,
+   "acerto": 0.638
   }
  },
  "modelo": {
