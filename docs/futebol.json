@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-27T12:02:01.434636-03:00",
+ "atualizado": "2026-12-27T12:17:00.860727-03:00",
  "jogos": [
   {
    "id": 1557528,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-27T14:00:00+00:00",
    "estadio": "Coventry Building Society Arena",
    "mandante": {
@@ -17,32 +17,30 @@
     "escudo": "escudos/49.png"
    },
    "prob": [
-    0.0543,
-    0.2089,
-    0.7369
+    0.0052,
+    0.053,
+    0.9419
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 60,
    "placar": [
     0,
-    1
+    2
    ],
    "prob_pre": [
     0.2344,
     0.2703,
     0.4953
    ],
-   "motivo": "Subiu porque o tempo passa e o Chelsea segue na frente.",
-   "motivo_en": "Up: time is passing and Chelsea are still ahead.",
-   "retrato": "0 a 1, nenhuma expulsão. Com 45 minutos pela frente, o Chelsea chega ao 2º tempo com vantagem.",
-   "retrato_en": "0–1, no red cards. With 45 minutes to play, Chelsea go into the second half ahead."
+   "motivo": "Subiu com o gol de Chelsea aos 56'.",
+   "motivo_en": "Up after Chelsea scored (56')."
   },
   {
    "id": 1557534,
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-27T13:30:00-03:00",
+   "data": "2026-12-27T16:30:00+00:00",
    "estadio": "Old Trafford",
    "mandante": {
     "nome": "Manchester United",
@@ -980,6 +978,28 @@
     0.3025,
     0.2863,
     0.4111
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1570510,
+   "liga": 140,
+   "competicao": "La Liga",
+   "status": "agendado",
+   "data": "2027-01-03T12:15:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Real Madrid",
+    "escudo": "escudos/541.png"
+   },
+   "visitante": {
+    "nome": "Getafe",
+    "escudo": "escudos/546.png"
+   },
+   "prob": [
+    0.8957,
+    0.0901,
+    0.0141
    ],
    "escalacao_confirmada": false
   },
