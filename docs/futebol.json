@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T17:17:01.901525-03:00",
+ "atualizado": "2026-12-27T17:32:00.994433-03:00",
  "jogos": [
   {
    "id": 1557529,
@@ -17,23 +17,23 @@
     "escudo": "escudos/42.png"
    },
    "prob": [
-    0.1402,
-    0.4665,
-    0.3934
+    0.0099,
+    0.1323,
+    0.8578
    ],
    "escalacao_confirmada": true,
-   "minuto": 60,
+   "minuto": 75,
    "placar": [
     0,
-    0
+    1
    ],
    "prob_pre": [
     0.1447,
     0.249,
     0.6064
    ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
+   "motivo": "Subiu com o gol de Arsenal aos 71'.",
+   "motivo_en": "Up after Arsenal scored (71')."
   },
   {
    "id": 1557546,
