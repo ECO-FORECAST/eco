@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T20:17:01.557937-03:00",
+ "atualizado": "2026-12-27T20:32:01.570577-03:00",
  "jogos": [
   {
    "id": 1557546,
@@ -1252,6 +1252,28 @@
     0.578,
     0.2611,
     0.1609
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1657029,
+   "liga": 622,
+   "competicao": "Pernambucano",
+   "status": "agendado",
+   "data": "2027-01-03T20:30:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Retrô",
+    "escudo": "escudos/13098.png"
+   },
+   "visitante": {
+    "nome": "Acadêmica Vitória",
+    "escudo": "escudos/7818.png"
+   },
+   "prob": [
+    0.5931,
+    0.26,
+    0.1469
    ],
    "escalacao_confirmada": false
   },
