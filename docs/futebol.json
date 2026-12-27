@@ -1,12 +1,12 @@
 {
- "atualizado": "2026-12-27T09:32:01.395039-03:00",
+ "atualizado": "2026-12-27T09:47:01.340544-03:00",
  "jogos": [
   {
    "id": 1557528,
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-27T11:00:00-03:00",
+   "data": "2026-12-27T14:00:00+00:00",
    "estadio": "Coventry Building Society Arena",
    "mandante": {
     "nome": "Coventry",
