@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-27T13:17:00.955177-03:00",
+ "atualizado": "2026-12-27T13:32:01.589661-03:00",
  "jogos": [
   {
    "id": 1557534,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-27T16:30:00+00:00",
    "estadio": "Old Trafford",
    "mandante": {
@@ -17,11 +17,23 @@
     "escudo": "escudos/65.png"
    },
    "prob": [
+    0.4409,
+    0.2798,
+    0.2794
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.4438,
     0.2761,
     0.2801
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557529,
@@ -1010,6 +1022,28 @@
     0.6905,
     0.2055,
     0.104
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557554,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2027-01-03T13:30:00-03:00",
+   "estadio": "Etihad Stadium",
+   "mandante": {
+    "nome": "Manchester City",
+    "escudo": "escudos/50.png"
+   },
+   "visitante": {
+    "nome": "Tottenham",
+    "escudo": "escudos/47.png"
+   },
+   "prob": [
+    0.6155,
+    0.2272,
+    0.1572
    ],
    "escalacao_confirmada": false
   },
