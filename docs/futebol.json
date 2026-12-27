@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-27T10:47:00.911116-03:00",
+ "atualizado": "2026-12-27T11:02:01.689032-03:00",
  "jogos": [
   {
    "id": 1557528,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-27T14:00:00+00:00",
    "estadio": "Coventry Building Society Arena",
    "mandante": {
@@ -17,11 +17,23 @@
     "escudo": "escudos/49.png"
    },
    "prob": [
+    0.2343,
+    0.2742,
+    0.4915
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.2344,
     0.2703,
     0.4953
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557534,
@@ -856,6 +868,116 @@
     0.5666,
     0.2497,
     0.1837
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1651713,
+   "liga": 606,
+   "competicao": "Paranaense",
+   "status": "agendado",
+   "data": "2027-01-03T11:00:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Independiente FSJ",
+    "escudo": "escudos/12941.png"
+   },
+   "visitante": {
+    "nome": "Cascavel",
+    "escudo": "escudos/10673.png"
+   },
+   "prob": [
+    0.4383,
+    0.279,
+    0.2828
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1557551,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "agendado",
+   "data": "2027-01-03T11:00:00-03:00",
+   "estadio": "Stamford Bridge",
+   "mandante": {
+    "nome": "Chelsea",
+    "escudo": "escudos/49.png"
+   },
+   "visitante": {
+    "nome": "Newcastle",
+    "escudo": "escudos/34.png"
+   },
+   "prob": [
+    0.4593,
+    0.2722,
+    0.2684
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550256,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2027-01-03T11:00:00-03:00",
+   "estadio": "Bluenergy Stadium - Stadio Friuli",
+   "mandante": {
+    "nome": "Udinese",
+    "escudo": "escudos/494.png"
+   },
+   "visitante": {
+    "nome": "Atalanta",
+    "escudo": "escudos/499.png"
+   },
+   "prob": [
+    0.2327,
+    0.2758,
+    0.4915
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550250,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2027-01-03T11:00:00-03:00",
+   "estadio": "Stadio Giuseppe Sinigaglia",
+   "mandante": {
+    "nome": "Como",
+    "escudo": "escudos/895.png"
+   },
+   "visitante": {
+    "nome": "Lecce",
+    "escudo": "escudos/867.png"
+   },
+   "prob": [
+    0.7641,
+    0.1708,
+    0.0651
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1552856,
+   "liga": 61,
+   "competicao": "Ligue 1",
+   "status": "agendado",
+   "data": "2027-01-03T11:00:00-03:00",
+   "estadio": "Stade Marie-Marvingt",
+   "mandante": {
+    "nome": "Le Mans",
+    "escudo": "escudos/1298.png"
+   },
+   "visitante": {
+    "nome": "Lyon",
+    "escudo": "escudos/80.png"
+   },
+   "prob": [
+    0.3025,
+    0.2863,
+    0.4111
    ],
    "escalacao_confirmada": false
   },
