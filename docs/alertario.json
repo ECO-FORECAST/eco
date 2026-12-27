@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-26T23:35:00",
+  "atualizado_local": "2026-12-27T00:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-26T23:30:00",
-  "janela": "23:30 às 02:30 de 26/12",
+  "leitura_local": "2026-12-27T00:00:00",
+  "janela": "00:00 às 03:00 de 27/12",
   "estacoes": [
    {
     "cod": 1,
