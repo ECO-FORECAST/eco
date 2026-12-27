@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T16:47:01.227231-03:00",
+ "atualizado": "2026-12-27T17:02:01.890511-03:00",
  "jogos": [
   {
    "id": 1557529,
@@ -1178,6 +1178,94 @@
     0.1948,
     0.2653,
     0.5399
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1651073,
+   "liga": 629,
+   "competicao": "Mineiro",
+   "status": "agendado",
+   "data": "2027-01-03T17:00:00-03:00",
+   "estadio": "Arena Credinor",
+   "mandante": {
+    "nome": "North Esporte",
+    "escudo": "escudos/21166.png"
+   },
+   "visitante": {
+    "nome": "Uniao Trabalhadores",
+    "escudo": "escudos/2228.png"
+   },
+   "prob": [
+    0.4495,
+    0.2763,
+    0.2741
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1646687,
+   "liga": 609,
+   "competicao": "Cearense",
+   "status": "agendado",
+   "data": "2027-01-03T17:00:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Icasa",
+    "escudo": "escudos/7874.png"
+   },
+   "visitante": {
+    "nome": "Maranguape",
+    "escudo": "escudos/13090.png"
+   },
+   "prob": [
+    0.4422,
+    0.2781,
+    0.2797
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1651183,
+   "liga": 628,
+   "competicao": "Goiano",
+   "status": "agendado",
+   "data": "2027-01-03T17:00:00-03:00",
+   "estadio": "Estadio Jonas Duarte",
+   "mandante": {
+    "nome": "Anapolina",
+    "escudo": "escudos/7820.png"
+   },
+   "visitante": {
+    "nome": "ABECAT Ouvidorense",
+    "escudo": "escudos/23306.png"
+   },
+   "prob": [
+    0.4448,
+    0.2775,
+    0.2778
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1570504,
+   "liga": 140,
+   "competicao": "La Liga",
+   "status": "agendado",
+   "data": "2027-01-03T17:00:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Celta Vigo",
+    "escudo": "escudos/538.png"
+   },
+   "visitante": {
+    "nome": "Deportivo La Coruna",
+    "escudo": "escudos/544.png"
+   },
+   "prob": [
+    0.4409,
+    0.2659,
+    0.2932
    ],
    "escalacao_confirmada": false
   },
