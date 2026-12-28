@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-28T19:47:01.371064-03:00",
+ "atualizado": "2026-12-28T20:02:01.725429-03:00",
  "jogos": [
   {
    "id": 1557546,
@@ -1296,6 +1296,28 @@
     0.4407,
     0.2849,
     0.2744
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1651709,
+   "liga": 606,
+   "competicao": "Paranaense",
+   "status": "agendado",
+   "data": "2027-01-04T20:00:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Coritiba",
+    "escudo": "escudos/147.png"
+   },
+   "visitante": {
+    "nome": "Cianorte",
+    "escudo": "escudos/1194.png"
+   },
+   "prob": [
+    0.517,
+    0.2848,
+    0.1981
    ],
    "escalacao_confirmada": false
   },
