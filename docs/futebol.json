@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-28T02:17:01.325222-03:00",
+ "atualizado": "2026-12-28T02:32:01.046114-03:00",
  "jogos": [
   {
    "id": 1557546,
@@ -1276,39 +1276,6 @@
     0.1469
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1557532,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "encerrado",
-   "data": "2026-12-26T14:30:00-03:00",
-   "estadio": "MKM Stadium",
-   "mandante": {
-    "nome": "Hull City",
-    "escudo": "escudos/64.png"
-   },
-   "visitante": {
-    "nome": "Liverpool",
-    "escudo": "escudos/40.png"
-   },
-   "prob": [
-    0.2295,
-    0.2687,
-    0.5018
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    1,
-    1
-   ],
-   "prob_pre": [
-    0.1953,
-    0.262,
-    0.5427
-   ],
-   "lacrada": true,
-   "resultado": 1
   },
   {
    "id": 1557535,
