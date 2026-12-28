@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-28T16:05:00",
+  "atualizado_local": "2026-12-28T16:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-28T16:00:00",
-  "janela": "16:00 às 19:00 de 28/12",
+  "leitura_local": "2026-12-28T16:30:00",
+  "janela": "16:30 às 19:30 de 28/12",
   "estacoes": [
    {
     "cod": 1,
@@ -183,7 +183,7 @@
     "nome": "Guaratiba",
     "lat": -23.05028,
     "lon": -43.59472,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 5.4
    },
@@ -228,7 +228,7 @@
     "nome": "Grota Funda",
     "lat": -23.01444,
     "lon": -43.52139,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 3.4
    },
@@ -255,7 +255,7 @@
     "nome": "Alto da Boa Vista",
     "lat": -22.96583,
     "lon": -43.27833,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -306,10 +306,10 @@
    }
   ],
   "placar": {
-   "n": 15632,
+   "n": 15664,
    "dias": 16,
    "desde": "13/12/2026",
-   "chuva_pct": 9.9,
+   "chuva_pct": 9.8,
    "ganho_pct": 51.3,
    "acerto_pct": 94.8
   }
