@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-28T04:47:00.900292-03:00",
+ "atualizado": "2026-12-28T05:02:00.770335-03:00",
  "jogos": [
   {
    "id": 1557546,
@@ -1276,39 +1276,6 @@
     0.1469
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1557535,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "encerrado",
-   "data": "2026-12-26T17:00:00-03:00",
-   "estadio": "St James' Park",
-   "mandante": {
-    "nome": "Newcastle",
-    "escudo": "escudos/34.png"
-   },
-   "visitante": {
-    "nome": "Manchester City",
-    "escudo": "escudos/50.png"
-   },
-   "prob": [
-    0.2763,
-    0.288,
-    0.4357
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    1,
-    2
-   ],
-   "prob_pre": [
-    0.2569,
-    0.2893,
-    0.4538
-   ],
-   "lacrada": true,
-   "resultado": 2
   },
   {
    "id": 1557528,
