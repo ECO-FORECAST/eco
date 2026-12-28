@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-28T17:35:00",
+  "atualizado_local": "2026-12-28T18:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-28T17:30:00",
-  "janela": "17:30 às 20:30 de 28/12",
+  "leitura_local": "2026-12-28T18:00:00",
+  "janela": "18:00 às 21:00 de 28/12",
   "estacoes": [
    {
     "cod": 1,
@@ -102,7 +102,7 @@
     "nome": "Irajá",
     "lat": -22.82694,
     "lon": -43.33694,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -111,7 +111,7 @@
     "nome": "Bangu",
     "lat": -22.88028,
     "lon": -43.46583,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -219,7 +219,7 @@
     "nome": "Anchieta",
     "lat": -22.82694,
     "lon": -43.40333,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -237,7 +237,7 @@
     "nome": "Campo Grande",
     "lat": -22.90361,
     "lon": -43.56194,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -306,7 +306,7 @@
    }
   ],
   "placar": {
-   "n": 15729,
+   "n": 15763,
    "dias": 16,
    "desde": "13/12/2026",
    "chuva_pct": 9.8,
