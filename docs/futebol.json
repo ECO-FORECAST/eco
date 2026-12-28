@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T21:17:01.377148-03:00",
+ "atualizado": "2026-12-27T21:32:01.593502-03:00",
  "jogos": [
   {
    "id": 1557546,
@@ -1276,39 +1276,6 @@
     0.1469
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1557527,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "encerrado",
-   "data": "2026-12-26T09:30:00-03:00",
-   "estadio": "Villa Park",
-   "mandante": {
-    "nome": "Aston Villa",
-    "escudo": "escudos/66.png"
-   },
-   "visitante": {
-    "nome": "Leeds",
-    "escudo": "escudos/63.png"
-   },
-   "prob": [
-    0.4293,
-    0.2704,
-    0.3003
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    2,
-    0
-   ],
-   "prob_pre": [
-    0.3965,
-    0.2768,
-    0.3267
-   ],
-   "lacrada": true,
-   "resultado": 0
   },
   {
    "id": 1557531,
