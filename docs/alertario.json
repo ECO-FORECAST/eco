@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-28T15:35:00",
+  "atualizado_local": "2026-12-28T16:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-28T15:30:00",
-  "janela": "15:30 às 18:30 de 28/12",
+  "leitura_local": "2026-12-28T16:00:00",
+  "janela": "16:00 às 19:00 de 28/12",
   "estacoes": [
    {
     "cod": 1,
@@ -84,8 +84,8 @@
     "nome": "Penha",
     "lat": -22.84444,
     "lon": -43.27528,
-    "prob_3h": null,
-    "chuva_1h_mm": null,
+    "prob_3h": 4,
+    "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
    {
@@ -183,7 +183,7 @@
     "nome": "Guaratiba",
     "lat": -23.05028,
     "lon": -43.59472,
-    "prob_3h": 4,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 5.4
    },
@@ -219,7 +219,7 @@
     "nome": "Anchieta",
     "lat": -22.82694,
     "lon": -43.40333,
-    "prob_3h": 4,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -237,7 +237,7 @@
     "nome": "Campo Grande",
     "lat": -22.90361,
     "lon": -43.56194,
-    "prob_3h": 4,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -255,7 +255,7 @@
     "nome": "Alto da Boa Vista",
     "lat": -22.96583,
     "lon": -43.27833,
-    "prob_3h": 4,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -306,7 +306,7 @@
    }
   ],
   "placar": {
-   "n": 15599,
+   "n": 15632,
    "dias": 16,
    "desde": "13/12/2026",
    "chuva_pct": 9.9,
