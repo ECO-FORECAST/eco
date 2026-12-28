@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-28T16:47:01.940022-03:00",
+ "atualizado": "2026-12-28T17:02:01.034595-03:00",
  "jogos": [
   {
    "id": 1557546,
@@ -1274,6 +1274,28 @@
     0.5931,
     0.26,
     0.1469
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1570503,
+   "liga": 140,
+   "competicao": "La Liga",
+   "status": "agendado",
+   "data": "2027-01-04T17:00:00-03:00",
+   "estadio": "Estadio de La Cartuja",
+   "mandante": {
+    "nome": "Real Betis",
+    "escudo": "escudos/543.png"
+   },
+   "visitante": {
+    "nome": "Alaves",
+    "escudo": "escudos/542.png"
+   },
+   "prob": [
+    0.4407,
+    0.2849,
+    0.2744
    ],
    "escalacao_confirmada": false
   },
