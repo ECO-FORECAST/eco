@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-28T09:17+00:00",
+ "atualizado": "2026-12-28T11:03+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -10,11 +10,11 @@
    "aeroporto": "JFK",
    "icao": "KJFK",
    "prob_3h": 98,
-   "chovendo": false,
-   "temp": 7,
-   "hora_local": "03:51",
-   "boletim": "METAR KJFK 280851Z 04022G29KT 3SM BR BKN008 OVC021 07/06 A2999 RMK AO2 PK WND 05031/0841 RAE41 SLP156 P0000 60005 T00720061 56046 $",
-   "atualizado": "2026-12-28T08:51+00:00",
+   "chovendo": true,
+   "temp": 6,
+   "hora_local": "05:51",
+   "boletim": "METAR KJFK 281051Z 04025G38KT 7SM -RA BKN009 OVC032 06/05 A2992 RMK AO2 PK WND 04038/1043 RAB41 SLP132 P0000 T00610050 $",
+   "atualizado": "2026-12-28T10:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 146,
+    "n": 147,
     "acerto": 0.952,
-    "brier": 0.0341
+    "brier": 0.0339
    }
   },
   {
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 70,
-   "chovendo": true,
-   "temp": 10,
-   "hora_local": "10:00",
-   "boletim": "METAR LFPG 280900Z 30010KT 4000 -RA SCT005 BKN007 10/09 Q1023 TEMPO BKN008",
-   "atualizado": "2026-12-28T09:00+00:00",
+   "prob_3h": 25,
+   "chovendo": false,
+   "temp": 11,
+   "hora_local": "12:00",
+   "boletim": "METAR LFPG 281100Z 28008KT 9999 FEW010 BKN043 11/09 Q1023 NOSIG",
+   "atualizado": "2026-12-28T11:00+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -65,12 +65,12 @@
    "nome_en": "Tokyo",
    "aeroporto": "Haneda",
    "icao": "RJTT",
-   "prob_3h": 1,
+   "prob_3h": 2,
    "chovendo": false,
-   "temp": 10,
-   "hora_local": "18:00",
-   "boletim": "METAR RJTT 280900Z VRB05KT CAVOK 10/M02 Q1016 BECMG 02004KT",
-   "atualizado": "2026-12-28T09:00+00:00",
+   "temp": 8,
+   "hora_local": "19:30",
+   "boletim": "METAR RJTT 281030Z 26008KT 220V310 CAVOK 08/M02 Q1016 NOSIG",
+   "atualizado": "2026-12-28T10:30+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
