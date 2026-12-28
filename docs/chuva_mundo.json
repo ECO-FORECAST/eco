@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-28T21:51+00:00",
+ "atualizado": "2026-12-28T22:54+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -9,12 +9,12 @@
    "nome_en": "New York",
    "aeroporto": "JFK",
    "icao": "KJFK",
-   "prob_3h": 63,
-   "chovendo": false,
-   "temp": 9,
-   "hora_local": "16:39",
-   "boletim": "SPECI KJFK 282139Z 03021G30KT 10SM BKN015 OVC043 09/07 A2939 RMK AO2 PK WND 02035/2100 T00890067",
-   "atualizado": "2026-12-28T21:39+00:00",
+   "prob_3h": 95,
+   "chovendo": true,
+   "temp": 8,
+   "hora_local": "17:51",
+   "boletim": "METAR KJFK 282251Z 36022G29KT 9SM -RA OVC013 08/07 A2940 RMK AO2 PK WND 01033/2228 SLP954 P0001 T00830067",
+   "atualizado": "2026-12-28T22:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 153,
-    "acerto": 0.954,
-    "brier": 0.0326
+    "n": 154,
+    "acerto": 0.955,
+    "brier": 0.0324
    }
   },
   {
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 11,
+   "prob_3h": 12,
    "chovendo": false,
-   "temp": 10,
-   "hora_local": "22:30",
-   "boletim": "METAR LFPG 282130Z 27006KT 9999 BKN042 10/06 Q1025 NOSIG",
-   "atualizado": "2026-12-28T21:30+00:00",
+   "temp": 9,
+   "hora_local": "23:30",
+   "boletim": "METAR LFPG 282230Z 25007KT 9999 BKN042 09/06 Q1025 NOSIG",
+   "atualizado": "2026-12-28T22:30+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 168,
-    "acerto": 0.804,
-    "brier": 0.1647
+    "n": 169,
+    "acerto": 0.805,
+    "brier": 0.1639
    }
   },
   {
@@ -67,10 +67,10 @@
    "icao": "RJTT",
    "prob_3h": 3,
    "chovendo": false,
-   "temp": 3,
-   "hora_local": "06:30",
-   "boletim": "METAR RJTT 282130Z 26004KT 9999 FEW030 03/M02 Q1016 NOSIG",
-   "atualizado": "2026-12-28T21:30+00:00",
+   "temp": 5,
+   "hora_local": "07:30",
+   "boletim": "METAR RJTT 282230Z 22006KT 190V270 9999 FEW030 05/M01 Q1016 BECMG 26005KT",
+   "atualizado": "2026-12-28T22:30+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 169,
+    "n": 170,
     "acerto": 0.876,
-    "brier": 0.1018
+    "brier": 0.1012
    }
   }
  ]
