@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-27T23:35:00",
+  "atualizado_local": "2026-12-28T00:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-27T23:30:00",
-  "janela": "23:30 às 02:30 de 27/12",
+  "leitura_local": "2026-12-28T00:00:00",
+  "janela": "00:00 às 03:00 de 28/12",
   "estacoes": [
    {
     "cod": 1,
@@ -306,7 +306,7 @@
    }
   ],
   "placar": {
-   "n": 14514,
+   "n": 14547,
    "dias": 15,
    "desde": "13/12/2026",
    "chuva_pct": 10.5,
