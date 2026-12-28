@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-28T14:05:00",
+  "atualizado_local": "2026-12-28T14:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-28T14:00:00",
-  "janela": "14:00 às 17:00 de 28/12",
+  "leitura_local": "2026-12-28T14:30:00",
+  "janela": "14:30 às 17:30 de 28/12",
   "estacoes": [
    {
     "cod": 1,
@@ -21,8 +21,8 @@
     "nome": "Urca",
     "lat": -22.95583,
     "lon": -43.16667,
-    "prob_3h": 5,
-    "chuva_1h_mm": 0.2,
+    "prob_3h": 4,
+    "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.2
    },
    {
@@ -39,8 +39,8 @@
     "nome": "Tijuca",
     "lat": -22.93194,
     "lon": -43.22167,
-    "prob_3h": 4,
-    "chuva_1h_mm": 0.0,
+    "prob_3h": null,
+    "chuva_1h_mm": null,
     "chuva_24h_mm": 0.0
    },
    {
@@ -57,7 +57,7 @@
     "nome": "Copacabana",
     "lat": -22.98639,
     "lon": -43.18944,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.4
    },
@@ -183,7 +183,7 @@
     "nome": "Guaratiba",
     "lat": -23.05028,
     "lon": -43.59472,
-    "prob_3h": 6,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 5.4
    },
@@ -228,7 +228,7 @@
     "nome": "Grota Funda",
     "lat": -23.01444,
     "lon": -43.52139,
-    "prob_3h": 9,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 3.4
    },
@@ -255,7 +255,7 @@
     "nome": "Alto da Boa Vista",
     "lat": -22.96583,
     "lon": -43.27833,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -306,7 +306,7 @@
    }
   ],
   "placar": {
-   "n": 15500,
+   "n": 15533,
    "dias": 16,
    "desde": "13/12/2026",
    "chuva_pct": 9.9,
