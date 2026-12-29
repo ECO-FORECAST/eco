@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-29T01:17:01.768963-03:00",
+ "atualizado": "2026-12-29T01:32:01.064806-03:00",
  "jogos": [
   {
    "id": 1557546,
@@ -1320,39 +1320,6 @@
     0.1981
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1557534,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "encerrado",
-   "data": "2026-12-27T13:30:00-03:00",
-   "estadio": "Old Trafford",
-   "mandante": {
-    "nome": "Manchester United",
-    "escudo": "escudos/33.png"
-   },
-   "visitante": {
-    "nome": "Nottingham Forest",
-    "escudo": "escudos/65.png"
-   },
-   "prob": [
-    0.4438,
-    0.2761,
-    0.2801
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    2,
-    0
-   ],
-   "prob_pre": [
-    0.4528,
-    0.2736,
-    0.2736
-   ],
-   "lacrada": true,
-   "resultado": 0
   },
   {
    "id": 1557529,
