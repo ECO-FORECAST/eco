@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-29T03:35:00",
+  "atualizado_local": "2026-12-29T04:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-29T03:30:00",
-  "janela": "03:30 às 06:30 de 29/12",
+  "leitura_local": "2026-12-29T04:00:00",
+  "janela": "04:00 às 07:00 de 29/12",
   "estacoes": [
    {
     "cod": 1,
@@ -57,7 +57,7 @@
     "nome": "Copacabana",
     "lat": -22.98639,
     "lon": -43.18944,
-    "prob_3h": 1,
+    "prob_3h": 0,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.4
    },
@@ -306,10 +306,10 @@
    }
   ],
   "placar": {
-   "n": 16452,
+   "n": 16484,
    "dias": 17,
    "desde": "13/12/2026",
-   "chuva_pct": 9.4,
+   "chuva_pct": 9.3,
    "ganho_pct": 51.5,
    "acerto_pct": 95.1
   }
