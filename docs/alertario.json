@@ -1,18 +1,18 @@
 {
  "status": {
-  "atualizado_local": "2026-12-28T23:35:00",
+  "atualizado_local": "2026-12-29T00:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-28T23:35:00",
-  "janela": "23:35 às 02:35 de 28/12",
+  "leitura_local": "2026-12-29T00:00:00",
+  "janela": "00:00 às 03:00 de 29/12",
   "estacoes": [
    {
     "cod": 1,
     "nome": "Vidigal",
     "lat": -22.9925,
     "lon": -43.23306,
-    "prob_3h": 1,
+    "prob_3h": 0,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -39,7 +39,7 @@
     "nome": "Tijuca",
     "lat": -22.93194,
     "lon": -43.22167,
-    "prob_3h": 1,
+    "prob_3h": 0,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -66,7 +66,7 @@
     "nome": "Grajaú",
     "lat": -22.92222,
     "lon": -43.2675,
-    "prob_3h": 1,
+    "prob_3h": 0,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -84,8 +84,8 @@
     "nome": "Penha",
     "lat": -22.84444,
     "lon": -43.27528,
-    "prob_3h": null,
-    "chuva_1h_mm": null,
+    "prob_3h": 0,
+    "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
    {
@@ -102,7 +102,7 @@
     "nome": "Irajá",
     "lat": -22.82694,
     "lon": -43.33694,
-    "prob_3h": 1,
+    "prob_3h": 0,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -147,7 +147,7 @@
     "nome": "Jardim Botânico",
     "lat": -22.97278,
     "lon": -43.22389,
-    "prob_3h": 1,
+    "prob_3h": 0,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -219,7 +219,7 @@
     "nome": "Anchieta",
     "lat": -22.82694,
     "lon": -43.40333,
-    "prob_3h": 1,
+    "prob_3h": 0,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -306,11 +306,11 @@
    }
   ],
   "placar": {
-   "n": 16157,
+   "n": 16189,
    "dias": 16,
    "desde": "13/12/2026",
    "chuva_pct": 9.5,
-   "ganho_pct": 51.4,
+   "ganho_pct": 51.5,
    "acerto_pct": 95.0
   }
  }
