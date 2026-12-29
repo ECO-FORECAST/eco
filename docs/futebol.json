@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-29T19:47:01.421008-03:00",
+ "atualizado": "2026-12-29T20:02:01.110586-03:00",
  "jogos": [
   {
    "id": 1557544,
@@ -1326,7 +1326,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-29T19:30:00+00:00",
+   "data": "2026-12-29T16:30:00-03:00",
    "estadio": "Tottenham Hotspur Stadium",
    "mandante": {
     "nome": "Tottenham",
@@ -1359,7 +1359,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-29T19:30:00+00:00",
+   "data": "2026-12-29T16:30:00-03:00",
    "estadio": "MKM Stadium",
    "mandante": {
     "nome": "Hull City",
@@ -1392,7 +1392,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-29T20:15:00+00:00",
+   "data": "2026-12-29T17:15:00-03:00",
    "estadio": "Hill Dickinson Stadium",
    "mandante": {
     "nome": "Everton",
