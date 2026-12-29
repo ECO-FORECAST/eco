@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-29T18:02:01.921485-03:00",
+ "atualizado": "2026-12-29T18:17:01.824410-03:00",
  "jogos": [
   {
    "id": 1557546,
@@ -17,12 +17,12 @@
     "escudo": "escudos/51.png"
    },
    "prob": [
-    0.1592,
-    0.587,
-    0.2538
+    0.0818,
+    0.7846,
+    0.1336
    ],
    "escalacao_confirmada": true,
-   "minuto": 76,
+   "minuto": 90,
    "placar": [
     1,
     1
@@ -51,29 +51,29 @@
     "escudo": "escudos/63.png"
    },
    "prob": [
+    0.0,
     0.0001,
-    0.0045,
-    0.9954
+    0.9999
    ],
    "escalacao_confirmada": true,
-   "minuto": 72,
+   "minuto": 87,
    "placar": [
     0,
-    3
+    4
    ],
    "prob_pre": [
     0.2405,
     0.2785,
     0.481
    ],
-   "motivo": "Subiu porque o tempo passa e o Leeds segue na frente.",
-   "motivo_en": "Up: time is passing and Leeds are still ahead."
+   "motivo": "Subiu com o gol de Leeds aos 80'.",
+   "motivo_en": "Up after Leeds scored (80')."
   },
   {
    "id": 1557540,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-29T20:15:00+00:00",
    "estadio": "Hill Dickinson Stadium",
    "mandante": {
@@ -101,7 +101,9 @@
     0.5874
    ],
    "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
+   "motivo_en": "Down: time is passing and it is still level.",
+   "retrato": "0 a 0, nenhuma expulsão. Com 45 minutos pela frente, o empate ganhou força.",
+   "retrato_en": "0–0, no red cards. With 45 minutes to play, the draw has gained ground."
   },
   {
    "id": 1557544,
