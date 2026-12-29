@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-29T03:47:01.678707-03:00",
+ "atualizado": "2026-12-29T04:02:01.543672-03:00",
  "jogos": [
   {
    "id": 1557546,
@@ -1320,39 +1320,6 @@
     0.1981
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1557529,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "encerrado",
-   "data": "2026-12-27T16:00:00-03:00",
-   "estadio": "Selhurst Park",
-   "mandante": {
-    "nome": "Crystal Palace",
-    "escudo": "escudos/52.png"
-   },
-   "visitante": {
-    "nome": "Arsenal",
-    "escudo": "escudos/42.png"
-   },
-   "prob": [
-    0.1447,
-    0.249,
-    0.6064
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    1,
-    1
-   ],
-   "prob_pre": [
-    0.1398,
-    0.2479,
-    0.6122
-   ],
-   "lacrada": true,
-   "resultado": 1
   }
  ],
  "placar_eco": {
