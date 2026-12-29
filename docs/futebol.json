@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-29T16:47:01.196895-03:00",
+ "atualizado": "2026-12-29T17:02:01.530668-03:00",
  "jogos": [
   {
    "id": 1557546,
@@ -17,12 +17,12 @@
     "escudo": "escudos/51.png"
    },
    "prob": [
-    0.4984,
-    0.273,
-    0.2286
+    0.53,
+    0.2836,
+    0.1863
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     1,
     0
@@ -32,8 +32,8 @@
     0.2716,
     0.4875
    ],
-   "motivo": "Subiu com o gol de Tottenham aos 4'.",
-   "motivo_en": "Up after Tottenham scored (4')."
+   "motivo": "Subiu porque o tempo passa e o Tottenham segue na frente.",
+   "motivo_en": "Up: time is passing and Tottenham are still ahead."
   },
   {
    "id": 1557542,
@@ -51,12 +51,12 @@
     "escudo": "escudos/63.png"
    },
    "prob": [
-    0.08,
-    0.1991,
-    0.7209
+    0.0676,
+    0.2079,
+    0.7245
    ],
    "escalacao_confirmada": true,
-   "minuto": 16,
+   "minuto": 31,
    "placar": [
     0,
     1
@@ -66,8 +66,8 @@
     0.2785,
     0.481
    ],
-   "motivo": "Subiu com o gol de Leeds aos 5'.",
-   "motivo_en": "Up after Leeds scored (5')."
+   "motivo": "Subiu porque o tempo passa e o Leeds segue na frente.",
+   "motivo_en": "Up: time is passing and Leeds are still ahead."
   },
   {
    "id": 1557540,
