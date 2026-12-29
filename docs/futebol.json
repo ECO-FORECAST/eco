@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-29T16:17:02.136210-03:00",
+ "atualizado": "2026-12-29T16:32:01.084608-03:00",
  "jogos": [
   {
    "id": 1557546,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-29T19:30:00+00:00",
    "estadio": "Tottenham Hotspur Stadium",
    "mandante": {
@@ -17,17 +17,29 @@
     "escudo": "escudos/51.png"
    },
    "prob": [
+    0.2408,
+    0.2755,
+    0.4838
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.2409,
     0.2716,
     0.4875
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557542,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-29T19:30:00+00:00",
    "estadio": "MKM Stadium",
    "mandante": {
@@ -39,11 +51,23 @@
     "escudo": "escudos/63.png"
    },
    "prob": [
+    0.2403,
+    0.2805,
+    0.4792
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 1,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.2405,
     0.2785,
     0.481
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557540,
@@ -1318,6 +1342,50 @@
     0.517,
     0.2848,
     0.1981
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550260,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2027-01-05T14:30:00-03:00",
+   "estadio": "Stadio Luigi Ferraris",
+   "mandante": {
+    "nome": "Genoa",
+    "escudo": "escudos/495.png"
+   },
+   "visitante": {
+    "nome": "Monza",
+    "escudo": "escudos/1579.png"
+   },
+   "prob": [
+    0.4847,
+    0.276,
+    0.2393
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1550266,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "agendado",
+   "data": "2027-01-05T14:30:00-03:00",
+   "estadio": "Stadio Pierluigi Penzo",
+   "mandante": {
+    "nome": "Venezia",
+    "escudo": "escudos/517.png"
+   },
+   "visitante": {
+    "nome": "AS Roma",
+    "escudo": "escudos/497.png"
+   },
+   "prob": [
+    0.1579,
+    0.2566,
+    0.5855
    ],
    "escalacao_confirmada": false
   }
