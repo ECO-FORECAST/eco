@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-28T22:47:01.400653-03:00",
+ "atualizado": "2026-12-28T23:02:01.176259-03:00",
  "jogos": [
   {
    "id": 1557546,
@@ -1320,39 +1320,6 @@
     0.1981
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1557528,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "encerrado",
-   "data": "2026-12-27T11:00:00-03:00",
-   "estadio": "Coventry Building Society Arena",
-   "mandante": {
-    "nome": "Coventry",
-    "escudo": "escudos/1346.png"
-   },
-   "visitante": {
-    "nome": "Chelsea",
-    "escudo": "escudos/49.png"
-   },
-   "prob": [
-    0.2344,
-    0.2703,
-    0.4953
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    1,
-    3
-   ],
-   "prob_pre": [
-    0.2499,
-    0.2715,
-    0.4786
-   ],
-   "lacrada": true,
-   "resultado": 2
   },
   {
    "id": 1557534,
