@@ -4,8 +4,8 @@
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-28T23:30:00",
-  "janela": "23:30 às 02:30 de 28/12",
+  "leitura_local": "2026-12-28T23:35:00",
+  "janela": "23:35 às 02:35 de 28/12",
   "estacoes": [
    {
     "cod": 1,
@@ -84,8 +84,8 @@
     "nome": "Penha",
     "lat": -22.84444,
     "lon": -43.27528,
-    "prob_3h": 0,
-    "chuva_1h_mm": 0.0,
+    "prob_3h": null,
+    "chuva_1h_mm": null,
     "chuva_24h_mm": 0.0
    },
    {
