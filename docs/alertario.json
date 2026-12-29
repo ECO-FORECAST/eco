@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-28T21:35:00",
+  "atualizado_local": "2026-12-28T22:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-28T21:30:00",
-  "janela": "21:30 às 00:30 de 28/12",
+  "leitura_local": "2026-12-28T22:00:00",
+  "janela": "22:00 às 01:00 de 28/12",
   "estacoes": [
    {
     "cod": 1,
@@ -57,7 +57,7 @@
     "nome": "Copacabana",
     "lat": -22.98639,
     "lon": -43.18944,
-    "prob_3h": 1,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.4
    },
@@ -84,9 +84,9 @@
     "nome": "Penha",
     "lat": -22.84444,
     "lon": -43.27528,
-    "prob_3h": 2,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": null
+    "chuva_24h_mm": 0.0
    },
    {
     "cod": 10,
@@ -255,7 +255,7 @@
     "nome": "Alto da Boa Vista",
     "lat": -22.96583,
     "lon": -43.27833,
-    "prob_3h": 2,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -306,7 +306,7 @@
    }
   ],
   "placar": {
-   "n": 16025,
+   "n": 16059,
    "dias": 16,
    "desde": "13/12/2026",
    "chuva_pct": 9.6,
