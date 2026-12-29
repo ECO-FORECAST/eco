@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-29T17:17:01.643562-03:00",
+ "atualizado": "2026-12-29T17:32:01.517761-03:00",
  "jogos": [
   {
    "id": 1557546,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-29T19:30:00+00:00",
    "estadio": "Tottenham Hotspur Stadium",
    "mandante": {
@@ -33,13 +33,15 @@
     0.4875
    ],
    "motivo": "Caiu com o gol de Brighton aos 33'.",
-   "motivo_en": "Down after Brighton scored (33')."
+   "motivo_en": "Down after Brighton scored (33').",
+   "retrato": "1 a 1, nenhuma expulsão. Com 45 minutos pela frente, o empate ganhou força.",
+   "retrato_en": "1–1, no red cards. With 45 minutes to play, the draw has gained ground."
   },
   {
    "id": 1557542,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2026-12-29T19:30:00+00:00",
    "estadio": "MKM Stadium",
    "mandante": {
@@ -67,7 +69,9 @@
     0.481
    ],
    "motivo": "Subiu com o gol de Leeds aos 40'.",
-   "motivo_en": "Up after Leeds scored (40')."
+   "motivo_en": "Up after Leeds scored (40').",
+   "retrato": "0 a 3, nenhuma expulsão. Com 45 minutos pela frente, o Leeds chega ao 2º tempo com vantagem.",
+   "retrato_en": "0–3, no red cards. With 45 minutes to play, Leeds go into the second half ahead."
   },
   {
    "id": 1557540,
@@ -85,12 +89,12 @@
     "escudo": "escudos/50.png"
    },
    "prob": [
-    0.1554,
-    0.2597,
-    0.5849
+    0.1587,
+    0.2965,
+    0.5447
    ],
    "escalacao_confirmada": true,
-   "minuto": 1,
+   "minuto": 16,
    "placar": [
     0,
     0
