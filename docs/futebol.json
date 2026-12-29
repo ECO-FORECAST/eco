@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-29T17:47:01.566343-03:00",
+ "atualizado": "2026-12-29T18:02:01.921485-03:00",
  "jogos": [
   {
    "id": 1557546,
@@ -17,12 +17,12 @@
     "escudo": "escudos/51.png"
    },
    "prob": [
-    0.1984,
-    0.4744,
-    0.3272
+    0.1592,
+    0.587,
+    0.2538
    ],
    "escalacao_confirmada": true,
-   "minuto": 61,
+   "minuto": 76,
    "placar": [
     1,
     1
@@ -51,12 +51,12 @@
     "escudo": "escudos/63.png"
    },
    "prob": [
-    0.0006,
-    0.0108,
-    0.9886
+    0.0001,
+    0.0045,
+    0.9954
    ],
    "escalacao_confirmada": true,
-   "minuto": 57,
+   "minuto": 72,
    "placar": [
     0,
     3
@@ -66,8 +66,8 @@
     0.2785,
     0.481
    ],
-   "motivo": "Subiu com o gol de Leeds aos 40'.",
-   "motivo_en": "Up after Leeds scored (40')."
+   "motivo": "Subiu porque o tempo passa e o Leeds segue na frente.",
+   "motivo_en": "Up: time is passing and Leeds are still ahead."
   },
   {
    "id": 1557540,
@@ -85,12 +85,12 @@
     "escudo": "escudos/50.png"
    },
    "prob": [
-    0.1593,
-    0.3422,
-    0.4984
+    0.1558,
+    0.3966,
+    0.4477
    ],
    "escalacao_confirmada": true,
-   "minuto": 31,
+   "minuto": 45,
    "placar": [
     0,
     0
