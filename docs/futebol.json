@@ -1,12 +1,12 @@
 {
- "atualizado": "2026-12-29T15:02:42.636737-03:00",
+ "atualizado": "2026-12-29T15:17:01.854503-03:00",
  "jogos": [
   {
    "id": 1557546,
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-29T16:30:00-03:00",
+   "data": "2026-12-29T19:30:00+00:00",
    "estadio": "Tottenham Hotspur Stadium",
    "mandante": {
     "nome": "Tottenham",
@@ -28,7 +28,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2026-12-29T16:30:00-03:00",
+   "data": "2026-12-29T19:30:00+00:00",
    "estadio": "MKM Stadium",
    "mandante": {
     "nome": "Hull City",
