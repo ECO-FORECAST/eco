@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-29T17:35:00",
+  "atualizado_local": "2026-12-29T18:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-29T17:30:00",
-  "janela": "17:30 às 20:30 de 29/12",
+  "leitura_local": "2026-12-29T18:00:00",
+  "janela": "18:00 às 21:00 de 29/12",
   "estacoes": [
    {
     "cod": 1,
@@ -39,7 +39,7 @@
     "nome": "Tijuca",
     "lat": -22.93194,
     "lon": -43.22167,
-    "prob_3h": 4,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -48,7 +48,7 @@
     "nome": "Santa Teresa",
     "lat": -22.93167,
     "lon": -43.19639,
-    "prob_3h": 4,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -120,7 +120,7 @@
     "nome": "Piedade",
     "lat": -22.89182,
     "lon": -43.31005,
-    "prob_3h": 4,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -165,7 +165,7 @@
     "nome": "Cidade de Deus",
     "lat": -22.94556,
     "lon": -43.36278,
-    "prob_3h": 4,
+    "prob_3h": 2,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -306,7 +306,7 @@
    }
   ],
   "placar": {
-   "n": 17439,
+   "n": 17470,
    "dias": 17,
    "desde": "13/12/2026",
    "chuva_pct": 8.8,
