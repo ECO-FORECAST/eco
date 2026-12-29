@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-28T23:05:00",
+  "atualizado_local": "2026-12-28T23:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-28T23:00:00",
-  "janela": "23:00 às 02:00 de 28/12",
+  "leitura_local": "2026-12-28T23:30:00",
+  "janela": "23:30 às 02:30 de 28/12",
   "estacoes": [
    {
     "cod": 1,
@@ -147,7 +147,7 @@
     "nome": "Jardim Botânico",
     "lat": -22.97278,
     "lon": -43.22389,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -306,10 +306,10 @@
    }
   ],
   "placar": {
-   "n": 16123,
+   "n": 16157,
    "dias": 16,
    "desde": "13/12/2026",
-   "chuva_pct": 9.6,
+   "chuva_pct": 9.5,
    "ganho_pct": 51.4,
    "acerto_pct": 95.0
   }
