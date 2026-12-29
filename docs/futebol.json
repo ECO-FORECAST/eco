@@ -1,79 +1,11 @@
 {
- "atualizado": "2026-12-29T18:17:01.824410-03:00",
+ "atualizado": "2026-12-29T18:32:01.678778-03:00",
  "jogos": [
-  {
-   "id": 1557546,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-29T19:30:00+00:00",
-   "estadio": "Tottenham Hotspur Stadium",
-   "mandante": {
-    "nome": "Tottenham",
-    "escudo": "escudos/47.png"
-   },
-   "visitante": {
-    "nome": "Brighton",
-    "escudo": "escudos/51.png"
-   },
-   "prob": [
-    0.0818,
-    0.7846,
-    0.1336
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 90,
-   "placar": [
-    1,
-    1
-   ],
-   "prob_pre": [
-    0.2409,
-    0.2716,
-    0.4875
-   ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
-  },
-  {
-   "id": 1557542,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-29T19:30:00+00:00",
-   "estadio": "MKM Stadium",
-   "mandante": {
-    "nome": "Hull City",
-    "escudo": "escudos/64.png"
-   },
-   "visitante": {
-    "nome": "Leeds",
-    "escudo": "escudos/63.png"
-   },
-   "prob": [
-    0.0,
-    0.0001,
-    0.9999
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 87,
-   "placar": [
-    0,
-    4
-   ],
-   "prob_pre": [
-    0.2405,
-    0.2785,
-    0.481
-   ],
-   "motivo": "Subiu com o gol de Leeds aos 80'.",
-   "motivo_en": "Up after Leeds scored (80')."
-  },
   {
    "id": 1557540,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-29T20:15:00+00:00",
    "estadio": "Hill Dickinson Stadium",
    "mandante": {
@@ -85,12 +17,12 @@
     "escudo": "escudos/50.png"
    },
    "prob": [
-    0.1558,
-    0.3966,
-    0.4477
+    0.1477,
+    0.4565,
+    0.3958
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 57,
    "placar": [
     0,
     0
@@ -101,9 +33,7 @@
     0.5874
    ],
    "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level.",
-   "retrato": "0 a 0, nenhuma expulsão. Com 45 minutos pela frente, o empate ganhou força.",
-   "retrato_en": "0–0, no red cards. With 45 minutes to play, the draw has gained ground."
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1557544,
@@ -275,9 +205,9 @@
     "escudo": "escudos/45.png"
    },
    "prob": [
-    0.5971,
-    0.2441,
-    0.1588
+    0.6281,
+    0.234,
+    0.1379
    ],
    "escalacao_confirmada": false
   },
@@ -319,9 +249,9 @@
     "escudo": "escudos/33.png"
    },
    "prob": [
-    0.6876,
-    0.2169,
-    0.0954
+    0.6522,
+    0.23,
+    0.1178
    ],
    "escalacao_confirmada": false
   },
@@ -495,9 +425,9 @@
     "escudo": "escudos/64.png"
    },
    "prob": [
-    0.4629,
-    0.2742,
-    0.2629
+    0.5233,
+    0.2679,
+    0.2088
    ],
    "escalacao_confirmada": false
   },
@@ -1023,9 +953,9 @@
     "escudo": "escudos/47.png"
    },
    "prob": [
-    0.6155,
-    0.2272,
-    0.1572
+    0.6168,
+    0.2287,
+    0.1545
    ],
    "escalacao_confirmada": false
   },
@@ -1424,12 +1354,78 @@
     0.1274
    ],
    "escalacao_confirmada": false
+  },
+  {
+   "id": 1557546,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-29T19:30:00+00:00",
+   "estadio": "Tottenham Hotspur Stadium",
+   "mandante": {
+    "nome": "Tottenham",
+    "escudo": "escudos/47.png"
+   },
+   "visitante": {
+    "nome": "Brighton",
+    "escudo": "escudos/51.png"
+   },
+   "prob": [
+    0.2409,
+    0.2716,
+    0.4875
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    1,
+    1
+   ],
+   "prob_pre": [
+    0.2419,
+    0.2696,
+    0.4886
+   ],
+   "lacrada": true,
+   "resultado": 1
+  },
+  {
+   "id": 1557542,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-29T19:30:00+00:00",
+   "estadio": "MKM Stadium",
+   "mandante": {
+    "nome": "Hull City",
+    "escudo": "escudos/64.png"
+   },
+   "visitante": {
+    "nome": "Leeds",
+    "escudo": "escudos/63.png"
+   },
+   "prob": [
+    0.2405,
+    0.2785,
+    0.481
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    0,
+    5
+   ],
+   "prob_pre": [
+    0.2674,
+    0.2772,
+    0.4554
+   ],
+   "lacrada": true,
+   "resultado": 2
   }
  ],
  "placar_eco": {
-  "jogos": 49,
-  "acerto": 0.633,
-  "rps": 0.182,
+  "jogos": 51,
+  "acerto": 0.627,
+  "rps": 0.1814,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
@@ -1438,8 +1434,8 @@
     "acerto": 0.75
    },
    "media": {
-    "jogos": 26,
-    "acerto": 0.654
+    "jogos": 28,
+    "acerto": 0.643
    },
    "baixa": {
     "jogos": 11,
@@ -1447,8 +1443,8 @@
    }
   },
   "t15": {
-   "jogos": 49,
-   "acerto": 0.633
+   "jogos": 51,
+   "acerto": 0.627
   }
  },
  "modelo": {
