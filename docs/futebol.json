@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-29T17:32:01.517761-03:00",
+ "atualizado": "2026-12-29T17:47:01.566343-03:00",
  "jogos": [
   {
    "id": 1557546,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-29T19:30:00+00:00",
    "estadio": "Tottenham Hotspur Stadium",
    "mandante": {
@@ -17,12 +17,12 @@
     "escudo": "escudos/51.png"
    },
    "prob": [
-    0.221,
-    0.3961,
-    0.383
+    0.1984,
+    0.4744,
+    0.3272
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 61,
    "placar": [
     1,
     1
@@ -32,16 +32,14 @@
     0.2716,
     0.4875
    ],
-   "motivo": "Caiu com o gol de Brighton aos 33'.",
-   "motivo_en": "Down after Brighton scored (33').",
-   "retrato": "1 a 1, nenhuma expulsão. Com 45 minutos pela frente, o empate ganhou força.",
-   "retrato_en": "1–1, no red cards. With 45 minutes to play, the draw has gained ground."
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1557542,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-29T19:30:00+00:00",
    "estadio": "MKM Stadium",
    "mandante": {
@@ -53,12 +51,12 @@
     "escudo": "escudos/63.png"
    },
    "prob": [
-    0.0014,
-    0.0163,
-    0.9823
+    0.0006,
+    0.0108,
+    0.9886
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 57,
    "placar": [
     0,
     3
@@ -69,9 +67,7 @@
     0.481
    ],
    "motivo": "Subiu com o gol de Leeds aos 40'.",
-   "motivo_en": "Up after Leeds scored (40').",
-   "retrato": "0 a 3, nenhuma expulsão. Com 45 minutos pela frente, o Leeds chega ao 2º tempo com vantagem.",
-   "retrato_en": "0–3, no red cards. With 45 minutes to play, Leeds go into the second half ahead."
+   "motivo_en": "Up after Leeds scored (40')."
   },
   {
    "id": 1557540,
@@ -89,12 +85,12 @@
     "escudo": "escudos/50.png"
    },
    "prob": [
-    0.1587,
-    0.2965,
-    0.5447
+    0.1593,
+    0.3422,
+    0.4984
    ],
    "escalacao_confirmada": true,
-   "minuto": 16,
+   "minuto": 31,
    "placar": [
     0,
     0
@@ -104,8 +100,8 @@
     0.2575,
     0.5874
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1557544,
