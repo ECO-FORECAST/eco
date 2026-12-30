@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-30T17:47:01.719151-03:00",
+ "atualizado": "2026-12-30T18:02:01.622337-03:00",
  "jogos": [
   {
    "id": 1557544,
@@ -17,14 +17,14 @@
     "escudo": "escudos/746.png"
    },
    "prob": [
-    0.7852,
-    0.1756,
-    0.0392
+    0.9692,
+    0.0282,
+    0.0027
    ],
    "escalacao_confirmada": true,
-   "minuto": 58,
+   "minuto": 73,
    "placar": [
-    1,
+    2,
     0
    ],
    "prob_pre": [
@@ -32,8 +32,8 @@
     0.2419,
     0.1883
    ],
-   "motivo": "Subiu porque o tempo passa e o Manchester United segue na frente.",
-   "motivo_en": "Up: time is passing and Manchester United are still ahead."
+   "motivo": "Subiu com o gol de Manchester United aos 67'.",
+   "motivo_en": "Up after Manchester United scored (67')."
   },
   {
    "id": 1557545,
@@ -51,23 +51,23 @@
     "escudo": "escudos/65.png"
    },
    "prob": [
-    0.763,
-    0.1931,
-    0.0439
+    0.2622,
+    0.5672,
+    0.1707
    ],
    "escalacao_confirmada": true,
-   "minuto": 58,
+   "minuto": 73,
    "placar": [
     2,
-    1
+    2
    ],
    "prob_pre": [
     0.4814,
     0.279,
     0.2395
    ],
-   "motivo": "Subiu com o gol de Nottingham Forest aos 49'.",
-   "motivo_en": "Up after Nottingham Forest scored (49')."
+   "motivo": "Caiu com o gol de Nottingham Forest aos 62'.",
+   "motivo_en": "Down after Nottingham Forest scored (62')."
   },
   {
    "id": 1557541,
@@ -85,12 +85,12 @@
     "escudo": "escudos/42.png"
    },
    "prob": [
-    0.0188,
-    0.1489,
-    0.8322
+    0.0098,
+    0.1289,
+    0.8613
    ],
    "escalacao_confirmada": true,
-   "minuto": 59,
+   "minuto": 74,
    "placar": [
     1,
     2
@@ -100,8 +100,8 @@
     0.2351,
     0.6314
    ],
-   "motivo": "Subiu com o gol de Arsenal aos 41'.",
-   "motivo_en": "Up after Arsenal scored (41')."
+   "motivo": "Subiu porque o tempo passa e o Arsenal segue na frente.",
+   "motivo_en": "Up: time is passing and Arsenal are still ahead."
   },
   {
    "id": 1557539,
@@ -119,12 +119,12 @@
     "escudo": "escudos/35.png"
    },
    "prob": [
-    0.2236,
-    0.4464,
-    0.3301
+    0.1912,
+    0.534,
+    0.2747
    ],
    "escalacao_confirmada": true,
-   "minuto": 53,
+   "minuto": 68,
    "placar": [
     0,
     0
@@ -153,12 +153,12 @@
     "escudo": "escudos/55.png"
    },
    "prob": [
-    0.0489,
-    0.2163,
-    0.7347
+    0.0201,
+    0.1556,
+    0.8242
    ],
    "escalacao_confirmada": true,
-   "minuto": 57,
+   "minuto": 72,
    "placar": [
     1,
     2
@@ -168,8 +168,8 @@
     0.2605,
     0.4877
    ],
-   "motivo": "Subiu com o gol de Brentford aos 45'.",
-   "motivo_en": "Up after Brentford scored (45')."
+   "motivo": "Subiu com a expulsão de um jogador de Coventry aos 66'.",
+   "motivo_en": "Up after Coventry had a player sent off (66')."
   },
   {
    "id": 1557543,
@@ -187,23 +187,23 @@
     "escudo": "escudos/49.png"
    },
    "prob": [
-    0.1779,
-    0.3269,
-    0.4952
+    0.0396,
+    0.1783,
+    0.7821
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     0,
-    0
+    1
    ],
    "prob_pre": [
     0.1729,
     0.2438,
     0.5833
    ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
+   "motivo": "Subiu com o gol de Chelsea aos 37'.",
+   "motivo_en": "Up after Chelsea scored (37')."
   },
   {
    "id": 1557537,
@@ -221,12 +221,12 @@
     "escudo": "escudos/40.png"
    },
    "prob": [
-    0.8399,
-    0.1183,
-    0.0418
+    0.6941,
+    0.2005,
+    0.1053
    ],
    "escalacao_confirmada": true,
-   "minuto": 31,
+   "minuto": 45,
    "placar": [
     2,
     0
@@ -236,8 +236,8 @@
     0.2852,
     0.3642
    ],
-   "motivo": "Subiu com o gol de Aston Villa aos 26'.",
-   "motivo_en": "Up after Aston Villa scored (26')."
+   "motivo": "Subiu com a expulsão de um jogador de Aston Villa aos 40'.",
+   "motivo_en": "Up after Aston Villa had a player sent off (40')."
   },
   {
    "id": 1557552,
