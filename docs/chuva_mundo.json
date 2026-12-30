@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-30T20:54+00:00",
+ "atualizado": "2026-12-30T21:53+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -11,10 +11,10 @@
    "icao": "KJFK",
    "prob_3h": 1,
    "chovendo": false,
-   "temp": 7,
-   "hora_local": "15:51",
-   "boletim": "METAR KJFK 302051Z 30012KT 10SM FEW050 FEW250 07/M07 A2997 RMK AO2 SLP148 T00671067 53021",
-   "atualizado": "2026-12-30T20:51+00:00",
+   "temp": 6,
+   "hora_local": "16:51",
+   "boletim": "METAR KJFK 302151Z 31015KT 10SM FEW050 FEW250 06/M08 A3001 RMK AO2 SLP160 T00561078",
+   "atualizado": "2026-12-30T21:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 191,
-    "acerto": 0.942,
-    "brier": 0.0429
+    "n": 192,
+    "acerto": 0.943,
+    "brier": 0.0427
    }
   },
   {
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 83,
-   "chovendo": true,
-   "temp": 8,
-   "hora_local": "21:30",
-   "boletim": "METAR LFPG 302030Z 25012KT 6000 RA SCT005 BKN040 08/07 Q1002 BECMG CAVOK",
-   "atualizado": "2026-12-30T20:30+00:00",
+   "prob_3h": 43,
+   "chovendo": false,
+   "temp": 7,
+   "hora_local": "22:30",
+   "boletim": "METAR LFPG 302130Z 24011KT CAVOK 07/06 Q1001 NOSIG",
+   "atualizado": "2026-12-30T21:30+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 209,
-    "acerto": 0.823,
-    "brier": 0.1514
+    "n": 210,
+    "acerto": 0.824,
+    "brier": 0.1508
    }
   },
   {
@@ -65,12 +65,12 @@
    "nome_en": "Tokyo",
    "aeroporto": "Haneda",
    "icao": "RJTT",
-   "prob_3h": 9,
+   "prob_3h": 8,
    "chovendo": false,
-   "temp": 6,
-   "hora_local": "05:30",
-   "boletim": "METAR RJTT 302030Z 36010KT 9999 SCT028 BKN120 06/M00 Q1020 NOSIG",
-   "atualizado": "2026-12-30T20:30+00:00",
+   "temp": 5,
+   "hora_local": "06:30",
+   "boletim": "METAR RJTT 302130Z 35007KT 9999 FEW030 BKN120 05/M01 Q1020 NOSIG",
+   "atualizado": "2026-12-30T21:30+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 210,
+    "n": 211,
     "acerto": 0.886,
-    "brier": 0.0952
+    "brier": 0.0949
    }
   }
  ]
