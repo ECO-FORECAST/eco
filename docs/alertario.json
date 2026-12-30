@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-30T15:35:00",
+  "atualizado_local": "2026-12-30T16:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-30T15:30:00",
-  "janela": "15:30 às 18:30 de 30/12",
+  "leitura_local": "2026-12-30T16:00:00",
+  "janela": "16:00 às 19:00 de 30/12",
   "estacoes": [
    {
     "cod": 1,
@@ -39,8 +39,8 @@
     "nome": "Tijuca",
     "lat": -22.93194,
     "lon": -43.22167,
-    "prob_3h": 4,
-    "chuva_1h_mm": 0.0,
+    "prob_3h": null,
+    "chuva_1h_mm": null,
     "chuva_24h_mm": 0.0
    },
    {
@@ -86,7 +86,7 @@
     "lon": -43.27528,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": null
+    "chuva_24h_mm": 0.0
    },
    {
     "cod": 10,
@@ -129,7 +129,7 @@
     "nome": "Jacarepaguá/Tanque",
     "lat": -22.9125,
     "lon": -43.36472,
-    "prob_3h": 4,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -237,7 +237,7 @@
     "nome": "Campo Grande",
     "lat": -22.90361,
     "lon": -43.56194,
-    "prob_3h": 4,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -306,12 +306,12 @@
    }
   ],
   "placar": {
-   "n": 19005,
+   "n": 19038,
    "dias": 18,
    "desde": "13/12/2026",
    "chuva_pct": 8.1,
    "ganho_pct": 52.0,
-   "acerto_pct": 95.7
+   "acerto_pct": 95.8
   }
  }
 }
