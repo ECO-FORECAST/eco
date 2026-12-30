@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-30T17:32:01.543492-03:00",
+ "atualizado": "2026-12-30T17:47:01.719151-03:00",
  "jogos": [
   {
    "id": 1557544,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-30T19:30:00+00:00",
    "estadio": "Old Trafford",
    "mandante": {
@@ -17,12 +17,12 @@
     "escudo": "escudos/746.png"
    },
    "prob": [
-    0.7719,
-    0.1771,
-    0.051
+    0.7852,
+    0.1756,
+    0.0392
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 58,
    "placar": [
     1,
     0
@@ -33,15 +33,13 @@
     0.1883
    ],
    "motivo": "Subiu porque o tempo passa e o Manchester United segue na frente.",
-   "motivo_en": "Up: time is passing and Manchester United are still ahead.",
-   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Manchester United chega ao 2º tempo com vantagem.",
-   "retrato_en": "1–0, no red cards. With 45 minutes to play, Manchester United go into the second half ahead."
+   "motivo_en": "Up: time is passing and Manchester United are still ahead."
   },
   {
    "id": 1557545,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-30T19:30:00+00:00",
    "estadio": "St James' Park",
    "mandante": {
@@ -53,31 +51,29 @@
     "escudo": "escudos/65.png"
    },
    "prob": [
-    0.9219,
-    0.0651,
-    0.013
+    0.763,
+    0.1931,
+    0.0439
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 58,
    "placar": [
     2,
-    0
+    1
    ],
    "prob_pre": [
     0.4814,
     0.279,
     0.2395
    ],
-   "motivo": "Subiu porque o tempo passa e o Newcastle segue na frente.",
-   "motivo_en": "Up: time is passing and Newcastle are still ahead.",
-   "retrato": "2 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Newcastle chega ao 2º tempo com vantagem.",
-   "retrato_en": "2–0, no red cards. With 45 minutes to play, Newcastle go into the second half ahead."
+   "motivo": "Subiu com o gol de Nottingham Forest aos 49'.",
+   "motivo_en": "Up after Nottingham Forest scored (49')."
   },
   {
    "id": 1557541,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-30T19:30:00+00:00",
    "estadio": "Craven Cottage",
    "mandante": {
@@ -89,12 +85,12 @@
     "escudo": "escudos/42.png"
    },
    "prob": [
-    0.0259,
-    0.1506,
-    0.8234
+    0.0188,
+    0.1489,
+    0.8322
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 59,
    "placar": [
     1,
     2
@@ -105,15 +101,13 @@
     0.6314
    ],
    "motivo": "Subiu com o gol de Arsenal aos 41'.",
-   "motivo_en": "Up after Arsenal scored (41').",
-   "retrato": "1 a 2, nenhuma expulsão. Com 45 minutos pela frente, o Arsenal chega ao 2º tempo com vantagem.",
-   "retrato_en": "1–2, no red cards. With 45 minutes to play, Arsenal go into the second half ahead."
+   "motivo_en": "Up after Arsenal scored (41')."
   },
   {
    "id": 1557539,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-30T19:30:00+00:00",
    "estadio": "Selhurst Park",
    "mandante": {
@@ -125,12 +119,12 @@
     "escudo": "escudos/35.png"
    },
    "prob": [
-    0.2352,
-    0.4112,
-    0.3536
+    0.2236,
+    0.4464,
+    0.3301
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 53,
    "placar": [
     0,
     0
@@ -141,15 +135,13 @@
     0.4471
    ],
    "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level.",
-   "retrato": "0 a 0, nenhuma expulsão. Com 45 minutos pela frente, o empate ganhou força.",
-   "retrato_en": "0–0, no red cards. With 45 minutes to play, the draw has gained ground."
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1557538,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-30T19:30:00+00:00",
    "estadio": "Coventry Building Society Arena",
    "mandante": {
@@ -161,12 +153,12 @@
     "escudo": "escudos/55.png"
    },
    "prob": [
-    0.0647,
-    0.2176,
-    0.7177
+    0.0489,
+    0.2163,
+    0.7347
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 57,
    "placar": [
     1,
     2
@@ -177,9 +169,7 @@
     0.4877
    ],
    "motivo": "Subiu com o gol de Brentford aos 45'.",
-   "motivo_en": "Up after Brentford scored (45').",
-   "retrato": "1 a 2, nenhuma expulsão. Com 45 minutos pela frente, o Brentford chega ao 2º tempo com vantagem.",
-   "retrato_en": "1–2, no red cards. With 45 minutes to play, Brentford go into the second half ahead."
+   "motivo_en": "Up after Brentford scored (45')."
   },
   {
    "id": 1557543,
@@ -197,12 +187,12 @@
     "escudo": "escudos/49.png"
    },
    "prob": [
-    0.1771,
-    0.283,
-    0.5399
+    0.1779,
+    0.3269,
+    0.4952
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     0,
     0
@@ -212,8 +202,8 @@
     0.2438,
     0.5833
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1557537,
@@ -231,14 +221,14 @@
     "escudo": "escudos/40.png"
    },
    "prob": [
-    0.3355,
-    0.3176,
-    0.3468
+    0.8399,
+    0.1183,
+    0.0418
    ],
    "escalacao_confirmada": true,
-   "minuto": 16,
+   "minuto": 31,
    "placar": [
-    0,
+    2,
     0
    ],
    "prob_pre": [
@@ -246,8 +236,8 @@
     0.2852,
     0.3642
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu com o gol de Aston Villa aos 26'.",
+   "motivo_en": "Up after Aston Villa scored (26')."
   },
   {
    "id": 1557552,
