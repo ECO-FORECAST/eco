@@ -1,40 +1,6 @@
 {
- "atualizado": "2026-12-30T19:17:01.958541-03:00",
+ "atualizado": "2026-12-30T19:32:00.741671-03:00",
  "jogos": [
-  {
-   "id": 1557537,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-30T20:15:00+00:00",
-   "estadio": "Villa Park",
-   "mandante": {
-    "nome": "Aston Villa",
-    "escudo": "escudos/66.png"
-   },
-   "visitante": {
-    "nome": "Liverpool",
-    "escudo": "escudos/40.png"
-   },
-   "prob": [
-    0.0,
-    0.0004,
-    0.9996
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 90,
-   "placar": [
-    2,
-    5
-   ],
-   "prob_pre": [
-    0.3506,
-    0.2852,
-    0.3642
-   ],
-   "motivo": "Subiu com o gol de Liverpool aos 89'.",
-   "motivo_en": "Up after Liverpool scored (89')."
-  },
   {
    "id": 1557552,
    "liga": 39,
@@ -183,9 +149,9 @@
     "escudo": "escudos/1346.png"
    },
    "prob": [
-    0.7889,
-    0.1605,
-    0.0506
+    0.8095,
+    0.1497,
+    0.0409
    ],
    "escalacao_confirmada": false
   },
@@ -359,9 +325,9 @@
     "escudo": "escudos/66.png"
    },
    "prob": [
-    0.4455,
-    0.2669,
-    0.2876
+    0.4817,
+    0.2637,
+    0.2545
    ],
    "escalacao_confirmada": false
   },
@@ -1217,9 +1183,9 @@
     "escudo": "escudos/66.png"
    },
    "prob": [
-    0.2728,
-    0.274,
-    0.4531
+    0.3051,
+    0.2801,
+    0.4148
    ],
    "escalacao_confirmada": false
   },
@@ -1305,9 +1271,9 @@
     "escudo": "escudos/40.png"
    },
    "prob": [
-    0.1795,
-    0.2555,
-    0.565
+    0.1522,
+    0.2384,
+    0.6093
    ],
    "escalacao_confirmada": false
   },
@@ -1651,12 +1617,45 @@
    ],
    "lacrada": true,
    "resultado": 2
+  },
+  {
+   "id": 1557537,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-30T20:15:00+00:00",
+   "estadio": "Villa Park",
+   "mandante": {
+    "nome": "Aston Villa",
+    "escudo": "escudos/66.png"
+   },
+   "visitante": {
+    "nome": "Liverpool",
+    "escudo": "escudos/40.png"
+   },
+   "prob": [
+    0.3506,
+    0.2852,
+    0.3642
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    2,
+    5
+   ],
+   "prob_pre": [
+    0.3487,
+    0.2863,
+    0.365
+   ],
+   "lacrada": true,
+   "resultado": 2
   }
  ],
  "placar_eco": {
-  "jogos": 58,
-  "acerto": 0.638,
-  "rps": 0.1754,
+  "jogos": 59,
+  "acerto": 0.644,
+  "rps": 0.1768,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
@@ -1669,13 +1668,13 @@
     "acerto": 0.636
    },
    "baixa": {
-    "jogos": 11,
-    "acerto": 0.455
+    "jogos": 12,
+    "acerto": 0.5
    }
   },
   "t15": {
-   "jogos": 58,
-   "acerto": 0.638
+   "jogos": 59,
+   "acerto": 0.644
   }
  },
  "modelo": {
