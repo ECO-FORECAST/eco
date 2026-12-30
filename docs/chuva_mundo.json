@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-30T11:52+00:00",
+ "atualizado": "2026-12-30T13:11+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -9,12 +9,12 @@
    "nome_en": "New York",
    "aeroporto": "JFK",
    "icao": "KJFK",
-   "prob_3h": 78,
+   "prob_3h": 18,
    "chovendo": false,
-   "temp": 1,
-   "hora_local": "05:51",
-   "boletim": "METAR KJFK 301051Z 27006KT 5SM -SN BR BKN007 OVC016 01/00 A2985 RMK AO2 VIS 2 1/2 W SLP108 P0005 T00060000 $",
-   "atualizado": "2026-12-30T10:51+00:00",
+   "temp": 2,
+   "hora_local": "07:51",
+   "boletim": "METAR KJFK 301251Z 30009KT 10SM FEW011 BKN027 BKN060 02/00 A2989 RMK AO2 SLP121 T00220000 $",
+   "atualizado": "2026-12-30T12:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 185,
+    "n": 186,
     "acerto": 0.941,
-    "brier": 0.0425
+    "brier": 0.0426
    }
   },
   {
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 93,
+   "prob_3h": 97,
    "chovendo": true,
    "temp": 9,
-   "hora_local": "12:30",
-   "boletim": "METAR LFPG 301130Z 21016KT 3000 RA OVC008 09/09 Q1008 BECMG 21015G25KT",
-   "atualizado": "2026-12-30T11:30+00:00",
+   "hora_local": "14:00",
+   "boletim": "METAR LFPG 301300Z 21017KT 5000 RA OVC007 09/09 Q1006 BECMG 21015G25KT",
+   "atualizado": "2026-12-30T13:00+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 201,
-    "acerto": 0.816,
-    "brier": 0.1572
+    "n": 202,
+    "acerto": 0.817,
+    "brier": 0.1564
    }
   },
   {
@@ -68,9 +68,9 @@
    "prob_3h": 5,
    "chovendo": false,
    "temp": 9,
-   "hora_local": "20:30",
-   "boletim": "METAR RJTT 301130Z 09006KT 9999 BKN045 09/M01 Q1023 BECMG TL1300 04008KT",
-   "atualizado": "2026-12-30T11:30+00:00",
+   "hora_local": "22:00",
+   "boletim": "METAR RJTT 301300Z 09007KT 9999 BKN045 09/M01 Q1023 BECMG TL1400 01008KT",
+   "atualizado": "2026-12-30T13:00+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 202,
-    "acerto": 0.896,
-    "brier": 0.0852
+    "n": 203,
+    "acerto": 0.897,
+    "brier": 0.0848
    }
   }
  ]
