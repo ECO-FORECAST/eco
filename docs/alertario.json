@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2026-12-30T12:35:00",
+  "atualizado_local": "2026-12-30T13:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-30T12:30:00",
-  "janela": "12:30 às 15:30 de 30/12",
+  "leitura_local": "2026-12-30T13:00:00",
+  "janela": "13:00 às 16:00 de 30/12",
   "estacoes": [
    {
     "cod": 1,
@@ -86,7 +86,7 @@
     "lon": -43.27528,
     "prob_3h": 0,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": null
+    "chuva_24h_mm": 0.0
    },
    {
     "cod": 10,
@@ -102,7 +102,7 @@
     "nome": "Irajá",
     "lat": -22.82694,
     "lon": -43.33694,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -111,7 +111,7 @@
     "nome": "Bangu",
     "lat": -22.88028,
     "lon": -43.46583,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -201,7 +201,7 @@
     "nome": "Santa Cruz",
     "lat": -22.90944,
     "lon": -43.68444,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -219,7 +219,7 @@
     "nome": "Anchieta",
     "lat": -22.82694,
     "lon": -43.40333,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -264,7 +264,7 @@
     "nome": "Av. Brasil/Mendanha",
     "lat": -22.85694,
     "lon": -43.54111,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -306,7 +306,7 @@
    }
   ],
   "placar": {
-   "n": 18807,
+   "n": 18840,
    "dias": 18,
    "desde": "13/12/2026",
    "chuva_pct": 8.2,
