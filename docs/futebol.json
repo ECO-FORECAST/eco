@@ -1,40 +1,6 @@
 {
- "atualizado": "2026-12-30T19:02:01.792571-03:00",
+ "atualizado": "2026-12-30T19:17:01.958541-03:00",
  "jogos": [
-  {
-   "id": 1557543,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-30T20:15:00+00:00",
-   "estadio": "Portman Road Stadium",
-   "mandante": {
-    "nome": "Ipswich",
-    "escudo": "escudos/57.png"
-   },
-   "visitante": {
-    "nome": "Chelsea",
-    "escudo": "escudos/49.png"
-   },
-   "prob": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 90,
-   "placar": [
-    0,
-    4
-   ],
-   "prob_pre": [
-    0.1729,
-    0.2438,
-    0.5833
-   ],
-   "motivo": "Subiu com o gol de Chelsea aos 83'.",
-   "motivo_en": "Up after Chelsea scored (83')."
-  },
   {
    "id": 1557537,
    "liga": 39,
@@ -51,23 +17,23 @@
     "escudo": "escudos/40.png"
    },
    "prob": [
-    0.0136,
-    0.1553,
-    0.8311
+    0.0,
+    0.0004,
+    0.9996
    ],
    "escalacao_confirmada": true,
-   "minuto": 82,
+   "minuto": 90,
    "placar": [
     2,
-    3
+    5
    ],
    "prob_pre": [
     0.3506,
     0.2852,
     0.3642
    ],
-   "motivo": "Subiu com o gol de Liverpool aos 71'.",
-   "motivo_en": "Up after Liverpool scored (71')."
+   "motivo": "Subiu com o gol de Liverpool aos 89'.",
+   "motivo_en": "Up after Liverpool scored (89')."
   },
   {
    "id": 1557552,
@@ -239,9 +205,9 @@
     "escudo": "escudos/57.png"
    },
    "prob": [
-    0.8643,
-    0.1101,
-    0.0256
+    0.8672,
+    0.1081,
+    0.0247
    ],
    "escalacao_confirmada": false
   },
@@ -679,9 +645,9 @@
     "escudo": "escudos/34.png"
    },
    "prob": [
-    0.483,
-    0.2697,
-    0.2473
+    0.5276,
+    0.2642,
+    0.2081
    ],
    "escalacao_confirmada": false
   },
@@ -1652,18 +1618,51 @@
    ],
    "lacrada": true,
    "resultado": 2
+  },
+  {
+   "id": 1557543,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-30T20:15:00+00:00",
+   "estadio": "Portman Road Stadium",
+   "mandante": {
+    "nome": "Ipswich",
+    "escudo": "escudos/57.png"
+   },
+   "visitante": {
+    "nome": "Chelsea",
+    "escudo": "escudos/49.png"
+   },
+   "prob": [
+    0.1729,
+    0.2438,
+    0.5833
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    0,
+    4
+   ],
+   "prob_pre": [
+    0.149,
+    0.2381,
+    0.6129
+   ],
+   "lacrada": true,
+   "resultado": 2
   }
  ],
  "placar_eco": {
-  "jogos": 57,
-  "acerto": 0.632,
-  "rps": 0.1769,
+  "jogos": 58,
+  "acerto": 0.638,
+  "rps": 0.1754,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
    "alta": {
-    "jogos": 13,
-    "acerto": 0.769
+    "jogos": 14,
+    "acerto": 0.786
    },
    "media": {
     "jogos": 33,
@@ -1675,8 +1674,8 @@
    }
   },
   "t15": {
-   "jogos": 57,
-   "acerto": 0.632
+   "jogos": 58,
+   "acerto": 0.638
   }
  },
  "modelo": {
