@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-30T20:32:01.414574-03:00",
+ "atualizado": "2026-12-30T20:47:01.533931-03:00",
  "jogos": [
   {
    "id": 1557552,
@@ -1425,7 +1425,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-30T19:30:00+00:00",
+   "data": "2026-12-30T16:30:00-03:00",
    "estadio": "Old Trafford",
    "mandante": {
     "nome": "Manchester United",
@@ -1458,7 +1458,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-30T19:30:00+00:00",
+   "data": "2026-12-30T16:30:00-03:00",
    "estadio": "St James' Park",
    "mandante": {
     "nome": "Newcastle",
@@ -1491,7 +1491,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-30T19:30:00+00:00",
+   "data": "2026-12-30T16:30:00-03:00",
    "estadio": "Craven Cottage",
    "mandante": {
     "nome": "Fulham",
@@ -1524,7 +1524,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-30T19:30:00+00:00",
+   "data": "2026-12-30T16:30:00-03:00",
    "estadio": "Selhurst Park",
    "mandante": {
     "nome": "Crystal Palace",
@@ -1557,7 +1557,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-30T19:30:00+00:00",
+   "data": "2026-12-30T16:30:00-03:00",
    "estadio": "Coventry Building Society Arena",
    "mandante": {
     "nome": "Coventry",
@@ -1590,7 +1590,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-30T20:15:00+00:00",
+   "data": "2026-12-30T17:15:00-03:00",
    "estadio": "Portman Road Stadium",
    "mandante": {
     "nome": "Ipswich",
@@ -1623,7 +1623,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2026-12-30T20:15:00+00:00",
+   "data": "2026-12-30T17:15:00-03:00",
    "estadio": "Villa Park",
    "mandante": {
     "nome": "Aston Villa",
