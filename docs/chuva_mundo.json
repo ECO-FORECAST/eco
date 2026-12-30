@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-30T01:17+00:00",
+ "atualizado": "2026-12-30T02:14+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -9,12 +9,12 @@
    "nome_en": "New York",
    "aeroporto": "JFK",
    "icao": "KJFK",
-   "prob_3h": 2,
+   "prob_3h": 7,
    "chovendo": false,
    "temp": 5,
-   "hora_local": "19:51",
-   "boletim": "METAR KJFK 300051Z 34008KT 10SM SCT036 05/M02 A2984 RMK AO2 SLP104 T00501017 $",
-   "atualizado": "2026-12-30T00:51+00:00",
+   "hora_local": "20:51",
+   "boletim": "METAR KJFK 300151Z 35006KT 10SM BKN041 05/M01 A2983 RMK AO2 SLP102 T00501011 $",
+   "atualizado": "2026-12-30T01:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 176,
+    "n": 177,
     "acerto": 0.955,
-    "brier": 0.0332
+    "brier": 0.033
    }
   },
   {
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 90,
-   "chovendo": true,
-   "temp": 9,
-   "hora_local": "02:00",
-   "boletim": "METAR LFPG 300100Z 21013KT 8000 -DZ BKN007 OVC013 09/08 Q1017 NOSIG",
-   "atualizado": "2026-12-30T01:00+00:00",
+   "prob_3h": 69,
+   "chovendo": false,
+   "temp": 10,
+   "hora_local": "03:00",
+   "boletim": "METAR LFPG 300200Z 22013KT 9999 BKN011 OVC016 10/08 Q1016 NOSIG",
+   "atualizado": "2026-12-30T02:00+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,8 +54,8 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 191,
-    "acerto": 0.806,
+    "n": 192,
+    "acerto": 0.807,
     "brier": 0.1615
    }
   },
@@ -65,12 +65,12 @@
    "nome_en": "Tokyo",
    "aeroporto": "Haneda",
    "icao": "RJTT",
-   "prob_3h": 1,
+   "prob_3h": 2,
    "chovendo": false,
    "temp": 9,
-   "hora_local": "10:00",
-   "boletim": "METAR RJTT 300100Z 01009KT 9999 FEW030 09/M03 Q1024 NOSIG",
-   "atualizado": "2026-12-30T01:00+00:00",
+   "hora_local": "11:00",
+   "boletim": "METAR RJTT 300200Z 01010KT 9999 FEW030 09/M04 Q1023 NOSIG",
+   "atualizado": "2026-12-30T02:00+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 192,
+    "n": 193,
     "acerto": 0.891,
-    "brier": 0.0896
+    "brier": 0.0892
    }
   }
  ]
