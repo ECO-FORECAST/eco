@@ -1,181 +1,11 @@
 {
- "atualizado": "2026-12-30T18:17:01.748576-03:00",
+ "atualizado": "2026-12-30T18:32:01.834822-03:00",
  "jogos": [
-  {
-   "id": 1557544,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-30T19:30:00+00:00",
-   "estadio": "Old Trafford",
-   "mandante": {
-    "nome": "Manchester United",
-    "escudo": "escudos/33.png"
-   },
-   "visitante": {
-    "nome": "Sunderland",
-    "escudo": "escudos/746.png"
-   },
-   "prob": [
-    0.9933,
-    0.0065,
-    0.0002
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 88,
-   "placar": [
-    2,
-    0
-   ],
-   "prob_pre": [
-    0.5699,
-    0.2419,
-    0.1883
-   ],
-   "motivo": "Subiu porque o tempo passa e o Manchester United segue na frente.",
-   "motivo_en": "Up: time is passing and Manchester United are still ahead."
-  },
-  {
-   "id": 1557545,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-30T19:30:00+00:00",
-   "estadio": "St James' Park",
-   "mandante": {
-    "nome": "Newcastle",
-    "escudo": "escudos/34.png"
-   },
-   "visitante": {
-    "nome": "Nottingham Forest",
-    "escudo": "escudos/65.png"
-   },
-   "prob": [
-    0.1445,
-    0.7505,
-    0.105
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 88,
-   "placar": [
-    2,
-    2
-   ],
-   "prob_pre": [
-    0.4814,
-    0.279,
-    0.2395
-   ],
-   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
-   "motivo_en": "Down: time is passing and it is still level."
-  },
-  {
-   "id": 1557541,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-30T19:30:00+00:00",
-   "estadio": "Craven Cottage",
-   "mandante": {
-    "nome": "Fulham",
-    "escudo": "escudos/36.png"
-   },
-   "visitante": {
-    "nome": "Arsenal",
-    "escudo": "escudos/42.png"
-   },
-   "prob": [
-    0.0015,
-    0.0635,
-    0.935
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 89,
-   "placar": [
-    1,
-    2
-   ],
-   "prob_pre": [
-    0.1334,
-    0.2351,
-    0.6314
-   ],
-   "motivo": "Subiu porque o tempo passa e o Arsenal segue na frente.",
-   "motivo_en": "Up: time is passing and Arsenal are still ahead."
-  },
-  {
-   "id": 1557539,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-30T19:30:00+00:00",
-   "estadio": "Selhurst Park",
-   "mandante": {
-    "nome": "Crystal Palace",
-    "escudo": "escudos/52.png"
-   },
-   "visitante": {
-    "nome": "Bournemouth",
-    "escudo": "escudos/35.png"
-   },
-   "prob": [
-    0.0092,
-    0.139,
-    0.8517
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 83,
-   "placar": [
-    0,
-    1
-   ],
-   "prob_pre": [
-    0.2656,
-    0.2873,
-    0.4471
-   ],
-   "motivo": "Subiu com o gol de Bournemouth aos 72'.",
-   "motivo_en": "Up after Bournemouth scored (72')."
-  },
-  {
-   "id": 1557538,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2026-12-30T19:30:00+00:00",
-   "estadio": "Coventry Building Society Arena",
-   "mandante": {
-    "nome": "Coventry",
-    "escudo": "escudos/1346.png"
-   },
-   "visitante": {
-    "nome": "Brentford",
-    "escudo": "escudos/55.png"
-   },
-   "prob": [
-    0.0052,
-    0.1058,
-    0.889
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 87,
-   "placar": [
-    1,
-    2
-   ],
-   "prob_pre": [
-    0.2518,
-    0.2605,
-    0.4877
-   ],
-   "motivo": "Subiu porque o tempo passa e o Brentford segue na frente.",
-   "motivo_en": "Up: time is passing and Brentford are still ahead."
-  },
   {
    "id": 1557543,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-30T20:15:00+00:00",
    "estadio": "Portman Road Stadium",
    "mandante": {
@@ -187,31 +17,29 @@
     "escudo": "escudos/49.png"
    },
    "prob": [
-    0.0396,
-    0.1783,
-    0.7821
+    0.0035,
+    0.0415,
+    0.955
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 60,
    "placar": [
     0,
-    1
+    2
    ],
    "prob_pre": [
     0.1729,
     0.2438,
     0.5833
    ],
-   "motivo": "Subiu com o gol de Chelsea aos 37'.",
-   "motivo_en": "Up after Chelsea scored (37').",
-   "retrato": "0 a 1, nenhuma expulsão. Com 45 minutos pela frente, o Chelsea chega ao 2º tempo com vantagem.",
-   "retrato_en": "0–1, no red cards. With 45 minutes to play, Chelsea go into the second half ahead."
+   "motivo": "Subiu com o gol de Chelsea aos 50'.",
+   "motivo_en": "Up after Chelsea scored (50')."
   },
   {
    "id": 1557537,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2026-12-30T20:15:00+00:00",
    "estadio": "Villa Park",
    "mandante": {
@@ -223,12 +51,12 @@
     "escudo": "escudos/40.png"
    },
    "prob": [
-    0.4517,
-    0.3074,
-    0.2409
+    0.4769,
+    0.3136,
+    0.2095
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 52,
    "placar": [
     2,
     1
@@ -239,9 +67,7 @@
     0.3642
    ],
    "motivo": "Subiu com o gol de Liverpool aos 45'.",
-   "motivo_en": "Up after Liverpool scored (45').",
-   "retrato": "2 a 1, 1 expulsão. Com 45 minutos pela frente, o Aston Villa chega ao 2º tempo com vantagem.",
-   "retrato_en": "2–1, 1 red card. With 45 minutes to play, Aston Villa go into the second half ahead."
+   "motivo_en": "Up after Liverpool scored (45')."
   },
   {
    "id": 1557552,
@@ -303,9 +129,9 @@
     "escudo": "escudos/33.png"
    },
    "prob": [
-    0.6522,
-    0.23,
-    0.1178
+    0.6366,
+    0.2365,
+    0.1269
    ],
    "escalacao_confirmada": false
   },
@@ -391,9 +217,9 @@
     "escudo": "escudos/1346.png"
    },
    "prob": [
-    0.7787,
-    0.1662,
-    0.0551
+    0.7889,
+    0.1605,
+    0.0506
    ],
    "escalacao_confirmada": false
   },
@@ -413,9 +239,9 @@
     "escudo": "escudos/57.png"
    },
    "prob": [
-    0.8615,
-    0.1123,
-    0.0262
+    0.8643,
+    0.1101,
+    0.0256
    ],
    "escalacao_confirmada": false
   },
@@ -435,9 +261,9 @@
     "escudo": "escudos/52.png"
    },
    "prob": [
-    0.5857,
-    0.2441,
-    0.1703
+    0.6447,
+    0.2254,
+    0.1299
    ],
    "escalacao_confirmada": false
   },
@@ -457,9 +283,9 @@
     "escudo": "escudos/36.png"
    },
    "prob": [
-    0.5674,
-    0.2495,
-    0.1831
+    0.6055,
+    0.24,
+    0.1544
    ],
    "escalacao_confirmada": false
   },
@@ -479,9 +305,9 @@
     "escudo": "escudos/64.png"
    },
    "prob": [
-    0.5233,
-    0.2679,
-    0.2088
+    0.4896,
+    0.2725,
+    0.2379
    ],
    "escalacao_confirmada": false
   },
@@ -567,9 +393,9 @@
     "escudo": "escudos/66.png"
    },
    "prob": [
-    0.4357,
-    0.2721,
-    0.2921
+    0.4455,
+    0.2669,
+    0.2876
    ],
    "escalacao_confirmada": false
   },
@@ -853,9 +679,9 @@
     "escudo": "escudos/34.png"
    },
    "prob": [
-    0.4743,
-    0.2705,
-    0.2552
+    0.483,
+    0.2697,
+    0.2473
    ],
    "escalacao_confirmada": false
   },
@@ -1403,9 +1229,9 @@
     "escudo": "escudos/55.png"
    },
    "prob": [
-    0.6569,
-    0.2157,
-    0.1274
+    0.6531,
+    0.2177,
+    0.1292
    ],
    "escalacao_confirmada": false
   },
@@ -1447,9 +1273,9 @@
     "escudo": "escudos/35.png"
    },
    "prob": [
-    0.5875,
-    0.2546,
-    0.1579
+    0.5777,
+    0.2611,
+    0.1612
    ],
    "escalacao_confirmada": false
   },
@@ -1469,9 +1295,9 @@
     "escudo": "escudos/64.png"
    },
    "prob": [
-    0.582,
-    0.245,
-    0.173
+    0.5899,
+    0.243,
+    0.167
    ],
    "escalacao_confirmada": false
   },
@@ -1513,9 +1339,9 @@
     "escudo": "escudos/40.png"
    },
    "prob": [
-    0.2043,
-    0.2675,
-    0.5282
+    0.1794,
+    0.2555,
+    0.565
    ],
    "escalacao_confirmada": false
   },
@@ -1661,22 +1487,187 @@
    ],
    "lacrada": true,
    "resultado": 1
+  },
+  {
+   "id": 1557544,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-30T19:30:00+00:00",
+   "estadio": "Old Trafford",
+   "mandante": {
+    "nome": "Manchester United",
+    "escudo": "escudos/33.png"
+   },
+   "visitante": {
+    "nome": "Sunderland",
+    "escudo": "escudos/746.png"
+   },
+   "prob": [
+    0.5699,
+    0.2419,
+    0.1883
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    2,
+    0
+   ],
+   "prob_pre": [
+    0.5305,
+    0.2553,
+    0.2142
+   ],
+   "lacrada": true,
+   "resultado": 0
+  },
+  {
+   "id": 1557545,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-30T19:30:00+00:00",
+   "estadio": "St James' Park",
+   "mandante": {
+    "nome": "Newcastle",
+    "escudo": "escudos/34.png"
+   },
+   "visitante": {
+    "nome": "Nottingham Forest",
+    "escudo": "escudos/65.png"
+   },
+   "prob": [
+    0.4814,
+    0.279,
+    0.2395
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    2,
+    2
+   ],
+   "prob_pre": [
+    0.4662,
+    0.2839,
+    0.2499
+   ],
+   "lacrada": true,
+   "resultado": 1
+  },
+  {
+   "id": 1557541,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-30T19:30:00+00:00",
+   "estadio": "Craven Cottage",
+   "mandante": {
+    "nome": "Fulham",
+    "escudo": "escudos/36.png"
+   },
+   "visitante": {
+    "nome": "Arsenal",
+    "escudo": "escudos/42.png"
+   },
+   "prob": [
+    0.1334,
+    0.2351,
+    0.6314
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    1,
+    2
+   ],
+   "prob_pre": [
+    0.1221,
+    0.2314,
+    0.6466
+   ],
+   "lacrada": true,
+   "resultado": 2
+  },
+  {
+   "id": 1557539,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-30T19:30:00+00:00",
+   "estadio": "Selhurst Park",
+   "mandante": {
+    "nome": "Crystal Palace",
+    "escudo": "escudos/52.png"
+   },
+   "visitante": {
+    "nome": "Bournemouth",
+    "escudo": "escudos/35.png"
+   },
+   "prob": [
+    0.2656,
+    0.2873,
+    0.4471
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    0,
+    2
+   ],
+   "prob_pre": [
+    0.2588,
+    0.2873,
+    0.454
+   ],
+   "lacrada": true,
+   "resultado": 2
+  },
+  {
+   "id": 1557538,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2026-12-30T19:30:00+00:00",
+   "estadio": "Coventry Building Society Arena",
+   "mandante": {
+    "nome": "Coventry",
+    "escudo": "escudos/1346.png"
+   },
+   "visitante": {
+    "nome": "Brentford",
+    "escudo": "escudos/55.png"
+   },
+   "prob": [
+    0.2518,
+    0.2605,
+    0.4877
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    1,
+    3
+   ],
+   "prob_pre": [
+    0.2162,
+    0.2575,
+    0.5263
+   ],
+   "lacrada": true,
+   "resultado": 2
   }
  ],
  "placar_eco": {
-  "jogos": 52,
-  "acerto": 0.615,
-  "rps": 0.1812,
+  "jogos": 57,
+  "acerto": 0.632,
+  "rps": 0.1769,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
    "alta": {
-    "jogos": 12,
-    "acerto": 0.75
+    "jogos": 13,
+    "acerto": 0.769
    },
    "media": {
-    "jogos": 29,
-    "acerto": 0.621
+    "jogos": 33,
+    "acerto": 0.636
    },
    "baixa": {
     "jogos": 11,
@@ -1684,8 +1675,8 @@
    }
   },
   "t15": {
-   "jogos": 52,
-   "acerto": 0.615
+   "jogos": 57,
+   "acerto": 0.632
   }
  },
  "modelo": {
