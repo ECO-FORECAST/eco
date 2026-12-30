@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-30T17:02:01.132683-03:00",
+ "atualizado": "2026-12-30T17:17:01.211683-03:00",
  "jogos": [
   {
    "id": 1557544,
@@ -17,12 +17,12 @@
     "escudo": "escudos/746.png"
    },
    "prob": [
-    0.768,
-    0.1717,
-    0.0603
+    0.7719,
+    0.1771,
+    0.051
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     1,
     0
@@ -51,12 +51,12 @@
     "escudo": "escudos/65.png"
    },
    "prob": [
-    0.9066,
-    0.0748,
-    0.0186
+    0.9219,
+    0.0651,
+    0.013
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     2,
     0
@@ -66,8 +66,8 @@
     0.279,
     0.2395
    ],
-   "motivo": "Subiu com o gol de Newcastle aos 20'.",
-   "motivo_en": "Up after Newcastle scored (20')."
+   "motivo": "Subiu porque o tempo passa e o Newcastle segue na frente.",
+   "motivo_en": "Up: time is passing and Newcastle are still ahead."
   },
   {
    "id": 1557541,
@@ -85,23 +85,23 @@
     "escudo": "escudos/42.png"
    },
    "prob": [
-    0.1421,
-    0.3254,
-    0.5325
+    0.0259,
+    0.1506,
+    0.8234
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     1,
-    1
+    2
    ],
    "prob_pre": [
     0.1334,
     0.2351,
     0.6314
    ],
-   "motivo": "Caiu com o gol de Arsenal aos 20'.",
-   "motivo_en": "Down after Arsenal scored (20')."
+   "motivo": "Subiu com o gol de Arsenal aos 41'.",
+   "motivo_en": "Up after Arsenal scored (41')."
   },
   {
    "id": 1557539,
@@ -119,12 +119,12 @@
     "escudo": "escudos/35.png"
    },
    "prob": [
-    0.2488,
-    0.3653,
-    0.386
+    0.2352,
+    0.4112,
+    0.3536
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     0,
     0
@@ -153,29 +153,29 @@
     "escudo": "escudos/55.png"
    },
    "prob": [
-    0.2421,
-    0.3364,
-    0.4215
+    0.0647,
+    0.2176,
+    0.7177
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
     1,
-    1
+    2
    ],
    "prob_pre": [
     0.2518,
     0.2605,
     0.4877
    ],
-   "motivo": "Caiu com o gol de Coventry aos 27'.",
-   "motivo_en": "Down after Coventry scored (27')."
+   "motivo": "Subiu com o gol de Brentford aos 45'.",
+   "motivo_en": "Up after Brentford scored (45')."
   },
   {
    "id": 1557543,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-30T20:15:00+00:00",
    "estadio": "Portman Road Stadium",
    "mandante": {
@@ -187,17 +187,29 @@
     "escudo": "escudos/49.png"
    },
    "prob": [
+    0.1735,
+    0.2479,
+    0.5785
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.1729,
     0.2438,
     0.5833
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557537,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2026-12-30T20:15:00+00:00",
    "estadio": "Villa Park",
    "mandante": {
@@ -209,11 +221,23 @@
     "escudo": "escudos/40.png"
    },
    "prob": [
+    0.3497,
+    0.287,
+    0.3632
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 1,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.3506,
     0.2852,
     0.3642
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557552,
@@ -1488,6 +1512,50 @@
     0.2043,
     0.2675,
     0.5282
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1657793,
+   "liga": 73,
+   "competicao": "Copa do Brasil",
+   "status": "agendado",
+   "data": "2027-01-05T19:30:00-03:00",
+   "estadio": "Estadio Conselheiro Galvao",
+   "mandante": {
+    "nome": "Madureira",
+    "escudo": "escudos/7780.png"
+   },
+   "visitante": {
+    "nome": "Serra Talhada",
+    "escudo": "escudos/2225.png"
+   },
+   "prob": [
+    0.4352,
+    0.2797,
+    0.2851
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1657794,
+   "liga": 73,
+   "competicao": "Copa do Brasil",
+   "status": "agendado",
+   "data": "2027-01-05T19:30:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Marcílio Dias",
+    "escudo": "escudos/10677.png"
+   },
+   "visitante": {
+    "nome": "Primavera SP",
+    "escudo": "escudos/10039.png"
+   },
+   "prob": [
+    0.4469,
+    0.2769,
+    0.2762
    ],
    "escalacao_confirmada": false
   },
