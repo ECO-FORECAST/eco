@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-30T02:02:00.748278-03:00",
+ "atualizado": "2026-12-30T02:02:38.966913-03:00",
  "jogos": [
   {
    "id": 1557544,
@@ -1102,6 +1102,28 @@
    "escalacao_confirmada": false
   },
   {
+   "id": 1657029,
+   "liga": 622,
+   "competicao": "Pernambucano",
+   "status": "agendado",
+   "data": "2027-01-03T17:00:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Retrô",
+    "escudo": "escudos/13098.png"
+   },
+   "visitante": {
+    "nome": "Acadêmica Vitória",
+    "escudo": "escudos/7818.png"
+   },
+   "prob": [
+    0.5931,
+    0.26,
+    0.1469
+   ],
+   "escalacao_confirmada": false
+  },
+  {
    "id": 1646687,
    "liga": 609,
    "competicao": "Cearense",
@@ -1186,28 +1208,6 @@
     0.578,
     0.2611,
     0.1609
-   ],
-   "escalacao_confirmada": false
-  },
-  {
-   "id": 1657029,
-   "liga": 622,
-   "competicao": "Pernambucano",
-   "status": "agendado",
-   "data": "2027-01-03T20:30:00-03:00",
-   "estadio": null,
-   "mandante": {
-    "nome": "Retrô",
-    "escudo": "escudos/13098.png"
-   },
-   "visitante": {
-    "nome": "Acadêmica Vitória",
-    "escudo": "escudos/7818.png"
-   },
-   "prob": [
-    0.5931,
-    0.26,
-    0.1469
    ],
    "escalacao_confirmada": false
   },
