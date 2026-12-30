@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-30T18:47:01.765029-03:00",
+ "atualizado": "2026-12-30T19:02:01.792571-03:00",
  "jogos": [
   {
    "id": 1557543,
@@ -17,23 +17,23 @@
     "escudo": "escudos/49.png"
    },
    "prob": [
-    0.0011,
-    0.0237,
-    0.9752
+    0.0,
+    0.0,
+    1.0
    ],
    "escalacao_confirmada": true,
-   "minuto": 75,
+   "minuto": 90,
    "placar": [
     0,
-    2
+    4
    ],
    "prob_pre": [
     0.1729,
     0.2438,
     0.5833
    ],
-   "motivo": "Subiu porque o tempo passa e o Chelsea segue na frente.",
-   "motivo_en": "Up: time is passing and Chelsea are still ahead."
+   "motivo": "Subiu com o gol de Chelsea aos 83'.",
+   "motivo_en": "Up after Chelsea scored (83')."
   },
   {
    "id": 1557537,
@@ -51,23 +51,23 @@
     "escudo": "escudos/40.png"
    },
    "prob": [
-    0.1767,
-    0.4428,
-    0.3805
+    0.0136,
+    0.1553,
+    0.8311
    ],
    "escalacao_confirmada": true,
-   "minuto": 67,
+   "minuto": 82,
    "placar": [
     2,
-    2
+    3
    ],
    "prob_pre": [
     0.3506,
     0.2852,
     0.3642
    ],
-   "motivo": "Subiu com o gol de Liverpool aos 62'.",
-   "motivo_en": "Up after Liverpool scored (62')."
+   "motivo": "Subiu com o gol de Liverpool aos 71'.",
+   "motivo_en": "Up after Liverpool scored (71')."
   },
   {
    "id": 1557552,
