@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-30T16:47:02.019924-03:00",
+ "atualizado": "2026-12-30T17:02:01.132683-03:00",
  "jogos": [
   {
    "id": 1557544,
@@ -17,12 +17,12 @@
     "escudo": "escudos/746.png"
    },
    "prob": [
-    0.7701,
-    0.1617,
-    0.0682
+    0.768,
+    0.1717,
+    0.0603
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     1,
     0
@@ -32,8 +32,8 @@
     0.2419,
     0.1883
    ],
-   "motivo": "Subiu com o gol de Manchester United aos 2'.",
-   "motivo_en": "Up after Manchester United scored (2')."
+   "motivo": "Subiu porque o tempo passa e o Manchester United segue na frente.",
+   "motivo_en": "Up: time is passing and Manchester United are still ahead."
   },
   {
    "id": 1557545,
@@ -51,14 +51,14 @@
     "escudo": "escudos/65.png"
    },
    "prob": [
-    0.723,
-    0.192,
-    0.085
+    0.9066,
+    0.0748,
+    0.0186
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
-    1,
+    2,
     0
    ],
    "prob_pre": [
@@ -66,8 +66,8 @@
     0.279,
     0.2395
    ],
-   "motivo": "Subiu com o gol de Newcastle aos 10'.",
-   "motivo_en": "Up after Newcastle scored (10')."
+   "motivo": "Subiu com o gol de Newcastle aos 20'.",
+   "motivo_en": "Up after Newcastle scored (20')."
   },
   {
    "id": 1557541,
@@ -85,23 +85,23 @@
     "escudo": "escudos/42.png"
    },
    "prob": [
-    0.3767,
-    0.2947,
-    0.3286
+    0.1421,
+    0.3254,
+    0.5325
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     1,
-    0
+    1
    ],
    "prob_pre": [
     0.1334,
     0.2351,
     0.6314
    ],
-   "motivo": "Subiu com o gol de Fulham aos 12'.",
-   "motivo_en": "Up after Fulham scored (12')."
+   "motivo": "Caiu com o gol de Arsenal aos 20'.",
+   "motivo_en": "Down after Arsenal scored (20')."
   },
   {
    "id": 1557539,
@@ -119,12 +119,12 @@
     "escudo": "escudos/35.png"
    },
    "prob": [
-    0.2588,
-    0.324,
-    0.4171
+    0.2488,
+    0.3653,
+    0.386
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     0,
     0
@@ -134,8 +134,8 @@
     0.2873,
     0.4471
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Caiu porque o tempo passa e o placar segue empatado.",
+   "motivo_en": "Down: time is passing and it is still level."
   },
   {
    "id": 1557538,
@@ -153,14 +153,14 @@
     "escudo": "escudos/55.png"
    },
    "prob": [
-    0.0926,
-    0.2002,
-    0.7072
+    0.2421,
+    0.3364,
+    0.4215
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
-    0,
+    1,
     1
    ],
    "prob_pre": [
@@ -168,8 +168,8 @@
     0.2605,
     0.4877
    ],
-   "motivo": "Subiu com o gol de Brentford aos 5'.",
-   "motivo_en": "Up after Brentford scored (5')."
+   "motivo": "Caiu com o gol de Coventry aos 27'.",
+   "motivo_en": "Down after Coventry scored (27')."
   },
   {
    "id": 1557543,
