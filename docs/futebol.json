@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-31T15:02:00.854097-03:00",
+ "atualizado": "2026-12-31T15:17:01.687468-03:00",
  "jogos": [
   {
    "id": 1557552,
@@ -51,7 +51,7 @@
    "competicao": "Premier League",
    "status": "agendado",
    "data": "2027-01-02T09:30:00-03:00",
-   "estadio": "Amex Stadium",
+   "estadio": "American Express Stadium",
    "mandante": {
     "nome": "Brighton",
     "escudo": "escudos/51.png"
@@ -117,7 +117,7 @@
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2027-01-02T11:00:00-03:00",
-   "estadio": "Stadio Olimpico di Torino",
+   "estadio": "Stadio Olimpico Grande Torino",
    "mandante": {
     "nome": "Torino",
     "escudo": "escudos/503.png"
