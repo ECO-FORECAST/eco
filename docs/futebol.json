@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-31T04:17:01.492974-03:00",
+ "atualizado": "2026-12-31T04:32:00.825800-03:00",
  "jogos": [
   {
    "id": 1557552,
@@ -1320,72 +1320,6 @@
     0.2762
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1557546,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "encerrado",
-   "data": "2026-12-29T16:30:00-03:00",
-   "estadio": "Tottenham Hotspur Stadium",
-   "mandante": {
-    "nome": "Tottenham",
-    "escudo": "escudos/47.png"
-   },
-   "visitante": {
-    "nome": "Brighton",
-    "escudo": "escudos/51.png"
-   },
-   "prob": [
-    0.2409,
-    0.2716,
-    0.4875
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    1,
-    1
-   ],
-   "prob_pre": [
-    0.2419,
-    0.2696,
-    0.4886
-   ],
-   "lacrada": true,
-   "resultado": 1
-  },
-  {
-   "id": 1557542,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "encerrado",
-   "data": "2026-12-29T16:30:00-03:00",
-   "estadio": "MKM Stadium",
-   "mandante": {
-    "nome": "Hull City",
-    "escudo": "escudos/64.png"
-   },
-   "visitante": {
-    "nome": "Leeds",
-    "escudo": "escudos/63.png"
-   },
-   "prob": [
-    0.2405,
-    0.2785,
-    0.481
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    0,
-    5
-   ],
-   "prob_pre": [
-    0.2674,
-    0.2772,
-    0.4554
-   ],
-   "lacrada": true,
-   "resultado": 2
   },
   {
    "id": 1557540,
