@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-31T02:47:01.175926-03:00",
+ "atualizado": "2026-12-31T03:02:01.088347-03:00",
  "jogos": [
   {
    "id": 1557552,
@@ -51,7 +51,7 @@
    "competicao": "Premier League",
    "status": "agendado",
    "data": "2027-01-02T09:30:00-03:00",
-   "estadio": "Amex Stadium",
+   "estadio": "American Express Stadium",
    "mandante": {
     "nome": "Brighton",
     "escudo": "escudos/51.png"
@@ -73,7 +73,7 @@
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2027-01-02T10:00:00-03:00",
-   "estadio": "Campo de Futbol de Vallecas",
+   "estadio": "Estadio de Vallecas",
    "mandante": {
     "nome": "Rayo Vallecano",
     "escudo": "escudos/728.png"
@@ -117,7 +117,7 @@
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2027-01-02T11:00:00-03:00",
-   "estadio": "Stadio Olimpico di Torino",
+   "estadio": "Stadio Olimpico Grande Torino",
    "mandante": {
     "nome": "Torino",
     "escudo": "escudos/503.png"
@@ -183,7 +183,7 @@
    "competicao": "Premier League",
    "status": "agendado",
    "data": "2027-01-02T12:00:00-03:00",
-   "estadio": "Brentford Community Stadium",
+   "estadio": "Gtech Community Stadium",
    "mandante": {
     "nome": "Brentford",
     "escudo": "escudos/55.png"
@@ -249,7 +249,7 @@
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2027-01-02T12:15:00-03:00",
-   "estadio": null,
+   "estadio": "Estadio Ciudad de Valencia",
    "mandante": {
     "nome": "Levante",
     "escudo": "escudos/539.png"
@@ -337,7 +337,7 @@
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2027-01-02T14:30:00-03:00",
-   "estadio": "Anoeta",
+   "estadio": "Anoeta Stadium",
    "mandante": {
     "nome": "Real Sociedad",
     "escudo": "escudos/548.png"
@@ -381,7 +381,7 @@
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2027-01-02T16:45:00-03:00",
-   "estadio": null,
+   "estadio": "Stadio Brianteo",
    "mandante": {
     "nome": "Monza",
     "escudo": "escudos/1579.png"
@@ -447,7 +447,7 @@
    "competicao": "Ligue 1",
    "status": "agendado",
    "data": "2027-01-02T17:00:00-03:00",
-   "estadio": "Stadium de Toulouse",
+   "estadio": "Stadium Municipal",
    "mandante": {
     "nome": "Toulouse",
     "escudo": "escudos/96.png"
@@ -504,28 +504,6 @@
     0.2517,
     0.2891,
     0.4593
-   ],
-   "escalacao_confirmada": false
-  },
-  {
-   "id": 1657026,
-   "liga": 622,
-   "competicao": "Pernambucano",
-   "status": "agendado",
-   "data": "2027-01-02T19:00:00-03:00",
-   "estadio": null,
-   "mandante": {
-    "nome": "Íbis",
-    "escudo": "escudos/18319.png"
-   },
-   "visitante": {
-    "nome": "Maguary PE",
-    "escudo": "escudos/20781.png"
-   },
-   "prob": [
-    0.4314,
-    0.2805,
-    0.288
    ],
    "escalacao_confirmada": false
   },
@@ -926,28 +904,6 @@
    "escalacao_confirmada": false
   },
   {
-   "id": 1651073,
-   "liga": 629,
-   "competicao": "Mineiro",
-   "status": "agendado",
-   "data": "2027-01-03T17:00:00-03:00",
-   "estadio": "Arena Credinor",
-   "mandante": {
-    "nome": "North Esporte",
-    "escudo": "escudos/21166.png"
-   },
-   "visitante": {
-    "nome": "Uniao Trabalhadores",
-    "escudo": "escudos/2228.png"
-   },
-   "prob": [
-    0.4495,
-    0.2763,
-    0.2741
-   ],
-   "escalacao_confirmada": false
-  },
-  {
    "id": 1657029,
    "liga": 622,
    "competicao": "Pernambucano",
@@ -1054,6 +1010,50 @@
     0.578,
     0.2611,
     0.1609
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1651073,
+   "liga": 629,
+   "competicao": "Mineiro",
+   "status": "agendado",
+   "data": "2027-01-03T19:00:00-03:00",
+   "estadio": "Arena Credinor",
+   "mandante": {
+    "nome": "North Esporte",
+    "escudo": "escudos/21166.png"
+   },
+   "visitante": {
+    "nome": "Uniao Trabalhadores",
+    "escudo": "escudos/2228.png"
+   },
+   "prob": [
+    0.4495,
+    0.2763,
+    0.2741
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1657026,
+   "liga": 622,
+   "competicao": "Pernambucano",
+   "status": "agendado",
+   "data": "2027-01-03T20:30:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Íbis",
+    "escudo": "escudos/18319.png"
+   },
+   "visitante": {
+    "nome": "Maguary PE",
+    "escudo": "escudos/20781.png"
+   },
+   "prob": [
+    0.4314,
+    0.2805,
+    0.288
    ],
    "escalacao_confirmada": false
   },
