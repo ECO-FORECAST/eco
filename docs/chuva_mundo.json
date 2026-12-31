@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-31T04:05+00:00",
+ "atualizado": "2026-12-31T05:08+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -11,10 +11,10 @@
    "icao": "KJFK",
    "prob_3h": 2,
    "chovendo": false,
-   "temp": 2,
-   "hora_local": "22:51",
-   "boletim": "METAR KJFK 310351Z 32013KT 10SM CLR 02/M08 A3010 RMK AO2 SLP192 T00221078",
-   "atualizado": "2026-12-31T03:51+00:00",
+   "temp": 1,
+   "hora_local": "23:51",
+   "boletim": "METAR KJFK 310451Z VRB06KT 10SM CLR 01/M08 A3011 RMK AO2 SLP196 T00111078 400780006",
+   "atualizado": "2026-12-31T04:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 198,
-    "acerto": 0.944,
-    "brier": 0.0414
+    "n": 199,
+    "acerto": 0.945,
+    "brier": 0.0412
    }
   },
   {
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 83,
+   "prob_3h": 87,
    "chovendo": true,
-   "temp": 7,
-   "hora_local": "05:00",
-   "boletim": "METAR LFPG 310400Z 25008KT 8000 -RA SCT017 BKN033 07/05 Q0998 NOSIG",
-   "atualizado": "2026-12-31T04:00+00:00",
+   "temp": 5,
+   "hora_local": "06:00",
+   "boletim": "METAR LFPG 310500Z 30019G31KT 270V330 9000 4000 SHRA SCT018TCU BKN028 05/02 Q0999 NOSIG",
+   "atualizado": "2026-12-31T05:00+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 217,
-    "acerto": 0.82,
-    "brier": 0.1524
+    "n": 218,
+    "acerto": 0.817,
+    "brier": 0.1532
    }
   },
   {
@@ -65,12 +65,12 @@
    "nome_en": "Tokyo",
    "aeroporto": "Haneda",
    "icao": "RJTT",
-   "prob_3h": 23,
+   "prob_3h": 12,
    "chovendo": false,
    "temp": 7,
-   "hora_local": "12:30",
-   "boletim": "METAR RJTT 310330Z 34006KT 9999 BKN018 07/M01 Q1014 BECMG FM0500 08004KT",
-   "atualizado": "2026-12-31T03:30+00:00",
+   "hora_local": "14:00",
+   "boletim": "METAR RJTT 310500Z 36004KT 9999 FEW018 SCT070 BKN100 07/M00 Q1012 NOSIG",
+   "atualizado": "2026-12-31T05:00+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 218,
+    "n": 219,
     "acerto": 0.89,
-    "brier": 0.0922
+    "brier": 0.092
    }
   }
  ]
