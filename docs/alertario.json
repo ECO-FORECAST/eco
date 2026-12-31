@@ -4,8 +4,8 @@
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2026-12-31T06:30:00",
-  "janela": "06:30 às 09:30 de 31/12",
+  "leitura_local": "2026-12-31T06:35:00",
+  "janela": "06:35 às 09:35 de 31/12",
   "estacoes": [
    {
     "cod": 1,
