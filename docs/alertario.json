@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2027-01-01T00:35:00",
+  "atualizado_local": "2027-01-01T01:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2027-01-01T00:30:00",
-  "janela": "00:30 às 03:30 de 01/01",
+  "leitura_local": "2027-01-01T01:00:00",
+  "janela": "01:00 às 04:00 de 01/01",
   "estacoes": [
    {
     "cod": 1,
@@ -165,8 +165,8 @@
     "nome": "Cidade de Deus",
     "lat": -22.94556,
     "lon": -43.36278,
-    "prob_3h": null,
-    "chuva_1h_mm": null,
+    "prob_3h": 0,
+    "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
    {
@@ -306,7 +306,7 @@
    }
   ],
   "placar": {
-   "n": 21327,
+   "n": 21362,
    "dias": 19,
    "desde": "13/12/2026",
    "chuva_pct": 7.2,
