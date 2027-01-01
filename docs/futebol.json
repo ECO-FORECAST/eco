@@ -1,40 +1,6 @@
 {
- "atualizado": "2027-01-01T18:47:01.574132-03:00",
+ "atualizado": "2027-01-01T19:02:01.600796-03:00",
  "jogos": [
-  {
-   "id": 1557552,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "ao_vivo",
-   "data": "2027-01-01T20:00:00+00:00",
-   "estadio": "Elland Road",
-   "mandante": {
-    "nome": "Leeds",
-    "escudo": "escudos/63.png"
-   },
-   "visitante": {
-    "nome": "Everton",
-    "escudo": "escudos/45.png"
-   },
-   "prob": [
-    0.9944,
-    0.0054,
-    0.0002
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 86,
-   "placar": [
-    3,
-    1
-   ],
-   "prob_pre": [
-    0.6575,
-    0.2245,
-    0.118
-   ],
-   "motivo": "Subiu com o gol de Everton aos 80'.",
-   "motivo_en": "Up after Everton scored (80')."
-  },
   {
    "id": 1550249,
    "liga": 135,
@@ -1195,9 +1161,9 @@
     "escudo": "escudos/66.png"
    },
    "prob": [
-    0.3051,
-    0.2801,
-    0.4148
+    0.2637,
+    0.2706,
+    0.4657
    ],
    "escalacao_confirmada": false
   },
@@ -1354,18 +1320,51 @@
     0.2786
    ],
    "escalacao_confirmada": false
+  },
+  {
+   "id": 1557552,
+   "liga": 39,
+   "competicao": "Premier League",
+   "status": "encerrado",
+   "data": "2027-01-01T20:00:00+00:00",
+   "estadio": "Elland Road",
+   "mandante": {
+    "nome": "Leeds",
+    "escudo": "escudos/63.png"
+   },
+   "visitante": {
+    "nome": "Everton",
+    "escudo": "escudos/45.png"
+   },
+   "prob": [
+    0.6575,
+    0.2245,
+    0.118
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    3,
+    1
+   ],
+   "prob_pre": [
+    0.6409,
+    0.2322,
+    0.1269
+   ],
+   "lacrada": true,
+   "resultado": 0
   }
  ],
  "placar_eco": {
-  "jogos": 59,
-  "acerto": 0.644,
-  "rps": 0.1768,
+  "jogos": 60,
+  "acerto": 0.65,
+  "rps": 0.1751,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
    "alta": {
-    "jogos": 14,
-    "acerto": 0.786
+    "jogos": 15,
+    "acerto": 0.8
    },
    "media": {
     "jogos": 33,
@@ -1377,8 +1376,8 @@
    }
   },
   "t15": {
-   "jogos": 59,
-   "acerto": 0.644
+   "jogos": 60,
+   "acerto": 0.65
   }
  },
  "modelo": {
