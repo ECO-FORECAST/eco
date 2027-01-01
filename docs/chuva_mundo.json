@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-01T06:08+00:00",
+ "atualizado": "2027-01-01T07:28+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -11,10 +11,10 @@
    "icao": "KJFK",
    "prob_3h": 2,
    "chovendo": false,
-   "temp": 2,
-   "hora_local": "00:51",
-   "boletim": "METAR KJFK 010551Z 36005KT 10SM FEW110 02/M06 A3026 RMK AO2 SLP247 T00171056 10050 20006 50002",
-   "atualizado": "2027-01-01T05:51+00:00",
+   "temp": 1,
+   "hora_local": "01:51",
+   "boletim": "METAR KJFK 010651Z 35004KT 10SM CLR 01/M05 A3028 RMK AO2 SLP252 T00061050 $",
+   "atualizado": "2027-01-01T06:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 220,
+    "n": 221,
     "acerto": 0.95,
-    "brier": 0.0373
+    "brier": 0.0372
    }
   },
   {
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 78,
-   "chovendo": false,
+   "prob_3h": 99,
+   "chovendo": true,
    "temp": 5,
-   "hora_local": "07:00",
-   "boletim": "METAR LFPG 010600Z 20017G29KT 180V250 9999 FEW010 BKN011 05/03 Q0999 NOSIG",
-   "atualizado": "2027-01-01T06:00+00:00",
+   "hora_local": "08:00",
+   "boletim": "METAR LFPG 010700Z 19018KT 9999 -RA BKN010 05/03 Q0996 NOSIG",
+   "atualizado": "2027-01-01T07:00+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 240,
-    "acerto": 0.804,
-    "brier": 0.1603
+    "n": 241,
+    "acerto": 0.805,
+    "brier": 0.1601
    }
   },
   {
@@ -65,12 +65,12 @@
    "nome_en": "Tokyo",
    "aeroporto": "Haneda",
    "icao": "RJTT",
-   "prob_3h": 3,
+   "prob_3h": 1,
    "chovendo": false,
-   "temp": 9,
-   "hora_local": "15:00",
-   "boletim": "METAR RJTT 010600Z 32027KT 9999 FEW030 BKN100 09/M03 Q0993 TEMPO 34035G45KT",
-   "atualizado": "2027-01-01T06:00+00:00",
+   "temp": 8,
+   "hora_local": "16:00",
+   "boletim": "METAR RJTT 010700Z 32032G46KT 9999 FEW030 08/M05 Q0995 NOSIG",
+   "atualizado": "2027-01-01T07:00+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 241,
-    "acerto": 0.867,
-    "brier": 0.1076
+    "n": 242,
+    "acerto": 0.868,
+    "brier": 0.1072
    }
   }
  ]
