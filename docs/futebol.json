@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-01T17:17:01.300279-03:00",
+ "atualizado": "2027-01-01T17:32:01.447862-03:00",
  "jogos": [
   {
    "id": 1557552,
@@ -17,14 +17,14 @@
     "escudo": "escudos/45.png"
    },
    "prob": [
-    0.8405,
-    0.1238,
-    0.0357
+    0.955,
+    0.0385,
+    0.0065
    ],
    "escalacao_confirmada": true,
-   "minuto": 16,
+   "minuto": 31,
    "placar": [
-    1,
+    2,
     0
    ],
    "prob_pre": [
@@ -32,8 +32,8 @@
     0.2245,
     0.118
    ],
-   "motivo": "Subiu com o gol de Leeds aos 9'.",
-   "motivo_en": "Up after Leeds scored (9')."
+   "motivo": "Subiu com o gol de Leeds aos 24'.",
+   "motivo_en": "Up after Leeds scored (24')."
   },
   {
    "id": 1550249,
