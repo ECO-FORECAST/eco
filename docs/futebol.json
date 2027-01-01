@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-01T18:17:01.737367-03:00",
+ "atualizado": "2027-01-01T18:32:01.184296-03:00",
  "jogos": [
   {
    "id": 1557552,
@@ -17,12 +17,12 @@
     "escudo": "escudos/45.png"
    },
    "prob": [
-    0.9952,
-    0.0044,
-    0.0004
+    0.9979,
+    0.002,
+    0.0001
    ],
    "escalacao_confirmada": true,
-   "minuto": 56,
+   "minuto": 71,
    "placar": [
     3,
     0
@@ -32,8 +32,8 @@
     0.2245,
     0.118
    ],
-   "motivo": "Subiu com o gol de Leeds aos 45'.",
-   "motivo_en": "Up after Leeds scored (45')."
+   "motivo": "Subiu porque o tempo passa e o Leeds segue na frente.",
+   "motivo_en": "Up: time is passing and Leeds are still ahead."
   },
   {
    "id": 1550249,
