@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-31T21:17:01.171329-03:00",
+ "atualizado": "2026-12-31T21:32:01.034511-03:00",
  "jogos": [
   {
    "id": 1557552,
@@ -513,7 +513,7 @@
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2027-01-03T08:30:00-03:00",
-   "estadio": null,
+   "estadio": "San Siro/Giuseppe Meazza",
    "mandante": {
     "nome": "Inter",
     "escudo": "escudos/505.png"
@@ -535,7 +535,7 @@
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2027-01-03T10:00:00-03:00",
-   "estadio": "Estadio de la Ceramica",
+   "estadio": "Estadio de la Cerámica",
    "mandante": {
     "nome": "Villarreal",
     "escudo": "escudos/533.png"
@@ -601,7 +601,7 @@
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2027-01-03T11:00:00-03:00",
-   "estadio": "Bluenergy Stadium - Stadio Friuli",
+   "estadio": "Bluenergy Stadium",
    "mandante": {
     "nome": "Udinese",
     "escudo": "escudos/494.png"
@@ -645,7 +645,7 @@
    "competicao": "Ligue 1",
    "status": "agendado",
    "data": "2027-01-03T11:00:00-03:00",
-   "estadio": "Stade Marie-Marvingt",
+   "estadio": "MMArena",
    "mandante": {
     "nome": "Le Mans",
     "escudo": "escudos/1298.png"
@@ -667,7 +667,7 @@
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2027-01-03T12:15:00-03:00",
-   "estadio": null,
+   "estadio": "Santiago Bernabéu Stadium",
    "mandante": {
     "nome": "Real Madrid",
     "escudo": "escudos/541.png"
@@ -711,7 +711,7 @@
    "competicao": "Ligue 1",
    "status": "agendado",
    "data": "2027-01-03T13:15:00-03:00",
-   "estadio": "Stade Jean Bouin",
+   "estadio": "Stade Jean-Bouin",
    "mandante": {
     "nome": "Paris FC",
     "escudo": "escudos/114.png"
@@ -755,7 +755,7 @@
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2027-01-03T14:00:00-03:00",
-   "estadio": "Stadio Ennio Tardini",
+   "estadio": "Ennio Tardini",
    "mandante": {
     "nome": "Parma",
     "escudo": "escudos/523.png"
@@ -777,7 +777,7 @@
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2027-01-03T14:30:00-03:00",
-   "estadio": "Estadio La Rosaleda",
+   "estadio": "La Rosaleda",
    "mandante": {
     "nome": "Malaga",
     "escudo": "escudos/535.png"
@@ -799,7 +799,7 @@
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2027-01-03T14:30:00-03:00",
-   "estadio": "Estadio El Sardinero",
+   "estadio": "El Sardinero",
    "mandante": {
     "nome": "Racing Santander",
     "escudo": "escudos/4665.png"
@@ -865,7 +865,7 @@
    "competicao": "Italiano",
    "status": "agendado",
    "data": "2027-01-03T16:45:00-03:00",
-   "estadio": null,
+   "estadio": "Stadio Renato Dall'Ara",
    "mandante": {
     "nome": "Bologna",
     "escudo": "escudos/500.png"
@@ -975,7 +975,7 @@
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2027-01-03T17:00:00-03:00",
-   "estadio": null,
+   "estadio": "Municipal de Balaídos",
    "mandante": {
     "nome": "Celta Vigo",
     "escudo": "escudos/538.png"
