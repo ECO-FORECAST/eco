@@ -1,18 +1,18 @@
 {
  "status": {
-  "atualizado_local": "2027-01-01T16:35:00",
+  "atualizado_local": "2027-01-01T17:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2027-01-01T16:30:00",
-  "janela": "16:30 às 19:30 de 01/01",
+  "leitura_local": "2027-01-01T17:00:00",
+  "janela": "17:00 às 20:00 de 01/01",
   "estacoes": [
    {
     "cod": 1,
     "nome": "Vidigal",
     "lat": -22.9925,
     "lon": -43.23306,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -167,7 +167,7 @@
     "lon": -43.36278,
     "prob_3h": 4,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": 0.0
+    "chuva_24h_mm": null
    },
    {
     "cod": 19,
@@ -306,7 +306,7 @@
    }
   ],
   "placar": {
-   "n": 22449,
+   "n": 22482,
    "dias": 20,
    "desde": "13/12/2026",
    "chuva_pct": 6.9,
