@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-01T05:02:00.970740-03:00",
+ "atualizado": "2027-01-01T05:17:01.734175-03:00",
  "jogos": [
   {
    "id": 1557552,
@@ -1320,72 +1320,6 @@
     0.2762
    ],
    "escalacao_confirmada": false
-  },
-  {
-   "id": 1557543,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "encerrado",
-   "data": "2026-12-30T17:15:00-03:00",
-   "estadio": "Portman Road Stadium",
-   "mandante": {
-    "nome": "Ipswich",
-    "escudo": "escudos/57.png"
-   },
-   "visitante": {
-    "nome": "Chelsea",
-    "escudo": "escudos/49.png"
-   },
-   "prob": [
-    0.1729,
-    0.2438,
-    0.5833
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    0,
-    4
-   ],
-   "prob_pre": [
-    0.149,
-    0.2381,
-    0.6129
-   ],
-   "lacrada": true,
-   "resultado": 2
-  },
-  {
-   "id": 1557537,
-   "liga": 39,
-   "competicao": "Premier League",
-   "status": "encerrado",
-   "data": "2026-12-30T17:15:00-03:00",
-   "estadio": "Villa Park",
-   "mandante": {
-    "nome": "Aston Villa",
-    "escudo": "escudos/66.png"
-   },
-   "visitante": {
-    "nome": "Liverpool",
-    "escudo": "escudos/40.png"
-   },
-   "prob": [
-    0.3506,
-    0.2852,
-    0.3642
-   ],
-   "escalacao_confirmada": true,
-   "placar": [
-    2,
-    5
-   ],
-   "prob_pre": [
-    0.3487,
-    0.2863,
-    0.365
-   ],
-   "lacrada": true,
-   "resultado": 2
   }
  ],
  "placar_eco": {
