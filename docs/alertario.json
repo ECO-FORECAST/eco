@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2027-01-01T15:35:00",
+  "atualizado_local": "2027-01-01T16:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2027-01-01T15:35:00",
-  "janela": "15:35 às 18:35 de 01/01",
+  "leitura_local": "2027-01-01T16:00:00",
+  "janela": "16:00 às 19:00 de 01/01",
   "estacoes": [
    {
     "cod": 1,
@@ -66,7 +66,7 @@
     "nome": "Grajaú",
     "lat": -22.92222,
     "lon": -43.2675,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -183,7 +183,7 @@
     "nome": "Guaratiba",
     "lat": -23.05028,
     "lon": -43.59472,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -291,7 +291,7 @@
     "nome": "São Cristóvão",
     "lat": -22.89667,
     "lon": -43.22167,
-    "prob_3h": 2,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -306,7 +306,7 @@
    }
   ],
   "placar": {
-   "n": 22383,
+   "n": 22416,
    "dias": 20,
    "desde": "13/12/2026",
    "chuva_pct": 6.9,
