@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-01T17:46+00:00",
+ "atualizado": "2027-01-01T18:59+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -9,12 +9,12 @@
    "nome_en": "New York",
    "aeroporto": "JFK",
    "icao": "KJFK",
-   "prob_3h": 2,
+   "prob_3h": 3,
    "chovendo": false,
-   "temp": 6,
-   "hora_local": "11:51",
-   "boletim": "METAR KJFK 011651Z VRB03KT 10SM SCT120 SCT250 06/M06 A3023 RMK AO2 SLP237 T00611056 $",
-   "atualizado": "2027-01-01T16:51+00:00",
+   "temp": 7,
+   "hora_local": "13:51",
+   "boletim": "METAR KJFK 011851Z 19006KT 10SM SCT110 BKN250 07/M04 A3020 RMK AO2 SLP226 T00671039 $",
+   "atualizado": "2027-01-01T18:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 229,
+    "n": 230,
     "acerto": 0.952,
-    "brier": 0.0359
+    "brier": 0.0357
    }
   },
   {
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 74,
+   "prob_3h": 58,
    "chovendo": true,
    "temp": 5,
-   "hora_local": "18:30",
-   "boletim": "METAR LFPG 011730Z 29027G45KT 9999 -RA BKN015 BKN040 05/03 Q0984 NOSIG",
-   "atualizado": "2027-01-01T17:30+00:00",
+   "hora_local": "19:30",
+   "boletim": "METAR LFPG 011830Z 29023G33KT 9999 -RADZ BKN015 05/03 Q0987 NOSIG",
+   "atualizado": "2027-01-01T18:30+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 250,
-    "acerto": 0.804,
-    "brier": 0.1571
+    "n": 251,
+    "acerto": 0.805,
+    "brier": 0.1565
    }
   },
   {
@@ -65,12 +65,12 @@
    "nome_en": "Tokyo",
    "aeroporto": "Haneda",
    "icao": "RJTT",
-   "prob_3h": 2,
+   "prob_3h": 1,
    "chovendo": false,
-   "temp": 1,
-   "hora_local": "02:30",
-   "boletim": "METAR RJTT 011730Z 32010KT CAVOK 01/M10 Q1007 NOSIG",
-   "atualizado": "2027-01-01T17:30+00:00",
+   "temp": 2,
+   "hora_local": "03:30",
+   "boletim": "METAR RJTT 011830Z VRB01KT CAVOK 02/M10 Q1007 NOSIG",
+   "atualizado": "2027-01-01T18:30+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 251,
+    "n": 252,
     "acerto": 0.873,
-    "brier": 0.1034
+    "brier": 0.103
    }
   }
  ]
