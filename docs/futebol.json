@@ -1,11 +1,11 @@
 {
- "atualizado": "2027-01-01T18:02:01.628369-03:00",
+ "atualizado": "2027-01-01T18:17:01.737367-03:00",
  "jogos": [
   {
    "id": 1557552,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2027-01-01T20:00:00+00:00",
    "estadio": "Elland Road",
    "mandante": {
@@ -17,12 +17,12 @@
     "escudo": "escudos/45.png"
    },
    "prob": [
-    0.9931,
-    0.0063,
-    0.0006
+    0.9952,
+    0.0044,
+    0.0004
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 56,
    "placar": [
     3,
     0
@@ -33,9 +33,7 @@
     0.118
    ],
    "motivo": "Subiu com o gol de Leeds aos 45'.",
-   "motivo_en": "Up after Leeds scored (45').",
-   "retrato": "3 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Leeds chega ao 2º tempo com vantagem.",
-   "retrato_en": "3–0, no red cards. With 45 minutes to play, Leeds go into the second half ahead."
+   "motivo_en": "Up after Leeds scored (45')."
   },
   {
    "id": 1550249,
