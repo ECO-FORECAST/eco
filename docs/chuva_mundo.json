@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-01T04:07+00:00",
+ "atualizado": "2027-01-01T05:12+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -11,10 +11,10 @@
    "icao": "KJFK",
    "prob_3h": 2,
    "chovendo": false,
-   "temp": 3,
-   "hora_local": "22:51",
-   "boletim": "METAR KJFK 010351Z 36004KT 10SM FEW110 03/M05 A3026 RMK AO2 SLP245 T00281050",
-   "atualizado": "2027-01-01T03:51+00:00",
+   "temp": 2,
+   "hora_local": "23:51",
+   "boletim": "METAR KJFK 010451Z 34006KT 10SM CLR 02/M04 A3027 RMK AO2 SLP248 T00171044 400830000",
+   "atualizado": "2027-01-01T04:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 219,
+    "n": 220,
     "acerto": 0.95,
-    "brier": 0.0375
+    "brier": 0.0373
    }
   },
   {
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 37,
+   "prob_3h": 49,
    "chovendo": false,
    "temp": 4,
-   "hora_local": "05:00",
-   "boletim": "METAR LFPG 010400Z 20011KT 9999 FEW017 BKN066 04/02 Q1003 NOSIG",
-   "atualizado": "2027-01-01T04:00+00:00",
+   "hora_local": "06:00",
+   "boletim": "METAR LFPG 010500Z 19014KT 9999 SCT011 BKN066 04/02 Q1001 NOSIG",
+   "atualizado": "2027-01-01T05:00+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 239,
-    "acerto": 0.803,
-    "brier": 0.1602
+    "n": 240,
+    "acerto": 0.804,
+    "brier": 0.1603
    }
   },
   {
@@ -65,12 +65,12 @@
    "nome_en": "Tokyo",
    "aeroporto": "Haneda",
    "icao": "RJTT",
-   "prob_3h": 6,
+   "prob_3h": 11,
    "chovendo": false,
-   "temp": 17,
-   "hora_local": "13:00",
-   "boletim": "METAR RJTT 010400Z 24021KT 9999 FEW030 SCT080 17/00 Q0987 BECMG TL0500 28022KT TEMPO 32028G38KT",
-   "atualizado": "2027-01-01T04:00+00:00",
+   "temp": 9,
+   "hora_local": "14:00",
+   "boletim": "METAR RJTT 010500Z 33036G47KT 9999 FEW030 BKN080 09/M01 Q0991 NOSIG",
+   "atualizado": "2027-01-01T05:00+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 240,
+    "n": 241,
     "acerto": 0.867,
-    "brier": 0.108
+    "brier": 0.1076
    }
   }
  ]
