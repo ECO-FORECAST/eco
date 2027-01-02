@@ -1,11 +1,11 @@
 {
- "atualizado": "2027-01-02T09:32:00.943579-03:00",
+ "atualizado": "2027-01-02T09:47:01.590417-03:00",
  "jogos": [
   {
    "id": 1550249,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2027-01-02T11:30:00+00:00",
    "estadio": "Unipol Domus",
    "mandante": {
@@ -17,14 +17,14 @@
     "escudo": "escudos/495.png"
    },
    "prob": [
-    0.3308,
-    0.3944,
-    0.2748
+    0.7043,
+    0.228,
+    0.0677
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 57,
    "placar": [
-    1,
+    2,
     1
    ],
    "prob_pre": [
@@ -32,10 +32,8 @@
     0.277,
     0.3194
    ],
-   "motivo": "Caiu com o gol de Cagliari aos 28'.",
-   "motivo_en": "Down after Cagliari scored (28').",
-   "retrato": "1 a 1, nenhuma expulsão. Com 45 minutos pela frente, o empate ganhou força.",
-   "retrato_en": "1–1, no red cards. With 45 minutes to play, the draw has gained ground."
+   "motivo": "Subiu com o gol de Cagliari aos 47'.",
+   "motivo_en": "Up after Cagliari scored (47')."
   },
   {
    "id": 1557550,
@@ -53,14 +51,14 @@
     "escudo": "escudos/33.png"
    },
    "prob": [
-    0.6146,
-    0.2484,
-    0.137
+    0.8236,
+    0.136,
+    0.0404
    ],
    "escalacao_confirmada": true,
-   "minuto": 2,
+   "minuto": 17,
    "placar": [
-    0,
+    1,
     0
    ],
    "prob_pre": [
@@ -68,8 +66,8 @@
     0.2441,
     0.1362
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu com o gol de Brighton aos 9'.",
+   "motivo_en": "Up after Brighton scored (9')."
   },
   {
    "id": 1570509,
@@ -98,7 +96,7 @@
    "liga": 135,
    "competicao": "Italiano",
    "status": "agendado",
-   "data": "2027-01-02T11:00:00-03:00",
+   "data": "2027-01-02T14:00:00+00:00",
    "estadio": "Stadio Artemio Franchi",
    "mandante": {
     "nome": "Fiorentina",
@@ -120,7 +118,7 @@
    "liga": 135,
    "competicao": "Italiano",
    "status": "agendado",
-   "data": "2027-01-02T11:00:00-03:00",
+   "data": "2027-01-02T14:00:00+00:00",
    "estadio": "Stadio Olimpico Grande Torino",
    "mandante": {
     "nome": "Torino",
