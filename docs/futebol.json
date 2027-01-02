@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-02T08:02:00.880405-03:00",
+ "atualizado": "2027-01-02T08:17:01.393906-03:00",
  "jogos": [
   {
    "id": 1550249,
@@ -28,7 +28,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2027-01-02T09:30:00-03:00",
+   "data": "2027-01-02T12:30:00+00:00",
    "estadio": "American Express Stadium",
    "mandante": {
     "nome": "Brighton",
