@@ -1,11 +1,11 @@
 {
- "atualizado": "2027-01-02T08:17:01.393906-03:00",
+ "atualizado": "2027-01-02T08:32:01.061928-03:00",
  "jogos": [
   {
    "id": 1550249,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2027-01-02T11:30:00+00:00",
    "estadio": "Unipol Domus",
    "mandante": {
@@ -17,11 +17,23 @@
     "escudo": "escudos/495.png"
    },
    "prob": [
+    0.4025,
+    0.2788,
+    0.3187
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 1,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.4037,
     0.277,
     0.3194
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1557550,
@@ -1318,6 +1330,28 @@
     0.4437,
     0.2777,
     0.2786
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1657785,
+   "liga": 73,
+   "competicao": "Copa do Brasil",
+   "status": "agendado",
+   "data": "2027-01-05T19:30:00-03:00",
+   "estadio": null,
+   "mandante": {
+    "nome": "Capitao Poco",
+    "escudo": "escudos/24999.png"
+   },
+   "visitante": {
+    "nome": "Atlético Piauiense",
+    "escudo": "escudos/25417.png"
+   },
+   "prob": [
+    0.4435,
+    0.2778,
+    0.2787
    ],
    "escalacao_confirmada": false
   },
