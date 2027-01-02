@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-02T07:47:01.489455-03:00",
+ "atualizado": "2027-01-02T08:02:00.880405-03:00",
  "jogos": [
   {
    "id": 1550249,
@@ -17,11 +17,11 @@
     "escudo": "escudos/495.png"
    },
    "prob": [
-    0.3922,
-    0.2788,
-    0.329
+    0.4037,
+    0.277,
+    0.3194
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1557550,
