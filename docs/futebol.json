@@ -1,40 +1,6 @@
 {
- "atualizado": "2027-01-02T10:17:01.104868-03:00",
+ "atualizado": "2027-01-02T10:32:00.769302-03:00",
  "jogos": [
-  {
-   "id": 1550249,
-   "liga": 135,
-   "competicao": "Italiano",
-   "status": "ao_vivo",
-   "data": "2027-01-02T11:30:00+00:00",
-   "estadio": "Unipol Domus",
-   "mandante": {
-    "nome": "Cagliari",
-    "escudo": "escudos/490.png"
-   },
-   "visitante": {
-    "nome": "Genoa",
-    "escudo": "escudos/495.png"
-   },
-   "prob": [
-    0.8755,
-    0.1154,
-    0.0091
-   ],
-   "escalacao_confirmada": true,
-   "minuto": 87,
-   "placar": [
-    2,
-    1
-   ],
-   "prob_pre": [
-    0.4037,
-    0.277,
-    0.3194
-   ],
-   "motivo": "Subiu porque o tempo passa e o Cagliari segue na frente.",
-   "motivo_en": "Up: time is passing and Cagliari are still ahead."
-  },
   {
    "id": 1557550,
    "liga": 39,
@@ -87,23 +53,23 @@
     "escudo": "escudos/530.png"
    },
    "prob": [
-    0.273,
-    0.3295,
-    0.3975
+    0.0815,
+    0.2316,
+    0.6869
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     0,
-    0
+    1
    ],
    "prob_pre": [
     0.2818,
     0.2934,
     0.4248
    ],
-   "motivo": "",
-   "motivo_en": ""
+   "motivo": "Subiu com o gol de Atletico Madrid aos 21'.",
+   "motivo_en": "Up after Atletico Madrid scored (21')."
   },
   {
    "id": 1550251,
@@ -121,11 +87,11 @@
     "escudo": "escudos/487.png"
    },
    "prob": [
-    0.2768,
+    0.2771,
     0.2573,
-    0.4659
+    0.4656
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1550255,
@@ -143,11 +109,11 @@
     "escudo": "escudos/517.png"
    },
    "prob": [
-    0.4799,
-    0.2718,
-    0.2484
+    0.4528,
+    0.2798,
+    0.2674
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1557553,
@@ -1133,9 +1099,9 @@
     "escudo": "escudos/1579.png"
    },
    "prob": [
-    0.4847,
-    0.276,
-    0.2393
+    0.4667,
+    0.2759,
+    0.2574
    ],
    "escalacao_confirmada": false
   },
@@ -1457,12 +1423,45 @@
    ],
    "lacrada": true,
    "resultado": 0
+  },
+  {
+   "id": 1550249,
+   "liga": 135,
+   "competicao": "Italiano",
+   "status": "encerrado",
+   "data": "2027-01-02T11:30:00+00:00",
+   "estadio": "Unipol Domus",
+   "mandante": {
+    "nome": "Cagliari",
+    "escudo": "escudos/490.png"
+   },
+   "visitante": {
+    "nome": "Genoa",
+    "escudo": "escudos/495.png"
+   },
+   "prob": [
+    0.4037,
+    0.277,
+    0.3194
+   ],
+   "escalacao_confirmada": true,
+   "placar": [
+    2,
+    1
+   ],
+   "prob_pre": [
+    0.3922,
+    0.2788,
+    0.329
+   ],
+   "lacrada": true,
+   "resultado": 0
   }
  ],
  "placar_eco": {
-  "jogos": 60,
-  "acerto": 0.65,
-  "rps": 0.1751,
+  "jogos": 61,
+  "acerto": 0.656,
+  "rps": 0.1761,
   "lacre": "60 minutos antes do apito",
   "fora_do_placar": 0,
   "faixas": {
@@ -1475,13 +1474,13 @@
     "acerto": 0.636
    },
    "baixa": {
-    "jogos": 12,
-    "acerto": 0.5
+    "jogos": 13,
+    "acerto": 0.538
    }
   },
   "t15": {
-   "jogos": 60,
-   "acerto": 0.65
+   "jogos": 61,
+   "acerto": 0.656
   }
  },
  "modelo": {
