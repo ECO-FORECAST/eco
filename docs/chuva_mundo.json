@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-02T08:55+00:00",
+ "atualizado": "2027-01-02T09:51+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 242,
+    "n": 243,
     "acerto": 0.955,
-    "brier": 0.034
+    "brier": 0.0339
    }
   },
   {
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 7,
+   "prob_3h": 5,
    "chovendo": false,
-   "temp": 1,
-   "hora_local": "09:30",
-   "boletim": "METAR LFPG 020830Z 26004KT CAVOK 01/01 Q0998 NOSIG",
-   "atualizado": "2027-01-02T08:30+00:00",
+   "temp": 3,
+   "hora_local": "10:30",
+   "boletim": "METAR LFPG 020930Z 26005KT CAVOK 03/01 Q0999 NOSIG",
+   "atualizado": "2027-01-02T09:30+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 265,
-    "acerto": 0.815,
-    "brier": 0.1512
+    "n": 266,
+    "acerto": 0.816,
+    "brier": 0.1506
    }
   },
   {
@@ -68,9 +68,9 @@
    "prob_3h": 2,
    "chovendo": false,
    "temp": 7,
-   "hora_local": "17:30",
-   "boletim": "METAR RJTT 020830Z 25017KT 9999 FEW030 07/M05 Q1006 NOSIG",
-   "atualizado": "2027-01-02T08:30+00:00",
+   "hora_local": "18:30",
+   "boletim": "METAR RJTT 020930Z 25016KT 9999 FEW030 07/M05 Q1007 NOSIG",
+   "atualizado": "2027-01-02T09:30+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 266,
+    "n": 267,
     "acerto": 0.88,
-    "brier": 0.0976
+    "brier": 0.0972
    }
   }
  ]
