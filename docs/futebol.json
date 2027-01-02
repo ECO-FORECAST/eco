@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-02T09:47:01.590417-03:00",
+ "atualizado": "2027-01-02T10:02:01.393983-03:00",
  "jogos": [
   {
    "id": 1550249,
@@ -17,12 +17,12 @@
     "escudo": "escudos/495.png"
    },
    "prob": [
-    0.7043,
-    0.228,
-    0.0677
+    0.7621,
+    0.1999,
+    0.038
    ],
    "escalacao_confirmada": true,
-   "minuto": 57,
+   "minuto": 72,
    "placar": [
     2,
     1
@@ -32,8 +32,8 @@
     0.277,
     0.3194
    ],
-   "motivo": "Subiu com o gol de Cagliari aos 47'.",
-   "motivo_en": "Up after Cagliari scored (47')."
+   "motivo": "Subiu porque o tempo passa e o Cagliari segue na frente.",
+   "motivo_en": "Up: time is passing and Cagliari are still ahead."
   },
   {
    "id": 1557550,
@@ -51,12 +51,12 @@
     "escudo": "escudos/33.png"
    },
    "prob": [
-    0.8236,
-    0.136,
-    0.0404
+    0.8205,
+    0.1436,
+    0.0359
    ],
    "escalacao_confirmada": true,
-   "minuto": 17,
+   "minuto": 32,
    "placar": [
     1,
     0
@@ -66,14 +66,14 @@
     0.2441,
     0.1362
    ],
-   "motivo": "Subiu com o gol de Brighton aos 9'.",
-   "motivo_en": "Up after Brighton scored (9')."
+   "motivo": "Subiu porque o tempo passa e o Brighton segue na frente.",
+   "motivo_en": "Up: time is passing and Brighton are still ahead."
   },
   {
    "id": 1570509,
    "liga": 140,
    "competicao": "La Liga",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2027-01-02T13:00:00+00:00",
    "estadio": "Estadio de Vallecas",
    "mandante": {
@@ -85,11 +85,23 @@
     "escudo": "escudos/530.png"
    },
    "prob": [
+    0.281,
+    0.2972,
+    0.4218
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.2818,
     0.2934,
     0.4248
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1550251,
@@ -1386,6 +1398,28 @@
     0.463,
     0.2749,
     0.2621
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1651708,
+   "liga": 606,
+   "competicao": "Paranaense",
+   "status": "agendado",
+   "data": "2027-01-05T20:00:00-03:00",
+   "estadio": "Arena da Baixada",
+   "mandante": {
+    "nome": "Atletico Paranaense",
+    "escudo": "escudos/134.png"
+   },
+   "visitante": {
+    "nome": "Azuriz",
+    "escudo": "escudos/12939.png"
+   },
+   "prob": [
+    0.6513,
+    0.2293,
+    0.1194
    ],
    "escalacao_confirmada": false
   },
