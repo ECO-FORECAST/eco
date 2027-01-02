@@ -1,11 +1,11 @@
 {
- "atualizado": "2027-01-02T10:32:00.769302-03:00",
+ "atualizado": "2027-01-02T10:47:01.608850-03:00",
  "jogos": [
   {
    "id": 1557550,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "intervalo",
+   "status": "ao_vivo",
    "data": "2027-01-02T12:30:00+00:00",
    "estadio": "American Express Stadium",
    "mandante": {
@@ -17,25 +17,23 @@
     "escudo": "escudos/33.png"
    },
    "prob": [
-    0.8229,
-    0.1466,
-    0.0305
+    0.4031,
+    0.4591,
+    0.1377
    ],
    "escalacao_confirmada": true,
-   "minuto": 45,
+   "minuto": 60,
    "placar": [
-    1,
-    0
+    2,
+    2
    ],
    "prob_pre": [
     0.6197,
     0.2441,
     0.1362
    ],
-   "motivo": "Subiu porque o tempo passa e o Brighton segue na frente.",
-   "motivo_en": "Up: time is passing and Brighton are still ahead.",
-   "retrato": "1 a 0, nenhuma expulsão. Com 45 minutos pela frente, o Brighton chega ao 2º tempo com vantagem.",
-   "retrato_en": "1–0, no red cards. With 45 minutes to play, Brighton go into the second half ahead."
+   "motivo": "Caiu com o gol de Manchester United aos 51'.",
+   "motivo_en": "Down after Manchester United scored (51')."
   },
   {
    "id": 1570509,
@@ -53,14 +51,14 @@
     "escudo": "escudos/530.png"
    },
    "prob": [
-    0.0815,
-    0.2316,
-    0.6869
+    0.2456,
+    0.4156,
+    0.3388
    ],
    "escalacao_confirmada": true,
-   "minuto": 32,
+   "minuto": 45,
    "placar": [
-    0,
+    1,
     1
    ],
    "prob_pre": [
@@ -68,8 +66,8 @@
     0.2934,
     0.4248
    ],
-   "motivo": "Subiu com o gol de Atletico Madrid aos 21'.",
-   "motivo_en": "Up after Atletico Madrid scored (21')."
+   "motivo": "Caiu com o gol de Rayo Vallecano aos 45'.",
+   "motivo_en": "Down after Rayo Vallecano scored (45')."
   },
   {
    "id": 1550251,
@@ -120,7 +118,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2027-01-02T12:00:00-03:00",
+   "data": "2027-01-02T15:00:00+00:00",
    "estadio": "Anfield",
    "mandante": {
     "nome": "Liverpool",
@@ -142,7 +140,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2027-01-02T12:00:00-03:00",
+   "data": "2027-01-02T15:00:00+00:00",
    "estadio": "Emirates Stadium",
    "mandante": {
     "nome": "Arsenal",
@@ -164,7 +162,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2027-01-02T12:00:00-03:00",
+   "data": "2027-01-02T15:00:00+00:00",
    "estadio": "Gtech Community Stadium",
    "mandante": {
     "nome": "Brentford",
@@ -186,7 +184,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2027-01-02T12:00:00-03:00",
+   "data": "2027-01-02T15:00:00+00:00",
    "estadio": "City Ground",
    "mandante": {
     "nome": "Nottingham Forest",
@@ -208,7 +206,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "agendado",
-   "data": "2027-01-02T12:00:00-03:00",
+   "data": "2027-01-02T15:00:00+00:00",
    "estadio": "Stadium of Light",
    "mandante": {
     "nome": "Sunderland",
@@ -1429,7 +1427,7 @@
    "liga": 135,
    "competicao": "Italiano",
    "status": "encerrado",
-   "data": "2027-01-02T11:30:00+00:00",
+   "data": "2027-01-02T08:30:00-03:00",
    "estadio": "Unipol Domus",
    "mandante": {
     "nome": "Cagliari",
