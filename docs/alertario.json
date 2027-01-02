@@ -4,8 +4,8 @@
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2027-01-02T08:00:00",
-  "janela": "08:00 às 11:00 de 02/01",
+  "leitura_local": "2027-01-02T08:05:00",
+  "janela": "08:05 às 11:05 de 02/01",
   "estacoes": [
    {
     "cod": 1,
