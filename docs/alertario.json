@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2027-01-01T22:05:00",
+  "atualizado_local": "2027-01-01T22:35:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2027-01-01T22:00:00",
-  "janela": "22:00 às 01:00 de 01/01",
+  "leitura_local": "2027-01-01T22:30:00",
+  "janela": "22:30 às 01:30 de 01/01",
   "estacoes": [
    {
     "cod": 1,
@@ -111,7 +111,7 @@
     "nome": "Bangu",
     "lat": -22.88028,
     "lon": -43.46583,
-    "prob_3h": 9,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 1.0
    },
@@ -147,7 +147,7 @@
     "nome": "Jardim Botânico",
     "lat": -22.97278,
     "lon": -43.22389,
-    "prob_3h": 4,
+    "prob_3h": 5,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -192,7 +192,7 @@
     "nome": "Grajaú/Jacarepaguá",
     "lat": -22.92556,
     "lon": -43.31583,
-    "prob_3h": 5,
+    "prob_3h": 4,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.0
    },
@@ -201,7 +201,7 @@
     "nome": "Santa Cruz",
     "lat": -22.90944,
     "lon": -43.68444,
-    "prob_3h": 7,
+    "prob_3h": 6,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 2.6
    },
@@ -219,9 +219,9 @@
     "nome": "Anchieta",
     "lat": -22.82694,
     "lon": -43.40333,
-    "prob_3h": 14,
-    "chuva_1h_mm": 0.6,
-    "chuva_24h_mm": 0.6
+    "prob_3h": 17,
+    "chuva_1h_mm": 0.8,
+    "chuva_24h_mm": 0.8
    },
    {
     "cod": 25,
@@ -264,8 +264,8 @@
     "nome": "Av. Brasil/Mendanha",
     "lat": -22.85694,
     "lon": -43.54111,
-    "prob_3h": 22,
-    "chuva_1h_mm": 0.6,
+    "prob_3h": 11,
+    "chuva_1h_mm": 0.2,
     "chuva_24h_mm": 5.4
    },
    {
@@ -306,11 +306,11 @@
    }
   ],
   "placar": {
-   "n": 22845,
+   "n": 22878,
    "dias": 20,
    "desde": "13/12/2026",
    "chuva_pct": 6.8,
-   "ganho_pct": 47.5,
+   "ganho_pct": 47.4,
    "acerto_pct": 95.9
   }
  }
