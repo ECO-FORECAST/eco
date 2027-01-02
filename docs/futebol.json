@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-01T22:02:00.518962-03:00",
+ "atualizado": "2027-01-01T22:17:01.196818-03:00",
  "jogos": [
   {
    "id": 1550249,
@@ -1041,7 +1041,7 @@
    "competicao": "La Liga",
    "status": "agendado",
    "data": "2027-01-04T17:00:00-03:00",
-   "estadio": "Estadio de La Cartuja",
+   "estadio": "Estadio de la Cartuja",
    "mandante": {
     "nome": "Real Betis",
     "escudo": "escudos/543.png"
@@ -1326,7 +1326,7 @@
    "liga": 39,
    "competicao": "Premier League",
    "status": "encerrado",
-   "data": "2027-01-01T20:00:00+00:00",
+   "data": "2027-01-01T17:00:00-03:00",
    "estadio": "Elland Road",
    "mandante": {
     "nome": "Leeds",
