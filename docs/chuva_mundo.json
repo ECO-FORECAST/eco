@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-01T23:46+00:00",
+ "atualizado": "2027-01-02T01:14+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -9,12 +9,12 @@
    "nome_en": "New York",
    "aeroporto": "JFK",
    "icao": "KJFK",
-   "prob_3h": 3,
+   "prob_3h": 5,
    "chovendo": false,
-   "temp": 4,
-   "hora_local": "17:51",
-   "boletim": "METAR KJFK 012251Z 00000KT 10SM SCT110 BKN250 04/M02 A3018 RMK AO2 SLP219 T00391017 $",
-   "atualizado": "2027-01-01T22:51+00:00",
+   "temp": 2,
+   "hora_local": "19:51",
+   "boletim": "METAR KJFK 020051Z 11006KT 10SM FEW110 SCT250 02/M03 A3015 RMK AO2 SLP207 T00171028 $",
+   "atualizado": "2027-01-02T00:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -26,9 +26,9 @@
     "chove_agora_n": 3392
    },
    "placar_30d": {
-    "n": 234,
+    "n": 236,
     "acerto": 0.953,
-    "brier": 0.0351
+    "brier": 0.0348
    }
   },
   {
@@ -37,12 +37,12 @@
    "nome_en": "Paris",
    "aeroporto": "Charles de Gaulle",
    "icao": "LFPG",
-   "prob_3h": 17,
+   "prob_3h": 8,
    "chovendo": false,
    "temp": 3,
-   "hora_local": "00:30",
-   "boletim": "METAR LFPG 012330Z 25010KT CAVOK 03/01 Q0995 NOSIG",
-   "atualizado": "2027-01-01T23:30+00:00",
+   "hora_local": "02:00",
+   "boletim": "METAR LFPG 020100Z 23005KT CAVOK 03/01 Q0996 NOSIG",
+   "atualizado": "2027-01-02T01:00+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 256,
-    "acerto": 0.809,
-    "brier": 0.1544
+    "n": 258,
+    "acerto": 0.81,
+    "brier": 0.1548
    }
   },
   {
@@ -65,12 +65,12 @@
    "nome_en": "Tokyo",
    "aeroporto": "Haneda",
    "icao": "RJTT",
-   "prob_3h": 3,
+   "prob_3h": 2,
    "chovendo": false,
-   "temp": 6,
-   "hora_local": "08:30",
-   "boletim": "METAR RJTT 012330Z 22020KT 9999 FEW030 06/M07 Q1005 TEMPO 23018G28KT",
-   "atualizado": "2027-01-01T23:30+00:00",
+   "temp": 8,
+   "hora_local": "10:00",
+   "boletim": "METAR RJTT 020100Z 22016KT 9999 FEW030 08/M05 Q1006 TEMPO 23022G32KT",
+   "atualizado": "2027-01-02T01:00+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 257,
-    "acerto": 0.875,
-    "brier": 0.101
+    "n": 259,
+    "acerto": 0.876,
+    "brier": 0.1002
    }
   }
  ]
