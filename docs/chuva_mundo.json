@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-02T03:58+00:00",
+ "atualizado": "2027-01-02T04:57+00:00",
  "modelo": "chuva-mundo-1",
  "anos_teste": "2023-2025",
  "cidades": [
@@ -9,12 +9,12 @@
    "nome_en": "New York",
    "aeroporto": "JFK",
    "icao": "KJFK",
-   "prob_3h": 7,
+   "prob_3h": 8,
    "chovendo": false,
-   "temp": -1,
-   "hora_local": "22:51",
-   "boletim": "METAR KJFK 020351Z 06004KT 10SM FEW110 SCT250 M01/M02 A3012 RMK AO2 SLP200 T10061022 $",
-   "atualizado": "2027-01-02T03:51+00:00",
+   "temp": 1,
+   "hora_local": "23:51",
+   "boletim": "METAR KJFK 020451Z 05004KT 10SM BKN110 BKN250 01/M02 A3011 RMK AO2 SLP196 T00111017 400721017 $",
+   "atualizado": "2027-01-02T04:51+00:00",
    "teste": {
     "n": 26282,
     "base": 0.177,
@@ -39,10 +39,10 @@
    "icao": "LFPG",
    "prob_3h": 11,
    "chovendo": false,
-   "temp": 1,
-   "hora_local": "04:30",
-   "boletim": "METAR LFPG 020330Z 16005KT CAVOK 01/00 Q0996 NOSIG",
-   "atualizado": "2027-01-02T03:30+00:00",
+   "temp": 2,
+   "hora_local": "05:30",
+   "boletim": "METAR LFPG 020430Z 20007KT CAVOK 02/00 Q0996 NOSIG",
+   "atualizado": "2027-01-02T04:30+00:00",
    "teste": {
     "n": 26285,
     "base": 0.2101,
@@ -54,9 +54,9 @@
     "chove_agora_n": 3484
    },
    "placar_30d": {
-    "n": 260,
+    "n": 261,
     "acerto": 0.812,
-    "brier": 0.1537
+    "brier": 0.1532
    }
   },
   {
@@ -65,12 +65,12 @@
    "nome_en": "Tokyo",
    "aeroporto": "Haneda",
    "icao": "RJTT",
-   "prob_3h": 3,
+   "prob_3h": 2,
    "chovendo": false,
    "temp": 10,
-   "hora_local": "12:30",
-   "boletim": "METAR RJTT 020330Z 23018G30KT 9999 FEW030 10/M06 Q1004 NOSIG",
-   "atualizado": "2027-01-02T03:30+00:00",
+   "hora_local": "13:30",
+   "boletim": "METAR RJTT 020430Z 23019KT 9999 FEW030 10/M05 Q1004 TEMPO 23020G30KT",
+   "atualizado": "2027-01-02T04:30+00:00",
    "teste": {
     "n": 26296,
     "base": 0.2074,
@@ -82,9 +82,9 @@
     "chove_agora_n": 4039
    },
    "placar_30d": {
-    "n": 261,
-    "acerto": 0.877,
-    "brier": 0.0994
+    "n": 262,
+    "acerto": 0.878,
+    "brier": 0.0991
    }
   }
  ]
