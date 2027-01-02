@@ -1,11 +1,11 @@
 {
  "status": {
-  "atualizado_local": "2027-01-02T07:35:00",
+  "atualizado_local": "2027-01-02T08:05:00",
   "fonte": "Sistema Alerta Rio (Prefeitura do Rio)"
  },
  "previsao": {
-  "leitura_local": "2027-01-02T07:30:00",
-  "janela": "07:30 às 10:30 de 02/01",
+  "leitura_local": "2027-01-02T08:00:00",
+  "janela": "08:00 às 11:00 de 02/01",
   "estacoes": [
    {
     "cod": 1,
@@ -111,7 +111,7 @@
     "nome": "Bangu",
     "lat": -22.88028,
     "lon": -43.46583,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 1.0
    },
@@ -219,7 +219,7 @@
     "nome": "Anchieta",
     "lat": -22.82694,
     "lon": -43.40333,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
     "chuva_24h_mm": 0.8
    },
@@ -264,9 +264,9 @@
     "nome": "Av. Brasil/Mendanha",
     "lat": -22.85694,
     "lon": -43.54111,
-    "prob_3h": 0,
+    "prob_3h": 1,
     "chuva_1h_mm": 0.0,
-    "chuva_24h_mm": null
+    "chuva_24h_mm": 5.6
    },
    {
     "cod": 30,
@@ -306,7 +306,7 @@
    }
   ],
   "placar": {
-   "n": 23537,
+   "n": 23570,
    "dias": 21,
    "desde": "13/12/2026",
    "chuva_pct": 6.6,
