@@ -1,11 +1,11 @@
 {
- "atualizado": "2027-01-02T09:17:01.201411-03:00",
+ "atualizado": "2027-01-02T09:32:00.943579-03:00",
  "jogos": [
   {
    "id": 1550249,
    "liga": 135,
    "competicao": "Italiano",
-   "status": "ao_vivo",
+   "status": "intervalo",
    "data": "2027-01-02T11:30:00+00:00",
    "estadio": "Unipol Domus",
    "mandante": {
@@ -33,13 +33,15 @@
     0.3194
    ],
    "motivo": "Caiu com o gol de Cagliari aos 28'.",
-   "motivo_en": "Down after Cagliari scored (28')."
+   "motivo_en": "Down after Cagliari scored (28').",
+   "retrato": "1 a 1, nenhuma expulsão. Com 45 minutos pela frente, o empate ganhou força.",
+   "retrato_en": "1–1, no red cards. With 45 minutes to play, the draw has gained ground."
   },
   {
    "id": 1557550,
    "liga": 39,
    "competicao": "Premier League",
-   "status": "agendado",
+   "status": "ao_vivo",
    "data": "2027-01-02T12:30:00+00:00",
    "estadio": "American Express Stadium",
    "mandante": {
@@ -51,11 +53,23 @@
     "escudo": "escudos/33.png"
    },
    "prob": [
+    0.6146,
+    0.2484,
+    0.137
+   ],
+   "escalacao_confirmada": true,
+   "minuto": 2,
+   "placar": [
+    0,
+    0
+   ],
+   "prob_pre": [
     0.6197,
     0.2441,
     0.1362
    ],
-   "escalacao_confirmada": true
+   "motivo": "",
+   "motivo_en": ""
   },
   {
    "id": 1570509,
@@ -73,11 +87,11 @@
     "escudo": "escudos/530.png"
    },
    "prob": [
-    0.3055,
-    0.293,
-    0.4015
+    0.2818,
+    0.2934,
+    0.4248
    ],
-   "escalacao_confirmada": false
+   "escalacao_confirmada": true
   },
   {
    "id": 1550251,
@@ -1352,6 +1366,28 @@
     0.4435,
     0.2778,
     0.2787
+   ],
+   "escalacao_confirmada": false
+  },
+  {
+   "id": 1646684,
+   "liga": 609,
+   "competicao": "Cearense",
+   "status": "agendado",
+   "data": "2027-01-05T19:30:00-03:00",
+   "estadio": "Estadio Presidente Vargas",
+   "mandante": {
+    "nome": "Ferroviario",
+    "escudo": "escudos/1195.png"
+   },
+   "visitante": {
+    "nome": "Floresta",
+    "escudo": "escudos/7774.png"
+   },
+   "prob": [
+    0.463,
+    0.2749,
+    0.2621
    ],
    "escalacao_confirmada": false
   },
